@@ -56,10 +56,10 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
 
 function Phone({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative mx-auto w-full max-w-[260px] aspect-[9/19.5] rounded-[2.2rem] bg-foreground p-[6px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]">
+    <div className="relative mx-auto w-full max-w-[260px] self-start rounded-[2.2rem] bg-foreground p-[6px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]">
       <div className="absolute top-2 left-1/2 -translate-x-1/2 h-5 w-24 rounded-full bg-foreground z-10" />
-      <div className="relative h-full w-full overflow-hidden rounded-[1.9rem] bg-white">
-        <img src={src} alt={alt} loading="lazy" className="h-full w-full object-contain object-top" />
+      <div className="relative w-full overflow-hidden rounded-[1.9rem] bg-white">
+        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
       </div>
     </div>
   );
