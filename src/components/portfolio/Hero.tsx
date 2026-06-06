@@ -1,18 +1,38 @@
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
-      {/* animated decorative arcs — pinned to top-right like thefinch.design */}
+      {/* animated line-art background inspired by thefinch.design */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {/* shared center: top ~ -200px from top-right corner, all rings concentric */}
-        <div className="absolute -right-[280px] -top-[280px] h-[560px] w-[560px] rounded-full border border-foreground/15 spin-slow" />
-        <div className="absolute -right-[220px] -top-[220px] h-[440px] w-[440px] rounded-full border border-foreground/12 spin-reverse" />
-        <div className="absolute -right-[170px] -top-[170px] h-[340px] w-[340px] rounded-full border border-accent/30 spin-slow" />
-        {/* orbit container shares the exact box of the accent ring so the dot rides it */}
-        <div className="absolute -right-[170px] -top-[170px] h-[340px] w-[340px] orbit">
-          <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_18px_oklch(0.55_0.28_265_/_0.7)]" />
-        </div>
-        {/* floating accent dot near headline */}
-        <span className="absolute left-[58%] top-[42%] h-2 w-2 rounded-full bg-accent float-dot" />
+        <svg
+          className="hero-line-art absolute left-1/2 top-0 h-full min-h-[680px] w-[1600px] -translate-x-1/2"
+          viewBox="0 0 1600 760"
+          fill="none"
+          preserveAspectRatio="xMidYMin slice"
+        >
+          <defs>
+            <linearGradient id="hero-travel-gradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="var(--motion-warm)" stopOpacity="0" />
+              <stop offset="0.48" stopColor="var(--motion-warm)" />
+              <stop offset="1" stopColor="var(--accent)" />
+            </linearGradient>
+          </defs>
+
+          <path className="hero-outline" d="M835 -36H1206C1347 -36 1461 78 1461 219V686" />
+          <path className="hero-outline" d="M980 172H1428V370H1024" />
+          <path className="hero-outline" d="M475 686H1184V468C1184 338 1079 233 949 233H787" />
+          <path className="hero-outline" d="M672 0H995C1128 0 1236 108 1236 241V760" />
+
+          <path
+            className="hero-travel-line"
+            pathLength={1}
+            d="M980 370H1428V172H980"
+          />
+          <path
+            className="hero-travel-line hero-travel-line--delayed"
+            pathLength={1}
+            d="M475 686H1184V468C1184 338 1079 233 949 233H787"
+          />
+        </svg>
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1200px] text-center">
