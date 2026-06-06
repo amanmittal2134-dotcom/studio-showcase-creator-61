@@ -1,5 +1,8 @@
+import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
+
 export function Contact() {
   return (
+
     <section id="contact" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <div className="rounded-[2rem] bg-foreground text-background p-10 md:p-16 relative overflow-hidden">
@@ -25,11 +28,15 @@ export function Contact() {
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-foreground text-background transition-transform group-hover:translate-x-0.5">→</span>
               </a>
               <a
-                href="#"
+                href={cvAsset.url}
+                download="Aman_Mittal_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="rounded-full border border-background/20 px-6 py-3 text-sm font-medium hover:bg-background/10 transition-colors"
               >
                 Download CV
               </a>
+
             </div>
 
             <div className="mt-14 grid sm:grid-cols-3 gap-6 pt-10 border-t border-background/10">
