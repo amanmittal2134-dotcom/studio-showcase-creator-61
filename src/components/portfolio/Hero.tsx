@@ -7,28 +7,31 @@ export function Hero() {
           Available for freelance · Dec 2025
         </div>
 
-        <h1 className="mt-8 text-[clamp(3rem,9vw,8.5rem)] leading-[0.92] font-medium tracking-[-0.04em]">
-          Research-driven.
-          <br />
-          <span className="inline-flex items-center gap-4">
-            Design-
-            <span className="inline-grid grid-cols-3 gap-1 align-middle">
+        <h1 className="mt-8 text-[clamp(2.75rem,8.5vw,8rem)] leading-[0.95] font-medium tracking-[-0.04em]">
+          <span className="block">Research-driven.</span>
+          <span className="flex items-center gap-[0.25em] flex-wrap">
+            <span>Design-focused.</span>
+            <span
+              aria-hidden
+              className="inline-grid grid-cols-3 gap-[6px] shrink-0"
+              style={{ width: "clamp(48px,7vw,96px)" }}
+            >
               {Array.from({ length: 9 }).map((_, i) => {
                 const accent = [2, 5].includes(i);
                 const filled = [0, 3, 6, 7, 8].includes(i);
                 return (
                   <span
                     key={i}
-                    className={`h-[1.1ch] w-[1.1ch] rounded-full ${
+                    className={`aspect-square rounded-full ${
                       accent ? "bg-accent" : filled ? "bg-foreground" : "border border-foreground/30"
                     }`}
                   />
                 );
               })}
             </span>
-            focused.
           </span>
         </h1>
+
 
         <p className="mt-8 max-w-xl text-lg text-muted-foreground text-balance">
           I'm <span className="text-foreground font-medium">Aman Mittal</span>, a UI/UX designer
