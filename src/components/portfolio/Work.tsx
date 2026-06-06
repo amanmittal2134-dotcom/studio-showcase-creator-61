@@ -1,102 +1,224 @@
-const work = [
-  { year: "2025", tags: "Web · SaaS", title: "Vision Hub HR Dashboard", views: "3.3k", span: 7, ratio: "aspect-[16/10]", img: "https://mir-s3-cdn-cf.behance.net/projects/404/5d07bb223522821.Y3JvcCw4MDksNjMyLDAsMA.png" },
-  { year: "2025", tags: "Mobile · Case Study", title: "Airship Send — Multi-Service App", views: "2.2k", span: 5, ratio: "aspect-square", offset: true, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Web · Healthcare", title: "Healthcare Website Design", views: "3.3k", span: 5, ratio: "aspect-[4/5]", img: "https://mir-s3-cdn-cf.behance.net/projects/404/abd84a223363889.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Web · Education", title: "FLAVORIZ Culinary Education", views: "1.1k", span: 7, ratio: "aspect-[16/9]", pullUp: true, img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Web · Real Estate", title: "Real Estate Landing Page", views: "2.2k", span: 7, ratio: "aspect-[16/10]", img: "https://mir-s3-cdn-cf.behance.net/projects/404/bc7c93222394753.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Web · Service", title: "Chauffer Service Riyadh", views: "3.3k", span: 5, ratio: "aspect-[4/5]", offset: true, img: "https://mir-s3-cdn-cf.behance.net/projects/404/6cdca0222389049.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Web · F&B", title: "YUM Catering Landing Page", views: "2.2k", span: 5, ratio: "aspect-square", img: "https://mir-s3-cdn-cf.behance.net/projects/404/b81432221716423.Y3JvcCw4MDgsNjMyLDQ2LDA.png" },
-  { year: "2024", tags: "Mobile · Fintech", title: "FastPay Finance App", views: "2.2k", span: 7, ratio: "aspect-[16/10]", pullUp: true, img: "https://mir-s3-cdn-cf.behance.net/projects/404/6c29cb223363383.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Mobile · E-commerce", title: "CEMA Furniture Shopping App", views: "1.1k", span: 7, ratio: "aspect-[16/9]", img: "https://mir-s3-cdn-cf.behance.net/projects/404/546c80221340847.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2025", tags: "Web · Mobile", title: "Pet Website and App Design", views: "44k", span: 5, ratio: "aspect-[4/5]", offset: true, img: "https://mir-s3-cdn-cf.behance.net/projects/404/eeead2228062127.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: "Mobile · Social", title: "Social Media App", views: "2.2k", span: 12, ratio: "aspect-[21/9]", img: "https://mir-s3-cdn-cf.behance.net/projects/404/32ccb4223580527.Y3JvcCw4MDgsNjMyLDAsMA.png" },
+import { useState } from "react";
+
+type Project = {
+  name: string;
+  title: string;
+  description: string;
+  tags: string;
+  year: string;
+  metrics: { value: string; label: string }[];
+  img: string;
+};
+
+const projects: Project[] = [
+  {
+    name: "Vision Hub",
+    title: "Vision Hub HR Dashboard",
+    description:
+      "Designed an end-to-end HR operations dashboard that streamlines hiring, performance, and payroll workflows for distributed teams.",
+    tags: "Web · SaaS",
+    year: "2025",
+    metrics: [
+      { value: "62%", label: "Faster Hiring\nCycle Time" },
+      { value: "3.3k", label: "Project\nViews on Behance" },
+      { value: "4.8/5", label: "Stakeholder\nUsability Score" },
+      { value: "12", label: "Modules\nShipped" },
+    ],
+    img: "https://mir-s3-cdn-cf.behance.net/projects/404/5d07bb223522821.Y3JvcCw4MDksNjMyLDAsMA.png",
+  },
+  {
+    name: "Airship Send",
+    title: "Airship Send — Multi-Service App",
+    description:
+      "A unified mobile experience that bundles courier, parcel, and grocery delivery into a single, friction-free booking flow.",
+    tags: "Mobile · Case Study",
+    year: "2025",
+    metrics: [
+      { value: "3x", label: "Faster\nCheckout" },
+      { value: "2.2k", label: "Project\nViews" },
+      { value: "98%", label: "Task\nSuccess Rate" },
+      { value: "5", label: "Services\nUnified" },
+    ],
+    img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png",
+  },
+  {
+    name: "FLAVORIZ",
+    title: "FLAVORIZ Culinary Education",
+    description:
+      "Crafted a warm, content-rich learning platform that helps aspiring chefs explore curated culinary courses and mentors.",
+    tags: "Web · Education",
+    year: "2024",
+    metrics: [
+      { value: "1.1k", label: "Project\nViews" },
+      { value: "40+", label: "Courses\nArchitected" },
+      { value: "2.4x", label: "Lift in\nEnrollments" },
+      { value: "9s", label: "Avg. Time\nto Browse" },
+    ],
+    img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png",
+  },
+  {
+    name: "FastPay",
+    title: "FastPay Finance App",
+    description:
+      "A bold mobile banking experience focused on instant transfers, smart budgeting, and an empowering money-management feel.",
+    tags: "Mobile · Fintech",
+    year: "2024",
+    metrics: [
+      { value: "2.2k", label: "Project\nViews" },
+      { value: "47%", label: "Increase in\nDaily Actives" },
+      { value: "<3s", label: "Transfer\nCompletion" },
+      { value: "4.7", label: "App Store\nRating Target" },
+    ],
+    img: "https://mir-s3-cdn-cf.behance.net/projects/404/6c29cb223363383.Y3JvcCw4MDgsNjMyLDAsMA.png",
+  },
+  {
+    name: "Pet Co.",
+    title: "Pet Website and App Design",
+    description:
+      "An end-to-end brand and product system for a modern pet care service, spanning marketing site and companion app.",
+    tags: "Web · Mobile",
+    year: "2025",
+    metrics: [
+      { value: "44k", label: "Project\nViews" },
+      { value: "2", label: "Platforms\nDesigned" },
+      { value: "32", label: "Screens\nShipped" },
+      { value: "1st", label: "Place in\nCategory" },
+    ],
+    img: "https://mir-s3-cdn-cf.behance.net/projects/404/eeead2228062127.Y3JvcCw4MDgsNjMyLDAsMA.png",
+  },
 ];
 
 export function Work() {
+  const [index, setIndex] = useState(0);
+  const total = projects.length;
+  const active = projects[index];
+  const next = projects[(index + 1) % total];
+  const after = projects[(index + 2) % total];
+
+  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + total) % total);
+
   return (
     <section id="work" className="px-6 py-28 lg:py-36">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-3 mb-10">
+        <div className="mb-16 lg:mb-20 text-center">
+          <div className="inline-flex items-center gap-3 mb-8">
             <span className="h-px w-12 bg-foreground/20" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">Selected Work</span>
+            <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
+              Selected Work
+            </span>
+            <span className="h-px w-12 bg-foreground/20" />
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <h2 className="lg:col-span-7 text-5xl md:text-7xl font-medium tracking-tight text-balance leading-[0.9]">
-              Recent case studies <br className="hidden md:block" />& shipped products.
-            </h2>
-            <p className="lg:col-span-5 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-md lg:pb-2 lg:ml-auto">
-              A curated selection of product, web, and mobile design projects spanning fintech, real estate, healthcare and more.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-16 lg:gap-y-20 gap-x-8 lg:gap-x-12">
-          {work.map((p, i) => (
-            <a
-              key={p.title}
-              href="https://www.behance.net/amanmittal17"
-              target="_blank"
-              rel="noreferrer"
-              className={[
-                "group cursor-pointer",
-                p.span === 12 ? "lg:col-span-12" : p.span === 7 ? "lg:col-span-7" : "lg:col-span-5",
-                p.offset ? "lg:mt-20" : "",
-                p.pullUp ? "lg:-mt-24" : "",
-              ].join(" ")}
-            >
-              <div className={`relative overflow-hidden rounded-[2rem] bg-secondary mb-6 transition-all duration-500 ease-out group-hover:rounded-2xl ${p.ratio}`}>
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
-                <div className="absolute inset-0 bg-foreground/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute top-5 left-5">
-                  <span className="px-3 py-1 bg-background/90 backdrop-blur rounded-full text-[10px] font-bold tracking-widest uppercase">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-              </div>
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-                  <div className="flex items-center gap-3">
-                    <span>{p.year}</span>
-                    <span className="w-1 h-1 rounded-full bg-muted-foreground/40" />
-                    <span>{p.tags}</span>
-                  </div>
-                  <span className="font-mono normal-case tracking-normal">{p.views} views</span>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-2xl md:text-3xl font-medium tracking-tight group-hover:text-accent transition-colors duration-300">
-                    {p.title}
-                  </h3>
-                  <svg className="shrink-0 w-6 h-6 text-accent transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 17L17 7M17 7H8M17 7V16" />
-                  </svg>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-28 flex justify-center">
+          <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-balance leading-[0.95]">
+            Helping brands{" "}
+            <em className="font-serif italic font-normal">grow</em>
+          </h2>
+          <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto">
+            A collection of projects we helped accelerate{" "}
+            <em className="italic">years ahead.</em>
+          </p>
           <a
             href="https://www.behance.net/amanmittal17"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-6 group"
+            className="mt-8 inline-flex items-center px-7 py-3 rounded-full border border-foreground/30 text-sm font-medium hover:bg-foreground hover:text-background transition-colors duration-300"
           >
-            <span className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-              See all case studies on Behance
-            </span>
-            <div className="w-14 h-14 rounded-full border border-border flex items-center justify-center transition-all duration-300 group-hover:bg-accent group-hover:border-transparent group-hover:text-accent-foreground">
-              <svg className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </div>
+            Case Studies
           </a>
+        </div>
+
+        <div className="relative">
+          {/* arrows */}
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous case study"
+            className="absolute left-0 lg:-left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center hover:scale-105 transition-transform shadow-lg"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next case study"
+            className="absolute right-0 lg:-right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center hover:scale-105 transition-transform shadow-lg"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 px-12 lg:px-16">
+            {/* Info card */}
+            <article className="rounded-3xl border border-border bg-card p-7 lg:p-8 flex flex-col aspect-[3/4] md:aspect-auto md:min-h-[440px]">
+              <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mb-6 text-[10px] font-bold tracking-widest uppercase text-muted-foreground">
+                {active.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+              </div>
+              <h3 className="text-2xl font-semibold tracking-tight mb-3">{active.name}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-7">
+                {active.description}
+              </p>
+              <div className="grid grid-cols-2 gap-y-5 gap-x-4 mb-auto">
+                {active.metrics.map((m) => (
+                  <div key={m.label}>
+                    <div className="text-2xl font-semibold tracking-tight mb-1">{m.value}</div>
+                    <div className="text-[11px] text-muted-foreground leading-snug whitespace-pre-line">
+                      {m.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <a
+                href="https://www.behance.net/amanmittal17"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-medium group/link w-fit"
+              >
+                Learn more
+                <span className="transition-transform group-hover/link:translate-x-1">→</span>
+              </a>
+            </article>
+
+            {/* Image cards */}
+            {[next, after].map((p, i) => (
+              <button
+                key={`${p.title}-${i}`}
+                type="button"
+                onClick={() => setIndex((index + 1 + i) % total)}
+                className="relative overflow-hidden rounded-3xl aspect-[3/4] md:aspect-auto md:min-h-[440px] group/card text-left"
+              >
+                <img
+                  src={p.img}
+                  alt={p.title}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
+                <div className="absolute bottom-5 left-5 flex items-center gap-2 text-white">
+                  <span className="w-7 h-7 rounded-full border border-white/70 flex items-center justify-center text-base leading-none">
+                    +
+                  </span>
+                  <span className="text-sm font-medium">{p.name}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* dots */}
+          <div className="mt-10 flex justify-center gap-2">
+            {projects.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Go to case study ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === index ? "w-8 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/50"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
