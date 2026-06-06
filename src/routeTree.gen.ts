@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
+  id: '/work/airshipsend',
+  path: '/work/airshipsend',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/airshipsend': typeof WorkAirshipsendRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/airshipsend': typeof WorkAirshipsendRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/airshipsend': typeof WorkAirshipsendRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/work/airshipsend'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/work/airshipsend'
+  id: '__root__' | '/' | '/work/airshipsend'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkAirshipsendRoute: typeof WorkAirshipsendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/airshipsend': {
+      id: '/work/airshipsend'
+      path: '/work/airshipsend'
+      fullPath: '/work/airshipsend'
+      preLoaderRoute: typeof WorkAirshipsendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkAirshipsendRoute: WorkAirshipsendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

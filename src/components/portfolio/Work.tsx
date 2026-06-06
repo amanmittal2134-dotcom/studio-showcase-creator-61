@@ -1,6 +1,8 @@
+import { Link } from "@tanstack/react-router";
+
 const work = [
   { year: "2025", tags: ["Web", "SaaS"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: "https://mir-s3-cdn-cf.behance.net/projects/404/5d07bb223522821.Y3JvcCw4MDksNjMyLDAsMA.png" },
-  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png" },
+  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png", href: "/work/airshipsend", internal: true },
   { year: "2024", tags: ["Web", "Healthcare"], title: "Healthcare Website Design", likes: 33, views: 54, img: "https://mir-s3-cdn-cf.behance.net/projects/404/abd84a223363889.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "Education"], title: "FLAVORIZ Culinary Education", likes: 18, views: 41, img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "Real Estate"], title: "Real Estate Landing Page", likes: 27, views: 62, img: "https://mir-s3-cdn-cf.behance.net/projects/404/bc7c93222394753.Y3JvcCw4MDgsNjMyLDAsMA.png" },
@@ -30,57 +32,75 @@ export function Work() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {work.map((p) => (
-            <a
-              key={p.title}
-              href="https://www.behance.net/amanmittal17"
-              target="_blank"
-              rel="noreferrer"
-              className="group flex flex-col"
-            >
-              <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-secondary">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <span className="absolute bottom-3 left-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-background/95 backdrop-blur text-[12px] font-medium text-foreground/80">
-                  {p.year}
-                </span>
-              </div>
-              <div className="pt-4">
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="h-8 px-3 inline-flex items-center rounded-lg border border-border bg-background text-[13px] font-medium text-foreground/80 leading-none"
-                    >
-                      {t}
+          {work.map((p) => {
+            const cardInner = (
+              <>
+                <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-secondary">
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-3 left-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-background/95 backdrop-blur text-[12px] font-medium text-foreground/80">
+                    {p.year}
+                  </span>
+                  {p.internal && (
+                    <span className="absolute top-3 right-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-accent text-accent-foreground text-[11px] font-semibold tracking-wide uppercase">
+                      Case study
                     </span>
-                  ))}
+                  )}
                 </div>
-                <h3 className="text-[22px] leading-snug font-medium tracking-tight text-foreground group-hover:text-accent transition-colors duration-200">
-                  {p.title}
-                </h3>
-                <div className="mt-3 pt-3 border-t border-border flex items-center gap-5 text-[13px] text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                    </svg>
-                    {p.likes}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z" />
-                    </svg>
-                    {p.views}
-                  </span>
+                <div className="pt-4">
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    {p.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="h-8 px-3 inline-flex items-center rounded-lg border border-border bg-background text-[13px] font-medium text-foreground/80 leading-none"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <h3 className="text-[22px] leading-snug font-medium tracking-tight text-foreground group-hover:text-accent transition-colors duration-200">
+                    {p.title}
+                  </h3>
+                  <div className="mt-3 pt-3 border-t border-border flex items-center gap-5 text-[13px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5">
+                      <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                      </svg>
+                      {p.likes}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z" />
+                      </svg>
+                      {p.views}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </a>
-          ))}
+              </>
+            );
+
+            return p.internal && p.href ? (
+              <Link key={p.title} to={p.href} className="group flex flex-col">
+                {cardInner}
+              </Link>
+            ) : (
+              <a
+                key={p.title}
+                href={p.href ?? "https://www.behance.net/amanmittal17"}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex flex-col"
+              >
+                {cardInner}
+              </a>
+            );
+          })}
         </div>
+
 
         <div className="mt-20 flex justify-center">
           <a
