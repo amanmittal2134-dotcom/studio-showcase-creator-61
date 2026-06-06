@@ -39,10 +39,11 @@ export function Contact() {
 
             </div>
 
-            <div className="mt-14 grid sm:grid-cols-3 gap-6 pt-10 border-t border-background/10">
+            <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-background/10">
               {[
                 { l: "LinkedIn", v: "aman-mittal", h: "https://www.linkedin.com/in/aman-mittal-30867a360/" },
                 { l: "Behance", v: "@amanmittal17", h: "https://www.behance.net/amanmittal17" },
+                { l: "Instagram", v: "@amanuxui", h: "https://www.instagram.com/amanuxui" },
                 { l: "Phone", v: "+91 70606 84462", h: "tel:+917060684462" },
               ].map((c) => (
                 <a key={c.l} href={c.h} className="group block">
