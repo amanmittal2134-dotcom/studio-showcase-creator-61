@@ -143,16 +143,10 @@
 
 .hero-cta {
   box-shadow: none;
-  background: color-mix(in oklab, var(--accent) 25%, transparent) !important;
-  backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
-  color: var(--foreground);
 }
 
 .hero-cta:hover {
-  background: color-mix(in oklab, oklch(0.25 0.18 270) 40%, transparent) !important;
-  border-color: color-mix(in oklab, oklch(0.25 0.18 270) 60%, transparent);
-  color: var(--accent-foreground);
+  background: linear-gradient(135deg, oklch(0.25 0.18 270), oklch(0.18 0.15 275)) !important;
 }
 
 
