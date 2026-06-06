@@ -141,8 +141,15 @@
   }
 }
 
+.hero-cta {
+  box-shadow: 0 20px 50px -10px color-mix(in oklab, var(--accent) 55%, transparent),
+              0 8px 24px -4px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
 .hero-cta:hover {
   background: linear-gradient(135deg, oklch(0.25 0.18 270), oklch(0.18 0.15 275)) !important;
+  box-shadow: 0 28px 70px -10px color-mix(in oklab, oklch(0.25 0.18 270) 60%, transparent),
+              0 12px 32px -4px color-mix(in oklab, oklch(0.25 0.18 270) 40%, transparent);
 }
 
 
