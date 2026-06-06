@@ -1,4 +1,4 @@
-export function Contact() {
+import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
   return (
     <section id="contact" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
