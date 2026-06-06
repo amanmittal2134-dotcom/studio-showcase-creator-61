@@ -38,19 +38,7 @@ export function Hero() {
           <use href="#hero-arc-mid" className="hero-outline" />
           <use href="#hero-arc-inner" className="hero-outline" />
           <use href="#hero-arc-tiny" className="hero-outline" />
-          <use href="#hero-arc-left" className="hero-outline" />
 
-          {/* comet on bottom-left counter-curve (blue) */}
-          <g filter="url(#hero-comet-glow)">
-            <g>
-              <use href="#hero-tail-blue" />
-              <circle r="2.2" fill="oklch(0.45 0.25 260)" />
-              <circle r="1.1" fill="oklch(0.85 0.12 250)" />
-              <animateMotion dur="7s" repeatCount="indefinite" begin="-4s" rotate="auto">
-                <mpath href="#hero-arc-left" />
-              </animateMotion>
-            </g>
-          </g>
 
 
           {/* comet on outer arc (amber) */}
