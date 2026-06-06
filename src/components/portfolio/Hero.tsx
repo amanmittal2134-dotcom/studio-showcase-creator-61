@@ -1,17 +1,18 @@
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
-      {/* animated decorative arcs */}
+      {/* animated decorative arcs — pinned to top-right like thefinch.design */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -right-[20%] -top-[10%] h-[140vw] w-[140vw] max-h-[1100px] max-w-[1100px] rounded-full border border-foreground/15 spin-slow" />
-        <div className="absolute -right-[10%] top-[5%] h-[110vw] w-[110vw] max-h-[900px] max-w-[900px] rounded-full border border-foreground/10 spin-reverse" />
-        <div className="absolute right-[5%] top-[15%] h-[80vw] w-[80vw] max-h-[680px] max-w-[680px] rounded-full border border-accent/25 spin-slow" />
-        {/* orbiting dot */}
-        <div className="absolute right-[2%] top-[12%] h-[80vw] w-[80vw] max-h-[680px] max-w-[680px] orbit">
-          <span className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_24px_oklch(0.55_0.28_265_/_0.7)]" />
+        {/* shared center: top ~ -200px from top-right corner, all rings concentric */}
+        <div className="absolute -right-[280px] -top-[280px] h-[560px] w-[560px] rounded-full border border-foreground/15 spin-slow" />
+        <div className="absolute -right-[220px] -top-[220px] h-[440px] w-[440px] rounded-full border border-foreground/12 spin-reverse" />
+        <div className="absolute -right-[170px] -top-[170px] h-[340px] w-[340px] rounded-full border border-accent/30 spin-slow" />
+        {/* orbit container shares the exact box of the accent ring so the dot rides it */}
+        <div className="absolute -right-[170px] -top-[170px] h-[340px] w-[340px] orbit">
+          <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_18px_oklch(0.55_0.28_265_/_0.7)]" />
         </div>
-        {/* floating accent dot */}
-        <span className="absolute left-[60%] top-[38%] h-2.5 w-2.5 rounded-full bg-accent float-dot" />
+        {/* floating accent dot near headline */}
+        <span className="absolute left-[58%] top-[42%] h-2 w-2 rounded-full bg-accent float-dot" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1200px] text-center">
