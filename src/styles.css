@@ -109,7 +109,7 @@
 }
 
 .hero-outline {
-  stroke: color-mix(in oklab, var(--foreground) 14%, transparent);
+  stroke: color-mix(in oklab, var(--foreground) 6%, transparent);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
