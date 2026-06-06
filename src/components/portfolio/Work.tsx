@@ -38,42 +38,41 @@ export function Work() {
               rel="noreferrer"
               className="group flex flex-col"
             >
-              <div className="relative overflow-hidden rounded-lg aspect-[4/3] bg-secondary">
+              <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-secondary">
                 <img
                   src={p.img}
                   alt={p.title}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <span className="absolute bottom-4 left-4 px-2.5 py-1 rounded-md bg-background/90 backdrop-blur text-[11px] font-mono font-semibold">
+                <span className="absolute bottom-3 left-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-background/95 backdrop-blur text-[12px] font-medium text-foreground/80">
                   {p.year}
                 </span>
               </div>
-              <div className="pt-5">
-                <div className="flex flex-wrap items-center gap-2 mb-4">
+              <div className="pt-4">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className="px-3 py-1 rounded-full border border-border text-[11px] font-medium tracking-wide text-foreground/80"
+                      className="h-8 px-3 inline-flex items-center rounded-lg border border-border bg-background text-[13px] font-medium text-foreground/80 leading-none"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-xl md:text-2xl font-medium tracking-tight group-hover:text-accent transition-colors duration-300">
+                <h3 className="text-[22px] leading-snug font-medium tracking-tight text-foreground group-hover:text-accent transition-colors duration-200">
                   {p.title}
                 </h3>
-                <div className="mt-4 pt-4 border-t border-border flex items-center gap-5 text-sm text-muted-foreground">
+                <div className="mt-3 pt-3 border-t border-border flex items-center gap-5 text-[13px] text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+                    <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
                     {p.likes}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.036 12.322a1.012 1.012 0 010-.644C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .644C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z" />
                     </svg>
                     {p.views}
                   </span>
