@@ -1,11 +1,17 @@
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
-      {/* decorative arc background */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 top-10 h-[900px] w-[900px] rounded-full border border-border/60" />
-        <div className="absolute -right-20 top-32 h-[700px] w-[700px] rounded-full border border-border/40" />
-        <div className="absolute right-40 top-24 h-2 w-2 rounded-full bg-accent" />
+      {/* animated decorative arcs */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -right-40 top-10 h-[900px] w-[900px] rounded-full border border-border/60 spin-slow" />
+        <div className="absolute -right-20 top-32 h-[700px] w-[700px] rounded-full border border-border/40 spin-reverse" />
+        <div className="absolute right-32 top-40 h-[500px] w-[500px] rounded-full border border-accent/20 spin-slow" />
+        {/* orbiting dot along an invisible ring */}
+        <div className="absolute right-[18%] top-[28%] h-[420px] w-[420px] orbit">
+          <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_24px_oklch(0.55_0.28_265_/_0.6)]" />
+        </div>
+        {/* floating accent dot near headline */}
+        <span className="absolute left-[58%] top-[42%] h-2.5 w-2.5 rounded-full bg-accent float-dot" />
       </div>
 
       <div className="mx-auto max-w-[1200px] text-center">
