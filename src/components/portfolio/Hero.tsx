@@ -10,36 +10,59 @@ export function Hero() {
           preserveAspectRatio="xMaxYMin meet"
         >
           <defs>
-            <linearGradient id="hero-travel-gradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="var(--motion-warm)" stopOpacity="0" />
-              <stop offset="0.5" stopColor="var(--motion-warm)" />
-              <stop offset="1" stopColor="var(--accent)" />
-            </linearGradient>
+            <path id="hero-arc-outer" d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200" />
+            <path id="hero-arc-inner" d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50" />
+            <filter id="hero-comet-glow" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="3" />
+            </filter>
           </defs>
 
-          {/* outer sweeping arc into the top-right corner */}
-          <path
-            className="hero-outline"
-            d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200"
-          />
-          {/* inner tighter quarter curl */}
-          <path
-            className="hero-outline"
-            d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50"
-          />
+          {/* outline arcs */}
+          <use href="#hero-arc-outer" className="hero-outline" />
+          <use href="#hero-arc-inner" className="hero-outline" />
 
-          {/* comet traveling on outer arc */}
-          <path
-            className="hero-travel-line"
-            pathLength={1}
-            d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200"
-          />
-          {/* delayed comet on inner arc */}
-          <path
-            className="hero-travel-line hero-travel-line--delayed"
-            pathLength={1}
-            d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50"
-          />
+          {/* COMET on outer arc — bright head + tapered tail via stacked dots */}
+          {[
+            { r: 4.5, o: 1, delay: "0s" },
+            { r: 3.6, o: 0.7, delay: "-0.06s" },
+            { r: 2.8, o: 0.5, delay: "-0.12s" },
+            { r: 2.2, o: 0.35, delay: "-0.18s" },
+            { r: 1.6, o: 0.22, delay: "-0.24s" },
+            { r: 1.1, o: 0.12, delay: "-0.3s" },
+          ].map((p, i) => (
+            <circle
+              key={`o-${i}`}
+              r={p.r}
+              fill="var(--motion-warm)"
+              opacity={p.o}
+              filter={i === 0 ? "url(#hero-comet-glow)" : undefined}
+            >
+              <animateMotion dur="7s" repeatCount="indefinite" begin={p.delay} rotate="auto">
+                <mpath href="#hero-arc-outer" />
+              </animateMotion>
+            </circle>
+          ))}
+
+          {/* COMET on inner arc — slower, slightly dimmer */}
+          {[
+            { r: 3.6, o: 0.9, delay: "-2s" },
+            { r: 2.8, o: 0.6, delay: "-2.06s" },
+            { r: 2.2, o: 0.4, delay: "-2.12s" },
+            { r: 1.6, o: 0.25, delay: "-2.18s" },
+            { r: 1.1, o: 0.14, delay: "-2.24s" },
+          ].map((p, i) => (
+            <circle
+              key={`i-${i}`}
+              r={p.r}
+              fill="var(--accent)"
+              opacity={p.o}
+              filter={i === 0 ? "url(#hero-comet-glow)" : undefined}
+            >
+              <animateMotion dur="9s" repeatCount="indefinite" begin={p.delay}>
+                <mpath href="#hero-arc-inner" />
+              </animateMotion>
+            </circle>
+          ))}
         </svg>
       </div>
 
