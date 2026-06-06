@@ -125,13 +125,10 @@ export function Hero() {
             </div>
           ))}
 
-          <a
-            href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50 transition-all hover:-translate-y-0.5"
-            style={{ background: "var(--gradient-cta)" }}
-          >
-            LET'S TALK
+          <a href="#contact" className="m3-btn m3-filled">
+            Let's Talk
           </a>
+
         </div>
 
         <div className="mt-12 flex items-center justify-center gap-3 text-xs">

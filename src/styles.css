@@ -149,4 +149,63 @@
   background: linear-gradient(135deg, oklch(0.25 0.18 270), oklch(0.18 0.15 275)) !important;
 }
 
+/* ---------- Material 3 button family ---------- */
+@utility m3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;          /* 40px */
+  padding-inline: 1.5rem;  /* 24px */
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, opacity .2s ease;
+  cursor: pointer;
+}
+
+@utility m3-filled {
+  background: var(--foreground);
+  color: var(--background);
+}
+.m3-filled:hover { opacity: 0.9; }
+
+@utility m3-tonal {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.m3-tonal:hover { background: color-mix(in oklab, var(--secondary) 70%, var(--foreground) 8%); }
+
+@utility m3-outlined {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
+.m3-outlined:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+
+@utility m3-text {
+  background: transparent;
+  color: var(--foreground);
+  padding-inline: 0.75rem;
+}
+.m3-text:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+
+/* Inverse variants on dark surfaces */
+@utility m3-filled-inverse {
+  background: var(--background);
+  color: var(--foreground);
+}
+.m3-filled-inverse:hover { opacity: 0.9; }
+
+@utility m3-outlined-inverse {
+  border: 1px solid color-mix(in oklab, var(--background) 30%, transparent);
+  background: transparent;
+  color: var(--background);
+}
+.m3-outlined-inverse:hover { background: color-mix(in oklab, var(--background) 10%, transparent); }
+
+
 

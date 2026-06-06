@@ -24,12 +24,8 @@ export function Nav() {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          className="hero-cta inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5"
-          style={{ background: "var(--gradient-cta)" }}
-        >
-          INQUIRY NOW
+        <a href="#contact" className="m3-btn m3-filled">
+          Inquiry Now
         </a>
       </nav>
     </header>
