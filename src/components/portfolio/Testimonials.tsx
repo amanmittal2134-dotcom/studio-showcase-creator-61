@@ -30,7 +30,7 @@ export function Testimonials() {
 
         <div className="mt-14 grid md:grid-cols-3 gap-6">
           {quotes.map((t) => (
-            <figure key={t.name + t.role} className="rounded-3xl bg-background border border-border p-8 flex flex-col gap-6">
+            <figure key={t.name + t.role} className="rounded-3xl bg-background border border-border p-8 flex flex-col gap-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg hover:border-foreground/20">
               <span className="text-5xl leading-none text-accent font-display">"</span>
               <blockquote className="text-lg leading-relaxed text-foreground/90">
                 {t.q}
