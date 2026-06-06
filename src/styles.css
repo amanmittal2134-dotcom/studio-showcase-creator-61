@@ -116,17 +116,18 @@
 
 .hero-travel-line {
   stroke: url(#hero-travel-gradient);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
-  stroke-dasharray: 0.055 0.945;
-  animation: hero-travel 5.5s linear infinite;
-  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--accent) 45%, transparent));
+  stroke-dasharray: 0.08 0.92;
+  animation: hero-travel 6.5s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--motion-warm) 60%, transparent));
   vector-effect: non-scaling-stroke;
 }
 
 .hero-travel-line--delayed {
-  animation-delay: -2.75s;
-  opacity: 0.75;
+  animation-duration: 7.5s;
+  animation-delay: -3s;
+  opacity: 0.6;
 }
 
 @keyframes hero-travel {

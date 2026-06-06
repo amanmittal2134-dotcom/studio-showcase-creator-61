@@ -4,33 +4,41 @@ export function Hero() {
       {/* animated line-art background inspired by thefinch.design */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <svg
-          className="hero-line-art absolute left-1/2 top-0 h-full min-h-[680px] w-[1600px] -translate-x-1/2"
-          viewBox="0 0 1600 760"
+          className="hero-line-art absolute right-0 top-0 h-[120%] w-[1100px] max-w-none"
+          viewBox="0 0 1100 900"
           fill="none"
-          preserveAspectRatio="xMidYMin slice"
+          preserveAspectRatio="xMaxYMin meet"
         >
           <defs>
             <linearGradient id="hero-travel-gradient" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="var(--motion-warm)" stopOpacity="0" />
-              <stop offset="0.48" stopColor="var(--motion-warm)" />
+              <stop offset="0.5" stopColor="var(--motion-warm)" />
               <stop offset="1" stopColor="var(--accent)" />
             </linearGradient>
           </defs>
 
-          <path className="hero-outline" d="M835 -36H1206C1347 -36 1461 78 1461 219V686" />
-          <path className="hero-outline" d="M980 172H1428V370H1024" />
-          <path className="hero-outline" d="M475 686H1184V468C1184 338 1079 233 949 233H787" />
-          <path className="hero-outline" d="M672 0H995C1128 0 1236 108 1236 241V760" />
+          {/* outer sweeping arc into the top-right corner */}
+          <path
+            className="hero-outline"
+            d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200"
+          />
+          {/* inner tighter quarter curl */}
+          <path
+            className="hero-outline"
+            d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50"
+          />
 
+          {/* comet traveling on outer arc */}
           <path
             className="hero-travel-line"
             pathLength={1}
-            d="M980 370H1428V172H980"
+            d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200"
           />
+          {/* delayed comet on inner arc */}
           <path
             className="hero-travel-line hero-travel-line--delayed"
             pathLength={1}
-            d="M475 686H1184V468C1184 338 1079 233 949 233H787"
+            d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50"
           />
         </svg>
       </div>
