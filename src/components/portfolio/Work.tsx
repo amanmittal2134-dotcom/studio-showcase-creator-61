@@ -38,7 +38,7 @@ export function Work() {
               rel="noreferrer"
               className="group flex flex-col"
             >
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/3] bg-secondary">
+              <div className="relative overflow-hidden rounded-lg aspect-[4/3] bg-secondary">
                 <img
                   src={p.img}
                   alt={p.title}
