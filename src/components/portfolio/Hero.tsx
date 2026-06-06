@@ -14,8 +14,10 @@ export function Hero() {
           preserveAspectRatio="xMaxYMin meet"
         >
           <defs>
-            <path id="hero-arc-outer" d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200" />
-            <path id="hero-arc-inner" d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50" />
+            <path id="hero-arc-outer" d="M -200 760 A 960 960 0 0 1 760 -200" />
+            <path id="hero-arc-inner" d="M 200 760 A 660 660 0 0 1 860 100" />
+            <path id="hero-arc-mid" d="M 0 760 A 810 810 0 0 1 810 -50" />
+            <path id="hero-arc-tiny" d="M 400 760 A 460 460 0 0 1 860 300" />
             {/* blue comet: bright dot head, short tapering tail */}
             <linearGradient id="hero-comet-blue" x1="1" y1="0" x2="0" y2="0">
               <stop offset="0" stopColor="oklch(0.45 0.25 260)" stopOpacity="1" />
@@ -37,7 +39,9 @@ export function Hero() {
 
           {/* outline arcs */}
           <use href="#hero-arc-outer" className="hero-outline" />
+          <use href="#hero-arc-mid" className="hero-outline" />
           <use href="#hero-arc-inner" className="hero-outline" />
+          <use href="#hero-arc-tiny" className="hero-outline" />
 
           {/* comet on outer arc (amber) */}
           <g filter="url(#hero-comet-glow)">
