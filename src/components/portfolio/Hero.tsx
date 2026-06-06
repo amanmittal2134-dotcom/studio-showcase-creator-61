@@ -39,7 +39,9 @@ export function Hero() {
 
           {/* outline arcs */}
           <use href="#hero-arc-outer" className="hero-outline" />
+          <use href="#hero-arc-mid" className="hero-outline" />
           <use href="#hero-arc-inner" className="hero-outline" />
+          <use href="#hero-arc-tiny" className="hero-outline" />
 
           {/* comet on outer arc (amber) */}
           <g filter="url(#hero-comet-glow)">
