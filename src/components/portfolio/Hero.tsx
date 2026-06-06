@@ -12,57 +12,44 @@ export function Hero() {
           <defs>
             <path id="hero-arc-outer" d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200" />
             <path id="hero-arc-inner" d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50" />
-            <filter id="hero-comet-glow" x="-200%" y="-200%" width="500%" height="500%">
-              <feGaussianBlur stdDeviation="3" />
+            {/* gradient along the teardrop: bright at head (right), fading toward tail (left) */}
+            <linearGradient id="hero-comet-grad" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stopColor="var(--accent)" stopOpacity="1" />
+              <stop offset="0.5" stopColor="var(--accent)" stopOpacity="0.45" />
+              <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+            </linearGradient>
+            <filter id="hero-comet-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="1.2" />
             </filter>
+            {/* teardrop comet: pointed head at +12, tapered tail back to -90 */}
+            <path
+              id="hero-comet"
+              d="M 12 0 Q 0 1.6 -90 0 Q 0 -1.6 12 0 Z"
+              fill="url(#hero-comet-grad)"
+            />
           </defs>
 
           {/* outline arcs */}
           <use href="#hero-arc-outer" className="hero-outline" />
           <use href="#hero-arc-inner" className="hero-outline" />
 
-          {/* COMET on outer arc — bright head + tapered tail via stacked dots */}
-          {[
-            { r: 4.5, o: 1, delay: "0s" },
-            { r: 3.6, o: 0.7, delay: "-0.06s" },
-            { r: 2.8, o: 0.5, delay: "-0.12s" },
-            { r: 2.2, o: 0.35, delay: "-0.18s" },
-            { r: 1.6, o: 0.22, delay: "-0.24s" },
-            { r: 1.1, o: 0.12, delay: "-0.3s" },
-          ].map((p, i) => (
-            <circle
-              key={`o-${i}`}
-              r={p.r}
-              fill="var(--motion-warm)"
-              opacity={p.o}
-              filter={i === 0 ? "url(#hero-comet-glow)" : undefined}
-            >
-              <animateMotion dur="7s" repeatCount="indefinite" begin={p.delay} rotate="auto">
+          {/* comet on outer arc */}
+          <g filter="url(#hero-comet-glow)">
+            <use href="#hero-comet">
+              <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
                 <mpath href="#hero-arc-outer" />
               </animateMotion>
-            </circle>
-          ))}
+            </use>
+          </g>
 
-          {/* COMET on inner arc — slower, slightly dimmer */}
-          {[
-            { r: 3.6, o: 0.9, delay: "-2s" },
-            { r: 2.8, o: 0.6, delay: "-2.06s" },
-            { r: 2.2, o: 0.4, delay: "-2.12s" },
-            { r: 1.6, o: 0.25, delay: "-2.18s" },
-            { r: 1.1, o: 0.14, delay: "-2.24s" },
-          ].map((p, i) => (
-            <circle
-              key={`i-${i}`}
-              r={p.r}
-              fill="var(--accent)"
-              opacity={p.o}
-              filter={i === 0 ? "url(#hero-comet-glow)" : undefined}
-            >
-              <animateMotion dur="9s" repeatCount="indefinite" begin={p.delay}>
+          {/* comet on inner arc — offset & slower */}
+          <g filter="url(#hero-comet-glow)" opacity="0.7">
+            <use href="#hero-comet">
+              <animateMotion dur="9s" repeatCount="indefinite" begin="-2.5s" rotate="auto">
                 <mpath href="#hero-arc-inner" />
               </animateMotion>
-            </circle>
-          ))}
+            </use>
+          </g>
         </svg>
       </div>
 
