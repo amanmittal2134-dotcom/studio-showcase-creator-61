@@ -1,6 +1,8 @@
+import { Link } from "@tanstack/react-router";
+
 const work = [
   { year: "2025", tags: ["Web", "SaaS"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: "https://mir-s3-cdn-cf.behance.net/projects/404/5d07bb223522821.Y3JvcCw4MDksNjMyLDAsMA.png" },
-  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png" },
+  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png", href: "/work/airshipsend", internal: true },
   { year: "2024", tags: ["Web", "Healthcare"], title: "Healthcare Website Design", likes: 33, views: 54, img: "https://mir-s3-cdn-cf.behance.net/projects/404/abd84a223363889.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "Education"], title: "FLAVORIZ Culinary Education", likes: 18, views: 41, img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "Real Estate"], title: "Real Estate Landing Page", likes: 27, views: 62, img: "https://mir-s3-cdn-cf.behance.net/projects/404/bc7c93222394753.Y3JvcCw4MDgsNjMyLDAsMA.png" },
