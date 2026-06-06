@@ -50,11 +50,13 @@ export function Work() {
                 </span>
               </div>
               <div className="pt-5">
-                <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-accent mb-3">
-                  {p.tags.map((t, i) => (
-                    <span key={t} className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  {p.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="px-3 py-1 rounded-full border border-border text-[11px] font-medium tracking-wide text-foreground/80"
+                    >
                       {t}
-                      {i < p.tags.length - 1 && <span className="w-1 h-1 rounded-full bg-accent/60" />}
                     </span>
                   ))}
                 </div>
