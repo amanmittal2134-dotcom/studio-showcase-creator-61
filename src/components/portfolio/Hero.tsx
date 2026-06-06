@@ -5,6 +5,10 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <svg
           className="hero-line-art absolute right-0 top-0 h-[120%] w-[1100px] max-w-none"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 45%, transparent 75%)",
+            maskImage: "linear-gradient(to bottom, black 0%, black 45%, transparent 75%)",
+          }}
           viewBox="0 0 1100 900"
           fill="none"
           preserveAspectRatio="xMaxYMin meet"
