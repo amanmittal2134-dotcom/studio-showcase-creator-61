@@ -87,7 +87,7 @@ export function Work() {
             href="https://www.behance.net/amanmittal17"
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-2 h-10 pl-6 pr-5 rounded-full bg-foreground text-background text-sm font-medium tracking-[0.01em] shadow-sm hover:shadow-md transition-all duration-200 hover:bg-foreground/90"
+            className="group inline-flex items-center gap-2 h-10 pl-6 pr-5 rounded-full border border-border bg-background text-foreground text-sm font-medium tracking-[0.01em] transition-colors duration-200 hover:bg-secondary"
           >
             See all on Behance
             <svg className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
