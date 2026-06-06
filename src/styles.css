@@ -106,3 +106,33 @@
 @utility text-balance {
   text-wrap: balance;
 }
+
+@utility spin-slow {
+  animation: spin 28s linear infinite;
+  transform-origin: center;
+}
+
+@utility spin-reverse {
+  animation: spin 40s linear infinite reverse;
+  transform-origin: center;
+}
+
+@utility float-dot {
+  animation: float-dot 6s ease-in-out infinite;
+}
+
+@keyframes float-dot {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(10px, -14px); }
+  66% { transform: translate(-8px, 8px); }
+}
+
+@utility orbit {
+  animation: orbit 12s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
