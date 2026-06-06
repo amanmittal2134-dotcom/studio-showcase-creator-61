@@ -127,7 +127,7 @@ export function Hero() {
 
           <a
             href="#contact"
-            className="inline-flex items-center rounded-full px-8 py-4 text-sm font-bold tracking-wide text-accent-foreground shadow-xl shadow-accent/30 transition-transform hover:-translate-y-0.5"
+            className="hero-cta inline-flex items-center rounded-full px-8 py-4 text-sm font-bold tracking-wide text-accent-foreground shadow-xl shadow-accent/30 transition-all hover:-translate-y-0.5"
             style={{ background: "var(--gradient-cta)" }}
           >
             LET'S TALK
