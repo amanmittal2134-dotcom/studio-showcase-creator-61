@@ -46,7 +46,7 @@ export function Contact() {
                 { l: "Instagram", v: "@amanuxui", h: "https://www.instagram.com/amanuxui" },
                 { l: "Phone", v: "+91 70606 84462", h: "tel:+917060684462" },
               ].map((c) => (
-                <a key={c.l} href={c.h} className="group block">
+                <a key={c.l} href={c.h} target="_blank" rel="noreferrer" className="group block">
                   <div className="text-xs uppercase tracking-widest text-background/50 transition-colors group-hover:text-accent">{c.l}</div>
                   <div className="mt-1 text-lg font-medium flex items-center gap-2 transition-colors group-hover:text-accent">
                     {c.v}
