@@ -87,14 +87,15 @@ export function Work() {
             href="https://www.behance.net/amanmittal17"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-3 px-7 py-3 rounded-full border border-border text-sm font-medium hover:bg-foreground hover:text-background transition-colors duration-300"
+            className="group inline-flex items-center gap-2 h-10 pl-6 pr-5 rounded-full bg-foreground text-background text-sm font-medium tracking-[0.01em] shadow-sm hover:shadow-md transition-all duration-200 hover:bg-foreground/90"
           >
             See all on Behance
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <svg className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
             </svg>
           </a>
         </div>
+
       </div>
     </section>
   );
