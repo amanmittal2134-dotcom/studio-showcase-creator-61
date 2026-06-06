@@ -49,20 +49,44 @@ export function Hero() {
               <use href="#hero-tail-amber" />
               <circle r="2.2" fill="oklch(0.7 0.18 55)" />
               <circle r="1.1" fill="oklch(0.95 0.05 90)" />
-              <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+              <animateMotion dur="11s" repeatCount="indefinite" rotate="auto">
                 <mpath href="#hero-arc-outer" />
               </animateMotion>
             </g>
           </g>
 
-          {/* comet on inner arc (blue) — offset & slower */}
+          {/* comet on mid arc (blue) */}
           <g filter="url(#hero-comet-glow)">
             <g>
               <use href="#hero-tail-blue" />
               <circle r="2.2" fill="oklch(0.45 0.25 260)" />
               <circle r="1.1" fill="oklch(0.85 0.12 250)" />
-              <animateMotion dur="9s" repeatCount="indefinite" begin="-2.5s" rotate="auto">
+              <animateMotion dur="10s" repeatCount="indefinite" begin="-3s" rotate="auto">
+                <mpath href="#hero-arc-mid" />
+              </animateMotion>
+            </g>
+          </g>
+
+          {/* comet on inner arc (amber) */}
+          <g filter="url(#hero-comet-glow)">
+            <g>
+              <use href="#hero-tail-amber" />
+              <circle r="2.2" fill="oklch(0.7 0.18 55)" />
+              <circle r="1.1" fill="oklch(0.95 0.05 90)" />
+              <animateMotion dur="9s" repeatCount="indefinite" begin="-5s" rotate="auto">
                 <mpath href="#hero-arc-inner" />
+              </animateMotion>
+            </g>
+          </g>
+
+          {/* comet on tiny arc (blue) */}
+          <g filter="url(#hero-comet-glow)">
+            <g>
+              <use href="#hero-tail-blue" />
+              <circle r="2.2" fill="oklch(0.45 0.25 260)" />
+              <circle r="1.1" fill="oklch(0.85 0.12 250)" />
+              <animateMotion dur="8s" repeatCount="indefinite" begin="-1.5s" rotate="auto">
+                <mpath href="#hero-arc-tiny" />
               </animateMotion>
             </g>
           </g>
