@@ -17,11 +17,17 @@ export function Contact() {
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href="mailto:work@uxaman.space" className="m3-btn m3-filled-inverse">
+              <a
+                href="mailto:work@uxaman.space"
+                className="group inline-flex items-center gap-3 rounded-full bg-accent py-3 pl-6 pr-3 text-sm font-medium text-accent-foreground"
+              >
                 work@uxaman.space
-                <span aria-hidden>→</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-foreground text-background transition-transform group-hover:translate-x-0.5">→</span>
               </a>
-              <a href="#" className="m3-btn m3-outlined-inverse">
+              <a
+                href="#"
+                className="rounded-full border border-background/20 px-6 py-3 text-sm font-medium hover:bg-background/10 transition-colors"
+              >
                 Download CV
               </a>
             </div>

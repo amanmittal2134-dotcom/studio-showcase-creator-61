@@ -87,7 +87,7 @@ export function Work() {
             href="https://www.behance.net/amanmittal17"
             target="_blank"
             rel="noreferrer"
-            className="m3-btn m3-outlined"
+            className="inline-flex items-center gap-3 px-7 py-3 rounded-full border border-border text-sm font-medium hover:bg-foreground hover:text-background transition-colors duration-300"
           >
             See all on Behance
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
