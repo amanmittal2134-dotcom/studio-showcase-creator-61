@@ -60,6 +60,7 @@
   --accent: oklch(0.55 0.28 265);          /* electric blue */
   --accent-foreground: oklch(0.99 0 0);
   --accent-soft: oklch(0.94 0.05 265);
+  --motion-warm: oklch(0.68 0.2 38);
   --gradient-cta: linear-gradient(135deg, oklch(0.55 0.28 265), oklch(0.35 0.22 275));
 
   --destructive: oklch(0.6 0.22 27);
@@ -107,32 +108,35 @@
   text-wrap: balance;
 }
 
-@utility spin-slow {
-  animation: spin 28s linear infinite;
-  transform-origin: center;
+.hero-outline {
+  stroke: color-mix(in oklab, var(--foreground) 14%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
-@utility spin-reverse {
-  animation: spin 40s linear infinite reverse;
-  transform-origin: center;
+.hero-travel-line {
+  stroke: url(#hero-travel-gradient);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.055 0.945;
+  animation: hero-travel 5.5s linear infinite;
+  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--accent) 45%, transparent));
+  vector-effect: non-scaling-stroke;
 }
 
-@utility float-dot {
-  animation: float-dot 6s ease-in-out infinite;
+.hero-travel-line--delayed {
+  animation-delay: -2.75s;
+  opacity: 0.75;
 }
 
-@keyframes float-dot {
-  0%, 100% { transform: translate(0, 0); }
-  33% { transform: translate(10px, -14px); }
-  66% { transform: translate(-8px, 8px); }
+@keyframes hero-travel {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
-@utility orbit {
-  animation: orbit 12s linear infinite;
-  transform-origin: center;
-}
-
-@keyframes orbit {
-  to { transform: rotate(360deg); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-travel-line {
+    animation: none;
+  }
 }
 
