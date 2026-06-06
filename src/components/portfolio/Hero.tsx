@@ -14,9 +14,9 @@ export function Hero() {
             <path id="hero-arc-inner" d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50" />
             {/* gradient along the teardrop: bright at head (right), fading toward tail (left) */}
             <linearGradient id="hero-comet-grad" x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0" stopColor="var(--accent)" stopOpacity="1" />
-              <stop offset="0.5" stopColor="var(--accent)" stopOpacity="0.45" />
-              <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+              <stop offset="0" stopColor="oklch(0.32 0.18 255)" stopOpacity="1" />
+              <stop offset="0.5" stopColor="oklch(0.32 0.18 255)" stopOpacity="0.55" />
+              <stop offset="1" stopColor="oklch(0.32 0.18 255)" stopOpacity="0" />
             </linearGradient>
             <filter id="hero-comet-glow" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="1.2" />
