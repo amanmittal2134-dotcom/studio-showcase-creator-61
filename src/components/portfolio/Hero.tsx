@@ -1,83 +1,62 @@
 export function Hero() {
   return (
-    <section id="top" className="relative pt-36 pb-20 px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          Available for freelance · Dec 2025
-        </div>
+    <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
+      {/* decorative arc background */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -right-40 top-10 h-[900px] w-[900px] rounded-full border border-border/60" />
+        <div className="absolute -right-20 top-32 h-[700px] w-[700px] rounded-full border border-border/40" />
+        <div className="absolute right-40 top-24 h-2 w-2 rounded-full bg-accent" />
+      </div>
 
-        <h1 className="mt-8 text-[clamp(2.75rem,8.5vw,8rem)] leading-[0.95] font-medium tracking-[-0.04em]">
-          <span className="block">Research-driven.</span>
-          <span className="flex items-center gap-[0.25em] flex-wrap">
-            <span>Design-focused.</span>
-            <span
-              aria-hidden
-              className="inline-grid grid-cols-3 gap-[6px] shrink-0"
-              style={{ width: "clamp(48px,7vw,96px)" }}
-            >
-              {Array.from({ length: 9 }).map((_, i) => {
-                const accent = [2, 5].includes(i);
-                const filled = [0, 3, 6, 7, 8].includes(i);
-                return (
-                  <span
-                    key={i}
-                    className={`aspect-square rounded-full ${
-                      accent ? "bg-accent" : filled ? "bg-foreground" : "border border-foreground/30"
-                    }`}
-                  />
-                );
-              })}
-            </span>
+      <div className="mx-auto max-w-[1200px] text-center">
+        <h1 className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]">
+          <span className="block">Crafting Intuitive</span>
+          <span className="block">Experiences as a</span>
+          <span className="block italic font-semibold tracking-tight">
+            UI/UX Product Designer
           </span>
         </h1>
 
-
-        <p className="mt-8 max-w-xl text-lg text-muted-foreground text-balance">
-          I'm <span className="text-foreground font-medium">Aman Mittal</span>, a UI/UX designer
-          crafting end-to-end products across real estate, logistics, fintech and SaaS — from
-          research to scalable design systems.
+        <p className="mx-auto mt-8 max-w-2xl text-base md:text-lg text-muted-foreground text-balance">
+          I'm <span className="text-foreground font-medium">Aman Mittal</span> — a research-driven
+          designer merging strategy with craft to build products across real estate, logistics,
+          fintech and SaaS that touch hearts and minds.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href="#work"
-            className="group inline-flex items-center gap-3 rounded-full bg-foreground py-3 pl-6 pr-3 text-sm font-medium text-background"
-          >
-            View selected work
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-accent-foreground transition-transform group-hover:translate-x-0.5">
-              ↓
-            </span>
-          </a>
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-6 md:gap-10">
+          {[
+            { n: "1.5+", l: "Years of\nExperience", icon: "★" },
+            { n: "11+", l: "Case\nStudies", icon: "◆" },
+            { n: "40+", l: "Shipped\nScreens", icon: "✓" },
+          ].map((s) => (
+            <div key={s.l} className="flex items-center gap-3">
+              <div className="relative grid h-16 w-16 place-items-center rounded-full bg-[color:var(--accent-soft)]">
+                <span className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[10px] text-accent-foreground">
+                  {s.icon}
+                </span>
+                <span className="font-display text-xl font-semibold">{s.n}</span>
+              </div>
+              <span className="text-left text-sm font-medium leading-tight whitespace-pre-line">
+                {s.l}
+              </span>
+            </div>
+          ))}
+
           <a
             href="#contact"
-            className="rounded-full border border-border px-6 py-3 text-sm font-medium hover:bg-secondary transition-colors"
+            className="inline-flex items-center rounded-full px-8 py-4 text-sm font-bold tracking-wide text-accent-foreground shadow-xl shadow-accent/30 transition-transform hover:-translate-y-0.5"
+            style={{ background: "var(--gradient-cta)" }}
           >
-            Download CV
-          </a>
-          <a
-            href="https://www.behance.net/amanmittal17"
-            target="_blank"
-            rel="noreferrer"
-            className="px-3 py-3 text-sm text-muted-foreground hover:text-foreground"
-          >
-            Behance ↗
+            LET'S TALK
           </a>
         </div>
 
-        <dl className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-border pt-10">
-          {[
-            ["11+", "Case studies"],
-            ["40+", "Screens shipped"],
-            ["1.5y", "Industry XP"],
-            ["731", "Behance views"],
-          ].map(([n, l]) => (
-            <div key={l}>
-              <dt className="font-display text-4xl md:text-5xl font-medium tracking-tight">{n}</dt>
-              <dd className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{l}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-12 flex items-center justify-center gap-3 text-xs">
+          <span className="uppercase tracking-widest text-muted-foreground">Reviewed on</span>
+          <span className="font-display font-bold">Behance</span>
+          <span className="text-accent">★★★★★</span>
+          <span className="text-muted-foreground">731+ views</span>
+        </div>
       </div>
     </section>
   );
