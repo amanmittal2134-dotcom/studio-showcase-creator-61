@@ -2,19 +2,19 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
       {/* animated decorative arcs */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -right-40 top-10 h-[900px] w-[900px] rounded-full border border-border/60 spin-slow" />
-        <div className="absolute -right-20 top-32 h-[700px] w-[700px] rounded-full border border-border/40 spin-reverse" />
-        <div className="absolute right-32 top-40 h-[500px] w-[500px] rounded-full border border-accent/20 spin-slow" />
-        {/* orbiting dot along an invisible ring */}
-        <div className="absolute right-[18%] top-[28%] h-[420px] w-[420px] orbit">
-          <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_24px_oklch(0.55_0.28_265_/_0.6)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute -right-[20%] -top-[10%] h-[140vw] w-[140vw] max-h-[1100px] max-w-[1100px] rounded-full border border-foreground/15 spin-slow" />
+        <div className="absolute -right-[10%] top-[5%] h-[110vw] w-[110vw] max-h-[900px] max-w-[900px] rounded-full border border-foreground/10 spin-reverse" />
+        <div className="absolute right-[5%] top-[15%] h-[80vw] w-[80vw] max-h-[680px] max-w-[680px] rounded-full border border-accent/25 spin-slow" />
+        {/* orbiting dot */}
+        <div className="absolute right-[2%] top-[12%] h-[80vw] w-[80vw] max-h-[680px] max-w-[680px] orbit">
+          <span className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_24px_oklch(0.55_0.28_265_/_0.7)]" />
         </div>
-        {/* floating accent dot near headline */}
-        <span className="absolute left-[58%] top-[42%] h-2.5 w-2.5 rounded-full bg-accent float-dot" />
+        {/* floating accent dot */}
+        <span className="absolute left-[60%] top-[38%] h-2.5 w-2.5 rounded-full bg-accent float-dot" />
       </div>
 
-      <div className="mx-auto max-w-[1200px] text-center">
+      <div className="relative z-10 mx-auto max-w-[1200px] text-center">
         <h1 className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]">
           <span className="block">Crafting Intuitive</span>
           <span className="block">Experiences as a</span>
