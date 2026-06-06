@@ -141,3 +141,8 @@
   }
 }
 
+.hero-cta:hover {
+  background: linear-gradient(135deg, oklch(0.25 0.18 270), oklch(0.18 0.15 275)) !important;
+}
+
+
