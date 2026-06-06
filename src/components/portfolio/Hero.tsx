@@ -16,43 +16,51 @@ export function Hero() {
           <defs>
             <path id="hero-arc-outer" d="M -200 760 Q 550 760 800 510 Q 1050 260 1050 -200" />
             <path id="hero-arc-inner" d="M 200 760 Q 700 760 850 610 Q 1000 460 1000 -50" />
-            {/* gradient along the teardrop: bright at head (right), fading toward tail (left) */}
-            <linearGradient id="hero-comet-grad" x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0" stopColor="oklch(0.32 0.18 255)" stopOpacity="1" />
-              <stop offset="0.5" stopColor="oklch(0.32 0.18 255)" stopOpacity="0.55" />
-              <stop offset="1" stopColor="oklch(0.32 0.18 255)" stopOpacity="0" />
+            {/* blue comet: bright dot head, short tapering tail */}
+            <linearGradient id="hero-comet-blue" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stopColor="oklch(0.45 0.25 260)" stopOpacity="1" />
+              <stop offset="0.35" stopColor="oklch(0.45 0.25 260)" stopOpacity="0.5" />
+              <stop offset="1" stopColor="oklch(0.45 0.25 260)" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="hero-comet-amber" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stopColor="oklch(0.7 0.18 55)" stopOpacity="1" />
+              <stop offset="0.35" stopColor="oklch(0.7 0.18 55)" stopOpacity="0.5" />
+              <stop offset="1" stopColor="oklch(0.7 0.18 55)" stopOpacity="0" />
             </linearGradient>
             <filter id="hero-comet-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="1.2" />
+              <feGaussianBlur stdDeviation="0.4" />
             </filter>
-            {/* teardrop comet: pointed head at +12, tapered tail back to -90 */}
-            <path
-              id="hero-comet"
-              d="M 12 0 Q 0 1.6 -90 0 Q 0 -1.6 12 0 Z"
-              fill="url(#hero-comet-grad)"
-            />
+            {/* thin tapered tail */}
+            <path id="hero-tail-blue" d="M 3 0 Q 0 0.9 -34 0 Q 0 -0.9 3 0 Z" fill="url(#hero-comet-blue)" />
+            <path id="hero-tail-amber" d="M 3 0 Q 0 0.9 -34 0 Q 0 -0.9 3 0 Z" fill="url(#hero-comet-amber)" />
           </defs>
 
           {/* outline arcs */}
           <use href="#hero-arc-outer" className="hero-outline" />
           <use href="#hero-arc-inner" className="hero-outline" />
 
-          {/* comet on outer arc */}
+          {/* comet on outer arc (amber) */}
           <g filter="url(#hero-comet-glow)">
-            <use href="#hero-comet">
+            <g>
+              <use href="#hero-tail-amber" />
+              <circle r="2.2" fill="oklch(0.7 0.18 55)" />
+              <circle r="1.1" fill="oklch(0.95 0.05 90)" />
               <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
                 <mpath href="#hero-arc-outer" />
               </animateMotion>
-            </use>
+            </g>
           </g>
 
-          {/* comet on inner arc — offset & slower */}
-          <g filter="url(#hero-comet-glow)" opacity="0.7">
-            <use href="#hero-comet">
+          {/* comet on inner arc (blue) — offset & slower */}
+          <g filter="url(#hero-comet-glow)">
+            <g>
+              <use href="#hero-tail-blue" />
+              <circle r="2.2" fill="oklch(0.45 0.25 260)" />
+              <circle r="1.1" fill="oklch(0.85 0.12 250)" />
               <animateMotion dur="9s" repeatCount="indefinite" begin="-2.5s" rotate="auto">
                 <mpath href="#hero-arc-inner" />
               </animateMotion>
-            </use>
+            </g>
           </g>
         </svg>
       </div>
