@@ -10,12 +10,10 @@ export function Hero() {
           preserveAspectRatio="xMaxYMin meet"
         >
           <defs>
-            <path id="hero-arc-outer" d="M -200 760 A 960 960 0 0 1 760 -200" />
-            <path id="hero-arc-inner" d="M 200 760 A 660 660 0 0 1 860 100" />
-            <path id="hero-arc-mid" d="M 0 760 A 810 810 0 0 1 810 -50" />
-            <path id="hero-arc-tiny" d="M 400 760 A 460 460 0 0 1 860 300" />
-            {/* small counter-curve in bottom-left */}
-            <path id="hero-arc-left" d="M -50 880 A 320 320 0 0 1 270 560" />
+            <path id="hero-arc-outer" d="M 600 900 A 500 500 0 0 1 1100 400" />
+            <path id="hero-arc-mid"   d="M 680 900 A 420 420 0 0 1 1100 480" />
+            <path id="hero-arc-inner" d="M 760 900 A 340 340 0 0 1 1100 560" />
+            <path id="hero-arc-tiny"  d="M 840 900 A 260 260 0 0 1 1100 640" />
             {/* blue comet: bright dot head, short tapering tail */}
             <linearGradient id="hero-comet-blue" x1="1" y1="0" x2="0" y2="0">
               <stop offset="0" stopColor="oklch(0.45 0.25 260)" stopOpacity="1" />
@@ -40,19 +38,7 @@ export function Hero() {
           <use href="#hero-arc-mid" className="hero-outline" />
           <use href="#hero-arc-inner" className="hero-outline" />
           <use href="#hero-arc-tiny" className="hero-outline" />
-          <use href="#hero-arc-left" className="hero-outline" />
 
-          {/* comet on bottom-left counter-curve (blue) */}
-          <g filter="url(#hero-comet-glow)">
-            <g>
-              <use href="#hero-tail-blue" />
-              <circle r="2.2" fill="oklch(0.45 0.25 260)" />
-              <circle r="1.1" fill="oklch(0.85 0.12 250)" />
-              <animateMotion dur="7s" repeatCount="indefinite" begin="-4s" rotate="auto">
-                <mpath href="#hero-arc-left" />
-              </animateMotion>
-            </g>
-          </g>
 
 
           {/* comet on outer arc (amber) */}
