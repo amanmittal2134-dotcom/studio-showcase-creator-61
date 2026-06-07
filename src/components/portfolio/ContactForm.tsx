@@ -19,7 +19,7 @@ export function ContactForm() {
 
   const label = "text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium";
   const field =
-    "mt-3 w-full rounded-2xl border border-border bg-background px-5 py-4 text-base text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-foreground/10 focus:border-foreground/30 transition";
+    "mt-3 w-full rounded-2xl border border-border bg-background px-5 py-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10 focus:border-foreground/30 transition";
 
   return (
     <section id="send-message" className="px-6 py-20">
