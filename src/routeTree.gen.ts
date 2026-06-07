@@ -22,6 +22,7 @@ import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
 import { Route as WorkEcomRouteImport } from './routes/work.ecom'
 import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
+import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,9 +89,15 @@ const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
   path: '/work/airshipsend',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkAdvatekRoute = WorkAdvatekRouteImport.update({
+  id: '/work/advatek',
+  path: '/work/advatek',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
@@ -122,6 +130,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/work/advatek'
     | '/work/airshipsend'
     | '/work/chaufer'
     | '/work/ecom'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/work/advatek'
     | '/work/airshipsend'
     | '/work/chaufer'
     | '/work/ecom'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/work/advatek'
     | '/work/airshipsend'
     | '/work/chaufer'
     | '/work/ecom'
@@ -185,6 +197,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkAdvatekRoute: typeof WorkAdvatekRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
   WorkChauferRoute: typeof WorkChauferRoute
   WorkEcomRoute: typeof WorkEcomRoute
@@ -292,11 +305,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkAirshipsendRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/advatek': {
+      id: '/work/advatek'
+      path: '/work/advatek'
+      fullPath: '/work/advatek'
+      preLoaderRoute: typeof WorkAdvatekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkAdvatekRoute: WorkAdvatekRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
   WorkChauferRoute: WorkChauferRoute,
   WorkEcomRoute: WorkEcomRoute,
@@ -313,3 +334,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
