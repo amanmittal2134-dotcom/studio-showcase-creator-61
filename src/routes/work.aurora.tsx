@@ -220,7 +220,7 @@ function CaseStudy() {
             transition={{ duration: 1.0, delay: 0.3, ease }}
             className="mt-16"
           >
-            <Browser src={landing.url} alt="Aurora AI marketing site, full page" caption="Aurora AI — full marketing site, top to bottom." />
+            <Browser src={automateImg.url} alt="Aurora AI marketing site, full page" caption="Aurora AI — full marketing site, top to bottom." />
           </motion.div>
         </div>
       </section>
