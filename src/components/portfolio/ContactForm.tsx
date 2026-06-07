@@ -1,21 +1,19 @@
 import { useState } from "react";
 
 const projectTypes = ["Mobile App", "Web App", "Website", "Dashboard / SaaS", "Branding", "Other"];
-const budgets = ["< $1,500", "$1,500–$5,000", "$5,000–$15,000", "$15,000+"];
 
 export function ContactForm() {
   const [form, setForm] = useState({
     name: "",
     email: "",
     type: projectTypes[0],
-    budget: budgets[1],
     description: "",
   });
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = `New project inquiry — ${form.name || "Anonymous"}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nProject Type: ${form.type}\nBudget: ${form.budget}\n\nDescription:\n${form.description}`;
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nProject Type: ${form.type}\n\nDescription:\n${form.description}`;
     window.location.href = `mailto:work@uxaman.space?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -63,31 +61,17 @@ export function ContactForm() {
               />
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div>
-                <label className={label}>Project Type</label>
-                <select
-                  value={form.type}
-                  onChange={(e) => setForm({ ...form, type: e.target.value })}
-                  className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>')] bg-no-repeat bg-[right_1.25rem_center] pr-12`}
-                >
-                  {projectTypes.map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className={label}>Budget</label>
-                <select
-                  value={form.budget}
-                  onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                  className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>')] bg-no-repeat bg-[right_1.25rem_center] pr-12`}
-                >
-                  {budgets.map((b) => (
-                    <option key={b}>{b}</option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label className={label}>Project Type</label>
+              <select
+                value={form.type}
+                onChange={(e) => setForm({ ...form, type: e.target.value })}
+                className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>')] bg-no-repeat bg-[right_1.25rem_center] pr-12`}
+              >
+                {projectTypes.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
             </div>
 
             <div>
