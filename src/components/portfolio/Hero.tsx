@@ -211,21 +211,68 @@ export function Hero() {
 
         <motion.div
           className="lg:col-span-5 flex justify-center lg:justify-end order-first lg:order-last"
-          initial={{ opacity: 0, x: 40, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 1, ease: easeOutExpo, delay: 0.3 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
         >
-          <div className="relative">
+          <div className="relative w-full max-w-[440px]">
+            {/* offset accent frame */}
+            <motion.div
+              aria-hidden
+              className="absolute inset-0 rounded-[2rem] border-2 border-accent"
+              initial={{ x: 0, y: 0 }}
+              animate={{ x: 16, y: 16 }}
+              transition={{ duration: 1.2, ease: easeOutExpo, delay: 0.55 }}
+            />
+            {/* soft glow */}
             <div
               aria-hidden
-              className="absolute -inset-6 rounded-[2rem] blur-3xl opacity-50"
-              style={{ background: "radial-gradient(circle, oklch(0.85 0.16 80), transparent 70%)" }}
+              className="absolute -inset-10 rounded-full blur-3xl opacity-40"
+              style={{ background: "radial-gradient(circle, oklch(0.85 0.16 80), transparent 65%)" }}
             />
-            <img
-              src={portrait.url}
-              alt="Portrait of Aman Mittal"
-              className="relative w-full max-w-md rounded-[2rem] object-cover shadow-2xl border border-border/40"
-            />
+            {/* portrait card */}
+            <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent-soft)] shadow-2xl">
+              <img
+                src={portrait.url}
+                alt="Portrait of Aman Mittal"
+                className="block w-full h-auto object-cover"
+              />
+              {/* corner availability badge */}
+              <motion.div
+                className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-background/85 backdrop-blur px-3 py-1.5 text-[11px] font-medium shadow-md"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: easeOutExpo, delay: 1.1 }}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                Available for work
+              </motion.div>
+            </div>
+            {/* rotating signature chip */}
+            <motion.div
+              className="absolute -bottom-6 -left-6 grid h-24 w-24 place-items-center rounded-full bg-foreground text-background shadow-xl"
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.2 }}
+            >
+              <motion.svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 h-full w-full"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              >
+                <defs>
+                  <path id="hero-badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                </defs>
+                <text className="fill-background" style={{ fontSize: "10.5px", letterSpacing: "2px" }}>
+                  <textPath href="#hero-badge-circle">AMAN MITTAL • PRODUCT DESIGNER • </textPath>
+                </text>
+              </motion.svg>
+              <span className="font-display text-2xl">A.</span>
+            </motion.div>
           </div>
         </motion.div>
       </div>
