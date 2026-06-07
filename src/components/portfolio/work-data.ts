@@ -23,6 +23,9 @@ import airshipFood from "@/assets/airship/food.png.asset.json";
 import luxeHome from "@/assets/luxehaven/04_home.jpg.asset.json";
 import luxeRoom from "@/assets/luxehaven/15_room_details.jpg.asset.json";
 import luxeProduct from "@/assets/luxehaven/07_product.jpg.asset.json";
+import advatekHome from "@/assets/advatek/homepage.jpg.asset.json";
+import advatekShowcase from "@/assets/advatek/showcase.jpg.asset.json";
+import advatekProduct from "@/assets/advatek/product-e16s.jpg.asset.json";
 
 export type WorkItem = {
   year: string;
