@@ -524,11 +524,8 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14">
             <Slice
-              src={automateImg.url}
+              src={proofSlice.url}
               alt="Aurora AI proof and stats section"
-              from={34}
-              to={52}
-              height={520}
               caption="Proof band — establishment year, projects launched, satisfied clients, projects in flight."
             />
           </div>
