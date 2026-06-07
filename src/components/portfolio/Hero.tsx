@@ -215,45 +215,78 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
         >
-          <div className="relative w-full max-w-[440px]">
-            {/* offset accent frame */}
+          <div className="relative w-full max-w-[460px] aspect-[4/5]">
+            {/* tall arch backdrop */}
             <motion.div
               aria-hidden
-              className="absolute inset-0 rounded-[2rem] border-2 border-accent"
-              initial={{ x: 0, y: 0 }}
-              animate={{ x: 16, y: 16 }}
-              transition={{ duration: 1.2, ease: easeOutExpo, delay: 0.55 }}
+              className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[88%] h-[86%]"
+              style={{
+                background:
+                  "linear-gradient(180deg, oklch(0.78 0.16 70) 0%, oklch(0.86 0.13 75) 60%, oklch(0.92 0.08 80) 100%)",
+                borderRadius: "100% 100% 24px 24px / 60% 60% 24px 24px",
+              }}
+              initial={{ scaleY: 0.6, opacity: 0 }}
+              animate={{ scaleY: 1, opacity: 1 }}
+              transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.4 }}
             />
+
+            {/* dotted halo ring */}
+            <motion.svg
+              aria-hidden
+              viewBox="0 0 400 400"
+              className="absolute left-1/2 top-[8%] -translate-x-1/2 w-[78%] aspect-square"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.7 }}
+              transition={{ duration: 1, delay: 0.7 }}
+            >
+              <circle
+                cx="200"
+                cy="200"
+                r="180"
+                fill="none"
+                stroke="oklch(0.35 0.05 70)"
+                strokeWidth="1.2"
+                strokeDasharray="2 8"
+              />
+            </motion.svg>
+
             {/* soft glow */}
             <div
               aria-hidden
-              className="absolute -inset-10 rounded-full blur-3xl opacity-40"
-              style={{ background: "radial-gradient(circle, oklch(0.85 0.16 80), transparent 65%)" }}
+              className="absolute inset-0 blur-3xl opacity-40 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 60%, oklch(0.85 0.16 80), transparent 65%)",
+              }}
             />
-            {/* portrait card */}
-            <div className="relative overflow-hidden rounded-[2rem] bg-[color:var(--accent-soft)] shadow-2xl">
-              <img
-                src={portrait.url}
-                alt="Portrait of Aman Mittal"
-                className="block w-full h-auto object-cover"
-              />
-              {/* corner availability badge */}
-              <motion.div
-                className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-background/85 backdrop-blur px-3 py-1.5 text-[11px] font-medium shadow-md"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: easeOutExpo, delay: 1.1 }}
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                Available for work
-              </motion.div>
-            </div>
+
+            {/* portrait — full cutout, no frame */}
+            <motion.img
+              src={portrait.url}
+              alt="Portrait of Aman Mittal"
+              className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: easeOutExpo, delay: 0.55 }}
+            />
+
+            {/* availability pill */}
+            <motion.div
+              className="absolute z-20 top-[6%] right-0 flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-3.5 py-2 text-[11px] font-medium shadow-lg"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.1 }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Available for work
+            </motion.div>
+
             {/* rotating signature chip */}
             <motion.div
-              className="absolute -bottom-6 -left-6 grid h-24 w-24 place-items-center rounded-full bg-foreground text-background shadow-xl"
+              className="absolute z-20 -bottom-2 -left-2 grid h-24 w-24 place-items-center rounded-full bg-foreground text-background shadow-xl"
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.2 }}
@@ -272,6 +305,22 @@ export function Hero() {
                 </text>
               </motion.svg>
               <span className="font-display text-2xl">A.</span>
+            </motion.div>
+
+            {/* floating star sticker */}
+            <motion.div
+              className="absolute z-20 top-[28%] -right-2 grid place-items-center h-12 w-12 rounded-full bg-background shadow-lg"
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: easeOutExpo, delay: 1.35 }}
+            >
+              <motion.span
+                className="text-accent text-xl"
+                animate={{ rotate: [0, 20, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                ★
+              </motion.span>
             </motion.div>
           </div>
         </motion.div>
