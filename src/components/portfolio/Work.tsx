@@ -19,7 +19,7 @@ const work = [
   { year: "2024", tags: ["Web", "Healthcare"], title: "AB Healthcare — Medical Landing", likes: 33, views: 54, img: healthcareThumb.url, href: "/work/healthcare", internal: true },
   { year: "2024", tags: ["Web", "Food & Lifestyle"], title: "Flavoriz — Culinary Recipe Platform", likes: 26, views: 61, img: flavorizeThumb.url, href: "/work/flavorize", internal: true },
   { year: "2024", tags: ["Web", "Real Estate"], title: "Luxury Real Estate Landing", likes: 38, views: 87, img: realestateThumb.url, href: "/work/realestate", internal: true },
-  { year: "2024", tags: ["Web", "Service"], title: "Chauffer Service Riyadh", likes: 31, views: 58, img: "https://mir-s3-cdn-cf.behance.net/projects/404/6cdca0222389049.Y3JvcCw4MDgsNjMyLDAsMA.png" },
+  { year: "2024", tags: ["Web", "Luxury Mobility"], title: "Chaufer — Premium Riyadh Chauffeur", likes: 31, views: 58, img: chauferThumb.url, href: "/work/chaufer", internal: true },
   { year: "2024", tags: ["Web", "F&B"], title: "YUM Catering Landing Page", likes: 24, views: 49, img: "https://mir-s3-cdn-cf.behance.net/projects/404/b81432221716423.Y3JvcCw4MDgsNjMyLDQ2LDA.png" },
   { year: "2024", tags: ["Mobile", "E-commerce"], title: "CEMA Furniture Shopping App", likes: 19, views: 38, img: "https://mir-s3-cdn-cf.behance.net/projects/404/546c80221340847.Y3JvcCw4MDgsNjMyLDAsMA.png" },
 ];
