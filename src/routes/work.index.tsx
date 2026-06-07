@@ -43,10 +43,6 @@ function WorkIndex() {
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
             <span>←</span> Back to home
           </Link>
-          <div className="inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-foreground/20" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">All Work</span>
-          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <h1 className="lg:col-span-7 text-5xl md:text-6xl font-medium tracking-tight text-balance leading-[0.95]">
               Every case study <br className="hidden md:block" />& shipped product.
