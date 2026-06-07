@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkVisionhubRouteImport } from './routes/work.visionhub'
 import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
+import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const WorkSnapbuzzRoute = WorkSnapbuzzRouteImport.update({
   path: '/work/snapbuzz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkFastpayRoute = WorkFastpayRouteImport.update({
+  id: '/work/fastpay',
+  path: '/work/fastpay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
   id: '/work/airshipsend',
   path: '/work/airshipsend',
@@ -38,12 +44,14 @@ const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/fastpay': typeof WorkFastpayRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
   '/work/visionhub': typeof WorkVisionhubRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/fastpay': typeof WorkFastpayRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
   '/work/visionhub': typeof WorkVisionhubRoute
 }
@@ -51,18 +59,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/fastpay': typeof WorkFastpayRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
   '/work/visionhub': typeof WorkVisionhubRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work/airshipsend' | '/work/snapbuzz' | '/work/visionhub'
+  fullPaths:
+    | '/'
+    | '/work/airshipsend'
+    | '/work/fastpay'
+    | '/work/snapbuzz'
+    | '/work/visionhub'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work/airshipsend' | '/work/snapbuzz' | '/work/visionhub'
+  to:
+    | '/'
+    | '/work/airshipsend'
+    | '/work/fastpay'
+    | '/work/snapbuzz'
+    | '/work/visionhub'
   id:
     | '__root__'
     | '/'
     | '/work/airshipsend'
+    | '/work/fastpay'
     | '/work/snapbuzz'
     | '/work/visionhub'
   fileRoutesById: FileRoutesById
@@ -70,6 +90,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
+  WorkFastpayRoute: typeof WorkFastpayRoute
   WorkSnapbuzzRoute: typeof WorkSnapbuzzRoute
   WorkVisionhubRoute: typeof WorkVisionhubRoute
 }
@@ -97,6 +118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSnapbuzzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/fastpay': {
+      id: '/work/fastpay'
+      path: '/work/fastpay'
+      fullPath: '/work/fastpay'
+      preLoaderRoute: typeof WorkFastpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/airshipsend': {
       id: '/work/airshipsend'
       path: '/work/airshipsend'
@@ -110,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
+  WorkFastpayRoute: WorkFastpayRoute,
   WorkSnapbuzzRoute: WorkSnapbuzzRoute,
   WorkVisionhubRoute: WorkVisionhubRoute,
 }
