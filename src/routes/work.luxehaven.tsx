@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import home1 from "@/assets/luxehaven/04_home.jpg.asset.json";
 import home2 from "@/assets/luxehaven/05_home.jpg.asset.json";
@@ -16,23 +17,17 @@ import roomDetails2 from "@/assets/luxehaven/16_room_details.jpg.asset.json";
 
 export const Route = createFileRoute("/work/luxehaven")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Luxe Haven — Five Star Hospitality, Reimagined" },
-      {
-        name: "description",
-        content:
-          "A complete brand and product design system for Luxe Haven — an 11-screen luxury hotel platform spanning discovery, rooms, retail and checkout.",
-      },
-      { property: "og:title", content: "Luxe Haven — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "Designing a five-star digital experience that books rooms, sells the brand, and feels like the lobby itself.",
-      },
-      { property: "og:image", content: home1.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/luxehaven",
+      title: "Luxe Haven — Five-Star Hotel Platform · Case Study",
+      description:
+        "A complete brand and product design system for Luxe Haven — an 11-screen luxury hotel platform spanning discovery, rooms, retail and checkout.",
+      ogTitle: "Luxe Haven — Five-Star Hospitality Platform Case Study",
+      ogDescription:
+        "Designing a five-star digital experience that books rooms, sells the brand, and feels like the lobby itself.",
+      image: home1.url,
+    }),
   component: CaseStudy,
 });
 
