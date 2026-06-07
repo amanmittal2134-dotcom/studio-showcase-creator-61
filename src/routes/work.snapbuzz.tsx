@@ -20,6 +20,7 @@ import post from "@/assets/snapbuzz/post.png.asset.json";
 import post1 from "@/assets/snapbuzz/post-1.png.asset.json";
 
 export const Route = createFileRoute("/work/snapbuzz")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Snapbuzz Case Study — Aman Mittal" },
