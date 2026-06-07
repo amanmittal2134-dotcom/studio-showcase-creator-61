@@ -588,19 +588,13 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14 grid md:grid-cols-2 gap-8">
             <Slice
-              src={automateImg.url}
+              src={faqSlice.url}
               alt="Aurora AI frequently asked questions"
-              from={68}
-              to={86}
-              height={520}
               caption="FAQ — five accordion items, answers under 30 words each."
             />
             <Slice
-              src={automateImg.url}
+              src={finalSlice.url}
               alt="Aurora AI final call to action"
-              from={84}
-              to={100}
-              height={520}
               caption="Final CTA — 'Ready to Design Smarter?' with a single Get Started button."
             />
           </div>
