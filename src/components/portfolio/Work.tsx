@@ -5,6 +5,7 @@ import fastpayThumb from "@/assets/fastpay/home.jpg.asset.json";
 import healthcareThumb from "@/assets/healthcare/landing.png.asset.json";
 import propeaseThumb from "@/assets/propease/propease-main-page.png.asset.json";
 import ecomThumb from "@/assets/ecom/home.png.asset.json";
+import realestateThumb from "@/assets/realestate/landing.png.asset.json";
 
 const work = [
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true },
@@ -15,7 +16,7 @@ const work = [
   { year: "2024", tags: ["Web", "E-commerce"], title: "E-Commerce Storefront", likes: 36, views: 82, img: ecomThumb.url, href: "/work/ecom", internal: true },
   { year: "2024", tags: ["Web", "Healthcare"], title: "AB Healthcare — Medical Landing", likes: 33, views: 54, img: healthcareThumb.url, href: "/work/healthcare", internal: true },
   { year: "2024", tags: ["Web", "Education"], title: "FLAVORIZ Culinary Education", likes: 18, views: 41, img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png" },
-  { year: "2024", tags: ["Web", "Real Estate"], title: "Real Estate Landing Page", likes: 27, views: 62, img: "https://mir-s3-cdn-cf.behance.net/projects/404/bc7c93222394753.Y3JvcCw4MDgsNjMyLDAsMA.png" },
+  { year: "2024", tags: ["Web", "Real Estate"], title: "Luxury Real Estate Landing", likes: 38, views: 87, img: realestateThumb.url, href: "/work/realestate", internal: true },
   { year: "2024", tags: ["Web", "Service"], title: "Chauffer Service Riyadh", likes: 31, views: 58, img: "https://mir-s3-cdn-cf.behance.net/projects/404/6cdca0222389049.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "F&B"], title: "YUM Catering Landing Page", likes: 24, views: 49, img: "https://mir-s3-cdn-cf.behance.net/projects/404/b81432221716423.Y3JvcCw4MDgsNjMyLDQ2LDA.png" },
   { year: "2024", tags: ["Mobile", "E-commerce"], title: "CEMA Furniture Shopping App", likes: 19, views: 38, img: "https://mir-s3-cdn-cf.behance.net/projects/404/546c80221340847.Y3JvcCw4MDgsNjMyLDAsMA.png" },
