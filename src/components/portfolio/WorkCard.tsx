@@ -33,10 +33,12 @@ export function WorkCard({ p }: { p: WorkItem }) {
                   <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-background" style={{ containerType: "size" } as React.CSSProperties}>
                     <img
                       src={src}
-                      alt={p.title}
+                      alt=""
+                      aria-hidden="true"
                       loading="lazy"
                       className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                     />
+
                   </div>
                 </div>
               );
@@ -50,7 +52,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                 style={{ zIndex: 1 }}
               >
                 <div className="aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
-                  <img src={p.imgs[1]} alt={p.title} loading="lazy" className="absolute top-0 left-0 w-full h-auto" />
+                  <img src={p.imgs[1]} alt="" aria-hidden="true" loading="lazy" className="absolute top-0 left-0 w-full h-auto" />
                 </div>
               </div>
             )}
@@ -66,10 +68,12 @@ export function WorkCard({ p }: { p: WorkItem }) {
               <div className="relative aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
                 <img
                   src={p.imgs[0]}
-                  alt={p.title}
+                  alt=""
+                  aria-hidden="true"
                   loading="lazy"
                   className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                 />
+
               </div>
             </div>
           </div>
@@ -116,7 +120,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
   );
 
   return p.internal && p.href ? (
-    <Link to={p.href} className="group flex flex-col">
+    <Link to={p.href} aria-label={`${p.title} — case study`} className="group flex flex-col">
       {cardInner}
     </Link>
   ) : (
@@ -124,9 +128,11 @@ export function WorkCard({ p }: { p: WorkItem }) {
       href={p.href ?? "https://www.behance.net/amanmittal17"}
       target="_blank"
       rel="noreferrer"
+      aria-label={`${p.title} — view project`}
       className="group flex flex-col"
     >
       {cardInner}
     </a>
   );
+
 }
