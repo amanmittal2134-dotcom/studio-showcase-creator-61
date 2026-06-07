@@ -1,0 +1,23 @@
+# Aman Mittal — UI/UX Designer
+
+> Portfolio of Aman Mittal, a research-driven UI/UX designer crafting intuitive digital experiences across real estate, logistics, fintech, SaaS, hospitality and lighting hardware.
+
+## Pages
+
+- [Home](/): Hero, process, experience, work overview and contact.
+- [All Case Studies](/work): Complete archive of case studies and shipped products.
+
+## Case Studies
+
+- [Advatek — Pro Lighting Brand & Web](/work/advatek): 17-screen brand and web redesign for a global pixel-control lighting hardware brand.
+- [Luxe Haven — Five-Star Resort Platform](/work/luxehaven): Hospitality booking and room discovery experience.
+- [Snapbuzz — Social Mobile App](/work/snapbuzz): 16-screen mobile app for stories, posts and conversations.
+- [Vision Hub — HR Dashboard](/work/visionhub): Modern HR platform unifying hiring, employees, payroll and leave.
+- [AirshipSend — Multi-Service App](/work/airshipsend): On-demand customer app, admin panel and rider app for five services.
+- [FastPay — Finance App](/work/fastpay): Mobile payments, cards and transactions app.
+- [Propease — Real Estate Web App](/work/propease): Property discovery and listing web platform.
+- [E-Commerce Storefront](/work/ecom): Storefront, product detail and checkout experience.
+- [AB Healthcare — Medical Landing](/work/healthcare): Conversion-focused healthcare landing page.
+- [Flavoriz — Culinary Recipe Platform](/work/flavorize): Recipe discovery and food lifestyle landing.
+- [Luxury Real Estate Landing](/work/realestate): Editorial real estate landing experience.
+- [Chaufer — Premium Riyadh Chauffeur](/work/chaufer): Luxury chauffeur service landing page.
