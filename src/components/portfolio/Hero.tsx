@@ -96,27 +96,8 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1200px] text-center">
-        <motion.div
-          className="mx-auto mb-10 flex justify-center"
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, ease: easeOutExpo }}
-        >
-          <div className="relative">
-            <div
-              aria-hidden
-              className="absolute -inset-3 rounded-full blur-2xl opacity-60"
-              style={{ background: "var(--gradient-cta, radial-gradient(circle, oklch(0.85 0.16 80), transparent 70%))" }}
-            />
-            <img
-              src={portrait.url}
-              alt="Portrait of Aman Mittal"
-              className="relative h-32 w-32 md:h-36 md:w-36 rounded-full object-cover border-4 border-background shadow-xl"
-            />
-          </div>
-        </motion.div>
-
+      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="lg:col-span-7 text-center lg:text-left">
         <motion.h1
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]"
           initial="hidden"
@@ -153,7 +134,7 @@ export function Hero() {
         </motion.h1>
 
         <motion.p
-          className="mx-auto mt-8 max-w-2xl text-base md:text-lg text-muted-foreground text-balance"
+          className="mx-auto lg:mx-0 mt-8 max-w-2xl text-base md:text-lg text-muted-foreground text-balance"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.6 }}
@@ -164,7 +145,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="mt-14 flex flex-wrap items-center justify-center gap-6 md:gap-10"
+          className="mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-6 md:gap-10"
           initial="hidden"
           animate="show"
           variants={{
@@ -216,7 +197,7 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          className="mt-12 flex items-center justify-center gap-3 text-xs"
+          className="mt-12 flex items-center justify-center lg:justify-start gap-3 text-xs"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.3 }}
@@ -225,6 +206,27 @@ export function Hero() {
           <span className="font-display font-bold">Behance</span>
           <span className="text-accent">★★★★★</span>
           <span className="text-muted-foreground">731+ views</span>
+        </motion.div>
+        </div>
+
+        <motion.div
+          className="lg:col-span-5 flex justify-center lg:justify-end order-first lg:order-last"
+          initial={{ opacity: 0, x: 40, scale: 0.95 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 1, ease: easeOutExpo, delay: 0.3 }}
+        >
+          <div className="relative">
+            <div
+              aria-hidden
+              className="absolute -inset-6 rounded-[2rem] blur-3xl opacity-50"
+              style={{ background: "radial-gradient(circle, oklch(0.85 0.16 80), transparent 70%)" }}
+            />
+            <img
+              src={portrait.url}
+              alt="Portrait of Aman Mittal"
+              className="relative w-full max-w-md rounded-[2rem] object-cover shadow-2xl border border-border/40"
+            />
+          </div>
         </motion.div>
       </div>
     </section>
