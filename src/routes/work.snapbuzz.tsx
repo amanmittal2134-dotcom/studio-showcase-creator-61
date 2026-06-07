@@ -20,6 +20,7 @@ import post from "@/assets/snapbuzz/post.png.asset.json";
 import post1 from "@/assets/snapbuzz/post-1.png.asset.json";
 
 export const Route = createFileRoute("/work/snapbuzz")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Snapbuzz Case Study — Aman Mittal" },
@@ -577,13 +578,12 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-4 justify-center">
-              <Link
-                to="/"
-                hash="contact"
+              <a
+                href="/#contact"
                 className="inline-flex items-center rounded-full bg-background text-foreground px-7 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
               >
                 Get in touch
-              </Link>
+              </a>
               <Link
                 to="/"
                 className="inline-flex items-center rounded-full border border-background/30 px-7 py-3 text-sm font-semibold hover:bg-background/10 transition-colors"
