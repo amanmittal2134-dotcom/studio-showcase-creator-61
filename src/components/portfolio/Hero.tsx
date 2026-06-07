@@ -263,7 +263,11 @@ export function Hero() {
             {/* portrait — full cutout, no frame */}
             <motion.img
               src={portrait.url}
-              alt="Portrait of Aman Mittal"
+              alt="Portrait of Aman Mittal, UI/UX product designer"
+              width={800}
+              height={1000}
+              fetchPriority="high"
+              decoding="async"
               className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
