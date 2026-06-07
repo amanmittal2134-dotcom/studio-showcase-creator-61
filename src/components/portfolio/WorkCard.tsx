@@ -35,7 +35,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                       src={src}
                       alt={p.title}
                       loading="lazy"
-                      className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
+                      className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                     />
                   </div>
                 </div>
@@ -68,7 +68,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                   src={p.imgs[0]}
                   alt={p.title}
                   loading="lazy"
-                  className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
+                  className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                 />
               </div>
             </div>
