@@ -53,6 +53,7 @@ function Index() {
       <Testimonials />
       <ContactForm />
       <Contact />
+      <SiteFooter />
     </main>
   );
 }
