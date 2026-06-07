@@ -13,7 +13,7 @@ import { Contact } from "@/components/portfolio/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aman Mittal — UI/UX Designer crafting intuitive digital experiences" },
+      { title: "Aman Mittal — UI/UX Product Designer Portfolio" },
       { name: "description", content: "Portfolio of Aman Mittal, a research-driven UI/UX designer working across real estate, logistics, fintech, SaaS, hospitality and lighting hardware." },
       { property: "og:title", content: "Aman Mittal — UI/UX Designer Portfolio" },
       { property: "og:description", content: "Research-driven. Design-focused. End-to-end product design across web and mobile." },
