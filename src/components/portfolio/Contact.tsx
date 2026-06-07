@@ -59,10 +59,6 @@ export function Contact() {
           </div>
         </div>
 
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
-          <div>© {new Date().getFullYear()} Aman Mittal. Designed in Figma, built with care.</div>
-          <div>Meerut, India</div>
-        </footer>
       </div>
     </section>
   );
