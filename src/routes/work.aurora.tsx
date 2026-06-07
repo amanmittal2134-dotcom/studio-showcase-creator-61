@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/aurora/landing.jpg.asset.json";
+import automateImg from "@/assets/aurora/automate-intelligence.jpg.asset.json";
 
 export const Route = createFileRoute("/work/aurora")({
   ssr: false,
