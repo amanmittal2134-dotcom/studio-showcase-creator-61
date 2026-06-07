@@ -8,6 +8,7 @@ import ecomThumb from "@/assets/ecom/home.png.asset.json";
 import realestateThumb from "@/assets/realestate/landing.png.asset.json";
 import flavorizeThumb from "@/assets/flavorize/landing.png.asset.json";
 import chauferThumb from "@/assets/chaufer/landing.png.asset.json";
+import airshipThumb from "@/assets/airship/home.jpg.asset.json";
 
 const work = [
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true, kind: "mobile" as const, bg: "linear-gradient(135deg, oklch(0.82 0.14 25), oklch(0.72 0.18 350))" },
