@@ -146,7 +146,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-6 md:gap-10"
+          className="mt-10 lg:mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-6 md:gap-10"
           initial="hidden"
           animate="show"
           variants={{
