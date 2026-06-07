@@ -216,7 +216,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
         >
-          <div className="relative w-full max-w-[460px] aspect-[4/5]">
+          <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] aspect-[4/5] mx-auto">
             {/* tall arch backdrop */}
             <motion.div
               aria-hidden
