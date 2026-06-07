@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkVisionhubRouteImport } from './routes/work.visionhub'
 import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
@@ -21,64 +22,70 @@ import { Route as WorkEcomRouteImport } from './routes/work.ecom'
 import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkVisionhubRoute = WorkVisionhubRouteImport.update({
-  id: '/work/visionhub',
-  path: '/work/visionhub',
-  getParentRoute: () => rootRouteImport,
+  id: '/visionhub',
+  path: '/visionhub',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkSnapbuzzRoute = WorkSnapbuzzRouteImport.update({
-  id: '/work/snapbuzz',
-  path: '/work/snapbuzz',
-  getParentRoute: () => rootRouteImport,
+  id: '/snapbuzz',
+  path: '/snapbuzz',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkRealestateRoute = WorkRealestateRouteImport.update({
-  id: '/work/realestate',
-  path: '/work/realestate',
-  getParentRoute: () => rootRouteImport,
+  id: '/realestate',
+  path: '/realestate',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkPropeaseRoute = WorkPropeaseRouteImport.update({
-  id: '/work/propease',
-  path: '/work/propease',
-  getParentRoute: () => rootRouteImport,
+  id: '/propease',
+  path: '/propease',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkHealthcareRoute = WorkHealthcareRouteImport.update({
-  id: '/work/healthcare',
-  path: '/work/healthcare',
-  getParentRoute: () => rootRouteImport,
+  id: '/healthcare',
+  path: '/healthcare',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkFlavorizeRoute = WorkFlavorizeRouteImport.update({
-  id: '/work/flavorize',
-  path: '/work/flavorize',
-  getParentRoute: () => rootRouteImport,
+  id: '/flavorize',
+  path: '/flavorize',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkFastpayRoute = WorkFastpayRouteImport.update({
-  id: '/work/fastpay',
-  path: '/work/fastpay',
-  getParentRoute: () => rootRouteImport,
+  id: '/fastpay',
+  path: '/fastpay',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkEcomRoute = WorkEcomRouteImport.update({
-  id: '/work/ecom',
-  path: '/work/ecom',
-  getParentRoute: () => rootRouteImport,
+  id: '/ecom',
+  path: '/ecom',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkChauferRoute = WorkChauferRouteImport.update({
-  id: '/work/chaufer',
-  path: '/work/chaufer',
-  getParentRoute: () => rootRouteImport,
+  id: '/chaufer',
+  path: '/chaufer',
+  getParentRoute: () => WorkRoute,
 } as any)
 const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
-  id: '/work/airshipsend',
-  path: '/work/airshipsend',
-  getParentRoute: () => rootRouteImport,
+  id: '/airshipsend',
+  path: '/airshipsend',
+  getParentRoute: () => WorkRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work': typeof WorkRouteWithChildren
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work': typeof WorkRouteWithChildren
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work': typeof WorkRouteWithChildren
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/work'
     | '/work/airshipsend'
     | '/work/chaufer'
     | '/work/ecom'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/work'
     | '/work/airshipsend'
     | '/work/chaufer'
     | '/work/ecom'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/work'
     | '/work/airshipsend'
     | '/work/chaufer'
     | '/work/ecom'
@@ -161,6 +173,99 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkRoute: typeof WorkRouteWithChildren
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/visionhub': {
+      id: '/work/visionhub'
+      path: '/visionhub'
+      fullPath: '/work/visionhub'
+      preLoaderRoute: typeof WorkVisionhubRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/snapbuzz': {
+      id: '/work/snapbuzz'
+      path: '/snapbuzz'
+      fullPath: '/work/snapbuzz'
+      preLoaderRoute: typeof WorkSnapbuzzRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/realestate': {
+      id: '/work/realestate'
+      path: '/realestate'
+      fullPath: '/work/realestate'
+      preLoaderRoute: typeof WorkRealestateRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/propease': {
+      id: '/work/propease'
+      path: '/propease'
+      fullPath: '/work/propease'
+      preLoaderRoute: typeof WorkPropeaseRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/healthcare': {
+      id: '/work/healthcare'
+      path: '/healthcare'
+      fullPath: '/work/healthcare'
+      preLoaderRoute: typeof WorkHealthcareRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/flavorize': {
+      id: '/work/flavorize'
+      path: '/flavorize'
+      fullPath: '/work/flavorize'
+      preLoaderRoute: typeof WorkFlavorizeRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/fastpay': {
+      id: '/work/fastpay'
+      path: '/fastpay'
+      fullPath: '/work/fastpay'
+      preLoaderRoute: typeof WorkFastpayRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/ecom': {
+      id: '/work/ecom'
+      path: '/ecom'
+      fullPath: '/work/ecom'
+      preLoaderRoute: typeof WorkEcomRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/chaufer': {
+      id: '/work/chaufer'
+      path: '/chaufer'
+      fullPath: '/work/chaufer'
+      preLoaderRoute: typeof WorkChauferRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/airshipsend': {
+      id: '/work/airshipsend'
+      path: '/airshipsend'
+      fullPath: '/work/airshipsend'
+      preLoaderRoute: typeof WorkAirshipsendRouteImport
+      parentRoute: typeof WorkRoute
+    }
+  }
+}
+
+interface WorkRouteChildren {
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
   WorkChauferRoute: typeof WorkChauferRoute
   WorkEcomRoute: typeof WorkEcomRoute
@@ -173,90 +278,7 @@ export interface RootRouteChildren {
   WorkVisionhubRoute: typeof WorkVisionhubRoute
 }
 
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/visionhub': {
-      id: '/work/visionhub'
-      path: '/work/visionhub'
-      fullPath: '/work/visionhub'
-      preLoaderRoute: typeof WorkVisionhubRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/snapbuzz': {
-      id: '/work/snapbuzz'
-      path: '/work/snapbuzz'
-      fullPath: '/work/snapbuzz'
-      preLoaderRoute: typeof WorkSnapbuzzRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/realestate': {
-      id: '/work/realestate'
-      path: '/work/realestate'
-      fullPath: '/work/realestate'
-      preLoaderRoute: typeof WorkRealestateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/propease': {
-      id: '/work/propease'
-      path: '/work/propease'
-      fullPath: '/work/propease'
-      preLoaderRoute: typeof WorkPropeaseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/healthcare': {
-      id: '/work/healthcare'
-      path: '/work/healthcare'
-      fullPath: '/work/healthcare'
-      preLoaderRoute: typeof WorkHealthcareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/flavorize': {
-      id: '/work/flavorize'
-      path: '/work/flavorize'
-      fullPath: '/work/flavorize'
-      preLoaderRoute: typeof WorkFlavorizeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/fastpay': {
-      id: '/work/fastpay'
-      path: '/work/fastpay'
-      fullPath: '/work/fastpay'
-      preLoaderRoute: typeof WorkFastpayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/ecom': {
-      id: '/work/ecom'
-      path: '/work/ecom'
-      fullPath: '/work/ecom'
-      preLoaderRoute: typeof WorkEcomRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/chaufer': {
-      id: '/work/chaufer'
-      path: '/work/chaufer'
-      fullPath: '/work/chaufer'
-      preLoaderRoute: typeof WorkChauferRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/airshipsend': {
-      id: '/work/airshipsend'
-      path: '/work/airshipsend'
-      fullPath: '/work/airshipsend'
-      preLoaderRoute: typeof WorkAirshipsendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-  }
-}
-
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+const WorkRouteChildren: WorkRouteChildren = {
   WorkAirshipsendRoute: WorkAirshipsendRoute,
   WorkChauferRoute: WorkChauferRoute,
   WorkEcomRoute: WorkEcomRoute,
@@ -268,6 +290,23 @@ const rootRouteChildren: RootRouteChildren = {
   WorkSnapbuzzRoute: WorkSnapbuzzRoute,
   WorkVisionhubRoute: WorkVisionhubRoute,
 }
+
+const WorkRouteWithChildren = WorkRoute._addFileChildren(WorkRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  WorkRoute: WorkRouteWithChildren,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
