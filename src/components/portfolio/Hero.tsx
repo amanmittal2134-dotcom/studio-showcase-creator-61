@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import portrait from "@/assets/aman-portrait.jpg.asset.json";
+import portrait from "@/assets/aman-portrait-cutout.png.asset.json";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
