@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/aurora/landing.jpg.asset.json";
+import automateImg from "@/assets/aurora/automate-intelligence.jpg.asset.json";
 
 export const Route = createFileRoute("/work/aurora")({
   ssr: false,
@@ -219,7 +220,7 @@ function CaseStudy() {
             transition={{ duration: 1.0, delay: 0.3, ease }}
             className="mt-16"
           >
-            <Browser src={landing.url} alt="Aurora AI marketing site, full page" caption="Aurora AI — full marketing site, top to bottom." />
+            <Browser src={automateImg.url} alt="Aurora AI marketing site, full page" caption="Aurora AI — full marketing site, top to bottom." />
           </motion.div>
         </div>
       </section>
