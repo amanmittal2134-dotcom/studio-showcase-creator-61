@@ -189,22 +189,25 @@ export function Work() {
             );
 
             return p.internal && p.href ? (
-              <Link key={p.title} to={p.href} className="group flex flex-col">
-                {cardInner}
-              </Link>
+              <motion.div key={p.title} variants={staggerItem}>
+                <Link to={p.href} className="group flex flex-col">
+                  {cardInner}
+                </Link>
+              </motion.div>
             ) : (
-              <a
-                key={p.title}
-                href={p.href ?? "https://www.behance.net/amanmittal17"}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex flex-col"
-              >
-                {cardInner}
-              </a>
+              <motion.div key={p.title} variants={staggerItem}>
+                <a
+                  href={p.href ?? "https://www.behance.net/amanmittal17"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col"
+                >
+                  {cardInner}
+                </a>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
 
         <div className="mt-20 flex flex-wrap gap-3 justify-center">
