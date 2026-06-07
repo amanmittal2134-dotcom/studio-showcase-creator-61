@@ -98,7 +98,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
             </span>
           ))}
         </div>
-        <h3 className="text-[22px] leading-snug font-medium tracking-tight text-foreground group-hover:text-accent transition-colors duration-200">
+        <h3 className="text-[22px] leading-snug font-medium tracking-tight text-foreground transition-colors duration-200 group-hover:text-accent">
           {p.title}
         </h3>
         <div className="mt-3 pt-3 border-t border-border flex items-center gap-5 text-[13px] text-muted-foreground">
@@ -123,10 +123,10 @@ export function WorkCard({ p }: { p: WorkItem }) {
   );
 
   const linkClass =
-    "group flex flex-col cursor-pointer transition-transform duration-500 ease-out hover:-translate-y-1.5 rounded-2xl";
+    "group flex flex-col cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1.5 rounded-2xl focus-visible:outline-none";
 
   return p.internal && p.href ? (
-    <Link to={p.href} aria-label={`${p.title} — case study`} className={linkClass}>
+    <Link to={p.href} aria-label={p.title} className={linkClass}>
       {cardInner}
     </Link>
   ) : (
@@ -134,7 +134,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
       href={p.href ?? "https://www.behance.net/amanmittal17"}
       target="_blank"
       rel="noreferrer"
-      aria-label={`${p.title} — view project`}
+      aria-label={p.title}
       className={linkClass}
     >
       {cardInner}

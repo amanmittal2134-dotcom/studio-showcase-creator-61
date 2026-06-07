@@ -40,7 +40,7 @@ export function About() {
             </h3>
           </Reveal>
 
-          <Reveal delay={0.15} className="md:col-span-6 md:col-start-7 space-y-6 text-lg text-muted-foreground">
+          <Reveal delay={0.15} className="md:col-span-6 md:col-start-7 space-y-5 text-base text-muted-foreground leading-relaxed">
             <p>
               I'm a UI/UX designer with 1+ year of professional experience designing end-to-end
               digital products across real estate, logistics and SaaS. I love translating user
@@ -52,7 +52,7 @@ export function About() {
               accessible and visually consistent experiences.
             </p>
 
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 pt-8 border-t border-border text-sm">
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-5 pt-8 border-t border-border">
               {[
                 ["Based in", "Meerut, India"],
                 ["Education", "B.Tech CS · 2025"],
@@ -60,8 +60,10 @@ export function About() {
                 ["Focus", "UI / UX / Systems"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-muted-foreground">{k}</dt>
-                  <dd className="mt-1 text-foreground font-medium">{v}</dd>
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80 font-medium">
+                    {k}
+                  </dt>
+                  <dd className="mt-1.5 text-[15px] text-foreground font-medium">{v}</dd>
                 </div>
               ))}
             </dl>

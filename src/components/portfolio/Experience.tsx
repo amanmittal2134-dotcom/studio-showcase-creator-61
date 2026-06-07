@@ -37,15 +37,18 @@ export function Experience() {
           {roles.map((r) => (
             <article key={r.title + r.org} className="grid md:grid-cols-12 gap-6 py-10">
               <div className="md:col-span-4">
-                <div className="text-sm text-muted-foreground">{r.period}</div>
-                <h3 className="mt-2 text-2xl font-medium tracking-tight">
-                  {r.title}
-                </h3>
-                <a href={r.href} className="text-accent-foreground bg-accent/80 inline-block mt-2 rounded-full px-3 py-1 text-xs font-medium">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">
+                  {r.period}
+                </div>
+                <h3 className="mt-3 text-2xl font-medium tracking-tight">{r.title}</h3>
+                <a
+                  href={r.href}
+                  className="inline-block mt-3 rounded-full bg-accent/80 px-3 py-1 text-[13px] font-medium text-accent-foreground transition-all duration-200 hover:bg-accent hover:-translate-y-0.5"
+                >
                   {r.org} ↗
                 </a>
               </div>
-              <ul className="md:col-span-8 space-y-3 text-lg text-muted-foreground">
+              <ul className="md:col-span-8 space-y-3 text-base leading-relaxed text-muted-foreground">
                 {r.bullets.map((b) => (
                   <li key={b} className="flex gap-3">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" />
