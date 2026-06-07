@@ -460,11 +460,8 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14">
             <Slice
-              src={automateImg.url}
+              src={heroSlice.url}
               alt="Aurora AI hero section"
-              from={0}
-              to={20}
-              height={560}
               caption="Hero — 'Automate Intelligence. Accelerate Growth.' with a single primary CTA."
             />
           </div>
