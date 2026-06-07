@@ -96,54 +96,116 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1200px] text-center">
-        <h1 className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]">
-          <span className="block">Crafting Intuitive</span>
-          <span className="block">Experiences as a</span>
-          <span className="block italic font-semibold tracking-tight">
-            UI/UX Product Designer
+        <motion.h1
+          className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]"
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+          }}
+        >
+          {["Crafting Intuitive", "Experiences as a"].map((line) => (
+            <span key={line} className="block overflow-hidden">
+              <motion.span
+                className="block"
+                variants={{
+                  hidden: { y: "110%", opacity: 0 },
+                  show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: easeOutExpo } },
+                }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
+          <span className="block overflow-hidden">
+            <motion.span
+              className="block italic font-semibold tracking-tight"
+              variants={{
+                hidden: { y: "110%", opacity: 0 },
+                show: { y: "0%", opacity: 1, transition: { duration: 1, ease: easeOutExpo } },
+              }}
+            >
+              UI/UX Product Designer
+            </motion.span>
           </span>
-        </h1>
+        </motion.h1>
 
-        <p className="mx-auto mt-8 max-w-2xl text-base md:text-lg text-muted-foreground text-balance">
+        <motion.p
+          className="mx-auto mt-8 max-w-2xl text-base md:text-lg text-muted-foreground text-balance"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.6 }}
+        >
           I'm <span className="text-foreground font-medium">Aman Mittal</span> — a research-driven
           designer merging strategy with craft to build products across real estate, logistics,
           fintech and SaaS that touch hearts and minds.
-        </p>
+        </motion.p>
 
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-6 md:gap-10">
+        <motion.div
+          className="mt-14 flex flex-wrap items-center justify-center gap-6 md:gap-10"
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.1, delayChildren: 0.85 } },
+          }}
+        >
           {[
             { n: "1.5+", l: "Years of\nExperience", icon: "★" },
             { n: "11+", l: "Case\nStudies", icon: "◆" },
             { n: "40+", l: "Shipped\nScreens", icon: "✓" },
           ].map((s) => (
-            <div key={s.l} className="flex items-center gap-3">
+            <motion.div
+              key={s.l}
+              className="flex items-center gap-3"
+              variants={{
+                hidden: { opacity: 0, y: 20, scale: 0.9 },
+                show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: easeOutExpo } },
+              }}
+            >
               <div className="relative grid h-16 w-16 place-items-center rounded-full bg-[color:var(--accent-soft)]">
-                <span className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[10px] text-accent-foreground">
+                <motion.span
+                  className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[10px] text-accent-foreground"
+                  animate={{ rotate: [0, 12, -8, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                >
                   {s.icon}
-                </span>
+                </motion.span>
                 <span className="font-display text-xl font-semibold">{s.n}</span>
               </div>
               <span className="text-left text-sm font-medium leading-tight whitespace-pre-line">
                 {s.l}
               </span>
-            </div>
+            </motion.div>
           ))}
 
-          <a
+          <motion.a
             href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50 transition-all hover:-translate-y-0.5"
+            className="hero-cta inline-flex items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
             style={{ background: "var(--gradient-cta)" }}
+            variants={{
+              hidden: { opacity: 0, y: 20, scale: 0.9 },
+              show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: easeOutExpo } },
+            }}
+            whileHover={{ y: -3, scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
           >
             LET'S TALK
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
 
-        <div className="mt-12 flex items-center justify-center gap-3 text-xs">
+        <motion.div
+          className="mt-12 flex items-center justify-center gap-3 text-xs"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.3 }}
+        >
           <span className="uppercase tracking-widest text-muted-foreground">Reviewed on</span>
           <span className="font-display font-bold">Behance</span>
           <span className="text-accent">★★★★★</span>
           <span className="text-muted-foreground">731+ views</span>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
