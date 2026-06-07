@@ -38,6 +38,7 @@ export type WorkItem = {
 };
 
 export const work: WorkItem[] = [
+  { year: "2025", tags: ["Web", "Hospitality"], title: "Luxe Haven — Five-Star Resort Platform", likes: 47, views: 112, imgs: [luxeHome.url, luxeRoom.url, luxeProduct.url], href: "/work/luxehaven", internal: true, kind: "web", bg: "linear-gradient(135deg, oklch(0.92 0.04 85), oklch(0.78 0.08 75))" },
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, imgs: [snapbuzzThumb.url, snapbuzzProfile.url, snapbuzzPost.url], href: "/work/snapbuzz", internal: true, kind: "mobile", bg: "linear-gradient(135deg, oklch(0.82 0.14 25), oklch(0.72 0.18 350))" },
   { year: "2025", tags: ["Web", "Case Study"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, imgs: [visionhubThumb.url, visionhubEmp.url, visionhubVac.url], href: "/work/visionhub", internal: true, kind: "web", bg: "linear-gradient(135deg, oklch(0.78 0.12 250), oklch(0.85 0.10 200))" },
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, imgs: [airshipThumb.url, airshipFood.url, airshipErrands.url], href: "/work/airshipsend", internal: true, kind: "mobile", bg: "linear-gradient(135deg, oklch(0.85 0.12 80), oklch(0.78 0.14 40))" },
