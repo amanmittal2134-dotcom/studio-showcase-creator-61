@@ -176,7 +176,7 @@ function CaseStudy() {
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
 
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground overflow-x-clip">
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
         <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
@@ -207,7 +207,7 @@ function CaseStudy() {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
+              <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 The whole property journey, <br className="hidden md:block" /> in one calm app.
               </h1>
             </Reveal>
@@ -305,7 +305,7 @@ function CaseStudy() {
             { n: "71%", l: "Listing completion" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
-              <div className="text-5xl md:text-6xl font-medium tracking-tight">{s.n}</div>
+              <div className="text-4xl md:text-6xl font-medium tracking-tight">{s.n}</div>
               <div className="mt-2 text-[11px] font-bold tracking-[0.3em] uppercase text-background/60">
                 {s.l}
               </div>
@@ -321,7 +321,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Get in fast, verify gently.
                 </h2>
               </Reveal>
@@ -364,7 +364,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Home, with a map in your pocket.
                 </h2>
               </Reveal>
@@ -402,7 +402,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Property Detail" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               Everything you'd ask before visiting, answered upfront.
             </h2>
           </Reveal>
@@ -426,7 +426,7 @@ function CaseStudy() {
           <div className="lg:col-span-5">
             <SectionLabel index="04" label="List Your Property" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 A long form that doesn't feel long.
               </h2>
             </Reveal>
@@ -465,7 +465,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Tools that turn intent into decision.
                 </h2>
               </Reveal>
@@ -503,7 +503,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Projects & Quick Services" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               Beyond a transaction — a relationship.
             </h2>
           </Reveal>
@@ -526,7 +526,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   A profile that grows with the user.
                 </h2>
               </Reveal>
@@ -551,7 +551,7 @@ function CaseStudy() {
           <SectionLabel index="08" label="Design System" />
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 One language across 70 screens.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">

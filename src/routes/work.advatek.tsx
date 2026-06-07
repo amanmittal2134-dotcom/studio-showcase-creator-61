@@ -127,7 +127,7 @@ function CaseStudy() {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
 
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground overflow-x-clip">
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
         <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
@@ -169,7 +169,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1
-                className="mt-6 text-5xl md:text-7xl lg:text-[92px] font-medium tracking-tight leading-[0.95] text-balance"
+                className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[92px] font-medium tracking-tight leading-[0.95] text-balance"
                 style={{ color: ink }}
               >
                 Lighting up <br className="hidden md:block" />
@@ -274,7 +274,7 @@ function CaseStudy() {
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
               <div
-                className="text-6xl md:text-7xl font-medium tracking-tight"
+                className="text-4xl md:text-7xl font-medium tracking-tight"
                 style={{ color: ink }}
               >
                 {s.n}
@@ -295,7 +295,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="00" label="Process" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               From spec sheets to showcase — twelve weeks, four phases.
             </h2>
           </Reveal>
@@ -332,7 +332,7 @@ function CaseStudy() {
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
                 <h2
-                  className="text-4xl md:text-5xl font-medium tracking-tight leading-tight"
+                  className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
                   style={{ color: ink }}
                 >
                   Hardware as headline act.
@@ -394,7 +394,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   A catalogue that respects pros.
                 </h2>
               </Reveal>
@@ -435,7 +435,7 @@ function CaseStudy() {
           <div className="lg:col-span-5">
             <SectionLabel index="03" label="Product Detail" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 Specs as a feature, not a footnote.
               </h2>
             </Reveal>
@@ -484,7 +484,7 @@ function CaseStudy() {
           <SectionLabel index="04" label="Showcase" />
           <Reveal>
             <h2
-              className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight"
+              className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
               style={{ color: ink }}
             >
               The work is the marketing.
@@ -535,7 +535,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   An education hub, not a docs dump.
                 </h2>
               </Reveal>
@@ -591,7 +591,7 @@ function CaseStudy() {
             <SectionLabel index="06" label="Global Dealers" />
             <Reveal>
               <h2
-                className="text-4xl md:text-5xl font-medium tracking-tight leading-tight"
+                className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
                 style={{ color: ink }}
               >
                 A worldwide network, surfaced in two taps.
@@ -634,7 +634,7 @@ function CaseStudy() {
           <div className="lg:col-span-5">
             <SectionLabel index="07" label="Contact" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 A single page for every conversation.
               </h2>
             </Reveal>
@@ -659,7 +659,7 @@ function CaseStudy() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <Reveal>
               <h2
-                className="text-4xl md:text-5xl font-medium tracking-tight leading-tight"
+                className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
                 style={{ color: ink }}
               >
                 Built for engineers, dressed for designers.
@@ -752,7 +752,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1100px]">
           <SectionLabel index="09" label="Reflection" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               What Advatek taught me.
             </h2>
           </Reveal>

@@ -111,7 +111,7 @@ function CaseStudy() {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
 
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground overflow-x-clip">
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
         <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
@@ -153,7 +153,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1
-                className="mt-6 text-5xl md:text-7xl lg:text-[92px] font-medium tracking-tight leading-[0.95] text-balance"
+                className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[92px] font-medium tracking-tight leading-[0.95] text-balance"
                 style={{ color: ink }}
               >
                 Cutting the friction <br className="hidden md:block" />
@@ -260,7 +260,7 @@ function CaseStudy() {
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
               <div
-                className="text-6xl md:text-7xl font-medium tracking-tight"
+                className="text-4xl md:text-7xl font-medium tracking-tight"
                 style={{ color: ink }}
               >
                 {s.n}
@@ -281,7 +281,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="00" label="Process" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               From postcode panic to plated meal — ten weeks, four phases.
             </h2>
           </Reveal>
@@ -336,7 +336,7 @@ function CaseStudy() {
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
                 <h2
-                  className="text-4xl md:text-5xl font-medium tracking-tight leading-tight"
+                  className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
                   style={{ color: ink }}
                 >
                   Feast your senses, fast and fresh.
@@ -397,7 +397,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Every dish, one tap away.
                 </h2>
               </Reveal>
@@ -440,7 +440,7 @@ function CaseStudy() {
           <div className="lg:col-span-5">
             <SectionLabel index="03" label="Ordering & Basket" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 The basket is the page.
               </h2>
             </Reveal>
@@ -495,7 +495,7 @@ function CaseStudy() {
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
                 <h2
-                  className="text-4xl md:text-5xl font-medium tracking-tight leading-tight"
+                  className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
                   style={{ color: ink }}
                 >
                   A storefront, not a search result.
@@ -562,7 +562,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="05" label="Design System" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               One ember, one ink, one cream — and a system that scales to 4,000 menus.
             </h2>
           </Reveal>
@@ -667,7 +667,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="06" label="Impact" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               The numbers Order.uk took into investor week.
             </h2>
           </Reveal>
@@ -680,7 +680,7 @@ function CaseStudy() {
             ].map((s, i) => (
               <Reveal key={s.l} delay={i * 0.08}>
                 <div
-                  className="text-6xl md:text-7xl font-medium tracking-tight"
+                  className="text-4xl md:text-7xl font-medium tracking-tight"
                   style={{ color: cream }}
                 >
                   {s.n}

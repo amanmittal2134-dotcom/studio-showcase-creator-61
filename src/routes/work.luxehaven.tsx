@@ -123,7 +123,7 @@ function CaseStudy() {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
 
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground overflow-x-clip">
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
         <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
@@ -165,7 +165,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1
-                className="mt-6 text-5xl md:text-7xl lg:text-[92px] font-medium tracking-tight leading-[0.95] text-balance"
+                className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[92px] font-medium tracking-tight leading-[0.95] text-balance"
                 style={{ color: ink }}
               >
                 Five-star stays, <br className="hidden md:block" />
@@ -266,7 +266,7 @@ function CaseStudy() {
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
               <div
-                className="text-6xl md:text-7xl font-medium tracking-tight"
+                className="text-4xl md:text-7xl font-medium tracking-tight"
                 style={{ color: ink }}
               >
                 {s.n}
@@ -287,7 +287,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="00" label="Process" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               From mood board to merchandised checkout — eight weeks, four phases.
             </h2>
           </Reveal>
@@ -323,7 +323,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
                   A welcome, not a homepage.
                 </h2>
               </Reveal>
@@ -377,7 +377,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Suites that sell themselves.
                 </h2>
               </Reveal>
@@ -417,7 +417,7 @@ function CaseStudy() {
           <div className="lg:col-span-5">
             <SectionLabel index="03" label="Brand Story" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 The About page is the brochure.
               </h2>
             </Reveal>
@@ -453,7 +453,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="04" label="The Boutique" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
               A boutique that lives inside the lobby — and the app.
             </h2>
           </Reveal>
@@ -494,7 +494,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Checkout that doesn't feel like checkout.
                 </h2>
               </Reveal>
@@ -543,7 +543,7 @@ function CaseStudy() {
           <div className="lg:col-span-6">
             <SectionLabel index="06" label="Account" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
                 Sign in, like a key card.
               </h2>
             </Reveal>
@@ -564,7 +564,7 @@ function CaseStudy() {
           <SectionLabel index="07" label="Design System" />
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 A token set built for hospitality.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
@@ -647,7 +647,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1100px]">
           <SectionLabel index="08" label="Reflection" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
               What Luxe Haven taught me.
             </h2>
           </Reveal>
