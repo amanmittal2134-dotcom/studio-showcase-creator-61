@@ -55,7 +55,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
               </div>
             )}
             <div
-              className="relative w-full rounded-t-xl bg-background shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] overflow-hidden transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.02]"
+              className="relative w-full rounded-t-xl bg-background shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] overflow-hidden origin-bottom transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               style={{ zIndex: 2 }}
             >
               <div className="flex items-center gap-1.5 border-b border-border/60 bg-secondary/80 px-2.5 py-1.5">
