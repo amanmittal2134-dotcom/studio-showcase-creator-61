@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { caseStudyHead } from "@/lib/seo";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
@@ -57,23 +58,17 @@ import thankRentAgreement from "@/assets/propease/thankyou-rent-agreement.png.as
 
 export const Route = createFileRoute("/work/propease")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Propease Case Study — Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "Propease — a complete real-estate mobile experience for discovering, listing, renting and managing property in one place.",
-      },
-      { property: "og:title", content: "Propease — Real Estate Mobile App Case Study" },
-      {
-        property: "og:description",
-        content:
-          "70+ screens. Buy, rent, post, calculate, and sign — Propease turns the messy property journey into a single, intuitive flow.",
-      },
-      { property: "og:image", content: mainPage.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/propease",
+      title: "Propease — Real Estate Mobile App Case Study · Aman Mittal",
+      description:
+        "Propease — a complete real-estate mobile experience for discovering, listing, renting and managing property in one place.",
+      ogTitle: "Propease — Real Estate Mobile App Case Study",
+      ogDescription:
+        "70+ screens. Buy, rent, post, calculate, and sign — Propease turns the messy property journey into a single, intuitive flow.",
+      image: mainPage.url,
+    }),
   component: CaseStudy,
 });
 

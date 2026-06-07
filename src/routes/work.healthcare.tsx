@@ -1,28 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/healthcare/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/healthcare")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "AB Healthcare — Case Study · Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "Designing AB Healthcare (Diagsa) — a calm, trustworthy medical landing experience that turns clinical complexity into a clear journey for patients.",
-      },
-      { property: "og:title", content: "AB Healthcare — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "From hero to footer — a deep dive into the design of a modern medical landing page built around trust, clarity and care.",
-      },
-      { property: "og:image", content: landing.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/healthcare",
+      title: "AB Healthcare — Medical Landing Case Study · Aman Mittal",
+      description:
+        "Designing AB Healthcare (Diagsa) — a calm, trustworthy medical landing experience that turns clinical complexity into a clear journey for patients.",
+      ogTitle: "AB Healthcare — Medical Landing Page Case Study",
+      ogDescription:
+        "From hero to footer — a deep dive into the design of a modern medical landing page built around trust, clarity and care.",
+      image: landing.url,
+    }),
   component: CaseStudy,
 });
 

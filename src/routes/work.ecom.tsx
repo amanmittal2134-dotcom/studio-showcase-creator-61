@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { caseStudyHead } from "@/lib/seo";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
@@ -20,23 +21,17 @@ import contact from "@/assets/ecom/contact.png.asset.json";
 
 export const Route = createFileRoute("/work/ecom")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "E-Commerce Case Study — Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "A modern e-commerce experience designed end-to-end — from discovery and product detail to checkout, confirmation and content.",
-      },
-      { property: "og:title", content: "E-Commerce — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "15 screens, one cohesive shopping journey. Cart-to-confirmation in three taps, content built in.",
-      },
-      { property: "og:image", content: home.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/ecom",
+      title: "E-Commerce Storefront — Case Study · Aman Mittal",
+      description:
+        "A modern e-commerce experience designed end-to-end — from discovery and product detail to checkout, confirmation and content.",
+      ogTitle: "E-Commerce Storefront Web Design Case Study",
+      ogDescription:
+        "15 screens, one cohesive shopping journey. Cart-to-confirmation in three taps, content built in.",
+      image: home.url,
+    }),
   component: CaseStudy,
 });
 

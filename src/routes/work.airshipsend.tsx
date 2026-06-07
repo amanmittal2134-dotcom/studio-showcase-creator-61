@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { caseStudyHead } from "@/lib/seo";
 
 import home from "@/assets/airship/home.jpg.asset.json";
 import onboarding1 from "@/assets/airship/onboarding1.png.asset.json";
@@ -23,22 +24,17 @@ import riderOrderDetails from "@/assets/airship/rider-order-details.png.asset.js
 import riderVerify from "@/assets/airship/rider-verify.png.asset.json";
 
 export const Route = createFileRoute("/work/airshipsend")({
-  head: () => ({
-    meta: [
-      { title: "AirshipSend Case Study — Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "Designing a multi-service on-demand platform across customer app, admin web panel and rider app — Food, Errands, Shopping, Transport and Pickup & Delivery.",
-      },
-      { property: "og:title", content: "AirshipSend — Case Study" },
-      {
-        property: "og:description",
-        content: "One app. Five services. Zero friction. 175+ screens, 3 platforms, 1 design system.",
-      },
-      { property: "og:image", content: home.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/airshipsend",
+      title: "AirshipSend — Multi-Service On-Demand App · Case Study",
+      description:
+        "Designing a multi-service on-demand platform across customer app, admin web panel and rider app — Food, Errands, Shopping, Transport and Pickup & Delivery.",
+      ogTitle: "AirshipSend — Multi-Service On-Demand App Case Study",
+      ogDescription:
+        "One app. Five services. Zero friction. 175+ screens, 3 platforms, 1 design system.",
+      image: home.url,
+    }),
   component: CaseStudy,
 });
 

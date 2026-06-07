@@ -1,28 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/flavorize/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/flavorize")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Flavoriz — Culinary Recipe Platform · Case Study" },
-      {
-        name: "description",
-        content:
-          "A warm, editorial recipe platform where amateur cooks become true chefs — designed with appetite-led imagery, a confident orange accent and a scroll that reads like a magazine.",
-      },
-      { property: "og:title", content: "Flavoriz — Culinary Recipe Platform" },
-      {
-        property: "og:description",
-        content:
-          "Hero to footer — designing a recipe landing experience that turns curious scrollers into a tight-knit cooking community.",
-      },
-      { property: "og:image", content: landing.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/flavorize",
+      title: "Flavoriz — Culinary Recipe Platform · Case Study",
+      description:
+        "A warm, editorial recipe platform where amateur cooks become true chefs — designed with appetite-led imagery, a confident orange accent and a scroll that reads like a magazine.",
+      ogTitle: "Flavoriz — Culinary Recipe Platform Case Study",
+      ogDescription:
+        "Hero to footer — designing a recipe landing experience that turns curious scrollers into a tight-knit cooking community.",
+      image: landing.url,
+    }),
   component: CaseStudy,
 });
 

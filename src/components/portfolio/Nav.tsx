@@ -12,7 +12,7 @@ export function Nav() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2">
         <Link to="/" className="flex items-center font-display font-semibold tracking-tight text-lg">
-          <img src={logo} alt="amanux" width={448} height={112} className="h-14 w-auto object-contain" />
+          <img src={logo} alt="Aman Mittal — UI/UX Designer portfolio" width={448} height={112} className="h-14 w-auto object-contain" />
         </Link>
 
 

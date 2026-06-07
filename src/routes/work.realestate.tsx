@@ -1,28 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/realestate/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/realestate")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Luxury Real Estate Landing — Case Study · Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "A luxury real-estate landing experience designed to make premium feel warm — where curated property cards, calm green accents and an editorial rhythm turn browsing into intent.",
-      },
-      { property: "og:title", content: "Luxury Real Estate — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "Hero to footer — designing a landing page where Luxury Meets Affordability without the cold polish of typical property sites.",
-      },
-      { property: "og:image", content: landing.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/realestate",
+      title: "Luxury Real Estate Landing — Case Study · Aman Mittal",
+      description:
+        "A luxury real-estate landing experience designed to make premium feel warm — where curated property cards, calm green accents and an editorial rhythm turn browsing into intent.",
+      ogTitle: "Luxury Real Estate Landing Page Case Study",
+      ogDescription:
+        "Hero to footer — designing a landing page where Luxury Meets Affordability without the cold polish of typical property sites.",
+      image: landing.url,
+    }),
   component: CaseStudy,
 });
 

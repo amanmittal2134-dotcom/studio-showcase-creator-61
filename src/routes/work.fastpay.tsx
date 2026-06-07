@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { caseStudyHead } from "@/lib/seo";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
@@ -37,23 +38,17 @@ import profile from "@/assets/fastpay/profile.jpg.asset.json";
 
 export const Route = createFileRoute("/work/fastpay")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "FastPay Finance App — Case Study · Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "Designing FastPay — a mobile-first finance app that turns paying, sending and managing money into a single calm interface.",
-      },
-      { property: "og:title", content: "FastPay — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "32 screens. One wallet. From scan-to-pay to bill splitting — a deep dive into the design of FastPay.",
-      },
-      { property: "og:image", content: home.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/fastpay",
+      title: "FastPay — Mobile Finance App Case Study · Aman Mittal",
+      description:
+        "Designing FastPay — a mobile-first finance app that turns paying, sending and managing money into a single calm interface.",
+      ogTitle: "FastPay — Mobile Finance App Case Study",
+      ogDescription:
+        "32 screens. One wallet. From scan-to-pay to bill splitting — a deep dive into the design of FastPay.",
+      image: home.url,
+    }),
   component: CaseStudy,
 });
 

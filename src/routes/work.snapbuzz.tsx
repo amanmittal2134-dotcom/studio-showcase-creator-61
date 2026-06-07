@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import splash from "@/assets/snapbuzz/splash-screen.png.asset.json";
 import onboarding from "@/assets/snapbuzz/on-boarding.png.asset.json";
@@ -21,23 +22,17 @@ import post1 from "@/assets/snapbuzz/post-1.png.asset.json";
 
 export const Route = createFileRoute("/work/snapbuzz")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Snapbuzz Case Study — Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "Designing Snapbuzz — a social mobile app where stories, conversations, and creators come together in one effortless feed.",
-      },
-      { property: "og:title", content: "Snapbuzz — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "From onboarding to chat — crafting a social app that feels alive. 16 screens, one cohesive system, zero friction.",
-      },
-      { property: "og:image", content: homeScreen.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/snapbuzz",
+      title: "Snapbuzz — Social Mobile App Case Study · Aman Mittal",
+      description:
+        "Designing Snapbuzz — a social mobile app where stories, conversations, and creators come together in one effortless feed.",
+      ogTitle: "Snapbuzz — Social Mobile App Case Study",
+      ogDescription:
+        "From onboarding to chat — crafting a social app that feels alive. 16 screens, one cohesive system, zero friction.",
+      image: homeScreen.url,
+    }),
   component: CaseStudy,
 });
 
