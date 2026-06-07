@@ -39,7 +39,7 @@ import projectDetail from "@/assets/propease/project-detail.png.asset.json";
 import quickService from "@/assets/propease/quick-service.png.asset.json";
 import quickThanks from "@/assets/propease/quickservice-thanks-popup.png.asset.json";
 import message from "@/assets/propease/message.png.asset.json";
-import menu from "@/assets/propease/menu.png.asset.json";
+
 import faq from "@/assets/propease/faq.png.asset.json";
 import contactUs from "@/assets/propease/contact-us.png.asset.json";
 import terms from "@/assets/propease/terms-and-condition.png.asset.json";
