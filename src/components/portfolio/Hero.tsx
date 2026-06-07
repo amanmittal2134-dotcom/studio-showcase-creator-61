@@ -5,7 +5,7 @@ const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
+    <section id="top" className="relative overflow-hidden pt-24 lg:pt-36 pb-16 lg:pb-24 px-6">
       {/* animated line-art background inspired by thefinch.design */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <svg
@@ -96,7 +96,7 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="text-center lg:text-left">
         <motion.h1
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2rem,5vw,4.5rem)]"
@@ -146,7 +146,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-6 md:gap-10"
+          className="mt-10 lg:mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-6 md:gap-10"
           initial="hidden"
           animate="show"
           variants={{
@@ -184,7 +184,7 @@ export function Hero() {
 
           <motion.a
             href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
+            className="hero-cta inline-flex w-full sm:w-auto justify-center items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
             style={{ background: "var(--gradient-cta)" }}
             variants={{
               hidden: { opacity: 0, y: 20, scale: 0.9 },
@@ -216,7 +216,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
         >
-          <div className="relative w-full max-w-[460px] aspect-[4/5]">
+          <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] aspect-[4/5] mx-auto">
             {/* tall arch backdrop */}
             <motion.div
               aria-hidden
