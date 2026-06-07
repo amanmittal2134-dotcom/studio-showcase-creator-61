@@ -74,31 +74,64 @@ export function Work() {
                     }}
                   />
                   {p.kind === "mobile" ? (
-                    <div className="relative mt-8 w-[34%] aspect-[9/19] rounded-[22px] bg-black p-[5px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
-                      <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-background">
-                        <img
-                          src={p.img}
-                          alt={p.title}
-                          loading="lazy"
-                          className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
-                          style={{ containerType: "size" } as React.CSSProperties}
-                        />
-                      </div>
+                    <div className="relative mt-6 h-[90%] w-full flex items-end justify-center gap-3">
+                      {p.imgs.slice(0, 3).map((src, i, arr) => {
+                        const n = arr.length;
+                        const center = (n - 1) / 2;
+                        const offset = i - center;
+                        const rotate = offset * 6;
+                        const translateY = Math.abs(offset) * 10;
+                        const z = 10 - Math.abs(offset);
+                        return (
+                          <div
+                            key={src + i}
+                            className="relative w-[26%] aspect-[9/19] rounded-[20px] bg-black p-[4px] shadow-[0_28px_50px_-18px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out"
+                            style={{
+                              transform: `translateY(${translateY}px) rotate(${rotate}deg)`,
+                              zIndex: z,
+                            }}
+                          >
+                            <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-background" style={{ containerType: "size" } as React.CSSProperties}>
+                              <img
+                                src={src}
+                                alt={p.title}
+                                loading="lazy"
+                                className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   ) : (
-                    <div className="relative mt-6 mx-6 w-[88%] rounded-t-xl bg-background shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] overflow-hidden transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.02]">
-                      <div className="flex items-center gap-1.5 border-b border-border/60 bg-secondary/80 px-2.5 py-1.5">
-                        <span className="h-2 w-2 rounded-full bg-red-400/70" />
-                        <span className="h-2 w-2 rounded-full bg-amber-400/70" />
-                        <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
-                      </div>
-                      <div className="relative aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
-                        <img
-                          src={p.img}
-                          alt={p.title}
-                          loading="lazy"
-                          className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
-                        />
+                    <div className="relative mt-6 mx-6 w-[88%]">
+                      {p.imgs[1] && (
+                        <div
+                          className="absolute -right-3 -top-3 w-[55%] rounded-lg bg-background shadow-[0_20px_40px_-15px_rgba(0,0,0,0.4)] overflow-hidden rotate-3 transition-transform duration-700 ease-out group-hover:translate-x-2 group-hover:-translate-y-1"
+                          style={{ zIndex: 1 }}
+                        >
+                          <div className="aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
+                            <img src={p.imgs[1]} alt={p.title} loading="lazy" className="absolute top-0 left-0 w-full h-auto" />
+                          </div>
+                        </div>
+                      )}
+                      <div
+                        className="relative w-full rounded-t-xl bg-background shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] overflow-hidden transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.02]"
+                        style={{ zIndex: 2 }}
+                      >
+                        <div className="flex items-center gap-1.5 border-b border-border/60 bg-secondary/80 px-2.5 py-1.5">
+                          <span className="h-2 w-2 rounded-full bg-red-400/70" />
+                          <span className="h-2 w-2 rounded-full bg-amber-400/70" />
+                          <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+                        </div>
+                        <div className="relative aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
+                          <img
+                            src={p.imgs[0]}
+                            alt={p.title}
+                            loading="lazy"
+                            className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
+                          />
+                        </div>
                       </div>
                     </div>
                   )}
