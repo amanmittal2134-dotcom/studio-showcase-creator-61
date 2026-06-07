@@ -120,7 +120,7 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
   );
 }
 
-function Browser({ src, alt }: { src: string; alt: string }) {
+function Browser({ src, alt, compact = false }: { src: string; alt: string; compact?: boolean }) {
   return (
     <motion.div
       whileHover={{ y: -6 }}
@@ -133,12 +133,25 @@ function Browser({ src, alt }: { src: string; alt: string }) {
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
         <span className="ml-3 hidden md:inline-block h-4 flex-1 max-w-[260px] rounded-full bg-background/80" />
       </div>
-      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+      {compact ? (
+        <div className="relative h-[280px] md:h-[320px] overflow-hidden">
+          <motion.img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            className="block w-full h-auto"
+            animate={{ y: ["0%", "-65%", "0%"] }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          />
+        </div>
+      ) : (
+        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+      )}
     </motion.div>
   );
 }
 
-function ScreenGrid({ items, cols = 2 }: { items: { url: string }[]; cols?: 1 | 2 | 3 }) {
+function ScreenGrid({ items, cols = 2, compact = false }: { items: { url: string }[]; cols?: 1 | 2 | 3; compact?: boolean }) {
   const colClass = cols === 1 ? "md:grid-cols-1" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   return (
     <div className={`grid grid-cols-1 ${colClass} gap-6 md:gap-8`}>
@@ -150,12 +163,13 @@ function ScreenGrid({ items, cols = 2 }: { items: { url: string }[]; cols?: 1 | 
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Browser src={s.url} alt="Propease screen" />
+          <Browser src={s.url} alt="Propease screen" compact={compact} />
         </motion.div>
       ))}
     </div>
   );
 }
+
 
 /* ----------------- Page ----------------- */
 
@@ -338,7 +352,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} />
+              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} compact />
             </div>
           </div>
         </div>
@@ -350,7 +364,7 @@ function CaseStudy() {
           <SectionLabel index="02" label="Discovery & Browsing" />
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} />
+              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} compact />
             </div>
             <div className="lg:col-span-5">
               <Reveal>
@@ -405,7 +419,7 @@ function CaseStudy() {
           </Reveal>
 
           <div className="mt-14">
-            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={2} />
+            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={2} compact />
           </div>
         </div>
       </section>
@@ -443,7 +457,7 @@ function CaseStudy() {
             </Reveal>
           </div>
           <div className="lg:col-span-7">
-            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={2} />
+            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={2} compact />
           </div>
         </div>
       </section>
@@ -482,7 +496,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[rentCalc, rentCalc1, rentAgreement, rentAgreementPrev, thankRentAgreement, rentSubmitThanks]} cols={2} />
+              <ScreenGrid items={[rentCalc, rentCalc1, rentAgreement, rentAgreementPrev, thankRentAgreement, rentSubmitThanks]} cols={2} compact />
             </div>
           </div>
         </div>
@@ -504,7 +518,7 @@ function CaseStudy() {
             </p>
           </Reveal>
           <div className="mt-14">
-            <ScreenGrid items={[projectListing, projectDetail, quickService, quickThanks, submitPopup, propSubmitThanks]} cols={2} />
+            <ScreenGrid items={[projectListing, projectDetail, quickService, quickThanks, submitPopup, propSubmitThanks]} cols={2} compact />
           </div>
         </div>
       </section>
@@ -529,7 +543,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[personal1, personal2, profession, address, message, faq, contactUs, terms]} cols={2} />
+              <ScreenGrid items={[personal1, personal2, profession, address, message, faq, contactUs, terms]} cols={2} compact />
             </div>
           </div>
         </div>
