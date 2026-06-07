@@ -529,7 +529,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[menu, personal1, personal2, profession, address, profileUpdated, message, faq, contactUs, terms]} cols={2} />
+              <ScreenGrid items={[personal1, personal2, profession, address, message, faq, contactUs, terms]} cols={2} />
             </div>
           </div>
         </div>
