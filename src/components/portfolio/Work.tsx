@@ -47,18 +47,52 @@ export function Work() {
           {work.map((p) => {
             const cardInner = (
               <>
-                <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-secondary">
-                  <img
-                    src={p.img}
-                    alt={p.title}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                <div
+                  className="relative overflow-hidden rounded-xl aspect-[4/3] flex items-end justify-center"
+                  style={{ background: p.bg }}
+                >
+                  {/* soft light wash */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 opacity-60 mix-blend-soft-light"
+                    style={{
+                      background:
+                        "radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.55), transparent 60%)",
+                    }}
                   />
-                  <span className="absolute bottom-3 left-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-background/95 backdrop-blur text-[12px] font-medium text-foreground/80">
+                  {p.kind === "mobile" ? (
+                    <div className="relative mt-8 w-[34%] aspect-[9/19] rounded-[22px] bg-black p-[5px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                      <div className="h-full w-full overflow-hidden rounded-[18px] bg-background">
+                        <img
+                          src={p.img}
+                          alt={p.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="relative mt-6 mx-6 w-[88%] rounded-t-xl bg-background shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] overflow-hidden transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.02]">
+                      <div className="flex items-center gap-1.5 border-b border-border/60 bg-secondary/80 px-2.5 py-1.5">
+                        <span className="h-2 w-2 rounded-full bg-red-400/70" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400/70" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+                      </div>
+                      <div className="aspect-[16/10] overflow-hidden">
+                        <img
+                          src={p.img}
+                          alt={p.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  )}
+                  <span className="absolute bottom-3 left-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-background/95 backdrop-blur text-[12px] font-medium text-foreground/80 z-10">
                     {p.year}
                   </span>
                   {p.internal && (
-                    <span className="absolute top-3 right-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-accent text-accent-foreground text-[11px] font-semibold tracking-wide uppercase">
+                    <span className="absolute top-3 right-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-accent text-accent-foreground text-[11px] font-semibold tracking-wide uppercase z-10">
                       Case study
                     </span>
                   )}
