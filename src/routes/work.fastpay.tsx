@@ -157,7 +157,7 @@ function CaseStudy() {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
+              <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 Pay, send, split — <br className="hidden md:block" />in one tap, not ten.
               </h1>
             </Reveal>
@@ -255,7 +255,7 @@ function CaseStudy() {
             { n: "<4 min", l: "Install → first pay" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
-              <div className="text-5xl md:text-6xl font-medium tracking-tight">{s.n}</div>
+              <div className="text-4xl md:text-6xl font-medium tracking-tight">{s.n}</div>
               <div className="mt-2 text-[11px] font-bold tracking-[0.3em] uppercase text-background/60">
                 {s.l}
               </div>
@@ -271,7 +271,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Trust earned in the first 60 seconds.
                 </h2>
               </Reveal>
@@ -338,7 +338,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Balance up top. Action one tap away.
                 </h2>
               </Reveal>
@@ -376,7 +376,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Cards" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               A wallet that respects what a card looks like in real life.
             </h2>
           </Reveal>
@@ -411,7 +411,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Three ways to move money. One mental model.
                 </h2>
               </Reveal>
@@ -459,7 +459,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Services, Insights, Profile" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               From spend insights to ATM finder — without leaving the app.
             </h2>
           </Reveal>
@@ -494,7 +494,7 @@ function CaseStudy() {
           <SectionLabel index="06" label="Design System" />
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 A finance system that feels human.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
@@ -560,7 +560,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1000px]">
           <SectionLabel index="07" label="Reflection" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               What FastPay taught me.
             </h2>
           </Reveal>

@@ -150,7 +150,7 @@ function CaseStudy() {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
+              <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 A storefront that <br className="hidden md:block" /> sells itself.
               </h1>
             </Reveal>
@@ -239,7 +239,7 @@ function CaseStudy() {
             { n: "2×", l: "Faster checkout" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
-              <div className="text-5xl md:text-6xl font-medium tracking-tight">{s.n}</div>
+              <div className="text-4xl md:text-6xl font-medium tracking-tight">{s.n}</div>
               <div className="mt-2 text-[11px] font-bold tracking-[0.3em] uppercase text-background/60">
                 {s.l}
               </div>
@@ -253,7 +253,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Discovery & Catalog" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               The home page is a storefront, not a brochure.
             </h2>
           </Reveal>
@@ -275,7 +275,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Product Detail" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               One product page. Three answerable questions.
             </h2>
           </Reveal>
@@ -300,7 +300,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   The buy moment, made boring on purpose.
                 </h2>
               </Reveal>
@@ -338,7 +338,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Account & Auth" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               Sign-in that gets out of the way.
             </h2>
           </Reveal>
@@ -359,7 +359,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Content, About & Contact" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               A storefront with a voice.
             </h2>
           </Reveal>
@@ -381,7 +381,7 @@ function CaseStudy() {
           <SectionLabel index="06" label="Design System" />
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 One language across the funnel.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">

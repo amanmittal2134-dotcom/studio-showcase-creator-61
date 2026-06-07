@@ -131,7 +131,7 @@ function CaseStudy() {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
+              <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 A social app that <br className="hidden md:block" /> actually feels social.
               </h1>
             </Reveal>
@@ -229,7 +229,7 @@ function CaseStudy() {
             { n: "2 taps", l: "Feed → chat" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
-              <div className="text-5xl md:text-6xl font-medium tracking-tight">{s.n}</div>
+              <div className="text-4xl md:text-6xl font-medium tracking-tight">{s.n}</div>
               <div className="mt-2 text-[11px] font-bold tracking-[0.3em] uppercase text-background/60">
                 {s.l}
               </div>
@@ -245,7 +245,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   First impressions, before the feed.
                 </h2>
               </Reveal>
@@ -308,7 +308,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Stories on top. Substance below.
                 </h2>
               </Reveal>
@@ -346,7 +346,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Discovery & Posts" />
           <Reveal>
-            <h2 className="max-w-3xl text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               Search that surfaces moments, not just accounts.
             </h2>
           </Reveal>
@@ -379,7 +379,7 @@ function CaseStudy() {
           <div className="lg:col-span-5">
             <SectionLabel index="04" label="Conversations" />
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 Chat that disappears into the conversation.
               </h2>
             </Reveal>
@@ -428,7 +428,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Your space, on your terms.
                 </h2>
               </Reveal>
@@ -464,7 +464,7 @@ function CaseStudy() {
           <SectionLabel index="06" label="Design System" />
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 One token set. Every surface.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
@@ -529,7 +529,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1000px]">
           <SectionLabel index="07" label="Reflection" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               What I took away from Snapbuzz.
             </h2>
           </Reveal>

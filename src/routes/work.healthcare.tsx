@@ -151,7 +151,7 @@ function CaseStudy() {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
+              <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 A journey to better health — <br className="hidden md:block" />
                 designed with empathy.
               </h1>
@@ -233,7 +233,7 @@ function CaseStudy() {
             { n: "98", l: "Lighthouse score" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
-              <div className="text-5xl md:text-6xl font-medium tracking-tight">{s.n}</div>
+              <div className="text-4xl md:text-6xl font-medium tracking-tight">{s.n}</div>
               <div className="mt-2 text-[11px] font-bold tracking-[0.3em] uppercase text-background/60">
                 {s.l}
               </div>
@@ -249,7 +249,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   A promise, not a pitch.
                 </h2>
               </Reveal>
@@ -293,7 +293,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Three cards. Zero confusion.
                 </h2>
               </Reveal>
@@ -329,7 +329,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Excellence, made visible.
                 </h2>
               </Reveal>
@@ -353,7 +353,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Conversion Moment" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
               The page's heartbeat — a soft, unmissable invitation.
             </h2>
           </Reveal>
@@ -380,7 +380,7 @@ function CaseStudy() {
             </div>
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   Programs that actually preempt.
                 </h2>
               </Reveal>
@@ -417,7 +417,7 @@ function CaseStudy() {
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+                <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                   A blog that builds authority.
                 </h2>
               </Reveal>
@@ -441,7 +441,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Footer System" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
               A footer that finishes the story.
             </h2>
           </Reveal>
@@ -465,7 +465,7 @@ function CaseStudy() {
           <SectionLabel index="08" label="Design System" />
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
                 A calm, clinical system.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
@@ -531,7 +531,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1100px]">
           <SectionLabel index="09" label="Full Page" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
               The whole story, end to end.
             </h2>
           </Reveal>
@@ -557,7 +557,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1000px]">
           <SectionLabel index="10" label="Reflection" />
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
+            <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
               What AB Healthcare taught me.
             </h2>
           </Reveal>

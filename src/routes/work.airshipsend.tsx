@@ -80,7 +80,7 @@ function Browser({ src, alt, label }: { src: string; alt: string; label?: string
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
-      <span className="text-4xl md:text-5xl font-medium tracking-tight">{value}</span>
+      <span className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight">{value}</span>
       <span className="mt-2 text-[12px] uppercase tracking-[0.18em] text-muted-foreground">{label}</span>
     </div>
   );
@@ -125,7 +125,7 @@ function CaseStudy() {
               Case Study · 2025
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance max-w-5xl">
+          <h1 className="text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance max-w-5xl">
             One app. Five services. <span className="text-accent">Zero friction.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
@@ -177,7 +177,7 @@ function CaseStudy() {
         <div className="mx-auto max-w-7xl">
           <SectionLabel index="00" label="Overview" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <h2 className="lg:col-span-7 text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance">
+            <h2 className="lg:col-span-7 text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance">
               A platform that does it all — designed to feel effortless.
             </h2>
             <div className="lg:col-span-5 space-y-5 text-[16px] leading-relaxed text-muted-foreground lg:pt-2">
@@ -208,7 +208,7 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28 bg-secondary/40">
         <div className="mx-auto max-w-7xl">
           <SectionLabel index="01" label="Problem Space" />
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             Serving everyone without confusing anyone.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -248,7 +248,7 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionLabel index="02" label="Process" />
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             How the work unfolded.
           </h2>
 
@@ -318,7 +318,7 @@ function CaseStudy() {
           <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
             Vertical · Food Delivery
           </span>
-          <h2 className="mt-6 text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="mt-6 text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             Restaurant discovery to doorstep delivery.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -339,7 +339,7 @@ function CaseStudy() {
           <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
             Vertical · Errands
           </span>
-          <h2 className="mt-6 text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="mt-6 text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             From bill payments to home repairs, on demand.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -366,7 +366,7 @@ function CaseStudy() {
           <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
             Vertical · Shopping & Pickup-Delivery
           </span>
-          <h2 className="mt-6 text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="mt-6 text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             Local stores, delivered.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -388,7 +388,7 @@ function CaseStudy() {
           <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
             Vertical · Transportation
           </span>
-          <h2 className="mt-6 text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="mt-6 text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             Book a ride in three taps.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -512,7 +512,7 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionLabel index="04" label="Design System" />
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             One system. Three surfaces.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -561,7 +561,7 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28 bg-secondary/40">
         <div className="mx-auto max-w-7xl">
           <SectionLabel index="05" label="Outcome" />
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             What was delivered.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
@@ -580,7 +580,7 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionLabel index="06" label="Reflection" />
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance max-w-3xl">
             What I learned shipping AirshipSend.
           </h2>
 
