@@ -120,22 +120,28 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
   );
 }
 
-function Phone({ src, alt }: { src: string; alt: string }) {
+function Browser({ src, alt }: { src: string; alt: string }) {
   return (
     <motion.div
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full max-w-[280px] self-start overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
+      className="relative mx-auto w-full overflow-hidden rounded-xl border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
     >
+      <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+        <span className="ml-3 hidden md:inline-block h-4 flex-1 max-w-[260px] rounded-full bg-background/80" />
+      </div>
       <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
     </motion.div>
   );
 }
 
-function ScreenGrid({ items, cols = 4 }: { items: { url: string }[]; cols?: 2 | 3 | 4 }) {
-  const colClass = cols === 2 ? "md:grid-cols-2" : cols === 3 ? "md:grid-cols-3" : "md:grid-cols-4";
+function ScreenGrid({ items, cols = 2 }: { items: { url: string }[]; cols?: 1 | 2 | 3 }) {
+  const colClass = cols === 1 ? "md:grid-cols-1" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   return (
-    <div className={`grid grid-cols-2 ${colClass} gap-4 md:gap-6`}>
+    <div className={`grid grid-cols-1 ${colClass} gap-6 md:gap-8`}>
       {items.map((s, i) => (
         <motion.div
           key={s.url}
@@ -144,7 +150,7 @@ function ScreenGrid({ items, cols = 4 }: { items: { url: string }[]; cols?: 2 | 
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Phone src={s.url} alt="Propease screen" />
+          <Browser src={s.url} alt="Propease screen" />
         </motion.div>
       ))}
     </div>
