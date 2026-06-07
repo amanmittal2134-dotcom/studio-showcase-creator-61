@@ -352,7 +352,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} />
+              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} compact />
             </div>
           </div>
         </div>
@@ -364,7 +364,7 @@ function CaseStudy() {
           <SectionLabel index="02" label="Discovery & Browsing" />
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} />
+              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} compact />
             </div>
             <div className="lg:col-span-5">
               <Reveal>
@@ -419,7 +419,7 @@ function CaseStudy() {
           </Reveal>
 
           <div className="mt-14">
-            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={2} />
+            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={2} compact />
           </div>
         </div>
       </section>
@@ -457,7 +457,7 @@ function CaseStudy() {
             </Reveal>
           </div>
           <div className="lg:col-span-7">
-            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={2} />
+            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={2} compact />
           </div>
         </div>
       </section>
@@ -496,7 +496,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[rentCalc, rentCalc1, rentAgreement, rentAgreementPrev, thankRentAgreement, rentSubmitThanks]} cols={2} />
+              <ScreenGrid items={[rentCalc, rentCalc1, rentAgreement, rentAgreementPrev, thankRentAgreement, rentSubmitThanks]} cols={2} compact />
             </div>
           </div>
         </div>
@@ -518,7 +518,7 @@ function CaseStudy() {
             </p>
           </Reveal>
           <div className="mt-14">
-            <ScreenGrid items={[projectListing, projectDetail, quickService, quickThanks, submitPopup, propSubmitThanks]} cols={2} />
+            <ScreenGrid items={[projectListing, projectDetail, quickService, quickThanks, submitPopup, propSubmitThanks]} cols={2} compact />
           </div>
         </div>
       </section>
@@ -543,7 +543,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[personal1, personal2, profession, address, message, faq, contactUs, terms]} cols={2} />
+              <ScreenGrid items={[personal1, personal2, profession, address, message, faq, contactUs, terms]} cols={2} compact />
             </div>
           </div>
         </div>
