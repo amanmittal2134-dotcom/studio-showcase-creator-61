@@ -4,13 +4,15 @@ import visionhubThumb from "@/assets/visionhub/dashboard-1.png.asset.json";
 import fastpayThumb from "@/assets/fastpay/home.jpg.asset.json";
 import healthcareThumb from "@/assets/healthcare/landing.png.asset.json";
 import propeaseThumb from "@/assets/propease/propease-main-page.png.asset.json";
+import ecomThumb from "@/assets/ecom/home.png.asset.json";
 
 const work = [
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true },
   { year: "2025", tags: ["Web", "Case Study"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: visionhubThumb.url, href: "/work/visionhub", internal: true },
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png", href: "/work/airshipsend", internal: true },
   { year: "2024", tags: ["Mobile", "Case Study"], title: "FastPay Finance App", likes: 29, views: 71, img: fastpayThumb.url, href: "/work/fastpay", internal: true },
-  { year: "2024", tags: ["Mobile", "Real Estate"], title: "Propease — Property Mobile App", likes: 41, views: 98, img: propeaseThumb.url, href: "/work/propease", internal: true },
+  { year: "2024", tags: ["Web", "Real Estate"], title: "Propease — Property Web App", likes: 41, views: 98, img: propeaseThumb.url, href: "/work/propease", internal: true },
+  { year: "2024", tags: ["Web", "E-commerce"], title: "E-Commerce Storefront", likes: 36, views: 82, img: ecomThumb.url, href: "/work/ecom", internal: true },
   { year: "2024", tags: ["Web", "Healthcare"], title: "AB Healthcare — Medical Landing", likes: 33, views: 54, img: healthcareThumb.url, href: "/work/healthcare", internal: true },
   { year: "2024", tags: ["Web", "Education"], title: "FLAVORIZ Culinary Education", likes: 18, views: 41, img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "Real Estate"], title: "Real Estate Landing Page", likes: 27, views: 62, img: "https://mir-s3-cdn-cf.behance.net/projects/404/bc7c93222394753.Y3JvcCw4MDgsNjMyLDAsMA.png" },
