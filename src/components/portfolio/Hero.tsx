@@ -210,7 +210,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="lg:col-span-5 flex justify-center lg:justify-end order-first lg:order-last"
+          className="flex justify-center lg:justify-end order-first lg:order-last"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
