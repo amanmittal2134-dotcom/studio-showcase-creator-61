@@ -1,4 +1,5 @@
 import logo from "@/assets/brand/logo-minimal.png";
+import { Link } from "@tanstack/react-router";
 
 export function Nav() {
   const links = [
@@ -10,9 +11,9 @@ export function Nav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2">
-        <a href="#top" className="flex items-center font-display font-semibold tracking-tight text-lg">
+        <Link to="/" className="flex items-center font-display font-semibold tracking-tight text-lg">
           <img src={logo} alt="amanux" width={448} height={112} className="h-14 w-auto object-contain" />
-        </a>
+        </Link>
 
 
         <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
