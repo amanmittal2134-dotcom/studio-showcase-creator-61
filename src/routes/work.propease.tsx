@@ -151,7 +151,7 @@ function Browser({ src, alt, compact = false }: { src: string; alt: string; comp
   );
 }
 
-function ScreenGrid({ items, cols = 2, compact = false }: { items: { url: string }[]; cols?: 1 | 2 | 3; compact?: boolean }) {
+function ScreenGrid({ items, cols = 2, compact = false, compactUrls }: { items: { url: string }[]; cols?: 1 | 2 | 3; compact?: boolean; compactUrls?: string[] }) {
   const colClass = cols === 1 ? "md:grid-cols-1" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   return (
     <div className={`grid grid-cols-1 ${colClass} gap-6 md:gap-8`}>
@@ -163,12 +163,13 @@ function ScreenGrid({ items, cols = 2, compact = false }: { items: { url: string
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Browser src={s.url} alt="Propease screen" compact={compact} />
+          <Browser src={s.url} alt="Propease screen" compact={compactUrls ? compactUrls.includes(s.url) : compact} />
         </motion.div>
       ))}
     </div>
   );
 }
+
 
 
 /* ----------------- Page ----------------- */
@@ -352,7 +353,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} compact />
+              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} compactUrls={[loginMain.url]} />
             </div>
           </div>
         </div>
