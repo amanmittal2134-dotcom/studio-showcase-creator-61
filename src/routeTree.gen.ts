@@ -23,6 +23,7 @@ import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
 import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
 import { Route as WorkEcomRouteImport } from './routes/work.ecom'
 import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
+import { Route as WorkAuroraRouteImport } from './routes/work.aurora'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
 
@@ -96,6 +97,11 @@ const WorkChauferRoute = WorkChauferRouteImport.update({
   path: '/work/chaufer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkAuroraRoute = WorkAuroraRouteImport.update({
+  id: '/work/aurora',
+  path: '/work/aurora',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
   id: '/work/airshipsend',
   path: '/work/airshipsend',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/aurora': typeof WorkAuroraRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/aurora': typeof WorkAuroraRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/aurora': typeof WorkAuroraRoute
   '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work/advatek'
     | '/work/airshipsend'
+    | '/work/aurora'
     | '/work/chaufer'
     | '/work/ecom'
     | '/work/fastpay'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work/advatek'
     | '/work/airshipsend'
+    | '/work/aurora'
     | '/work/chaufer'
     | '/work/ecom'
     | '/work/fastpay'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work/advatek'
     | '/work/airshipsend'
+    | '/work/aurora'
     | '/work/chaufer'
     | '/work/ecom'
     | '/work/fastpay'
@@ -224,6 +236,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkAdvatekRoute: typeof WorkAdvatekRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
+  WorkAuroraRoute: typeof WorkAuroraRoute
   WorkChauferRoute: typeof WorkChauferRoute
   WorkEcomRoute: typeof WorkEcomRoute
   WorkFastpayRoute: typeof WorkFastpayRoute
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkChauferRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/aurora': {
+      id: '/work/aurora'
+      path: '/work/aurora'
+      fullPath: '/work/aurora'
+      preLoaderRoute: typeof WorkAuroraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/airshipsend': {
       id: '/work/airshipsend'
       path: '/work/airshipsend'
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkAdvatekRoute: WorkAdvatekRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
+  WorkAuroraRoute: WorkAuroraRoute,
   WorkChauferRoute: WorkChauferRoute,
   WorkEcomRoute: WorkEcomRoute,
   WorkFastpayRoute: WorkFastpayRoute,
