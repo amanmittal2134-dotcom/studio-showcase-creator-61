@@ -1,4 +1,4 @@
-import logo from "@/assets/brand/logo.png";
+import logo from "@/assets/brand/logo-minimal.png";
 
 export function Nav() {
   const links = [
@@ -10,11 +10,8 @@ export function Nav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-2 font-display font-semibold tracking-tight text-lg">
-          <img src={logo} alt="Aman Mittal" width={36} height={36} className="h-9 w-9 object-contain" />
-          <span className="leading-none">
-            aman<span className="block text-[10px] font-normal text-muted-foreground">.design</span>
-          </span>
+        <a href="#top" className="flex items-center font-display font-semibold tracking-tight text-lg">
+          <img src={logo} alt="amanux" width={140} height={40} className="h-8 w-auto object-contain" />
         </a>
 
 
