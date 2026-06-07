@@ -99,7 +99,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 text-center lg:text-left">
         <motion.h1
-          className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]"
+          className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.25rem,5vw,4.75rem)]"
           initial="hidden"
           animate="show"
           variants={{
