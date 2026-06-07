@@ -52,7 +52,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                 style={{ zIndex: 1 }}
               >
                 <div className="aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
-                  <img src={p.imgs[1]} alt={p.title} loading="lazy" className="absolute top-0 left-0 w-full h-auto" />
+                  <img src={p.imgs[1]} alt="" aria-hidden="true" loading="lazy" className="absolute top-0 left-0 w-full h-auto" />
                 </div>
               </div>
             )}
