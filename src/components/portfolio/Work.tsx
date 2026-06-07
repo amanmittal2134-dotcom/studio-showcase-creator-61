@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
+import { Reveal, staggerContainer, staggerItem } from "./Reveal";
 import snapbuzzThumb from "@/assets/snapbuzz/home-screen.png.asset.json";
 import snapbuzzProfile from "@/assets/snapbuzz/profile.png.asset.json";
 import snapbuzzPost from "@/assets/snapbuzz/post-1.png.asset.json";
@@ -44,7 +46,7 @@ export function Work() {
   return (
     <section id="work" className="px-6 py-28 lg:py-32">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-14">
+        <Reveal className="mb-14">
           <div className="inline-flex items-center gap-3 mb-8">
             <span className="h-px w-12 bg-foreground/20" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">Selected Work</span>
@@ -57,7 +59,15 @@ export function Work() {
               A curated selection of product, web, and mobile design projects spanning fintech, real estate, healthcare and more.
             </p>
           </div>
-        </div>
+        </Reveal>
+
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+        >
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {visible.map((p) => {
