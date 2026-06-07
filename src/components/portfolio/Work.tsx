@@ -68,9 +68,8 @@ export function Work() {
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
         >
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {visible.map((p) => {
+
             const cardInner = (
               <>
                 <div
