@@ -25,7 +25,7 @@ const roles = [
 
 export function Experience() {
   return (
-    <section id="experience" className="px-6 py-28">
+    <section id="experience" className="px-6 py-28 scroll-mt-24">
       <div className="mx-auto max-w-6xl">
         <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
           <span className="h-px w-8 bg-foreground/30" />
