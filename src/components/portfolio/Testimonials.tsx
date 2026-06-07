@@ -60,17 +60,8 @@ export function Testimonials() {
                 {t.q}
               </blockquote>
               <figcaption className="mt-auto pt-6 border-t border-border flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className={`grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br ${t.accent} text-sm font-semibold text-foreground/90 shadow-inner`}
-                >
-                  {initials(t.name)}
-                </span>
                 <span className="flex flex-col">
-                  <span className="text-[15px] font-medium leading-tight">{t.name}</span>
-                  <span className="text-[13px] text-muted-foreground leading-tight">
-                    {t.role}
-                  </span>
+                  <span className="text-[13px] font-medium leading-tight">{t.role}</span>
                   <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70 mt-1">
                     {t.company}
                   </span>
