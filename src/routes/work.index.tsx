@@ -4,7 +4,7 @@ import { Contact } from "@/components/portfolio/Contact";
 import { WorkCard } from "@/components/portfolio/WorkCard";
 import { work } from "@/components/portfolio/work-data";
 
-export const Route = createFileRoute("/work")({
+export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
       { title: "All Case Studies — Aman Mittal" },
