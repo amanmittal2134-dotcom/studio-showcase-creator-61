@@ -210,30 +210,30 @@ function CaseStudy() {
             </Reveal>
           </motion.div>
 
-          <div className="mt-16 grid grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="pt-10"
-            >
-              <Phone src={listing1.url} alt="Browse listings" />
-            </motion.div>
+          <div className="mt-16 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 80 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Phone src={mainPage.url} alt="Home page" />
+              <Browser src={mainPage.url} alt="Propease home page" />
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="pt-10"
-            >
-              <Phone src={propDetail.url} alt="Property detail" />
-            </motion.div>
+            <div className="grid md:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Browser src={listing1.url} alt="Browse listings" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Browser src={propDetail.url} alt="Property detail" />
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -245,7 +245,7 @@ function CaseStudy() {
             { k: "Client", v: "Propease" },
             { k: "Industry", v: "Real Estate" },
             { k: "Role", v: "Lead Product Designer" },
-            { k: "Platform", v: "iOS · Android" },
+            { k: "Platform", v: "Responsive Web" },
             { k: "Timeline", v: "14 weeks" },
           ].map((m, i) => (
             <Reveal key={m.k} delay={i * 0.05}>
