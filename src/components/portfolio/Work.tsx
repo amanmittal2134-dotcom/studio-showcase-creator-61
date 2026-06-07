@@ -62,12 +62,13 @@ export function Work() {
                   />
                   {p.kind === "mobile" ? (
                     <div className="relative mt-8 w-[34%] aspect-[9/19] rounded-[22px] bg-black p-[5px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
-                      <div className="h-full w-full overflow-hidden rounded-[18px] bg-background">
+                      <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-background">
                         <img
                           src={p.img}
                           alt={p.title}
                           loading="lazy"
-                          className="h-full w-full object-cover object-top"
+                          className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
+                          style={{ containerType: "size" } as React.CSSProperties}
                         />
                       </div>
                     </div>
@@ -78,12 +79,12 @@ export function Work() {
                         <span className="h-2 w-2 rounded-full bg-amber-400/70" />
                         <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
                       </div>
-                      <div className="aspect-[16/10] overflow-hidden">
+                      <div className="relative aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
                         <img
                           src={p.img}
                           alt={p.title}
                           loading="lazy"
-                          className="h-full w-full object-cover object-top"
+                          className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[6000ms] ease-in-out"
                         />
                       </div>
                     </div>
