@@ -6,6 +6,7 @@ import { About } from "@/components/portfolio/About";
 import { Process } from "@/components/portfolio/Process";
 import { Experience } from "@/components/portfolio/Experience";
 import { Work } from "@/components/portfolio/Work";
+import { Industries } from "@/components/portfolio/Industries";
 import { Testimonials } from "@/components/portfolio/Testimonials";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Contact } from "@/components/portfolio/Contact";
@@ -50,6 +51,7 @@ function Index() {
       <Process />
       <Experience />
       <Work />
+      <Industries />
       <Testimonials />
       <ContactForm />
       <Contact />
