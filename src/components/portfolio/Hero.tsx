@@ -96,8 +96,8 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-7 text-center lg:text-left">
+      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="text-center lg:text-left">
         <motion.h1
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]"
           initial="hidden"
@@ -210,7 +210,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="lg:col-span-5 flex justify-center lg:justify-end order-first lg:order-last"
+          className="flex justify-center lg:justify-end order-first lg:order-last"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
