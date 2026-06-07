@@ -9,6 +9,7 @@ import { Work } from "@/components/portfolio/Work";
 import { Testimonials } from "@/components/portfolio/Testimonials";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Contact } from "@/components/portfolio/Contact";
+import { SiteFooter } from "@/components/portfolio/SiteFooter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
