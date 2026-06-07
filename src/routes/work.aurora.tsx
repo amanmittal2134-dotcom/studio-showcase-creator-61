@@ -497,11 +497,8 @@ function CaseStudy() {
             </Reveal>
             <div className="lg:col-span-7">
               <Slice
-                src={automateImg.url}
+                src={featuresSlice.url}
                 alt="Aurora AI feature grid"
-                from={18}
-                to={36}
-                height={540}
                 caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Seamless Revisions."
               />
             </div>
