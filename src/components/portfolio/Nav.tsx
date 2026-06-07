@@ -11,7 +11,7 @@ export function Nav() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4">
         <a href="#top" className="flex items-center font-display font-semibold tracking-tight text-lg">
-          <img src={logo} alt="amanux" width={220} height={64} className="h-14 w-auto object-contain" />
+          <img src={logo} alt="amanux" width={320} height={96} className="h-20 w-auto object-contain" />
         </a>
 
 
