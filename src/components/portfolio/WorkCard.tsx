@@ -68,10 +68,12 @@ export function WorkCard({ p }: { p: WorkItem }) {
               <div className="relative aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
                 <img
                   src={p.imgs[0]}
-                  alt={p.title}
+                  alt=""
+                  aria-hidden="true"
                   loading="lazy"
                   className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                 />
+
               </div>
             </div>
           </div>
