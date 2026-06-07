@@ -223,17 +223,6 @@ export function Work() {
               </svg>
             </button>
           )}
-          <a
-            href="https://www.behance.net/amanmittal17"
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-2 h-10 pl-6 pr-5 rounded-full border border-border bg-background text-foreground text-sm font-medium tracking-[0.01em] transition-colors duration-200 hover:bg-accent hover:text-accent-foreground hover:border-accent"
-          >
-            See all on Behance
-            <svg className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
-            </svg>
-          </a>
         </div>
 
       </div>
