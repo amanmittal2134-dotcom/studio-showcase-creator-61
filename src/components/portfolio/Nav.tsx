@@ -16,10 +16,9 @@ export function Nav() {
 
 
         <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
-          {links.map((l, i) => (
-            <li key={l.href} className="flex items-center gap-1">
+          {links.map((l) => (
+            <li key={l.href}>
               <a href={l.href} className="px-4 py-2 hover:text-accent transition-colors">{l.label}</a>
-              {i < links.length - 1 && <span className="text-border">/</span>}
             </li>
           ))}
         </ul>
