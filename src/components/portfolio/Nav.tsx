@@ -3,11 +3,12 @@ import { Link } from "@tanstack/react-router";
 
 export function Nav() {
   const links = [
-    { label: "Work", href: "#work" },
-    { label: "Process", href: "#process" },
     { label: "About", href: "#about" },
+    { label: "Process", href: "#process" },
     { label: "Experience", href: "#experience" },
+    { label: "Work", href: "#work" },
   ];
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2">
