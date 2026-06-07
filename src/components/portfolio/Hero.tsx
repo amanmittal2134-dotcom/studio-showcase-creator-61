@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import portrait from "@/assets/aman-portrait.jpg.asset.json";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
@@ -96,6 +97,26 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1200px] text-center">
+        <motion.div
+          className="mx-auto mb-10 flex justify-center"
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, ease: easeOutExpo }}
+        >
+          <div className="relative">
+            <div
+              aria-hidden
+              className="absolute -inset-3 rounded-full blur-2xl opacity-60"
+              style={{ background: "var(--gradient-cta, radial-gradient(circle, oklch(0.85 0.16 80), transparent 70%))" }}
+            />
+            <img
+              src={portrait.url}
+              alt="Portrait of Aman Mittal"
+              className="relative h-32 w-32 md:h-36 md:w-36 rounded-full object-cover border-4 border-background shadow-xl"
+            />
+          </div>
+        </motion.div>
+
         <motion.h1
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2.5rem,7.5vw,6.5rem)]"
           initial="hidden"
