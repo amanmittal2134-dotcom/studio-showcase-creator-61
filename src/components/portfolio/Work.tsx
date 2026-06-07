@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import snapbuzzThumb from "@/assets/snapbuzz/home-screen.png.asset.json";
+import visionhubThumb from "@/assets/visionhub/dashboard-1.png.asset.json";
 
 const work = [
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true },
-  { year: "2025", tags: ["Web", "SaaS"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: "https://mir-s3-cdn-cf.behance.net/projects/404/5d07bb223522821.Y3JvcCw4MDksNjMyLDAsMA.png" },
+  { year: "2025", tags: ["Web", "Case Study"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: visionhubThumb.url, href: "/work/visionhub", internal: true },
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png", href: "/work/airshipsend", internal: true },
   { year: "2024", tags: ["Web", "Healthcare"], title: "Healthcare Website Design", likes: 33, views: 54, img: "https://mir-s3-cdn-cf.behance.net/projects/404/abd84a223363889.Y3JvcCw4MDgsNjMyLDAsMA.png" },
   { year: "2024", tags: ["Web", "Education"], title: "FLAVORIZ Culinary Education", likes: 18, views: 41, img: "https://mir-s3-cdn-cf.behance.net/projects/404/dba4d5223280429.Y3JvcCw4MDgsNjMyLDAsMA.png" },
