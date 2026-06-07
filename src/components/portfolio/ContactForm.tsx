@@ -37,8 +37,10 @@ export function ContactForm() {
         >
           <div className="space-y-7">
             <div>
-              <label className={label}>Name</label>
+              <label htmlFor="contact-name" className={label}>Name</label>
               <input
+                id="contact-name"
+                name="name"
                 required
                 maxLength={100}
                 value={form.name}
@@ -49,8 +51,10 @@ export function ContactForm() {
             </div>
 
             <div>
-              <label className={label}>Email</label>
+              <label htmlFor="contact-email" className={label}>Email</label>
               <input
+                id="contact-email"
+                name="email"
                 required
                 type="email"
                 maxLength={255}
@@ -62,8 +66,10 @@ export function ContactForm() {
             </div>
 
             <div>
-              <label className={label}>Project Type</label>
+              <label htmlFor="contact-type" className={label}>Project Type</label>
               <select
+                id="contact-type"
+                name="projectType"
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
                 className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>')] bg-no-repeat bg-[right_1.25rem_center] pr-12`}
@@ -75,8 +81,10 @@ export function ContactForm() {
             </div>
 
             <div>
-              <label className={label}>Project Description</label>
+              <label htmlFor="contact-description" className={label}>Project Description</label>
               <textarea
+                id="contact-description"
+                name="description"
                 required
                 maxLength={1500}
                 rows={5}

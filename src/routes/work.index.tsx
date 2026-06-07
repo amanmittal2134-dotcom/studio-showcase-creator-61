@@ -10,9 +10,14 @@ export const Route = createFileRoute("/work/")({
     meta: [
       { title: "All Case Studies — Aman Mittal" },
       { name: "description", content: "Browse every case study and shipped product by Aman Mittal across mobile, web, fintech, real estate and more." },
-      { property: "og:title", content: "All Case Studies — Aman Mittal" },
+      { property: "og:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
       { property: "og:description", content: "A complete archive of product, web, and mobile design work." },
+      { property: "og:url", content: "https://studio-showcase-creator-61.lovable.app/work" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
+      { name: "twitter:description", content: "A complete archive of product, web, and mobile design work." },
     ],
+    links: [{ rel: "canonical", href: "https://studio-showcase-creator-61.lovable.app/work" }],
   }),
   component: WorkIndex,
 });

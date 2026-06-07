@@ -14,9 +14,26 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Aman Mittal — UI/UX Designer crafting intuitive digital experiences" },
-      { name: "description", content: "Portfolio of Aman Mittal, a research-driven UI/UX designer working across real estate, logistics, fintech and SaaS." },
-      { property: "og:title", content: "Aman Mittal — UI/UX Designer" },
+      { name: "description", content: "Portfolio of Aman Mittal, a research-driven UI/UX designer working across real estate, logistics, fintech, SaaS, hospitality and lighting hardware." },
+      { property: "og:title", content: "Aman Mittal — UI/UX Designer Portfolio" },
       { property: "og:description", content: "Research-driven. Design-focused. End-to-end product design across web and mobile." },
+      { property: "og:url", content: "https://studio-showcase-creator-61.lovable.app/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Aman Mittal — UI/UX Designer Portfolio" },
+      { name: "twitter:description", content: "Research-driven. Design-focused. End-to-end product design across web and mobile." },
+    ],
+    links: [{ rel: "canonical", href: "https://studio-showcase-creator-61.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Aman Mittal — UI/UX Designer",
+          url: "https://studio-showcase-creator-61.lovable.app",
+          author: { "@type": "Person", name: "Aman Mittal" },
+        }),
+      },
     ],
   }),
   component: Index,

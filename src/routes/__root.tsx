@@ -77,17 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aman Mittal — UI/UX Designer" },
-      { name: "description", content: "Aman Mittal is a UI/UX designer crafting intuitive digital experiences across real estate, logistics, fintech and SaaS." },
       { name: "author", content: "Aman Mittal" },
-      { property: "og:title", content: "Aman Mittal — UI/UX Designer" },
-      { property: "og:description", content: "Aman Mittal is a UI/UX designer crafting intuitive digital experiences across real estate, logistics, fintech and SaaS." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aman Mittal — UI/UX Designer" },
-      { name: "twitter:description", content: "Aman Mittal is a UI/UX designer crafting intuitive digital experiences across real estate, logistics, fintech and SaaS." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ce47ffcd-3ce3-40b3-830e-455fef84463b/id-preview-08cb73b3--8653c920-b37c-4513-a42d-fa91c2cf28fc.lovable.app-1780836020390.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ce47ffcd-3ce3-40b3-830e-455fef84463b/id-preview-08cb73b3--8653c920-b37c-4513-a42d-fa91c2cf28fc.lovable.app-1780836020390.png" },
+      { property: "og:site_name", content: "Aman Mittal — UI/UX Designer" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -96,6 +88,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Aman Mittal",
+          jobTitle: "UI/UX Designer",
+          url: "https://studio-showcase-creator-61.lovable.app",
+          description:
+            "Research-driven UI/UX designer crafting intuitive digital experiences across real estate, logistics, fintech, SaaS and hospitality.",
+        }),
       },
     ],
   }),
