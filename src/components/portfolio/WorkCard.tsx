@@ -120,7 +120,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
   );
 
   return p.internal && p.href ? (
-    <Link to={p.href} className="group flex flex-col">
+    <Link to={p.href} aria-label={`${p.title} — case study`} className="group flex flex-col">
       {cardInner}
     </Link>
   ) : (
@@ -128,9 +128,11 @@ export function WorkCard({ p }: { p: WorkItem }) {
       href={p.href ?? "https://www.behance.net/amanmittal17"}
       target="_blank"
       rel="noreferrer"
+      aria-label={`${p.title} — view project`}
       className="group flex flex-col"
     >
       {cardInner}
     </a>
   );
+
 }
