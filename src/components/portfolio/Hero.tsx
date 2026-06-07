@@ -319,7 +319,7 @@ export function Hero() {
                     href="#hero-badge-circle"
                     startOffset="0"
                   >
-                    Aman Mittal • Product Designer •
+                    Product Designer • Aman Mittal •
                   </textPath>
                 </text>
               </motion.svg>
