@@ -39,7 +39,7 @@ import projectDetail from "@/assets/propease/project-detail.png.asset.json";
 import quickService from "@/assets/propease/quick-service.png.asset.json";
 import quickThanks from "@/assets/propease/quickservice-thanks-popup.png.asset.json";
 import message from "@/assets/propease/message.png.asset.json";
-import menu from "@/assets/propease/menu.png.asset.json";
+
 import faq from "@/assets/propease/faq.png.asset.json";
 import contactUs from "@/assets/propease/contact-us.png.asset.json";
 import terms from "@/assets/propease/terms-and-condition.png.asset.json";
@@ -47,7 +47,7 @@ import personal1 from "@/assets/propease/personal-detail-1.png.asset.json";
 import personal2 from "@/assets/propease/personal-detail-2.png.asset.json";
 import profession from "@/assets/propease/profession.png.asset.json";
 import address from "@/assets/propease/address.png.asset.json";
-import profileUpdated from "@/assets/propease/profile-updated.png.asset.json";
+
 import category from "@/assets/propease/category.png.asset.json";
 import registrationPopup from "@/assets/propease/registration-popup.png.asset.json";
 import submitPopup from "@/assets/propease/submit-popup.png.asset.json";
@@ -529,7 +529,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[menu, personal1, personal2, profession, address, profileUpdated, message, faq, contactUs, terms]} cols={2} />
+              <ScreenGrid items={[personal1, personal2, profession, address, message, faq, contactUs, terms]} cols={2} />
             </div>
           </div>
         </div>
