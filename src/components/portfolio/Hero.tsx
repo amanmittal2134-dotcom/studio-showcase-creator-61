@@ -184,7 +184,7 @@ export function Hero() {
 
           <motion.a
             href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
+            className="hero-cta inline-flex w-full sm:w-auto justify-center items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
             style={{ background: "var(--gradient-cta)" }}
             variants={{
               hidden: { opacity: 0, y: 20, scale: 0.9 },
