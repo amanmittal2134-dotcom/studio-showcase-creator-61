@@ -338,7 +338,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={4} />
+              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} />
             </div>
           </div>
         </div>
@@ -405,7 +405,7 @@ function CaseStudy() {
           </Reveal>
 
           <div className="mt-14">
-            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={4} />
+            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={2} />
           </div>
         </div>
       </section>
@@ -443,7 +443,7 @@ function CaseStudy() {
             </Reveal>
           </div>
           <div className="lg:col-span-7">
-            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={4} />
+            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={2} />
           </div>
         </div>
       </section>
@@ -529,7 +529,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[menu, personal1, personal2, profession, address, profileUpdated, message, faq, contactUs, terms]} cols={4} />
+              <ScreenGrid items={[menu, personal1, personal2, profession, address, profileUpdated, message, faq, contactUs, terms]} cols={2} />
             </div>
           </div>
         </div>
