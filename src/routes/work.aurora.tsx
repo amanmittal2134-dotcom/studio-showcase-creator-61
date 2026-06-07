@@ -561,11 +561,8 @@ function CaseStudy() {
             </Reveal>
             <div className="lg:col-span-7">
               <Slice
-                src={automateImg.url}
+                src={pricingSlice.url}
                 alt="Aurora AI pricing table"
-                from={50}
-                to={70}
-                height={560}
                 caption="Pricing — Free · Pro (highlighted) · Team, with monthly/yearly toggle."
               />
             </div>
