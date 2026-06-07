@@ -15,6 +15,7 @@ import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
 import { Route as WorkRealestateRouteImport } from './routes/work.realestate'
 import { Route as WorkPropeaseRouteImport } from './routes/work.propease'
 import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
+import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
 import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
 import { Route as WorkEcomRouteImport } from './routes/work.ecom'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
@@ -49,6 +50,11 @@ const WorkHealthcareRoute = WorkHealthcareRouteImport.update({
   path: '/work/healthcare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkFlavorizeRoute = WorkFlavorizeRouteImport.update({
+  id: '/work/flavorize',
+  path: '/work/flavorize',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkFastpayRoute = WorkFastpayRouteImport.update({
   id: '/work/fastpay',
   path: '/work/fastpay',
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
+  '/work/flavorize': typeof WorkFlavorizeRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/propease': typeof WorkPropeaseRoute
   '/work/realestate': typeof WorkRealestateRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
+  '/work/flavorize': typeof WorkFlavorizeRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/propease': typeof WorkPropeaseRoute
   '/work/realestate': typeof WorkRealestateRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
+  '/work/flavorize': typeof WorkFlavorizeRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/propease': typeof WorkPropeaseRoute
   '/work/realestate': typeof WorkRealestateRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/work/airshipsend'
     | '/work/ecom'
     | '/work/fastpay'
+    | '/work/flavorize'
     | '/work/healthcare'
     | '/work/propease'
     | '/work/realestate'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/work/airshipsend'
     | '/work/ecom'
     | '/work/fastpay'
+    | '/work/flavorize'
     | '/work/healthcare'
     | '/work/propease'
     | '/work/realestate'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/work/airshipsend'
     | '/work/ecom'
     | '/work/fastpay'
+    | '/work/flavorize'
     | '/work/healthcare'
     | '/work/propease'
     | '/work/realestate'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
   WorkEcomRoute: typeof WorkEcomRoute
   WorkFastpayRoute: typeof WorkFastpayRoute
+  WorkFlavorizeRoute: typeof WorkFlavorizeRoute
   WorkHealthcareRoute: typeof WorkHealthcareRoute
   WorkPropeaseRoute: typeof WorkPropeaseRoute
   WorkRealestateRoute: typeof WorkRealestateRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkHealthcareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/flavorize': {
+      id: '/work/flavorize'
+      path: '/work/flavorize'
+      fullPath: '/work/flavorize'
+      preLoaderRoute: typeof WorkFlavorizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/fastpay': {
       id: '/work/fastpay'
       path: '/work/fastpay'
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkAirshipsendRoute: WorkAirshipsendRoute,
   WorkEcomRoute: WorkEcomRoute,
   WorkFastpayRoute: WorkFastpayRoute,
+  WorkFlavorizeRoute: WorkFlavorizeRoute,
   WorkHealthcareRoute: WorkHealthcareRoute,
   WorkPropeaseRoute: WorkPropeaseRoute,
   WorkRealestateRoute: WorkRealestateRoute,
