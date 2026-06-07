@@ -5,7 +5,7 @@ const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-24 lg:pt-36 pb-16 lg:pb-24 px-6">
+    <section id="top" className="relative overflow-hidden pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-16 lg:pb-24 px-5 sm:px-6">
       {/* animated line-art background inspired by thefinch.design */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <svg
@@ -96,11 +96,11 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
         <div className="text-center lg:text-left">
         <motion.h1
           aria-label="Crafting Intuitive Experiences as a UI/UX Product Designer"
-          className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2rem,5vw,4.5rem)]"
+          className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(1.85rem,8vw,4.5rem)]"
           initial="hidden"
           animate="show"
           variants={{
@@ -136,7 +136,7 @@ export function Hero() {
         </motion.h1>
 
         <motion.p
-          className="mx-auto lg:mx-0 mt-8 max-w-2xl text-base md:text-lg text-muted-foreground text-balance"
+          className="mx-auto lg:mx-0 mt-5 sm:mt-8 max-w-2xl text-[15px] sm:text-base md:text-lg text-muted-foreground text-balance"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.6 }}
@@ -147,7 +147,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="mt-10 lg:mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-6 md:gap-10"
+          className="mt-7 sm:mt-10 lg:mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 sm:gap-x-8 gap-y-5 sm:gap-y-6 md:gap-10"
           initial="hidden"
           animate="show"
           variants={{
@@ -167,17 +167,17 @@ export function Hero() {
                 show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: easeOutExpo } },
               }}
             >
-              <div className="relative grid h-16 w-16 place-items-center rounded-full bg-[color:var(--accent-soft)]">
+              <div className="relative grid h-14 w-14 sm:h-16 sm:w-16 place-items-center rounded-full bg-[color:var(--accent-soft)]">
                 <motion.span
-                  className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[10px] text-accent-foreground"
+                  className="absolute -top-1 -right-1 grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-full bg-accent text-[10px] text-accent-foreground"
                   animate={{ rotate: [0, 12, -8, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 >
                   {s.icon}
                 </motion.span>
-                <span className="font-display text-xl font-semibold">{s.n}</span>
+                <span className="font-display text-lg sm:text-xl font-semibold">{s.n}</span>
               </div>
-              <span className="text-left text-sm font-medium leading-tight whitespace-pre-line">
+              <span className="text-left text-[13px] sm:text-sm font-medium leading-tight whitespace-pre-line">
                 {s.l}
               </span>
             </motion.div>
@@ -185,7 +185,7 @@ export function Hero() {
 
           <motion.a
             href="#contact"
-            className="hero-cta inline-flex w-full sm:w-auto justify-center items-center rounded-full px-10 py-5 text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
+            className="hero-cta inline-flex w-auto justify-center items-center rounded-full px-7 sm:px-10 py-4 sm:py-5 text-[13px] sm:text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
             style={{ background: "var(--gradient-cta)" }}
             variants={{
               hidden: { opacity: 0, y: 20, scale: 0.9 },
@@ -199,7 +199,7 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          className="mt-12 flex items-center justify-center lg:justify-start gap-3 text-xs"
+          className="mt-8 sm:mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] sm:text-xs"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.3 }}
@@ -217,7 +217,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
         >
-          <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] aspect-[4/5] mx-auto">
+          <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto">
             {/* tall arch backdrop */}
             <motion.div
               aria-hidden
@@ -288,7 +288,7 @@ export function Hero() {
 
             {/* rotating signature chip */}
             <motion.div
-              className="absolute z-20 -bottom-2 -left-2 grid h-28 w-28 place-items-center rounded-full bg-foreground text-background shadow-xl"
+              className="absolute z-20 -bottom-2 -left-2 grid h-20 w-20 sm:h-28 sm:w-28 place-items-center rounded-full bg-foreground text-background shadow-xl"
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.2 }}
