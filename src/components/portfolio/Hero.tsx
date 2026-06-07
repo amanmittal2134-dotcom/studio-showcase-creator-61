@@ -1,3 +1,7 @@
+import { motion } from "framer-motion";
+
+const easeOutExpo = [0.16, 1, 0.3, 1] as const;
+
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
