@@ -365,7 +365,7 @@ function CaseStudy() {
           <SectionLabel index="02" label="Discovery & Browsing" />
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} />
+              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} compact />
             </div>
             <div className="lg:col-span-5">
               <Reveal>
