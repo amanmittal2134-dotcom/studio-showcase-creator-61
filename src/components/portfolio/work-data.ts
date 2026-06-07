@@ -20,6 +20,9 @@ import chauferThumb from "@/assets/chaufer/landing.png.asset.json";
 import airshipThumb from "@/assets/airship/home.jpg.asset.json";
 import airshipErrands from "@/assets/airship/errands.png.asset.json";
 import airshipFood from "@/assets/airship/food.png.asset.json";
+import luxeHome from "@/assets/luxehaven/04_home.jpg.asset.json";
+import luxeRoom from "@/assets/luxehaven/15_room_details.jpg.asset.json";
+import luxeProduct from "@/assets/luxehaven/07_product.jpg.asset.json";
 
 export type WorkItem = {
   year: string;
