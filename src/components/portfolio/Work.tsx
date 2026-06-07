@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import snapbuzzThumb from "@/assets/snapbuzz/home-screen.png.asset.json";
 import snapbuzzProfile from "@/assets/snapbuzz/profile.png.asset.json";
@@ -38,6 +39,8 @@ const work = [
 ];
 
 export function Work() {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? work : work.slice(0, 6);
   return (
     <section id="work" className="px-6 py-28 lg:py-32">
       <div className="mx-auto max-w-7xl">
@@ -57,7 +60,7 @@ export function Work() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {work.map((p) => {
+          {visible.map((p) => {
             const cardInner = (
               <>
                 <div
@@ -195,7 +198,19 @@ export function Work() {
         </div>
 
 
-        <div className="mt-20 flex justify-center">
+        <div className="mt-20 flex flex-wrap gap-3 justify-center">
+          {work.length > 6 && (
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              className="group inline-flex items-center gap-2 h-10 pl-6 pr-5 rounded-full bg-foreground text-background text-sm font-medium tracking-[0.01em] transition-colors duration-200 hover:bg-accent hover:text-accent-foreground"
+            >
+              {showAll ? "Show less" : `See all case studies (${work.length})`}
+              <svg className={`w-[18px] h-[18px] transition-transform duration-200 ${showAll ? "rotate-180" : "group-hover:translate-y-0.5"}`} viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 16l-6-6h12z" />
+              </svg>
+            </button>
+          )}
           <a
             href="https://www.behance.net/amanmittal17"
             target="_blank"
