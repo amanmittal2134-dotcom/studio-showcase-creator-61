@@ -120,22 +120,28 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
   );
 }
 
-function Phone({ src, alt }: { src: string; alt: string }) {
+function Browser({ src, alt }: { src: string; alt: string }) {
   return (
     <motion.div
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full max-w-[280px] self-start overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
+      className="relative mx-auto w-full overflow-hidden rounded-xl border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
     >
+      <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+        <span className="ml-3 hidden md:inline-block h-4 flex-1 max-w-[260px] rounded-full bg-background/80" />
+      </div>
       <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
     </motion.div>
   );
 }
 
-function ScreenGrid({ items, cols = 4 }: { items: { url: string }[]; cols?: 2 | 3 | 4 }) {
-  const colClass = cols === 2 ? "md:grid-cols-2" : cols === 3 ? "md:grid-cols-3" : "md:grid-cols-4";
+function ScreenGrid({ items, cols = 2 }: { items: { url: string }[]; cols?: 1 | 2 | 3 }) {
+  const colClass = cols === 1 ? "md:grid-cols-1" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   return (
-    <div className={`grid grid-cols-2 ${colClass} gap-4 md:gap-6`}>
+    <div className={`grid grid-cols-1 ${colClass} gap-6 md:gap-8`}>
       {items.map((s, i) => (
         <motion.div
           key={s.url}
@@ -144,7 +150,7 @@ function ScreenGrid({ items, cols = 4 }: { items: { url: string }[]; cols?: 2 | 
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Phone src={s.url} alt="Propease screen" />
+          <Browser src={s.url} alt="Propease screen" />
         </motion.div>
       ))}
     </div>
@@ -204,30 +210,30 @@ function CaseStudy() {
             </Reveal>
           </motion.div>
 
-          <div className="mt-16 grid grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="pt-10"
-            >
-              <Phone src={listing1.url} alt="Browse listings" />
-            </motion.div>
+          <div className="mt-16 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 80 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Phone src={mainPage.url} alt="Home page" />
+              <Browser src={mainPage.url} alt="Propease home page" />
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="pt-10"
-            >
-              <Phone src={propDetail.url} alt="Property detail" />
-            </motion.div>
+            <div className="grid md:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Browser src={listing1.url} alt="Browse listings" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Browser src={propDetail.url} alt="Property detail" />
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -239,7 +245,7 @@ function CaseStudy() {
             { k: "Client", v: "Propease" },
             { k: "Industry", v: "Real Estate" },
             { k: "Role", v: "Lead Product Designer" },
-            { k: "Platform", v: "iOS · Android" },
+            { k: "Platform", v: "Responsive Web" },
             { k: "Timeline", v: "14 weeks" },
           ].map((m, i) => (
             <Reveal key={m.k} delay={i * 0.05}>
@@ -332,7 +338,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={4} />
+              <ScreenGrid items={[loginMain, loginScreen, signUp, otp, forgetPwd, resetPwd, updatePwd, registrationPopup]} cols={2} />
             </div>
           </div>
         </div>
@@ -344,7 +350,7 @@ function CaseStudy() {
           <SectionLabel index="02" label="Discovery & Browsing" />
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={3} />
+              <ScreenGrid items={[mainPage, category, listing1, listing2, propList, propRentList]} cols={2} />
             </div>
             <div className="lg:col-span-5">
               <Reveal>
@@ -399,7 +405,7 @@ function CaseStudy() {
           </Reveal>
 
           <div className="mt-14">
-            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={4} />
+            <ScreenGrid items={[propDetail, propRentDetail, viewPhotos1, viewPhotos2, viewPhotos3, videos, videosUpload, propNotFound]} cols={2} />
           </div>
         </div>
       </section>
@@ -437,7 +443,7 @@ function CaseStudy() {
             </Reveal>
           </div>
           <div className="lg:col-span-7">
-            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={4} />
+            <ScreenGrid items={[postProp1, postProp2, rentFeatures, rentLocation, uploadImage, uploadDocs1, uploadDocs2, uploadDocs3]} cols={2} />
           </div>
         </div>
       </section>
@@ -476,7 +482,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[rentCalc, rentCalc1, rentAgreement, rentAgreementPrev, thankRentAgreement, rentSubmitThanks]} cols={3} />
+              <ScreenGrid items={[rentCalc, rentCalc1, rentAgreement, rentAgreementPrev, thankRentAgreement, rentSubmitThanks]} cols={2} />
             </div>
           </div>
         </div>
@@ -498,7 +504,7 @@ function CaseStudy() {
             </p>
           </Reveal>
           <div className="mt-14">
-            <ScreenGrid items={[projectListing, projectDetail, quickService, quickThanks, submitPopup, propSubmitThanks]} cols={3} />
+            <ScreenGrid items={[projectListing, projectDetail, quickService, quickThanks, submitPopup, propSubmitThanks]} cols={2} />
           </div>
         </div>
       </section>
@@ -523,7 +529,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7">
-              <ScreenGrid items={[menu, personal1, personal2, profession, address, profileUpdated, message, faq, contactUs, terms]} cols={4} />
+              <ScreenGrid items={[menu, personal1, personal2, profession, address, profileUpdated, message, faq, contactUs, terms]} cols={2} />
             </div>
           </div>
         </div>
