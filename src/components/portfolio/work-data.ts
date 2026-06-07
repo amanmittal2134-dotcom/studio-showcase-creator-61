@@ -18,7 +18,7 @@ import realestateThumb from "@/assets/realestate/landing.png.asset.json";
 import flavorizeThumb from "@/assets/flavorize/landing.png.asset.json";
 import chauferThumb from "@/assets/chaufer/landing.png.asset.json";
 import airshipThumb from "@/assets/airship/home.jpg.asset.json";
-import airshipDispatch from "@/assets/airship/dispatch.png.asset.json";
+import airshipErrands from "@/assets/airship/errands.png.asset.json";
 import airshipFood from "@/assets/airship/food.png.asset.json";
 
 export type WorkItem = {
