@@ -5,6 +5,12 @@ import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/aurora/landing.jpg.asset.json";
 import automateImg from "@/assets/aurora/automate-intelligence.jpg.asset.json";
+import heroSlice from "@/assets/aurora/hero.jpg.asset.json";
+import featuresSlice from "@/assets/aurora/features.jpg.asset.json";
+import proofSlice from "@/assets/aurora/proof.jpg.asset.json";
+import pricingSlice from "@/assets/aurora/pricing.jpg.asset.json";
+import faqSlice from "@/assets/aurora/faq.jpg.asset.json";
+import finalSlice from "@/assets/aurora/final.jpg.asset.json";
 
 export const Route = createFileRoute("/work/aurora")({
   ssr: false,
@@ -64,19 +70,16 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
   );
 }
 
-/** Crops the full landing screenshot to a specific vertical slice for variety. */
+/** Browser-chromed image frame for a pre-cropped UI section. */
 function Slice({
   src,
   alt,
-  from,
-  to,
-  height = 520,
   caption,
 }: {
   src: string;
   alt: string;
-  from: number;
-  to: number;
+  from?: number;
+  to?: number;
   height?: number;
   caption?: string;
 }) {
@@ -91,21 +94,7 @@ function Slice({
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
       </div>
-      <div
-        className="relative w-full overflow-hidden bg-black"
-        style={{ height }}
-      >
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="absolute left-0 w-full"
-          style={{
-            top: `-${from}%`,
-            height: `${(100 / (to - from)) * 100}%`,
-          }}
-        />
-      </div>
+      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
       {caption && (
         <figcaption className="px-5 py-3 text-xs text-muted-foreground border-t border-border bg-secondary/30">
           {caption}
@@ -471,11 +460,8 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14">
             <Slice
-              src={automateImg.url}
+              src={heroSlice.url}
               alt="Aurora AI hero section"
-              from={0}
-              to={20}
-              height={560}
               caption="Hero — 'Automate Intelligence. Accelerate Growth.' with a single primary CTA."
             />
           </div>
@@ -511,11 +497,8 @@ function CaseStudy() {
             </Reveal>
             <div className="lg:col-span-7">
               <Slice
-                src={automateImg.url}
+                src={featuresSlice.url}
                 alt="Aurora AI feature grid"
-                from={18}
-                to={36}
-                height={540}
                 caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Seamless Revisions."
               />
             </div>
@@ -541,11 +524,8 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14">
             <Slice
-              src={automateImg.url}
+              src={proofSlice.url}
               alt="Aurora AI proof and stats section"
-              from={34}
-              to={52}
-              height={520}
               caption="Proof band — establishment year, projects launched, satisfied clients, projects in flight."
             />
           </div>
@@ -581,11 +561,8 @@ function CaseStudy() {
             </Reveal>
             <div className="lg:col-span-7">
               <Slice
-                src={automateImg.url}
+                src={pricingSlice.url}
                 alt="Aurora AI pricing table"
-                from={50}
-                to={70}
-                height={560}
                 caption="Pricing — Free · Pro (highlighted) · Team, with monthly/yearly toggle."
               />
             </div>
@@ -611,19 +588,13 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14 grid md:grid-cols-2 gap-8">
             <Slice
-              src={automateImg.url}
+              src={faqSlice.url}
               alt="Aurora AI frequently asked questions"
-              from={68}
-              to={86}
-              height={520}
               caption="FAQ — five accordion items, answers under 30 words each."
             />
             <Slice
-              src={automateImg.url}
+              src={finalSlice.url}
               alt="Aurora AI final call to action"
-              from={84}
-              to={100}
-              height={520}
               caption="Final CTA — 'Ready to Design Smarter?' with a single Get Started button."
             />
           </div>
