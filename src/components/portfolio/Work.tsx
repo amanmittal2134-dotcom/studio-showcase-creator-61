@@ -217,7 +217,7 @@ export function Work() {
               onClick={() => setShowAll((v) => !v)}
               className="group inline-flex items-center gap-2 h-10 pl-6 pr-5 rounded-full bg-foreground text-background text-sm font-medium tracking-[0.01em] transition-colors duration-200 hover:bg-accent hover:text-accent-foreground"
             >
-              {showAll ? "Show less" : `See all case studies (${work.length})`}
+              {showAll ? "Show less" : "See all case studies"}
               <svg className={`w-[18px] h-[18px] transition-transform duration-200 ${showAll ? "rotate-180" : "group-hover:translate-y-0.5"}`} viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 16l-6-6h12z" />
               </svg>
