@@ -47,7 +47,7 @@ import personal1 from "@/assets/propease/personal-detail-1.png.asset.json";
 import personal2 from "@/assets/propease/personal-detail-2.png.asset.json";
 import profession from "@/assets/propease/profession.png.asset.json";
 import address from "@/assets/propease/address.png.asset.json";
-import profileUpdated from "@/assets/propease/profile-updated.png.asset.json";
+
 import category from "@/assets/propease/category.png.asset.json";
 import registrationPopup from "@/assets/propease/registration-popup.png.asset.json";
 import submitPopup from "@/assets/propease/submit-popup.png.asset.json";
