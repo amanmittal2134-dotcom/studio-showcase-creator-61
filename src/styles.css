@@ -166,11 +166,76 @@
 }
 
 .hero-cta {
-  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--accent) 60%, transparent);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    letter-spacing 0.35s ease;
+}
+
+.hero-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, oklch(0.25 0.18 270), oklch(0.18 0.15 275));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in oklab, white 35%, transparent) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .hero-cta:hover {
-  background: linear-gradient(135deg, oklch(0.25 0.18 270), oklch(0.18 0.15 275)) !important;
+  transform: translateY(-2px) scale(1.03);
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 18px 40px -12px color-mix(in oklab, var(--accent) 70%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
 }
+
+.hero-cta:hover::before {
+  opacity: 1;
+}
+
+.hero-cta:hover::after {
+  left: 130%;
+}
+
+.hero-cta:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta,
+  .hero-cta::before,
+  .hero-cta::after {
+    transition: none;
+  }
+  .hero-cta:hover {
+    transform: none;
+    letter-spacing: normal;
+  }
+}
+
 
 
