@@ -99,6 +99,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="text-center lg:text-left">
         <motion.h1
+          aria-label="Crafting Intuitive Experiences as a UI/UX Product Designer"
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2rem,5vw,4.5rem)]"
           initial="hidden"
           animate="show"
@@ -107,8 +108,8 @@ export function Hero() {
             show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
           }}
         >
-          {["Crafting Intuitive ", "Experiences as a "].map((line) => (
-            <span key={line} className="block overflow-hidden">
+          {["Crafting Intuitive", "Experiences as a"].map((line) => (
+            <span key={line} aria-hidden="true" className="block overflow-hidden">
               <motion.span
                 className="block"
                 variants={{
@@ -121,7 +122,7 @@ export function Hero() {
             </span>
           ))}
 
-          <span className="block overflow-hidden">
+          <span aria-hidden="true" className="block overflow-hidden">
             <motion.span
               className="block italic font-semibold tracking-tight"
               variants={{
@@ -193,7 +194,7 @@ export function Hero() {
             whileHover={{ y: -3, scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            LET'S TALK
+            START A PROJECT
           </motion.a>
         </motion.div>
 
