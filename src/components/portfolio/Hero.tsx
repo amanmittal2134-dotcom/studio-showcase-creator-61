@@ -154,7 +154,6 @@ export function Hero() {
           {[
             { n: "1.5+", l: "Years of\nExperience", icon: "★" },
             { n: "11+", l: "Case\nStudies", icon: "◆" },
-            { n: "40+", l: "Shipped\nScreens", icon: "✓" },
           ].map((s) => (
             <motion.div
               key={s.l}
