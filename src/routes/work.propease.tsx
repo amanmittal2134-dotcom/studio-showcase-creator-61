@@ -304,7 +304,7 @@ function CaseStudy() {
       <section className="px-6 py-20 border-y border-border bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
           {[
-            { n: "70+", l: "Screens shipped" },
+            { n: "100+", l: "Screens shipped" },
             { n: "5", l: "User journeys" },
             { n: "3 taps", l: "Browse → contact" },
             { n: "71%", l: "Listing completion" },
