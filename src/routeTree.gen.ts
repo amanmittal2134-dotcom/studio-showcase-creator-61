@@ -15,6 +15,7 @@ import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
 import { Route as WorkPropeaseRouteImport } from './routes/work.propease'
 import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
 import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
+import { Route as WorkEcomRouteImport } from './routes/work.ecom'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const WorkFastpayRoute = WorkFastpayRouteImport.update({
   path: '/work/fastpay',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkEcomRoute = WorkEcomRouteImport.update({
+  id: '/work/ecom',
+  path: '/work/ecom',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
   id: '/work/airshipsend',
   path: '/work/airshipsend',
@@ -56,6 +62,7 @@ const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/propease': typeof WorkPropeaseRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/propease': typeof WorkPropeaseRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/propease': typeof WorkPropeaseRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/work/airshipsend'
+    | '/work/ecom'
     | '/work/fastpay'
     | '/work/healthcare'
     | '/work/propease'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/work/airshipsend'
+    | '/work/ecom'
     | '/work/fastpay'
     | '/work/healthcare'
     | '/work/propease'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/work/airshipsend'
+    | '/work/ecom'
     | '/work/fastpay'
     | '/work/healthcare'
     | '/work/propease'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
+  WorkEcomRoute: typeof WorkEcomRoute
   WorkFastpayRoute: typeof WorkFastpayRoute
   WorkHealthcareRoute: typeof WorkHealthcareRoute
   WorkPropeaseRoute: typeof WorkPropeaseRoute
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkFastpayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/ecom': {
+      id: '/work/ecom'
+      path: '/work/ecom'
+      fullPath: '/work/ecom'
+      preLoaderRoute: typeof WorkEcomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/airshipsend': {
       id: '/work/airshipsend'
       path: '/work/airshipsend'
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
+  WorkEcomRoute: WorkEcomRoute,
   WorkFastpayRoute: WorkFastpayRoute,
   WorkHealthcareRoute: WorkHealthcareRoute,
   WorkPropeaseRoute: WorkPropeaseRoute,
@@ -187,3 +208,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
