@@ -8,7 +8,6 @@ import { Experience } from "@/components/portfolio/Experience";
 import { Work } from "@/components/portfolio/Work";
 import { Industries } from "@/components/portfolio/Industries";
 import { Testimonials } from "@/components/portfolio/Testimonials";
-import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Contact } from "@/components/portfolio/Contact";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 
@@ -53,7 +52,6 @@ function Index() {
       <Work />
       <Industries />
       <Testimonials />
-      <ContactForm />
       <Contact />
       <SiteFooter />
     </main>
