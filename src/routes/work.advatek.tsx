@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import homepage from "@/assets/advatek/homepage.jpg.asset.json";
 import products from "@/assets/advatek/products.jpg.asset.json";
@@ -22,23 +23,17 @@ import contact from "@/assets/advatek/contact.jpg.asset.json";
 
 export const Route = createFileRoute("/work/advatek")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Advatek — Lighting Up the World, Pixel by Pixel" },
-      {
-        name: "description",
-        content:
-          "A 17-screen brand and web redesign for Advatek — professional pixel control hardware powering the world's most ambitious LED installations.",
-      },
-      { property: "og:title", content: "Advatek — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "Reimagining the digital home of a global lighting hardware brand — from product discovery to showcase storytelling and global dealer network.",
-      },
-      { property: "og:image", content: homepage.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/advatek",
+      title: "Advatek — Pro Lighting Hardware Brand & Web · Case Study",
+      description:
+        "A 17-screen brand and web redesign for Advatek — professional pixel control hardware powering the world's most ambitious LED installations.",
+      ogTitle: "Advatek — Pro Lighting Hardware Brand & Web Case Study",
+      ogDescription:
+        "Reimagining the digital home of a global lighting hardware brand — from product discovery to showcase storytelling and global dealer network.",
+      image: homepage.url,
+    }),
   component: CaseStudy,
 });
 

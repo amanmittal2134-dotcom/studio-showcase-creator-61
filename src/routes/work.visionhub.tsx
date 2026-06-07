@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import dashboard1 from "@/assets/visionhub/dashboard-1.png.asset.json";
 import dashboard2 from "@/assets/visionhub/dashboard-2.png.asset.json";
@@ -25,23 +26,17 @@ import signIn from "@/assets/visionhub/sing-in.png.asset.json";
 
 export const Route = createFileRoute("/work/visionhub")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Vision Hub HR Dashboard — Case Study · Aman Mittal" },
-      {
-        name: "description",
-        content:
-          "Designing Vision Hub — a modern HR platform unifying hiring, employees, payroll and leave into one calm, data-rich dashboard.",
-      },
-      { property: "og:title", content: "Vision Hub HR — Case Study" },
-      {
-        property: "og:description",
-        content:
-          "From hiring funnel to payroll runs — 20 screens, one HR operating system. A deep dive into the design.",
-      },
-      { property: "og:image", content: dashboard1.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/visionhub",
+      title: "Vision Hub — HR Dashboard Case Study · Aman Mittal",
+      description:
+        "Designing Vision Hub — a modern HR platform unifying hiring, employees, payroll and leave into one calm, data-rich dashboard.",
+      ogTitle: "Vision Hub — HR Dashboard SaaS Case Study",
+      ogDescription:
+        "From hiring funnel to payroll runs — 20 screens, one HR operating system. A deep dive into the design.",
+      image: dashboard1.url,
+    }),
   component: CaseStudy,
 });
 

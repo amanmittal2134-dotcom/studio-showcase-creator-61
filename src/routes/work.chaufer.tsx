@@ -1,28 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/chaufer/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/chaufer")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Chaufer Riyadh — Premium Chauffeur Service · Case Study" },
-      {
-        name: "description",
-        content:
-          "A confident, editorial landing experience for a Riyadh-based luxury chauffeur service — designed to convert affluent travellers and corporate fleets in a single scroll.",
-      },
-      { property: "og:title", content: "Chaufer Riyadh — Premium Chauffeur Service" },
-      {
-        property: "og:description",
-        content:
-          "Hero to footer — designing a chauffeur landing page that turns a booking widget into a brand statement.",
-      },
-      { property: "og:image", content: landing.url },
-    ],
-  }),
+  head: () =>
+    caseStudyHead({
+      path: "/work/chaufer",
+      title: "Chaufer Riyadh — Premium Chauffeur Service · Case Study",
+      description:
+        "A confident, editorial landing experience for a Riyadh-based luxury chauffeur service — designed to convert affluent travellers and corporate fleets in a single scroll.",
+      ogTitle: "Chaufer Riyadh — Premium Chauffeur Landing Case Study",
+      ogDescription:
+        "Hero to footer — designing a chauffeur landing page that turns a booking widget into a brand statement.",
+      image: landing.url,
+    }),
   component: CaseStudy,
 });
 
