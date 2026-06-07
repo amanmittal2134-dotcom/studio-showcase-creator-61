@@ -471,7 +471,7 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14">
             <Slice
-              src={landing.url}
+              src={automateImg.url}
               alt="Aurora AI hero section"
               from={0}
               to={20}
@@ -511,7 +511,7 @@ function CaseStudy() {
             </Reveal>
             <div className="lg:col-span-7">
               <Slice
-                src={landing.url}
+                src={automateImg.url}
                 alt="Aurora AI feature grid"
                 from={18}
                 to={36}
@@ -541,7 +541,7 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14">
             <Slice
-              src={landing.url}
+              src={automateImg.url}
               alt="Aurora AI proof and stats section"
               from={34}
               to={52}
@@ -581,7 +581,7 @@ function CaseStudy() {
             </Reveal>
             <div className="lg:col-span-7">
               <Slice
-                src={landing.url}
+                src={automateImg.url}
                 alt="Aurora AI pricing table"
                 from={50}
                 to={70}
@@ -611,7 +611,7 @@ function CaseStudy() {
           </Reveal>
           <div className="mt-14 grid md:grid-cols-2 gap-8">
             <Slice
-              src={landing.url}
+              src={automateImg.url}
               alt="Aurora AI frequently asked questions"
               from={68}
               to={86}
@@ -619,7 +619,7 @@ function CaseStudy() {
               caption="FAQ — five accordion items, answers under 30 words each."
             />
             <Slice
-              src={landing.url}
+              src={automateImg.url}
               alt="Aurora AI final call to action"
               from={84}
               to={100}
