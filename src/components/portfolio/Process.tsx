@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const steps = [
   { n: "01", w: "Week 1", t: "Discover", d: "Stakeholder interviews, competitive audits, and primary research to frame the real problem before pixels.", items: ["Research notes", "Competitive audit", "Stakeholder map"] },
   { n: "02", w: "Week 1–2", t: "Define", d: "Synthesize insights into journey maps, personas, and a single sharp problem statement everyone aligns on.", items: ["User journeys", "Personas", "Problem brief"] },
@@ -25,9 +27,19 @@ export function Process() {
           </p>
         </div>
 
-        <ol className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-background/10 border border-background/10 rounded-3xl overflow-hidden">
+        <motion.ol
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-background/10 border border-background/10 rounded-3xl overflow-hidden"
+        >
           {steps.map((s) => (
-            <li key={s.n} className="bg-foreground p-8 flex flex-col gap-4">
+            <motion.li
+              key={s.n}
+              variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
+              className="bg-foreground p-8 flex flex-col gap-4"
+            >
               <div className="flex items-center justify-between text-xs uppercase tracking-widest text-background/50">
                 <span>Step {s.n}</span>
                 <span>{s.w}</span>
@@ -44,9 +56,9 @@ export function Process() {
                   </li>
                 ))}
               </ul>
-            </li>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
 
         <p className="mt-10 text-sm text-background/50 text-center">
           Iterative loops at every step — research never really stops.

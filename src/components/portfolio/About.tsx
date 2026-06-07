@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
@@ -11,14 +13,14 @@ export function About() {
   return (
     <section id="about" className="px-6 py-28">
       <div className="mx-auto max-w-6xl grid md:grid-cols-12 gap-12">
-        <div className="md:col-span-4">
+        <Reveal className="md:col-span-4">
           <SectionLabel>About</SectionLabel>
           <h2 className="mt-6 text-4xl md:text-5xl font-medium tracking-tight text-balance">
             Research-driven design with a human pulse.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="md:col-span-7 md:col-start-6 space-y-6 text-lg text-muted-foreground">
+        <Reveal delay={0.15} className="md:col-span-7 md:col-start-6 space-y-6 text-lg text-muted-foreground">
           <p>
             I'm a UI/UX designer with 1+ year of professional experience designing end-to-end
             digital products across real estate, logistics and SaaS. I love translating user
@@ -43,7 +45,7 @@ export function About() {
               </div>
             ))}
           </dl>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
