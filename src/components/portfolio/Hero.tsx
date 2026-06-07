@@ -96,7 +96,7 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="text-center lg:text-left">
         <motion.h1
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(2rem,5vw,4.5rem)]"
