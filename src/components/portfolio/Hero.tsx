@@ -287,7 +287,7 @@ export function Hero() {
 
             {/* rotating signature chip */}
             <motion.div
-              className="absolute z-20 -bottom-2 -left-2 grid h-24 w-24 place-items-center rounded-full bg-foreground text-background shadow-xl"
+              className="absolute z-20 -bottom-2 -left-2 grid h-28 w-28 place-items-center rounded-full bg-foreground text-background shadow-xl"
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.2 }}
@@ -299,10 +299,28 @@ export function Hero() {
                 transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
               >
                 <defs>
-                  <path id="hero-badge-circle" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                  {/* Path starts at top-center and goes clockwise so text reads naturally */}
+                  <path
+                    id="hero-badge-circle"
+                    d="M 50,12 a 38,38 0 1,1 -0.01,0"
+                    fill="none"
+                  />
                 </defs>
-                <text className="fill-background" style={{ fontSize: "10.5px", letterSpacing: "2px" }}>
-                  <textPath href="#hero-badge-circle">AMAN MITTAL • PRODUCT DESIGNER • </textPath>
+                <text
+                  className="fill-background"
+                  style={{
+                    fontSize: "11px",
+                    letterSpacing: "3.2px",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                  }}
+                >
+                  <textPath
+                    href="#hero-badge-circle"
+                    startOffset="0"
+                  >
+                    Aman Mittal • Product Designer •
+                  </textPath>
                 </text>
               </motion.svg>
               <span className="font-display text-2xl">A.</span>
