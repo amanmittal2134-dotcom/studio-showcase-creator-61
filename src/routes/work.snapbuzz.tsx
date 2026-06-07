@@ -100,7 +100,7 @@ function CaseStudy() {
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
 
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground overflow-x-clip">
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
         <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">

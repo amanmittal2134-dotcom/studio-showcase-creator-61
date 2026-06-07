@@ -99,7 +99,7 @@ function Feature({ title, body }: { title: string; body: string }) {
 
 function CaseStudy() {
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground overflow-x-clip">
       {/* Top nav */}
       <header className="px-6 pt-8">
         <div className="mx-auto max-w-7xl flex items-center justify-between">
