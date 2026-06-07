@@ -18,6 +18,7 @@ import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
 import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
 import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
 import { Route as WorkEcomRouteImport } from './routes/work.ecom'
+import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const WorkEcomRoute = WorkEcomRouteImport.update({
   path: '/work/ecom',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkChauferRoute = WorkChauferRouteImport.update({
+  id: '/work/chaufer',
+  path: '/work/chaufer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
   id: '/work/airshipsend',
   path: '/work/airshipsend',
@@ -74,6 +80,7 @@ const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
+  '/work/chaufer': typeof WorkChauferRoute
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/work/airshipsend'
+    | '/work/chaufer'
     | '/work/ecom'
     | '/work/fastpay'
     | '/work/flavorize'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/work/airshipsend'
+    | '/work/chaufer'
     | '/work/ecom'
     | '/work/fastpay'
     | '/work/flavorize'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/work/airshipsend'
+    | '/work/chaufer'
     | '/work/ecom'
     | '/work/fastpay'
     | '/work/flavorize'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
+  WorkChauferRoute: typeof WorkChauferRoute
   WorkEcomRoute: typeof WorkEcomRoute
   WorkFastpayRoute: typeof WorkFastpayRoute
   WorkFlavorizeRoute: typeof WorkFlavorizeRoute
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkEcomRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/chaufer': {
+      id: '/work/chaufer'
+      path: '/work/chaufer'
+      fullPath: '/work/chaufer'
+      preLoaderRoute: typeof WorkChauferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/airshipsend': {
       id: '/work/airshipsend'
       path: '/work/airshipsend'
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
+  WorkChauferRoute: WorkChauferRoute,
   WorkEcomRoute: WorkEcomRoute,
   WorkFastpayRoute: WorkFastpayRoute,
   WorkFlavorizeRoute: WorkFlavorizeRoute,
