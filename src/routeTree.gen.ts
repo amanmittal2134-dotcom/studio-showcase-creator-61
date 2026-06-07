@@ -15,6 +15,7 @@ import { Route as WorkVisionhubRouteImport } from './routes/work.visionhub'
 import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
 import { Route as WorkRealestateRouteImport } from './routes/work.realestate'
 import { Route as WorkPropeaseRouteImport } from './routes/work.propease'
+import { Route as WorkLuxehavenRouteImport } from './routes/work.luxehaven'
 import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
 import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
 import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
@@ -50,6 +51,11 @@ const WorkRealestateRoute = WorkRealestateRouteImport.update({
 const WorkPropeaseRoute = WorkPropeaseRouteImport.update({
   id: '/work/propease',
   path: '/work/propease',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLuxehavenRoute = WorkLuxehavenRouteImport.update({
+  id: '/work/luxehaven',
+  path: '/work/luxehaven',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkHealthcareRoute = WorkHealthcareRouteImport.update({
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
   '/work/healthcare': typeof WorkHealthcareRoute
+  '/work/luxehaven': typeof WorkLuxehavenRoute
   '/work/propease': typeof WorkPropeaseRoute
   '/work/realestate': typeof WorkRealestateRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
   '/work/healthcare': typeof WorkHealthcareRoute
+  '/work/luxehaven': typeof WorkLuxehavenRoute
   '/work/propease': typeof WorkPropeaseRoute
   '/work/realestate': typeof WorkRealestateRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
   '/work/healthcare': typeof WorkHealthcareRoute
+  '/work/luxehaven': typeof WorkLuxehavenRoute
   '/work/propease': typeof WorkPropeaseRoute
   '/work/realestate': typeof WorkRealestateRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/work/fastpay'
     | '/work/flavorize'
     | '/work/healthcare'
+    | '/work/luxehaven'
     | '/work/propease'
     | '/work/realestate'
     | '/work/snapbuzz'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/work/fastpay'
     | '/work/flavorize'
     | '/work/healthcare'
+    | '/work/luxehaven'
     | '/work/propease'
     | '/work/realestate'
     | '/work/snapbuzz'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/work/fastpay'
     | '/work/flavorize'
     | '/work/healthcare'
+    | '/work/luxehaven'
     | '/work/propease'
     | '/work/realestate'
     | '/work/snapbuzz'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   WorkFastpayRoute: typeof WorkFastpayRoute
   WorkFlavorizeRoute: typeof WorkFlavorizeRoute
   WorkHealthcareRoute: typeof WorkHealthcareRoute
+  WorkLuxehavenRoute: typeof WorkLuxehavenRoute
   WorkPropeaseRoute: typeof WorkPropeaseRoute
   WorkRealestateRoute: typeof WorkRealestateRoute
   WorkSnapbuzzRoute: typeof WorkSnapbuzzRoute
@@ -228,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/work/propease'
       fullPath: '/work/propease'
       preLoaderRoute: typeof WorkPropeaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/luxehaven': {
+      id: '/work/luxehaven'
+      path: '/work/luxehaven'
+      fullPath: '/work/luxehaven'
+      preLoaderRoute: typeof WorkLuxehavenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/healthcare': {
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkFastpayRoute: WorkFastpayRoute,
   WorkFlavorizeRoute: WorkFlavorizeRoute,
   WorkHealthcareRoute: WorkHealthcareRoute,
+  WorkLuxehavenRoute: WorkLuxehavenRoute,
   WorkPropeaseRoute: WorkPropeaseRoute,
   WorkRealestateRoute: WorkRealestateRoute,
   WorkSnapbuzzRoute: WorkSnapbuzzRoute,
@@ -292,3 +313,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
