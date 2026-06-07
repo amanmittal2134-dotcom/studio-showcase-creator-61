@@ -107,15 +107,11 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
 function Phone({ src, alt }: { src: string; alt: string }) {
   return (
     <motion.div
-      whileHover={{ y: -8, rotateY: -2 }}
+      whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full max-w-[260px] self-start rounded-[2.2rem] bg-foreground p-[6px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
-      style={{ perspective: 1000 }}
+      className="relative mx-auto w-full max-w-[280px] self-start overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
     >
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 h-5 w-24 rounded-full bg-foreground z-10" />
-      <div className="relative w-full overflow-hidden rounded-[1.9rem] bg-white">
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
-      </div>
+      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
     </motion.div>
   );
 }
