@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Aman Mittal" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Aman Mittal — UI/UX Designer" },
+      { name: "google-site-verification", content: "EiDSOE0s8M_HMBJudN7TR9EMr4Pv-zIe-pRTbIs2Ans" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
