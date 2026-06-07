@@ -10,18 +10,18 @@ import flavorizeThumb from "@/assets/flavorize/landing.png.asset.json";
 import chauferThumb from "@/assets/chaufer/landing.png.asset.json";
 
 const work = [
-  { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true },
-  { year: "2025", tags: ["Web", "Case Study"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: visionhubThumb.url, href: "/work/visionhub", internal: true },
-  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png", href: "/work/airshipsend", internal: true },
-  { year: "2024", tags: ["Mobile", "Case Study"], title: "FastPay Finance App", likes: 29, views: 71, img: fastpayThumb.url, href: "/work/fastpay", internal: true },
-  { year: "2024", tags: ["Web", "Real Estate"], title: "Propease — Property Web App", likes: 41, views: 98, img: propeaseThumb.url, href: "/work/propease", internal: true },
-  { year: "2024", tags: ["Web", "E-commerce"], title: "E-Commerce Storefront", likes: 36, views: 82, img: ecomThumb.url, href: "/work/ecom", internal: true },
-  { year: "2024", tags: ["Web", "Healthcare"], title: "AB Healthcare — Medical Landing", likes: 33, views: 54, img: healthcareThumb.url, href: "/work/healthcare", internal: true },
-  { year: "2024", tags: ["Web", "Food & Lifestyle"], title: "Flavoriz — Culinary Recipe Platform", likes: 26, views: 61, img: flavorizeThumb.url, href: "/work/flavorize", internal: true },
-  { year: "2024", tags: ["Web", "Real Estate"], title: "Luxury Real Estate Landing", likes: 38, views: 87, img: realestateThumb.url, href: "/work/realestate", internal: true },
-  { year: "2024", tags: ["Web", "Luxury Mobility"], title: "Chaufer — Premium Riyadh Chauffeur", likes: 31, views: 58, img: chauferThumb.url, href: "/work/chaufer", internal: true },
-  { year: "2024", tags: ["Web", "F&B"], title: "YUM Catering Landing Page", likes: 24, views: 49, img: "https://mir-s3-cdn-cf.behance.net/projects/404/b81432221716423.Y3JvcCw4MDgsNjMyLDQ2LDA.png" },
-  { year: "2024", tags: ["Mobile", "E-commerce"], title: "CEMA Furniture Shopping App", likes: 19, views: 38, img: "https://mir-s3-cdn-cf.behance.net/projects/404/546c80221340847.Y3JvcCw4MDgsNjMyLDAsMA.png" },
+  { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true, kind: "mobile" as const, bg: "linear-gradient(135deg, oklch(0.82 0.14 25), oklch(0.72 0.18 350))" },
+  { year: "2025", tags: ["Web", "Case Study"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, img: visionhubThumb.url, href: "/work/visionhub", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.78 0.12 250), oklch(0.85 0.10 200))" },
+  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, img: "https://mir-s3-cdn-cf.behance.net/projects/404/59d78c243376681.Y3JvcCw4MDgsNjMyLDAsMA.png", href: "/work/airshipsend", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.85 0.12 80), oklch(0.78 0.14 40))" },
+  { year: "2024", tags: ["Mobile", "Case Study"], title: "FastPay Finance App", likes: 29, views: 71, img: fastpayThumb.url, href: "/work/fastpay", internal: true, kind: "mobile" as const, bg: "linear-gradient(135deg, oklch(0.80 0.14 145), oklch(0.85 0.10 180))" },
+  { year: "2024", tags: ["Web", "Real Estate"], title: "Propease — Property Web App", likes: 41, views: 98, img: propeaseThumb.url, href: "/work/propease", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.82 0.10 220), oklch(0.88 0.08 260))" },
+  { year: "2024", tags: ["Web", "E-commerce"], title: "E-Commerce Storefront", likes: 36, views: 82, img: ecomThumb.url, href: "/work/ecom", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.88 0.12 60), oklch(0.82 0.14 30))" },
+  { year: "2024", tags: ["Web", "Healthcare"], title: "AB Healthcare — Medical Landing", likes: 33, views: 54, img: healthcareThumb.url, href: "/work/healthcare", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.85 0.10 200), oklch(0.90 0.08 160))" },
+  { year: "2024", tags: ["Web", "Food & Lifestyle"], title: "Flavoriz — Culinary Recipe Platform", likes: 26, views: 61, img: flavorizeThumb.url, href: "/work/flavorize", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.86 0.14 70), oklch(0.80 0.16 35))" },
+  { year: "2024", tags: ["Web", "Real Estate"], title: "Luxury Real Estate Landing", likes: 38, views: 87, img: realestateThumb.url, href: "/work/realestate", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.75 0.08 60), oklch(0.65 0.06 40))" },
+  { year: "2024", tags: ["Web", "Luxury Mobility"], title: "Chaufer — Premium Riyadh Chauffeur", likes: 31, views: 58, img: chauferThumb.url, href: "/work/chaufer", internal: true, kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.30 0.04 240), oklch(0.20 0.03 260))" },
+  { year: "2024", tags: ["Web", "F&B"], title: "YUM Catering Landing Page", likes: 24, views: 49, img: "https://mir-s3-cdn-cf.behance.net/projects/404/b81432221716423.Y3JvcCw4MDgsNjMyLDQ2LDA.png", kind: "web" as const, bg: "linear-gradient(135deg, oklch(0.85 0.12 90), oklch(0.78 0.14 50))" },
+  { year: "2024", tags: ["Mobile", "E-commerce"], title: "CEMA Furniture Shopping App", likes: 19, views: 38, img: "https://mir-s3-cdn-cf.behance.net/projects/404/546c80221340847.Y3JvcCw4MDgsNjMyLDAsMA.png", kind: "mobile" as const, bg: "linear-gradient(135deg, oklch(0.82 0.06 60), oklch(0.75 0.05 40))" },
 ];
 
 export function Work() {
