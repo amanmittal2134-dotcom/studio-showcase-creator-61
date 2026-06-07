@@ -119,8 +119,11 @@ export function WorkCard({ p }: { p: WorkItem }) {
     </>
   );
 
+  const linkClass =
+    "group flex flex-col cursor-pointer transition-transform duration-500 ease-out hover:-translate-y-1.5 rounded-2xl";
+
   return p.internal && p.href ? (
-    <Link to={p.href} aria-label={`${p.title} — case study`} className="group flex flex-col">
+    <Link to={p.href} aria-label={`${p.title} — case study`} className={linkClass}>
       {cardInner}
     </Link>
   ) : (
@@ -129,10 +132,11 @@ export function WorkCard({ p }: { p: WorkItem }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`${p.title} — view project`}
-      className="group flex flex-col"
+      className={linkClass}
     >
       {cardInner}
     </a>
   );
+
 
 }
