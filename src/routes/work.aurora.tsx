@@ -5,6 +5,12 @@ import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/aurora/landing.jpg.asset.json";
 import automateImg from "@/assets/aurora/automate-intelligence.jpg.asset.json";
+import heroSlice from "@/assets/aurora/hero.jpg.asset.json";
+import featuresSlice from "@/assets/aurora/features.jpg.asset.json";
+import proofSlice from "@/assets/aurora/proof.jpg.asset.json";
+import pricingSlice from "@/assets/aurora/pricing.jpg.asset.json";
+import faqSlice from "@/assets/aurora/faq.jpg.asset.json";
+import finalSlice from "@/assets/aurora/final.jpg.asset.json";
 
 export const Route = createFileRoute("/work/aurora")({
   ssr: false,
