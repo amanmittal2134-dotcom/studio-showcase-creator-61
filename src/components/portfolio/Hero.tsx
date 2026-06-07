@@ -107,7 +107,7 @@ export function Hero() {
             show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
           }}
         >
-          {["Crafting Intuitive", "Experiences as a"].map((line) => (
+          {["Crafting Intuitive ", "Experiences as a "].map((line) => (
             <span key={line} className="block overflow-hidden">
               <motion.span
                 className="block"
@@ -120,6 +120,7 @@ export function Hero() {
               </motion.span>
             </span>
           ))}
+
           <span className="block overflow-hidden">
             <motion.span
               className="block italic font-semibold tracking-tight"
