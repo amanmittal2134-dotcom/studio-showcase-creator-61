@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LayoutGrid, Wallet, Stethoscope, ShoppingBag, GraduationCap, UtensilsCrossed, ArrowUpRight, type LucideIcon } from "lucide-react";
+import { LayoutGrid, Wallet, Building2, Hotel, Truck, Lightbulb, ArrowUpRight, type LucideIcon } from "lucide-react";
 
 type Industry = {
   num: string;
@@ -12,12 +12,12 @@ type Industry = {
 };
 
 const industries: Industry[] = [
-  { num: "01", title: "SaaS.", desc: "Dashboards, admin tools and data-heavy interfaces.", brand: "VisionHub", href: "/work/visionhub", icon: LayoutGrid },
+  { num: "01", title: "SaaS / HR.", desc: "Dashboards, admin tools and data-heavy people interfaces.", brand: "VisionHub", href: "/work/visionhub", icon: LayoutGrid },
   { num: "02", title: "Fintech.", desc: "Wallets, payments and banking flows that feel trusted.", brand: "FastPay", href: "/work/fastpay", icon: Wallet, highlight: true },
-  { num: "03", title: "Healthcare.", desc: "Patient journeys and clinical tools, calmly designed.", brand: "ProHealth", href: "/work/healthcare", icon: Stethoscope },
-  { num: "04", title: "E-commerce.", desc: "Storefronts and checkouts built to convert.", brand: "LuxeHaven", href: "/work/luxehaven", icon: ShoppingBag },
-  { num: "05", title: "Education.", desc: "Playful learning experiences kids and parents love.", brand: "KidLearn", href: "/work/flavorize", icon: GraduationCap },
-  { num: "06", title: "Foodtech.", desc: "Discovery, ordering and delivery, end to end.", brand: "Flavorize", href: "/work/flavorize", icon: UtensilsCrossed },
+  { num: "03", title: "Real Estate.", desc: "Property discovery and listing platforms, end to end.", brand: "Propease", href: "/work/propease", icon: Building2 },
+  { num: "04", title: "Hospitality.", desc: "Five-star resort storefronts and booking experiences.", brand: "Luxe Haven", href: "/work/luxehaven", icon: Hotel },
+  { num: "05", title: "Logistics.", desc: "Multi-service delivery, errands and dispatch flows.", brand: "Airship Send", href: "/work/airshipsend", icon: Truck },
+  { num: "06", title: "Pro Lighting.", desc: "Hardware brand systems and product catalogues.", brand: "Advatek", href: "/work/advatek", icon: Lightbulb },
 ];
 
 export function Industries() {
