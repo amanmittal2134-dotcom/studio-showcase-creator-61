@@ -578,13 +578,12 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-4 justify-center">
-              <Link
-                to="/"
-                hash="contact"
+              <a
+                href="/#contact"
                 className="inline-flex items-center rounded-full bg-background text-foreground px-7 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
               >
                 Get in touch
-              </Link>
+              </a>
               <Link
                 to="/"
                 className="inline-flex items-center rounded-full border border-background/30 px-7 py-3 text-sm font-semibold hover:bg-background/10 transition-colors"
