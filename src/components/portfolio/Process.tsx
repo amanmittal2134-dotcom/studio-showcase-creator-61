@@ -38,20 +38,23 @@ export function Process() {
             <motion.li
               key={s.n}
               variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
-              className="bg-foreground p-8 flex flex-col gap-4"
+              whileHover={{ y: -4 }}
+              className="group relative bg-foreground p-8 flex flex-col gap-4 transition-colors duration-500 hover:bg-background/[0.03] cursor-default overflow-hidden"
             >
-              <div className="flex items-center justify-between text-xs uppercase tracking-widest text-background/50">
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-out origin-left" />
+              <span className="pointer-events-none absolute -inset-px bg-gradient-to-br from-accent/0 via-accent/0 to-accent/[0.06] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative flex items-center justify-between text-xs uppercase tracking-widest text-background/50 group-hover:text-background/80 transition-colors duration-300">
                 <span>Step {s.n}</span>
                 <span>{s.w}</span>
               </div>
-              <h3 className="text-3xl font-medium flex items-baseline gap-3">
+              <h3 className="relative text-3xl font-medium flex items-baseline gap-3 transition-transform duration-500 group-hover:translate-x-1">
                 {s.t}
-                <span className="h-2 w-2 rounded-full bg-accent" />
+                <span className="h-2 w-2 rounded-full bg-accent transition-all duration-500 group-hover:scale-150 group-hover:shadow-[0_0_12px_2px_hsl(var(--accent)/0.6)]" />
               </h3>
-              <p className="text-background/70 text-sm leading-relaxed">{s.d}</p>
-              <ul className="mt-auto pt-4 flex flex-wrap gap-2">
+              <p className="relative text-background/70 text-sm leading-relaxed group-hover:text-background/90 transition-colors duration-300">{s.d}</p>
+              <ul className="relative mt-auto pt-4 flex flex-wrap gap-2">
                 {s.items.map((it) => (
-                  <li key={it} className="rounded-full border border-background/15 px-3 py-1 text-xs text-background/70">
+                  <li key={it} className="rounded-full border border-background/15 px-3 py-1 text-xs text-background/70 transition-all duration-300 hover:border-accent/60 hover:text-background hover:-translate-y-0.5">
                     {it}
                   </li>
                 ))}
