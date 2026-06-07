@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { caseStudyHead } from "@/lib/seo";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { caseStudyHead } from "@/lib/seo";
 
 import home from "@/assets/ecom/home.png.asset.json";
 import about from "@/assets/ecom/about.png.asset.json";
