@@ -5,7 +5,7 @@ const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-36 pb-24 px-6">
+    <section id="top" className="relative overflow-hidden pt-24 lg:pt-36 pb-16 lg:pb-24 px-6">
       {/* animated line-art background inspired by thefinch.design */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <svg
