@@ -7,6 +7,7 @@ import { Process } from "@/components/portfolio/Process";
 import { Experience } from "@/components/portfolio/Experience";
 import { Work } from "@/components/portfolio/Work";
 import { Testimonials } from "@/components/portfolio/Testimonials";
+import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Contact } from "@/components/portfolio/Contact";
 
 export const Route = createFileRoute("/")({
@@ -32,6 +33,7 @@ function Index() {
       <Experience />
       <Work />
       <Testimonials />
+      <ContactForm />
       <Contact />
     </main>
   );
