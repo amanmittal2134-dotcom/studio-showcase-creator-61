@@ -5,6 +5,7 @@ import fastpayThumb from "@/assets/fastpay/home.jpg.asset.json";
 import healthcareThumb from "@/assets/healthcare/landing.png.asset.json";
 import propeaseThumb from "@/assets/propease/propease-main-page.png.asset.json";
 import ecomThumb from "@/assets/ecom/home.png.asset.json";
+import realestateThumb from "@/assets/realestate/landing.png.asset.json";
 
 const work = [
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, img: snapbuzzThumb.url, href: "/work/snapbuzz", internal: true },
