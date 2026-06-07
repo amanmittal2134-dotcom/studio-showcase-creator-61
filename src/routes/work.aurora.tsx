@@ -70,19 +70,16 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
   );
 }
 
-/** Crops the full landing screenshot to a specific vertical slice for variety. */
+/** Browser-chromed image frame for a pre-cropped UI section. */
 function Slice({
   src,
   alt,
-  from,
-  to,
-  height = 520,
   caption,
 }: {
   src: string;
   alt: string;
-  from: number;
-  to: number;
+  from?: number;
+  to?: number;
   height?: number;
   caption?: string;
 }) {
@@ -97,21 +94,7 @@ function Slice({
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
       </div>
-      <div
-        className="relative w-full overflow-hidden bg-black"
-        style={{ height }}
-      >
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="absolute left-0 w-full"
-          style={{
-            top: `-${from}%`,
-            height: `${(100 / (to - from)) * 100}%`,
-          }}
-        />
-      </div>
+      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
       {caption && (
         <figcaption className="px-5 py-3 text-xs text-muted-foreground border-t border-border bg-secondary/30">
           {caption}
