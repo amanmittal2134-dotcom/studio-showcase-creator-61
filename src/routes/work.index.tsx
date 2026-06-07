@@ -59,7 +59,8 @@ function WorkIndex() {
         </div>
       </section>
 
-      <section className="px-6 pb-6">
+      <section className="px-6 pb-6" aria-labelledby="filter-heading">
+        <h2 id="filter-heading" className="sr-only">Filter projects</h2>
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center justify-between gap-4 mb-4">
             <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">Filter by</span>
@@ -89,7 +90,8 @@ function WorkIndex() {
         </div>
       </section>
 
-      <section className="px-6 pb-28 pt-8">
+      <section className="px-6 pb-28 pt-8" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" className="sr-only">Projects</h2>
         <div className="mx-auto max-w-7xl">
           {filtered.length === 0 ? (
             <div className="text-center py-20 text-muted-foreground">
