@@ -115,7 +115,7 @@ function Slice({
   );
 }
 
-function Browser({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+function Browser({ src, alt, caption, maxHeight }: { src: string; alt: string; caption?: string; maxHeight?: number }) {
   return (
     <motion.figure
       whileHover={{ y: -6 }}
@@ -128,7 +128,19 @@ function Browser({ src, alt, caption }: { src: string; alt: string; caption?: st
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
         <span className="ml-3 hidden md:inline-block h-4 flex-1 max-w-[260px] rounded-full bg-background/80" />
       </div>
-      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+      <div
+        className="relative overflow-hidden"
+        style={maxHeight ? { maxHeight: `${maxHeight}px` } : undefined}
+      >
+        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+        {maxHeight && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+            style={{ background: "linear-gradient(to bottom, transparent, var(--background))" }}
+          />
+        )}
+      </div>
       {caption && (
         <figcaption className="px-5 py-3 text-xs text-muted-foreground border-t border-border bg-secondary/30">
           {caption}
@@ -220,7 +232,7 @@ function CaseStudy() {
             transition={{ duration: 1.0, delay: 0.3, ease }}
             className="mt-16"
           >
-            <Browser src={automateImg.url} alt="Aurora AI marketing site, full page" caption="Aurora AI — full marketing site, top to bottom." />
+            <Browser src={automateImg.url} alt="Aurora AI marketing site hero" caption="Aurora AI — hero & primary value prop." maxHeight={720} />
           </motion.div>
         </div>
       </section>
