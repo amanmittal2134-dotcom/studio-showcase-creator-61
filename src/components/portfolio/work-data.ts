@@ -18,7 +18,7 @@ import realestateThumb from "@/assets/realestate/landing.png.asset.json";
 import flavorizeThumb from "@/assets/flavorize/landing.png.asset.json";
 import chauferThumb from "@/assets/chaufer/landing.png.asset.json";
 import airshipThumb from "@/assets/airship/home.jpg.asset.json";
-import airshipDispatch from "@/assets/airship/dispatch.png.asset.json";
+import airshipErrands from "@/assets/airship/errands.png.asset.json";
 import airshipFood from "@/assets/airship/food.png.asset.json";
 
 export type WorkItem = {
@@ -37,7 +37,7 @@ export type WorkItem = {
 export const work: WorkItem[] = [
   { year: "2025", tags: ["Mobile", "Case Study"], title: "Snapbuzz — Social Mobile App", likes: 28, views: 64, imgs: [snapbuzzThumb.url, snapbuzzProfile.url, snapbuzzPost.url], href: "/work/snapbuzz", internal: true, kind: "mobile", bg: "linear-gradient(135deg, oklch(0.82 0.14 25), oklch(0.72 0.18 350))" },
   { year: "2025", tags: ["Web", "Case Study"], title: "Vision Hub HR Dashboard", likes: 33, views: 80, imgs: [visionhubThumb.url, visionhubEmp.url, visionhubVac.url], href: "/work/visionhub", internal: true, kind: "web", bg: "linear-gradient(135deg, oklch(0.78 0.12 250), oklch(0.85 0.10 200))" },
-  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, imgs: [airshipThumb.url, airshipFood.url, airshipDispatch.url], href: "/work/airshipsend", internal: true, kind: "mobile", bg: "linear-gradient(135deg, oklch(0.85 0.12 80), oklch(0.78 0.14 40))" },
+  { year: "2025", tags: ["Mobile", "Case Study"], title: "Airship Send — Multi-Service App", likes: 22, views: 25, imgs: [airshipThumb.url, airshipFood.url, airshipErrands.url], href: "/work/airshipsend", internal: true, kind: "mobile", bg: "linear-gradient(135deg, oklch(0.85 0.12 80), oklch(0.78 0.14 40))" },
   { year: "2024", tags: ["Mobile", "Case Study"], title: "FastPay Finance App", likes: 29, views: 71, imgs: [fastpayThumb.url, fastpayCards.url, fastpayTrans.url], href: "/work/fastpay", internal: true, kind: "mobile", bg: "linear-gradient(135deg, oklch(0.80 0.14 145), oklch(0.85 0.10 180))" },
   { year: "2024", tags: ["Web", "Real Estate"], title: "Propease — Property Web App", likes: 41, views: 98, imgs: [propeaseThumb.url, propeaseListing.url, propeaseDetail.url], href: "/work/propease", internal: true, kind: "web", bg: "linear-gradient(135deg, oklch(0.82 0.10 220), oklch(0.88 0.08 260))" },
   { year: "2024", tags: ["Web", "E-commerce"], title: "E-Commerce Storefront", likes: 36, views: 82, imgs: [ecomThumb.url, ecomDetail.url, ecomCart.url], href: "/work/ecom", internal: true, kind: "web", bg: "linear-gradient(135deg, oklch(0.88 0.12 60), oklch(0.82 0.14 30))" },
