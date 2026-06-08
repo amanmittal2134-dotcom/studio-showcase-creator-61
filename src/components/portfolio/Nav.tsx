@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/brand/logo-minimal.png";
+import logo from "@/assets/amanux-logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
 
 const links = [
