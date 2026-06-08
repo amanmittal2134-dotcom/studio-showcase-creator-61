@@ -45,7 +45,7 @@ export function Nav() {
             alt="Aman Mittal — UI/UX Designer portfolio"
             width={448}
             height={112}
-            className="h-14 w-auto object-contain"
+            className="h-7 sm:h-8 w-auto object-contain"
           />
         </Link>
 
