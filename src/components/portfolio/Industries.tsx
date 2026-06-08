@@ -44,10 +44,10 @@ export function Industries() {
               <li
                 key={it.num}
                 className={`relative group overflow-hidden border-border transition-colors duration-500 ${
+                  i !== industries.length - 1 ? "border-b" : ""
+                } ${i % 2 === 0 ? "md:border-r" : "md:border-b-0"} ${
                   i % 3 !== 2 ? "lg:border-r" : ""
-                } ${i % 2 !== 1 ? "md:border-r lg:border-r" : "md:border-r-0"} ${
-                  i < industries.length - (industries.length % 3 || 3) ? "border-b" : ""
-                } ${it.highlight ? "bg-muted/40" : "bg-background"} hover:bg-foreground`}
+                } ${i < 3 ? "lg:border-b" : "lg:border-b-0"} ${it.highlight ? "bg-muted/40" : "bg-background"} hover:bg-foreground`}
               >
                 {/* Accent sweep */}
                 <span
