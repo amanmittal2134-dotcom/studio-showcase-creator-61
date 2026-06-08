@@ -41,7 +41,7 @@ export function Nav() {
           className="flex items-center font-display font-semibold tracking-tight text-lg transition-opacity hover:opacity-80"
         >
           <img
-            src={logo}
+            src={logo.url}
             alt="Aman Mittal — UI/UX Designer portfolio"
             width={448}
             height={112}
