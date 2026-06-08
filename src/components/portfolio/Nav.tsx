@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/amanux-logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
 
 const links = [
@@ -38,15 +37,11 @@ export function Nav() {
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2">
         <Link
           to="/"
-          className="flex items-center font-display font-semibold tracking-tight text-lg transition-opacity hover:opacity-80"
+          className="font-display font-bold tracking-tight text-2xl sm:text-3xl leading-none transition-opacity hover:opacity-80"
+          aria-label="amanuxui — Aman Mittal, UI/UX Designer"
         >
-          <img
-            src={logo.url}
-            alt="Aman Mittal — UI/UX Designer portfolio"
-            width={448}
-            height={112}
-            className="h-10 sm:h-12 w-auto object-contain"
-          />
+          <span className="text-foreground">aman</span>
+          <span style={{ color: "oklch(0.55 0.22 265)" }}>uxui</span>
         </Link>
 
         <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
