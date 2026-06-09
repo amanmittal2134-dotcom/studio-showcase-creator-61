@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { adminLogin, getContactMessages } from "@/lib/admin.functions";
-
-const TOKEN_KEY = "uxaman_admin_token";
+import {
+  adminLogin,
+  adminLogout,
+  adminMe,
+  getContactMessages,
+} from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -24,42 +27,52 @@ type Message = {
 };
 
 function AdminPage() {
-  const [token, setToken] = useState<string | null>(null);
+  const [authed, setAuthed] = useState<boolean | null>(null);
   const [messages, setMessages] = useState<Message[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const login = useServerFn(adminLogin);
+  const logout = useServerFn(adminLogout);
+  const me = useServerFn(adminMe);
   const fetchMessages = useServerFn(getContactMessages);
 
-  useEffect(() => {
-    const t = typeof window !== "undefined" ? localStorage.getItem(TOKEN_KEY) : null;
-    if (t) setToken(t);
-  }, []);
-
-  useEffect(() => {
-    if (!token) return;
+  const loadMessages = useCallback(() => {
     setLoading(true);
     setError(null);
-    fetchMessages({ data: { token } })
+    fetchMessages()
       .then((res) => setMessages(res.messages as Message[]))
       .catch((e: Error) => {
         setError(e.message);
-        if (e.message.toLowerCase().includes("unauth")) {
-          localStorage.removeItem(TOKEN_KEY);
-          setToken(null);
-        }
+        if (e.message.toLowerCase().includes("unauth")) setAuthed(false);
       })
       .finally(() => setLoading(false));
-  }, [token, fetchMessages]);
+  }, [fetchMessages]);
 
-  if (!token) {
+  useEffect(() => {
+    me()
+      .then((res) => setAuthed(res.authenticated))
+      .catch(() => setAuthed(false));
+  }, [me]);
+
+  useEffect(() => {
+    if (authed) loadMessages();
+  }, [authed, loadMessages]);
+
+  if (authed === null) {
+    return (
+      <main className="min-h-screen bg-background text-foreground flex items-center justify-center">
+        <p className="text-muted-foreground">Loading…</p>
+      </main>
+    );
+  }
+
+  if (!authed) {
     return (
       <LoginForm
         onLogin={async (email, password) => {
-          const res = await login({ data: { email, password } });
-          localStorage.setItem(TOKEN_KEY, res.token);
-          setToken(res.token);
+          await login({ data: { email, password } });
+          setAuthed(true);
         }}
       />
     );
@@ -78,9 +91,9 @@ function AdminPage() {
             </p>
           </div>
           <button
-            onClick={() => {
-              localStorage.removeItem(TOKEN_KEY);
-              setToken(null);
+            onClick={async () => {
+              await logout();
+              setAuthed(false);
               setMessages(null);
             }}
             className="rounded-full border border-border px-4 py-2 text-sm hover:border-foreground/40 transition-colors"
@@ -160,9 +173,7 @@ function LoginForm({
       >
         <div>
           <h1 className="text-2xl font-medium tracking-tight">Admin sign in</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Restricted area.
-          </p>
+          <p className="text-sm text-muted-foreground mt-1">Restricted area.</p>
         </div>
         <div>
           <label className="text-xs uppercase tracking-widest text-muted-foreground">

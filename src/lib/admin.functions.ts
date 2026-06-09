@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 export const adminLogin = createServerFn({ method: "POST" })
@@ -9,25 +10,45 @@ export const adminLogin = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    const { ADMIN_EMAIL, ADMIN_PASSWORD, adminToken } = await import(
-      "./admin.server"
-    );
-    if (
-      data.email.trim().toLowerCase() !== ADMIN_EMAIL.toLowerCase() ||
-      data.password !== ADMIN_PASSWORD
-    ) {
+    const {
+      verifyAdminCredentials,
+      issueSessionToken,
+      buildSessionCookie,
+    } = await import("./admin.server");
+    if (!verifyAdminCredentials(data.email, data.password)) {
       throw new Error("Invalid email or password");
     }
-    return { token: adminToken() };
+    const token = issueSessionToken();
+    setResponseHeader("Set-Cookie", buildSessionCookie(token));
+    return { ok: true };
   });
 
-export const getContactMessages = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ token: z.string().min(1).max(256) }))
-  .handler(async ({ data }) => {
-    const { verifyAdminToken } = await import("./admin.server");
-    if (!verifyAdminToken(data.token)) {
-      throw new Error("Unauthorized");
-    }
+export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
+  const { buildClearSessionCookie } = await import("./admin.server");
+  setResponseHeader("Set-Cookie", buildClearSessionCookie());
+  return { ok: true };
+});
+
+async function requireSession() {
+  const { getSessionCookieFromHeader, verifySessionToken } = await import(
+    "./admin.server"
+  );
+  const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
+  if (!verifySessionToken(token)) throw new Error("Unauthorized");
+}
+
+export const adminMe = createServerFn({ method: "POST" }).handler(async () => {
+  try {
+    await requireSession();
+    return { authenticated: true };
+  } catch {
+    return { authenticated: false };
+  }
+});
+
+export const getContactMessages = createServerFn({ method: "POST" }).handler(
+  async () => {
+    await requireSession();
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -38,4 +59,5 @@ export const getContactMessages = createServerFn({ method: "POST" })
       .limit(500);
     if (error) throw new Error(error.message);
     return { messages: rows ?? [] };
-  });
+  },
+);
