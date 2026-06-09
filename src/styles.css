@@ -120,6 +120,23 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 350ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.03em;
