@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Person",
           name: "Aman Mittal",
           jobTitle: "UI/UX Designer",
-          url: "https://studio-showcase-creator-61.lovable.app",
+          url: "https://uxaman.space",
           description:
             "Research-driven UI/UX designer crafting intuitive digital experiences across real estate, logistics, fintech, SaaS and hospitality.",
         }),
