@@ -82,7 +82,7 @@ function Browser({ src, alt }: { src: string; alt: string }) {
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full overflow-hidden rounded-xl border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
+      className="relative mx-auto w-full overflow-hidden rounded-md border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
     >
       <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
@@ -401,7 +401,7 @@ function CaseStudy() {
                 { k: "Motion", v: "Spring 220/22, fade-up 280ms" },
               ].map((m, i) => (
                 <Reveal key={m.k} delay={i * 0.05}>
-                  <div className="rounded-xl border border-border bg-background p-5">
+                  <div className="rounded-md border border-border bg-background p-5">
                     <div className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase mb-1">
                       {m.k}
                     </div>

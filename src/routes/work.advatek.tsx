@@ -108,7 +108,7 @@ function Frame({
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 180, damping: 18 }}
-      className={`relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_40px_100px_-40px_rgba(0,0,0,0.45)] ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-border bg-card shadow-[0_40px_100px_-40px_rgba(0,0,0,0.45)] ${className}`}
     >
       <img src={src} alt={alt} loading="lazy" className="block w-full h-auto" />
     </motion.div>
@@ -309,7 +309,7 @@ function CaseStudy() {
               { q: "Week 10–12", t: "Handoff", d: "Tokens, motion specs and a Figma library wired for the dev team. Cutover plan for the existing product database." },
             ].map((p, i) => (
               <Reveal key={p.t} delay={i * 0.08}>
-                <div className="relative rounded-2xl border border-border p-6 h-full">
+                <div className="relative rounded-lg border border-border p-6 h-full">
                   <div
                     className="absolute -top-3 left-6 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase"
                     style={{ background: ink, color: orange }}
@@ -694,7 +694,7 @@ function CaseStudy() {
                         className="flex-1"
                       >
                         <div
-                          className="h-20 rounded-2xl border border-border shadow-sm"
+                          className="h-20 rounded-lg border border-border shadow-sm"
                           style={{ background: s.c }}
                         />
                         <div className="mt-2 text-[10px] tracking-wider text-muted-foreground uppercase">
@@ -783,7 +783,7 @@ function CaseStudy() {
       {/* CTA */}
       <section className="px-6 py-28">
         <div
-          className="mx-auto max-w-[1300px] rounded-3xl p-12 md:p-20 text-center"
+          className="mx-auto max-w-[1300px] rounded-md p-12 md:p-20 text-center"
           style={{ background: ink, color: paper }}
         >
           <Reveal>

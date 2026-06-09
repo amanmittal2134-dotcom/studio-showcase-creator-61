@@ -105,7 +105,7 @@ function Phone({ src, alt }: { src: string; alt: string }) {
     <motion.div
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full max-w-[280px] self-start overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
+      className="relative mx-auto w-full max-w-[280px] self-start overflow-hidden rounded-lg shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
     >
       <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
     </motion.div>
@@ -521,7 +521,7 @@ function CaseStudy() {
                       <motion.div
                         key={c}
                         whileHover={{ scale: 1.1, y: -4 }}
-                        className="h-16 w-16 rounded-2xl border border-border shadow-sm"
+                        className="h-16 w-16 rounded-lg border border-border shadow-sm"
                         style={{ background: c }}
                       />
                     ))}
@@ -588,7 +588,7 @@ function CaseStudy() {
 
       {/* CTA */}
       <section className="px-6 pb-28">
-        <div className="mx-auto max-w-[1200px] rounded-3xl bg-foreground text-background p-12 md:p-20 text-center">
+        <div className="mx-auto max-w-[1200px] rounded-md bg-foreground text-background p-12 md:p-20 text-center">
           <Reveal>
             <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
               Designing money should feel weightless.
