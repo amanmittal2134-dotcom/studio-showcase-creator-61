@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/work/visionhub")({
         "From hiring funnel to payroll runs — 20 screens, one HR operating system. A deep dive into the design.",
       image: dashboard1.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 /* ---------- helpers ---------- */

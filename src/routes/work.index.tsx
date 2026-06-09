@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Contact } from "@/components/portfolio/Contact";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/work/")({
     ],
     links: [{ rel: "canonical", href: "https://studio-showcase-creator-61.lovable.app/work" }],
   }),
-  component: WorkIndex,
+  component: () => (<LoadGate><WorkIndex /></LoadGate>),
 });
 
 function WorkIndex() {

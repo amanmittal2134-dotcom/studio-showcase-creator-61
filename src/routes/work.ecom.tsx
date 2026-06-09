@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/work/ecom")({
         "15 screens, one cohesive shopping journey. Cart-to-confirmation in three taps, content built in.",
       image: home.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 const fadeUp = {

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/work/fastpay")({
         "32 screens. One wallet. From scan-to-pay to bill splitting — a deep dive into the design of FastPay.",
       image: home.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 /* ---------- helpers ---------- */

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/work/advatek")({
         "Reimagining the digital home of a global lighting hardware brand — from product discovery to showcase storytelling and global dealer network.",
       image: homepage.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 /* ----------------- Tokens ----------------- */
