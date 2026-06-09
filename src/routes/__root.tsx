@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Aman Mittal" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Aman Mittal — UI/UX Designer" },
-      { name: "google-site-verification", content: "EiDSOE0s8M_HMBJudN7TR9EMr4Pv-zIe-pRTbIs2Ans" },
+      { name: "google-site-verification", content: "A4iiRlB8Ka2CgKpDgbGih_3nPR5KuGyiOAuSYUngeec" },
       { title: "Aman Mittal — Research-Driven UI/UX Designer" },
       { property: "og:title", content: "Aman Mittal — Research-Driven UI/UX Designer" },
       { name: "twitter:title", content: "Aman Mittal — Research-Driven UI/UX Designer" },
