@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/work/aurora")({
         "End-to-end product design for an AI creative platform. Research, IA, dark UI system, pricing, FAQ and a measurable conversion lift.",
       image: landing.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 const ease = [0.22, 1, 0.36, 1] as const;

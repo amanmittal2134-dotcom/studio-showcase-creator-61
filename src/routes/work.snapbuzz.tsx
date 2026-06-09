@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/work/snapbuzz")({
         "From onboarding to chat — crafting a social app that feels alive. 16 screens, one cohesive system, zero friction.",
       image: homeScreen.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 /* ----------------- Helpers ----------------- */

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/work/realestate")({
         "Hero to footer — designing a landing page where Luxury Meets Affordability without the cold polish of typical property sites.",
       image: landing.url,
     }),
-  component: CaseStudy,
+  component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
 /* ---------- helpers ---------- */
