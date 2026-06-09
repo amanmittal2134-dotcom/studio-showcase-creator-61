@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 export function ContactForm() {
@@ -18,14 +19,20 @@ export function ContactForm() {
         email: form.email.trim(),
         description: form.description.trim(),
       });
-      if (error) console.error("contact_messages insert failed", error);
+      if (error) {
+        console.error("contact_messages insert failed", error);
+        toast.error("Couldn't send your message. Please try again.");
+        return;
+      }
+      toast.success("Thank you for connecting with us", {
+        description: "I will connect with you shortly.",
+      });
+      setForm({ name: "", email: "", description: "" });
     } catch (err) {
       console.error(err);
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
-      const subject = `New project inquiry — ${form.name || "Anonymous"}`;
-      const body = `Name: ${form.name}\nEmail: ${form.email}\n\nDescription:\n${form.description}`;
-      window.location.href = `mailto:work@uxaman.space?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   };
 
