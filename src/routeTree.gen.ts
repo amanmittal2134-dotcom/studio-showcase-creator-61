@@ -27,6 +27,7 @@ import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
 import { Route as WorkAuroraRouteImport } from './routes/work.aurora'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
+import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
 import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -119,6 +120,11 @@ const WorkAdvatekRoute = WorkAdvatekRouteImport.update({
   path: '/work/advatek',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogUxCaseStudyTemplateRoute = BlogUxCaseStudyTemplateRouteImport.update({
+  id: '/blog/ux-case-study-template',
+  path: '/blog/ux-case-study-template',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogHowToWriteUiUxCaseStudyRoute =
   BlogHowToWriteUiUxCaseStudyRouteImport.update({
     id: '/blog/how-to-write-ui-ux-case-study',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/sitemap.xml'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/ux-case-study-template'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/sitemap.xml'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/ux-case-study-template'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/sitemap.xml'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/ux-case-study-template'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogHowToWriteUiUxCaseStudyRoute: typeof BlogHowToWriteUiUxCaseStudyRoute
+  BlogUxCaseStudyTemplateRoute: typeof BlogUxCaseStudyTemplateRoute
   WorkAdvatekRoute: typeof WorkAdvatekRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
   WorkAuroraRoute: typeof WorkAuroraRoute
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkAdvatekRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/ux-case-study-template': {
+      id: '/blog/ux-case-study-template'
+      path: '/blog/ux-case-study-template'
+      fullPath: '/blog/ux-case-study-template'
+      preLoaderRoute: typeof BlogUxCaseStudyTemplateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-to-write-ui-ux-case-study': {
       id: '/blog/how-to-write-ui-ux-case-study'
       path: '/blog/how-to-write-ui-ux-case-study'
@@ -421,6 +441,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogHowToWriteUiUxCaseStudyRoute: BlogHowToWriteUiUxCaseStudyRoute,
+  BlogUxCaseStudyTemplateRoute: BlogUxCaseStudyTemplateRoute,
   WorkAdvatekRoute: WorkAdvatekRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
   WorkAuroraRoute: WorkAuroraRoute,
@@ -440,3 +461,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
