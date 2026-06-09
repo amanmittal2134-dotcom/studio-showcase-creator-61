@@ -5,7 +5,7 @@ export function Contact() {
 
     <section id="contact" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="rounded-[2rem] bg-foreground text-background p-10 md:p-16 relative overflow-hidden">
+        <div className="rounded-[2rem] text-white p-10 md:p-16 relative overflow-hidden" style={{ backgroundColor: "#100E09" }}>
           <div className="absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
           <div className="relative">
             <div className="text-xs uppercase tracking-widest text-background/60">
