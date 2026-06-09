@@ -53,7 +53,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" className="px-6 py-28 bg-foreground text-background scroll-mt-24">
+    <section id="process" className="px-6 py-28 text-background scroll-mt-24" style={{ backgroundColor: "#100E09" }}>
       <div className="mx-auto max-w-5xl">
         <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-background/60">
           <span className="h-px w-8 bg-background/40" />
