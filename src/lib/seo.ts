@@ -1,4 +1,4 @@
-export const SITE_URL = "https://studio-showcase-creator-61.lovable.app";
+export const SITE_URL = "https://uxaman.space";
 
 export function absUrl(path: string): string {
   if (!path) return SITE_URL;

@@ -6,7 +6,7 @@ import { LoadGate } from "@/components/portfolio/LoadGate";
 const URL = "https://uxaman.space/blog/how-to-write-ui-ux-case-study";
 const TITLE = "How to Write a UI/UX Case Study (2026 Guide)";
 const DESCRIPTION =
-  "A practical, step-by-step guide to writing UI/UX case studies that hiring managers and recruiters actually read — structure, storytelling, visuals, and real examples.";
+  "Step-by-step guide to writing UI/UX case studies hiring managers actually read — structure, storytelling, visuals, and examples.";
 const PUBLISHED = "2026-06-09";
 
 export const Route = createFileRoute("/blog/how-to-write-ui-ux-case-study")({
