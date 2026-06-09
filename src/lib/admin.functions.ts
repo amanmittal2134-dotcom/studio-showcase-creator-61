@@ -54,10 +54,40 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
     );
     const { data: rows, error } = await supabaseAdmin
       .from("contact_messages")
-      .select("id, name, email, description, created_at")
+      .select("id, name, email, description, created_at, read_at")
       .order("created_at", { ascending: false })
       .limit(500);
     if (error) throw new Error(error.message);
     return { messages: rows ?? [] };
   },
 );
+
+export const markMessageRead = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await requireSession();
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { error } = await supabaseAdmin
+      .from("contact_messages")
+      .update({ read_at: new Date().toISOString() })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteMessage = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await requireSession();
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { error } = await supabaseAdmin
+      .from("contact_messages")
+      .delete()
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });

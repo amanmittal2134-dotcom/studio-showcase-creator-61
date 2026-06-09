@@ -1,11 +1,15 @@
 import { useEffect, useState, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { Copy, Check, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import {
   adminLogin,
   adminLogout,
   adminMe,
   getContactMessages,
+  markMessageRead,
+  deleteMessage,
 } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/admin")({
@@ -24,6 +28,7 @@ type Message = {
   email: string;
   description: string;
   created_at: string;
+  read_at: string | null;
 };
 
 function AdminPage() {
@@ -31,11 +36,14 @@ function AdminPage() {
   const [messages, setMessages] = useState<Message[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const login = useServerFn(adminLogin);
   const logout = useServerFn(adminLogout);
   const me = useServerFn(adminMe);
   const fetchMessages = useServerFn(getContactMessages);
+  const markRead = useServerFn(markMessageRead);
+  const removeMessage = useServerFn(deleteMessage);
 
   const loadMessages = useCallback(() => {
     setLoading(true);
@@ -59,6 +67,47 @@ function AdminPage() {
     if (authed) loadMessages();
   }, [authed, loadMessages]);
 
+  const handleCopyEmail = async (id: string, email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopiedId(id);
+      toast.success("Email copied to clipboard");
+      setTimeout(() => setCopiedId((c) => (c === id ? null : c)), 1500);
+    } catch {
+      toast.error("Couldn't copy email");
+    }
+  };
+
+  const handleMarkRead = async (id: string) => {
+    const msg = messages?.find((m) => m.id === id);
+    if (!msg || msg.read_at) return;
+    const stamp = new Date().toISOString();
+    setMessages((prev) =>
+      prev ? prev.map((m) => (m.id === id ? { ...m, read_at: stamp } : m)) : prev,
+    );
+    try {
+      await markRead({ data: { id } });
+    } catch {
+      toast.error("Couldn't mark as read");
+      setMessages((prev) =>
+        prev ? prev.map((m) => (m.id === id ? { ...m, read_at: null } : m)) : prev,
+      );
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Delete this message? This cannot be undone.")) return;
+    const snapshot = messages;
+    setMessages((cur) => (cur ? cur.filter((m) => m.id !== id) : cur));
+    try {
+      await removeMessage({ data: { id } });
+      toast.success("Message deleted");
+    } catch {
+      toast.error("Couldn't delete message");
+      setMessages(snapshot);
+    }
+  };
+
   if (authed === null) {
     return (
       <main className="min-h-screen bg-background text-foreground flex items-center justify-center">
@@ -78,6 +127,8 @@ function AdminPage() {
     );
   }
 
+  const unreadCount = messages?.filter((m) => !m.read_at).length ?? 0;
+
   return (
     <main className="min-h-screen bg-background text-foreground px-6 py-12">
       <div className="mx-auto max-w-5xl">
@@ -87,7 +138,9 @@ function AdminPage() {
               Contact messages
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              {messages ? `${messages.length} total` : "Loading…"}
+              {messages
+                ? `${messages.length} total · ${unreadCount} unread`
+                : "Loading…"}
             </p>
           </div>
           <button
@@ -113,30 +166,91 @@ function AdminPage() {
 
         {messages && messages.length > 0 && (
           <ul className="space-y-4">
-            {messages.map((m) => (
-              <li
-                key={m.id}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-              >
-                <div className="flex items-start justify-between gap-4 flex-wrap">
-                  <div>
-                    <div className="text-base font-medium">{m.name}</div>
-                    <a
-                      href={`mailto:${m.email}`}
-                      className="text-sm text-muted-foreground hover:text-foreground"
-                    >
-                      {m.email}
-                    </a>
+            {messages.map((m) => {
+              const unread = !m.read_at;
+              return (
+                <li
+                  key={m.id}
+                  onClick={() => handleMarkRead(m.id)}
+                  className={`rounded-2xl border p-6 shadow-sm transition-colors cursor-pointer ${
+                    unread
+                      ? "border-foreground/30 bg-card ring-1 ring-foreground/10"
+                      : "border-border bg-card/60"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        {unread && (
+                          <span
+                            aria-label="Unread"
+                            className="inline-block h-2.5 w-2.5 rounded-full bg-red-500 shrink-0"
+                          />
+                        )}
+                        <div
+                          className={`text-base ${
+                            unread ? "font-bold" : "font-medium text-muted-foreground"
+                          }`}
+                        >
+                          {m.name}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 mt-1">
+                        <a
+                          href={`mailto:${m.email}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className={`text-sm hover:text-foreground ${
+                            unread ? "text-foreground font-medium" : "text-muted-foreground"
+                          }`}
+                        >
+                          {m.email}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCopyEmail(m.id, m.email);
+                          }}
+                          aria-label="Copy email"
+                          title="Copy email"
+                          className="inline-flex items-center justify-center h-7 w-7 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition"
+                        >
+                          {copiedId === m.id ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <time className="text-xs text-muted-foreground">
+                        {new Date(m.created_at).toLocaleString()}
+                      </time>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDelete(m.id);
+                        }}
+                        aria-label="Delete message"
+                        title="Delete message"
+                        className="inline-flex items-center justify-center h-8 w-8 rounded-md border border-border text-muted-foreground hover:text-destructive hover:border-destructive/50 transition"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
-                  <time className="text-xs text-muted-foreground">
-                    {new Date(m.created_at).toLocaleString()}
-                  </time>
-                </div>
-                <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed">
-                  {m.description}
-                </p>
-              </li>
-            ))}
+                  <p
+                    className={`mt-4 whitespace-pre-wrap text-sm leading-relaxed ${
+                      unread ? "text-foreground font-medium" : "text-muted-foreground"
+                    }`}
+                  >
+                    {m.description}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
