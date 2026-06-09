@@ -107,7 +107,6 @@ function AdminPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this message? This cannot be undone.")) return;
     const snapshot = messages;
     setMessages((cur) => (cur ? cur.filter((m) => m.id !== id) : cur));
     try {
