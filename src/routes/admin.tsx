@@ -11,6 +11,16 @@ import {
   markMessageRead,
   deleteMessage,
 } from "@/lib/admin.functions";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -37,6 +47,7 @@ function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   const login = useServerFn(adminLogin);
   const logout = useServerFn(adminLogout);
@@ -96,7 +107,6 @@ function AdminPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this message? This cannot be undone.")) return;
     const snapshot = messages;
     setMessages((cur) => (cur ? cur.filter((m) => m.id !== id) : cur));
     try {
@@ -231,7 +241,7 @@ function AdminPage() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleDelete(m.id);
+                          setDeleteTargetId(m.id);
                         }}
                         aria-label="Delete message"
                         title="Delete message"
@@ -254,6 +264,31 @@ function AdminPage() {
           </ul>
         )}
       </div>
+      <AlertDialog
+        open={deleteTargetId !== null}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this message?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Do you really want to delete this message? This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>No</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (deleteTargetId) handleDelete(deleteTargetId);
+                setDeleteTargetId(null);
+              }}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              Yes, delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </main>
   );
 }
