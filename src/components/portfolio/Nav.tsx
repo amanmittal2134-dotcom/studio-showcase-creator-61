@@ -71,6 +71,7 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={resumeAsset.url}
             download={resumeAsset.original_filename}
