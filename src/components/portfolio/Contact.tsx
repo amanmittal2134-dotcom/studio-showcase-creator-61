@@ -5,16 +5,16 @@ export function Contact() {
 
     <section id="contact" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="rounded-[2rem] bg-foreground text-background p-10 md:p-16 relative overflow-hidden">
+        <div className="rounded-[2rem] text-white p-10 md:p-16 relative overflow-hidden" style={{ backgroundColor: "#100E09" }}>
           <div className="absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
           <div className="relative">
-            <div className="text-xs uppercase tracking-widest text-background/60">
+            <div className="text-xs uppercase tracking-widest text-white/60">
               Let's build something
             </div>
             <h2 className="mt-6 text-5xl md:text-7xl font-medium tracking-tight text-balance">
               Have a product worth <span className="text-accent">designing?</span>
             </h2>
-            <p className="mt-6 max-w-xl text-background/70 text-lg">
+            <p className="mt-6 max-w-xl text-white/70 text-lg">
               Open for freelance and full-time UI/UX engagements. Quick replies, clear scope,
               design that ships.
             </p>
@@ -25,21 +25,21 @@ export function Contact() {
                 className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent pl-6 pr-3 text-sm font-medium text-accent-foreground"
               >
                 work@uxaman.space
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-foreground text-background transition-transform group-hover:translate-x-0.5">→</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-foreground text-white transition-transform group-hover:translate-x-0.5">→</span>
               </a>
               <a
                 href={cvAsset.url}
                 download="Aman_Mittal_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-14 items-center rounded-full border border-background/20 px-6 text-sm font-medium hover:bg-background/10 transition-colors"
+                className="inline-flex h-14 items-center rounded-full border border-white/20 px-6 text-sm font-medium hover:bg-white/10 transition-colors"
               >
                 Download CV
               </a>
 
             </div>
 
-            <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-background/10">
+            <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-white/10">
               {[
                 { l: "LinkedIn", v: "aman-mittal", h: "https://www.linkedin.com/in/aman-mittal-30867a360/" },
                 { l: "Behance", v: "@amanmittal17", h: "https://www.behance.net/amanmittal17" },
@@ -47,10 +47,10 @@ export function Contact() {
                 { l: "Phone", v: "+91 70606 84462", h: "tel:+917060684462" },
               ].map((c) => (
                 <a key={c.l} href={c.h} target="_blank" rel="noreferrer" className="group block">
-                  <div className="text-xs uppercase tracking-widest text-background/50 transition-colors group-hover:text-accent">{c.l}</div>
+                  <div className="text-xs uppercase tracking-widest text-white/50 transition-colors group-hover:text-accent">{c.l}</div>
                   <div className="mt-1 text-lg font-medium flex items-center gap-2 transition-colors group-hover:text-accent">
                     {c.v}
-                    <span className="text-background/40 transition-all duration-200 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
+                    <span className="text-white/40 transition-all duration-200 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
                   </div>
                 </a>
 
