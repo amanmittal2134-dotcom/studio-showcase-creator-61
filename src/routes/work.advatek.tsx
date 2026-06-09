@@ -198,7 +198,7 @@ function CaseStudy() {
             transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="mt-16"
           >
-            <Frame src={homepage.url} alt="Advatek homepage" />
+            <Frame src={homepage.url} alt="Advatek pro lighting homepage hero" />
           </motion.div>
         </div>
       </section>
@@ -374,7 +374,7 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7 space-y-6">
-              <Frame src={homepage.url} alt="Advatek home — hero" />
+              <Frame src={homepage.url} alt="Advatek homepage hero section" />
             </div>
           </div>
         </div>
@@ -386,12 +386,12 @@ function CaseStudy() {
           <SectionLabel index="02" label="Product System" />
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <Frame src={products.url} alt="Products overview" />
+              <Frame src={products.url} alt="Advatek products overview grid" />
               <div className="grid md:grid-cols-2 gap-6">
-                <Frame src={proProducts.url} alt="Pro products" />
-                <Frame src={accessories.url} alt="Accessories" />
+                <Frame src={proProducts.url} alt="Advatek professional lighting products" />
+                <Frame src={accessories.url} alt="Advatek lighting hardware accessories catalog" />
               </div>
-              <Frame src={clearance.url} alt="Clearance products" />
+              <Frame src={clearance.url} alt="Advatek clearance products listing" />
             </div>
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
@@ -474,7 +474,7 @@ function CaseStudy() {
           </div>
           <div className="lg:col-span-7 space-y-6">
             <Frame src={productE16s.url} alt="PixLite E16-S detail page" />
-            <Frame src={accessoryDetail.url} alt="Accessory detail" />
+            <Frame src={accessoryDetail.url} alt="Advatek accessory product detail page" />
           </div>
         </div>
       </section>
@@ -510,7 +510,7 @@ function CaseStudy() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Frame src={showcase.url} alt="Showcase gallery" />
+              <Frame src={showcase.url} alt="Advatek customer install showcase gallery" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 40 }}
@@ -519,7 +519,7 @@ function CaseStudy() {
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="md:translate-y-10"
             >
-              <Frame src={showtime.url} alt="Showtime feature" />
+              <Frame src={showtime.url} alt="Advatek Showtime synchronized lighting feature" />
             </motion.div>
           </div>
 
@@ -570,10 +570,10 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7 grid md:grid-cols-2 gap-6">
-              <Frame src={blog.url} alt="Blog index" />
-              <Frame src={resources.url} alt="Resources hub" className="md:translate-y-10" />
-              <Frame src={blogArticle1.url} alt="Blog article" />
-              <Frame src={blogArticle2.url} alt="Blog article" className="md:translate-y-10" />
+              <Frame src={blog.url} alt="Advatek blog index listing" />
+              <Frame src={resources.url} alt="Advatek resources hub page" className="md:translate-y-10" />
+              <Frame src={blogArticle1.url} alt="Advatek blog article detail" />
+              <Frame src={blogArticle2.url} alt="Advatek blog article detail" className="md:translate-y-10" />
             </div>
           </div>
         </div>
@@ -648,7 +648,7 @@ function CaseStudy() {
             </Reveal>
           </div>
           <div className="lg:col-span-7">
-            <Frame src={contact.url} alt="Contact page" />
+            <Frame src={contact.url} alt="Advatek contact page form" />
           </div>
         </div>
       </section>
