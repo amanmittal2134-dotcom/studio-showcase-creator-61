@@ -18,7 +18,7 @@ export const Route = createFileRoute("/work/aurora")({
   head: () =>
     caseStudyHead({
       path: "/work/aurora",
-      title: "Aurora AI — AI-Powered Design Platform · Case Study · Aman Mittal",
+      title: "Aurora AI — Design Platform Case Study · Aman Mittal",
       description:
         "How we turned a sprawling AI toolset into one focused dark-mode SaaS experience — from research to a measurable lift in activation, retention and conversion.",
       ogTitle: "Aurora AI — AI Design Platform Case Study",

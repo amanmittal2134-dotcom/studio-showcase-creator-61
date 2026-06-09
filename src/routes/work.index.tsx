@@ -13,12 +13,36 @@ export const Route = createFileRoute("/work/")({
       { name: "description", content: "Browse every case study and shipped product by Aman Mittal across mobile, web, fintech, real estate and more." },
       { property: "og:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
       { property: "og:description", content: "A complete archive of product, web, and mobile design work." },
-      { property: "og:url", content: "https://studio-showcase-creator-61.lovable.app/work" },
+      { property: "og:url", content: "https://uxaman.space/work" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
       { name: "twitter:description", content: "A complete archive of product, web, and mobile design work." },
     ],
-    links: [{ rel: "canonical", href: "https://studio-showcase-creator-61.lovable.app/work" }],
+    links: [{ rel: "canonical", href: "https://uxaman.space/work" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "All Case Studies — Aman Mittal",
+          description: "Complete archive of UI/UX case studies and shipped products by Aman Mittal.",
+          url: "https://uxaman.space/work",
+          author: { "@type": "Person", name: "Aman Mittal" },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: work
+              .filter((w) => !!w.href)
+              .map((w, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: w.title,
+                url: `https://uxaman.space${w.href}`,
+              })),
+          },
+        }),
+      },
+    ],
   }),
   component: () => (<LoadGate><WorkIndex /></LoadGate>),
 });
