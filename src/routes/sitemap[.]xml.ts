@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://studio-showcase-creator-61.lovable.app";
+const BASE_URL = "https://uxaman.space";
 
 interface SitemapEntry {
   path: string;
@@ -28,6 +28,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/work/flavorize", changefreq: "monthly", priority: "0.7" },
           { path: "/work/realestate", changefreq: "monthly", priority: "0.7" },
           { path: "/work/chaufer", changefreq: "monthly", priority: "0.7" },
+          { path: "/work/aurora", changefreq: "monthly", priority: "0.8" },
+          { path: "/work/orderuk", changefreq: "monthly", priority: "0.7" },
         ];
 
         const urls = entries.map((e) =>
