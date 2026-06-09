@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import resumeAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
 
 const links = [
   { label: "About", href: "#about", id: "about" },
@@ -68,13 +69,23 @@ export function Nav() {
           })}
         </ul>
 
-        <a
-          href="#contact"
-          className="hero-cta inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
-          style={{ background: "var(--gradient-cta)" }}
-        >
-          START A PROJECT
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href={resumeAsset.url}
+            download={resumeAsset.original_filename}
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground hover:border-foreground/50 transition-colors"
+          >
+            Download CV
+            <span aria-hidden>↓</span>
+          </a>
+          <a
+            href="#contact"
+            className="hero-cta inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+            style={{ background: "var(--gradient-cta)" }}
+          >
+            START A PROJECT
+          </a>
+        </div>
       </nav>
     </header>
   );
