@@ -241,7 +241,7 @@ function AdminPage() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleDelete(m.id);
+                          setDeleteTargetId(m.id);
                         }}
                         aria-label="Delete message"
                         title="Delete message"
