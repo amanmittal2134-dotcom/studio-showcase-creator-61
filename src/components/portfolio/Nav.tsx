@@ -82,10 +82,11 @@ export function Nav() {
           </a>
           <a
             href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+            className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
             style={{ background: "var(--gradient-cta)" }}
           >
-            START A PROJECT
+            <span className="sm:hidden">Start Project</span>
+            <span className="hidden sm:inline">START A PROJECT</span>
           </a>
         </div>
       </nav>
