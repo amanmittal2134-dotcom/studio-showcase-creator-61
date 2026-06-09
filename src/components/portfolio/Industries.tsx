@@ -13,7 +13,7 @@ type Industry = {
 
 const industries: Industry[] = [
   { num: "01", title: "SaaS / HR.", desc: "Dashboards, admin tools and data-heavy people interfaces.", brand: "VisionHub", href: "/work/visionhub", icon: LayoutGrid },
-  { num: "02", title: "Fintech.", desc: "Wallets, payments and banking flows that feel trusted.", brand: "FastPay", href: "/work/fastpay", icon: Wallet, highlight: true },
+  { num: "02", title: "Fintech.", desc: "Wallets, payments and banking flows that feel trusted.", brand: "FastPay", href: "/work/fastpay", icon: Wallet },
   { num: "03", title: "Real Estate.", desc: "Property discovery and listing platforms, end to end.", brand: "Propease", href: "/work/propease", icon: Building2 },
   { num: "04", title: "Hospitality.", desc: "Five-star resort storefronts and booking experiences.", brand: "Luxe Haven", href: "/work/luxehaven", icon: Hotel },
   { num: "05", title: "Logistics.", desc: "Multi-service delivery, errands and dispatch flows.", brand: "Airship Send", href: "/work/airshipsend", icon: Truck },
