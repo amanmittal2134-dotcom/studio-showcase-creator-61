@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export function ContactForm() {
   const [form, setForm] = useState({
@@ -6,12 +7,26 @@ export function ContactForm() {
     email: "",
     description: "",
   });
+  const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `New project inquiry — ${form.name || "Anonymous"}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\n\nDescription:\n${form.description}`;
-    window.location.href = `mailto:work@uxaman.space?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("contact_messages").insert({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        description: form.description.trim(),
+      });
+      if (error) console.error("contact_messages insert failed", error);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmitting(false);
+      const subject = `New project inquiry — ${form.name || "Anonymous"}`;
+      const body = `Name: ${form.name}\nEmail: ${form.email}\n\nDescription:\n${form.description}`;
+      window.location.href = `mailto:work@uxaman.space?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
   };
 
   const label = "text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium";
@@ -79,9 +94,10 @@ export function ContactForm() {
 
             <button
               type="submit"
-              className="group w-full inline-flex items-center justify-center gap-3 rounded-full bg-foreground text-background h-16 text-base font-medium hover:opacity-90 transition"
+              disabled={submitting}
+              className="group w-full inline-flex items-center justify-center gap-3 rounded-full bg-foreground text-background h-16 text-base font-medium hover:opacity-90 transition disabled:opacity-60"
             >
-              Send Message
+              {submitting ? "Sending…" : "Send Message"}
               <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </button>
           </div>
