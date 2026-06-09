@@ -93,7 +93,7 @@ function Browser({ src, alt, label }: { src: string; alt: string; label?: string
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 220, damping: 20 }}
-      className="rounded-2xl overflow-hidden border border-border bg-background shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]"
+      className="rounded-lg overflow-hidden border border-border bg-background shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]"
     >
       <div className="flex items-center gap-2 px-4 h-9 border-b border-border bg-secondary/60">
         <span className="w-2.5 h-2.5 rounded-full bg-[oklch(0.7_0.18_27)]" />
@@ -579,7 +579,7 @@ function CaseStudy() {
                       <motion.div
                         key={c}
                         whileHover={{ scale: 1.1, y: -4 }}
-                        className="h-16 w-16 rounded-2xl border border-border shadow-sm"
+                        className="h-16 w-16 rounded-lg border border-border shadow-sm"
                         style={{ background: c }}
                       />
                     ))}
@@ -647,7 +647,7 @@ function CaseStudy() {
 
       {/* CTA */}
       <section className="px-6 pb-28 pt-10">
-        <div className="mx-auto max-w-[1200px] rounded-3xl bg-foreground text-background p-12 md:p-20 text-center">
+        <div className="mx-auto max-w-[1200px] rounded-md bg-foreground text-background p-12 md:p-20 text-center">
           <Reveal>
             <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
               Building something HR-shaped?

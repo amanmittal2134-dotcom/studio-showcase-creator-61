@@ -64,7 +64,7 @@ function Phone({ src, alt }: { src: string; alt: string }) {
 
 function Browser({ src, alt, label }: { src: string; alt: string; label?: string }) {
   return (
-    <div className="rounded-2xl overflow-hidden border border-border bg-background shadow-[0_30px_80px_-40px_rgba(0,0,0,0.4)]">
+    <div className="rounded-lg overflow-hidden border border-border bg-background shadow-[0_30px_80px_-40px_rgba(0,0,0,0.4)]">
       <div className="flex items-center gap-2 px-4 h-9 border-b border-border bg-secondary/60">
         <span className="w-2.5 h-2.5 rounded-full bg-[oklch(0.7_0.18_27)]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[oklch(0.78_0.15_85)]" />
@@ -155,7 +155,7 @@ function CaseStudy() {
 
       {/* Hero device row */}
       <section className="px-6 pb-24">
-        <div className="mx-auto max-w-7xl rounded-3xl bg-[oklch(0.96_0.02_265)] py-20 px-6 relative overflow-hidden">
+        <div className="mx-auto max-w-7xl rounded-md bg-[oklch(0.96_0.02_265)] py-20 px-6 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-60 pointer-events-none"
             style={{
@@ -219,7 +219,7 @@ function CaseStudy() {
           </p>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-background border border-border p-8">
+            <div className="rounded-lg bg-background border border-border p-8">
               <span className="text-[10px] font-bold tracking-[0.3em] text-accent uppercase">The Goal</span>
               <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">
                 Design a unified experience for customers, admins, and riders — each with radically
@@ -227,7 +227,7 @@ function CaseStudy() {
                 categories.
               </p>
             </div>
-            <div className="rounded-2xl bg-background border border-border p-8">
+            <div className="rounded-lg bg-background border border-border p-8">
               <span className="text-[10px] font-bold tracking-[0.3em] text-accent uppercase">The Challenge</span>
               <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">
                 Each service vertical has its own order flow, item types, and interaction patterns.
@@ -260,7 +260,7 @@ function CaseStudy() {
               ["Phase 03", "Customer App", "Onboarding, home, service flows, checkout, and live order tracking."],
               ["Phase 04", "Admin + Rider", "Web dashboard with dispatch and routes, plus a mobile rider app."],
             ].map(([phase, title, body]) => (
-              <div key={phase} className="rounded-2xl border border-border p-7 bg-background">
+              <div key={phase} className="rounded-lg border border-border p-7 bg-background">
                 <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
                   {phase}
                 </span>
@@ -523,7 +523,7 @@ function CaseStudy() {
           </p>
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-border p-8 bg-background">
+            <div className="rounded-lg border border-border p-8 bg-background">
               <h4 className="text-lg font-medium tracking-tight">Visual language</h4>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                 Clean and minimal with brand blue as the dominant accent. White surfaces with
@@ -546,7 +546,7 @@ function CaseStudy() {
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl border border-border p-8 bg-background">
+            <div className="rounded-lg border border-border p-8 bg-background">
               <h4 className="text-lg font-medium tracking-tight">Component architecture</h4>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                 Shared card components, filter chips, and bottom-sheet patterns used consistently
@@ -608,7 +608,7 @@ function CaseStudy() {
                 "More structured testing of the order flow for each vertical earlier — particularly the Errands custom request flow.",
               ],
             ].map(([tag, title, body]) => (
-              <div key={title} className="rounded-2xl border border-border p-8 bg-background">
+              <div key={title} className="rounded-lg border border-border p-8 bg-background">
                 <span className="text-[10px] font-bold tracking-[0.3em] text-accent uppercase">{tag}</span>
                 <h3 className="mt-4 text-xl font-medium tracking-tight">{title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
@@ -620,7 +620,7 @@ function CaseStudy() {
 
       {/* CTA footer */}
       <section className="px-6 pb-32">
-        <div className="mx-auto max-w-7xl rounded-3xl bg-foreground text-background p-12 md:p-20">
+        <div className="mx-auto max-w-7xl rounded-md bg-foreground text-background p-12 md:p-20">
           <h3 className="text-3xl md:text-5xl font-medium tracking-tight leading-[1.05] max-w-3xl">
             Got a multi-surface product that needs to feel like one thing?
           </h3>

@@ -88,7 +88,7 @@ function Slice({
     <motion.figure
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
+      className="relative mx-auto w-full overflow-hidden rounded-lg border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
     >
       <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
@@ -110,7 +110,7 @@ function Browser({ src, alt, caption, maxHeight }: { src: string; alt: string; c
     <motion.figure
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
+      className="relative mx-auto w-full overflow-hidden rounded-lg border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
     >
       <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
@@ -328,7 +328,7 @@ function CaseStudy() {
                 { n: "60+", l: "Disconnected feature variants on the site" },
               ].map((s, i) => (
                 <Reveal key={s.l} delay={i * 0.08}>
-                  <div className="flex items-baseline justify-between gap-6 rounded-2xl border border-border bg-background p-5">
+                  <div className="flex items-baseline justify-between gap-6 rounded-lg border border-border bg-background p-5">
                     <span className="text-3xl md:text-4xl font-medium tracking-tight text-[oklch(0.65_0.20_35)]">
                       {s.n}
                     </span>
@@ -366,7 +366,7 @@ function CaseStudy() {
               },
             ].map((c, i) => (
               <Reveal key={c.t} delay={i * 0.1}>
-                <div className="h-full rounded-2xl border border-border bg-background p-6">
+                <div className="h-full rounded-lg border border-border bg-background p-6">
                   <div className="text-[11px] font-bold tracking-[0.3em] uppercase text-[oklch(0.65_0.20_35)] mb-3">
                     Insight 0{i + 1}
                   </div>
@@ -628,7 +628,7 @@ function CaseStudy() {
                 { k: "Motion", v: "Spring 220/22 · fade-up 320ms" },
               ].map((m, i) => (
                 <Reveal key={m.k} delay={i * 0.05}>
-                  <div className="rounded-xl border border-background/15 bg-background/[0.04] p-5">
+                  <div className="rounded-md border border-background/15 bg-background/[0.04] p-5">
                     <div className="text-[10px] font-bold tracking-[0.3em] text-background/50 uppercase mb-1">
                       {m.k}
                     </div>
@@ -648,7 +648,7 @@ function CaseStudy() {
               { name: "Mist", hex: "#A8A8B3" },
             ].map((c, i) => (
               <Reveal key={c.name} delay={i * 0.05}>
-                <div className="rounded-xl overflow-hidden border border-background/15">
+                <div className="rounded-md overflow-hidden border border-background/15">
                   <div className="h-24" style={{ background: c.hex }} />
                   <div className="p-3 bg-background/[0.04]">
                     <div className="text-xs font-medium">{c.name}</div>
@@ -678,7 +678,7 @@ function CaseStudy() {
               { n: "4.8 / 5", l: "Internal team satisfaction" },
             ].map((s, i) => (
               <Reveal key={s.l} delay={i * 0.08}>
-                <div className="rounded-2xl border border-border bg-background p-6">
+                <div className="rounded-lg border border-border bg-background p-6">
                   <div className="text-4xl md:text-5xl font-medium tracking-tight text-[oklch(0.65_0.20_35)]">
                     {s.n}
                   </div>

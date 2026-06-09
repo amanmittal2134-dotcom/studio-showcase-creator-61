@@ -92,7 +92,7 @@ function Slice({
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 180, damping: 20 }}
-      className="relative w-full overflow-hidden rounded-2xl border border-border bg-secondary/30 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)]"
+      className="relative w-full overflow-hidden rounded-lg border border-border bg-secondary/30 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)]"
       style={{ aspectRatio: ratio }}
     >
       <img
@@ -311,7 +311,7 @@ function CaseStudy() {
                   {["Specialized Care", "Diagnostics", "Wellness"].map((c) => (
                     <div
                       key={c}
-                      className="rounded-xl border border-border bg-background/60 p-3 text-xs font-medium"
+                      className="rounded-md border border-border bg-background/60 p-3 text-xs font-medium"
                     >
                       {c}
                     </div>
@@ -492,7 +492,7 @@ function CaseStudy() {
                       <motion.div
                         key={c}
                         whileHover={{ scale: 1.1, y: -4 }}
-                        className="h-16 w-16 rounded-2xl border border-border shadow-sm"
+                        className="h-16 w-16 rounded-lg border border-border shadow-sm"
                         style={{ background: c }}
                       />
                     ))}
@@ -546,7 +546,7 @@ function CaseStudy() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10 overflow-hidden rounded-3xl border border-border shadow-[0_40px_120px_-40px_rgba(0,0,0,0.4)]"
+            className="mt-10 overflow-hidden rounded-md border border-border shadow-[0_40px_120px_-40px_rgba(0,0,0,0.4)]"
           >
             <img src={landing.url} alt="Full AB Healthcare landing page" className="block w-full h-auto" />
           </motion.div>
@@ -585,7 +585,7 @@ function CaseStudy() {
 
       {/* CTA */}
       <section className="px-6 pb-28">
-        <div className="mx-auto max-w-[1200px] rounded-3xl bg-foreground text-background p-12 md:p-20 text-center">
+        <div className="mx-auto max-w-[1200px] rounded-md bg-foreground text-background p-12 md:p-20 text-center">
           <Reveal>
             <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
               Have a healthcare brand that deserves better?

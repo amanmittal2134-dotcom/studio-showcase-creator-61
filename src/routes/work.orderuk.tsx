@@ -93,7 +93,7 @@ function Frame({
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 180, damping: 18 }}
-      className={`relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_40px_100px_-40px_rgba(0,0,0,0.45)] ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-border bg-card shadow-[0_40px_100px_-40px_rgba(0,0,0,0.45)] ${className}`}
     >
       <img src={src} alt={alt} loading="lazy" className="block w-full h-auto" />
     </motion.div>
@@ -311,7 +311,7 @@ function CaseStudy() {
               },
             ].map((p, i) => (
               <Reveal key={p.t} delay={i * 0.08}>
-                <div className="relative rounded-2xl border border-border p-6 h-full">
+                <div className="relative rounded-lg border border-border p-6 h-full">
                   <div
                     className="absolute -top-3 left-6 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase"
                     style={{ background: ink, color: ember }}
@@ -531,7 +531,7 @@ function CaseStudy() {
                   ].map((b) => (
                     <div
                       key={b.t}
-                      className="rounded-xl border p-5"
+                      className="rounded-md border p-5"
                       style={{
                         borderColor: "oklch(0.85 0.02 260)",
                         background: "rgba(255,255,255,0.6)",
@@ -597,7 +597,7 @@ function CaseStudy() {
             ].map((c, i) => (
               <Reveal key={c.label} delay={i * 0.08}>
                 <div
-                  className="rounded-2xl p-8 h-56 flex flex-col justify-between"
+                  className="rounded-lg p-8 h-56 flex flex-col justify-between"
                   style={{ background: c.bg, color: c.fg }}
                 >
                   <div>
@@ -615,7 +615,7 @@ function CaseStudy() {
           <div className="mt-12 grid md:grid-cols-2 gap-6">
             <Reveal>
               <div
-                className="rounded-2xl p-10"
+                className="rounded-lg p-10"
                 style={{ background: cream, color: ink }}
               >
                 <div
@@ -639,7 +639,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <div
-                className="rounded-2xl p-10"
+                className="rounded-lg p-10"
                 style={{ background: ink, color: cream }}
               >
                 <div
