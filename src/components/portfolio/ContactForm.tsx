@@ -94,9 +94,10 @@ export function ContactForm() {
 
             <button
               type="submit"
-              className="group w-full inline-flex items-center justify-center gap-3 rounded-full bg-foreground text-background h-16 text-base font-medium hover:opacity-90 transition"
+              disabled={submitting}
+              className="group w-full inline-flex items-center justify-center gap-3 rounded-full bg-foreground text-background h-16 text-base font-medium hover:opacity-90 transition disabled:opacity-60"
             >
-              Send Message
+              {submitting ? "Sending…" : "Send Message"}
               <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </button>
           </div>
