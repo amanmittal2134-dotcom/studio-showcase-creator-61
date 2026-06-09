@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import resumeAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { label: "About", href: "#about", id: "about" },
@@ -70,6 +71,7 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={resumeAsset.url}
             download={resumeAsset.original_filename}
