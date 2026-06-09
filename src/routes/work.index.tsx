@@ -31,12 +31,14 @@ export const Route = createFileRoute("/work/")({
           author: { "@type": "Person", name: "Aman Mittal" },
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: work.map((w, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              name: w.title,
-              url: `https://uxaman.space${w.href}`,
-            })),
+            itemListElement: work
+              .filter((w) => !!w.href)
+              .map((w, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: w.title,
+                url: `https://uxaman.space${w.href}`,
+              })),
           },
         }),
       },
