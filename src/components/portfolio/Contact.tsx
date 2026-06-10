@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
+import { LaborIllusion, type LaborStep } from "./LaborIllusion";
 
-type Step = { label: string; ms: number };
-
-const STEPS: Step[] = [
+const STEPS: LaborStep[] = [
   { label: "Validating your details", ms: 650 },
   { label: "Encrypting message", ms: 800 },
   { label: "Routing to inbox", ms: 700 },
@@ -143,36 +142,10 @@ export function Contact() {
                   )}
                 </button>
 
-                <div
-                  aria-live="polite"
-                  className={`overflow-hidden transition-all duration-300 ${sending || done ? "max-h-60 mt-2 opacity-100" : "max-h-0 opacity-0"}`}
-                >
-                  <ul className="space-y-2 rounded-lg bg-background/5 border border-background/10 p-4">
-                    {STEPS.map((s, i) => {
-                      const state = done || i < stepIndex ? "done" : i === stepIndex ? "active" : "pending";
-                      return (
-                        <li key={s.label} className="flex items-center gap-3 text-sm">
-                          <span
-                            className={`grid h-5 w-5 place-items-center rounded-full text-[10px] transition-colors ${
-                              state === "done"
-                                ? "bg-accent text-accent-foreground"
-                                : state === "active"
-                                ? "bg-background/20 text-background"
-                                : "bg-background/10 text-background/40"
-                            }`}
-                          >
-                            {state === "done" ? "✓" : state === "active" ? (
-                              <span className="h-2 w-2 rounded-full bg-background animate-pulse" />
-                            ) : i + 1}
-                          </span>
-                          <span className={state === "pending" ? "text-background/40" : "text-background/85"}>
-                            {s.label}
-                            {state === "active" && <span className="ml-1 animate-pulse">…</span>}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                <div className={`overflow-hidden transition-all duration-300 ${sending || done ? "max-h-60 mt-2 opacity-100" : "max-h-0 opacity-0"}`}>
+                  <div className="rounded-lg bg-background/5 border border-background/10 p-4 text-background">
+                    <LaborIllusion steps={STEPS} active={sending || done} done={done} compact />
+                  </div>
                 </div>
               </div>
             </form>
