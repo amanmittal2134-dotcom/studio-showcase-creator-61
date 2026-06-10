@@ -1,0 +1,193 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Nav } from "@/components/portfolio/Nav";
+import { SiteFooter } from "@/components/portfolio/SiteFooter";
+import { LoadGate } from "@/components/portfolio/LoadGate";
+
+const URL = "https://uxaman.space/blog";
+const TITLE = "Blog — UX Writing, Case Studies & Design Resources | Aman Mittal";
+const DESCRIPTION =
+  "Practical guides, free Figma templates, and writing frameworks for UI/UX designers building portfolio-ready case studies.";
+
+type Post = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  readingTime: string;
+  tag: string;
+};
+
+const POSTS: Post[] = [
+  {
+    slug: "how-to-write-ui-ux-case-study",
+    title: "How to Write a UI/UX Case Study (2026 Guide)",
+    description:
+      "Step-by-step guide to writing UI/UX case studies hiring managers actually read — structure, storytelling, visuals, and examples.",
+    date: "2026-06-09",
+    readingTime: "12 min read",
+    tag: "Guide",
+  },
+  {
+    slug: "ux-case-study-template",
+    title: "UX Case Study Template — Free Figma File (7-Part Framework)",
+    description:
+      "A free Figma UX case study template built around a 7-part framework. Includes layouts, sample sections, and a structured Figma UX design sample for portfolios.",
+    date: "2026-06-09",
+    readingTime: "5 min read",
+    tag: "Free Resource",
+  },
+];
+
+function fmtDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export const Route = createFileRoute("/blog/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: URL },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "Aman Mittal — Blog",
+          description: DESCRIPTION,
+          url: URL,
+          author: {
+            "@type": "Person",
+            name: "Aman Mittal",
+            url: "https://uxaman.space",
+          },
+          blogPost: POSTS.map((p) => ({
+            "@type": "BlogPosting",
+            headline: p.title,
+            description: p.description,
+            datePublished: p.date,
+            url: `https://uxaman.space/blog/${p.slug}`,
+            author: { "@type": "Person", name: "Aman Mittal" },
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://uxaman.space" },
+            { "@type": "ListItem", position: 2, name: "Blog", item: URL },
+          ],
+        }),
+      },
+    ],
+  }),
+  component: () => (
+    <LoadGate>
+      <BlogIndexPage />
+    </LoadGate>
+  ),
+});
+
+function BlogIndexPage() {
+  return (
+    <main className="bg-background text-foreground overflow-x-clip">
+      <Nav />
+
+      <section className="px-6 pt-28 pb-12 lg:pt-36">
+        <div className="mx-auto max-w-3xl">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+          >
+            <span>←</span> Back to home
+          </Link>
+
+          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-muted-foreground">
+            Blog · Writing & Resources
+          </p>
+          <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
+            Notes on UX writing, case studies, and the craft of shipping design.
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
+            Practical guides and free resources for product designers who want to write
+            portfolio work that actually lands with hiring teams.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-6 pb-24">
+        <div className="mx-auto max-w-3xl">
+          <ul className="divide-y divide-border border-y border-border">
+            {POSTS.map((post) => (
+              <li key={post.slug} className="group">
+                <Link
+                  to={`/blog/${post.slug}` as "/blog/how-to-write-ui-ux-case-study"}
+                  className="block py-8 transition-colors hover:bg-muted/30 -mx-6 px-6"
+                >
+                  <article>
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                      <span className="rounded-full border border-border px-2.5 py-0.5 font-medium uppercase tracking-wider">
+                        {post.tag}
+                      </span>
+                      <time dateTime={post.date}>{fmtDate(post.date)}</time>
+                      <span aria-hidden>·</span>
+                      <span>{post.readingTime}</span>
+                    </div>
+                    <h2 className="mt-3 text-2xl md:text-3xl font-medium tracking-tight text-foreground group-hover:text-accent transition-colors text-balance">
+                      {post.title}
+                    </h2>
+                    <p className="mt-3 text-base md:text-lg text-muted-foreground leading-relaxed">
+                      {post.description}
+                    </p>
+                    <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-foreground">
+                      Read post
+                      <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </p>
+                  </article>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-16 rounded-2xl border border-border p-8 text-center">
+            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-muted-foreground">
+              Want to work together?
+            </p>
+            <h3 className="mt-3 text-2xl md:text-3xl font-medium tracking-tight">
+              I take on a handful of product design engagements each quarter.
+            </h3>
+            <div className="mt-6">
+              <Link
+                to="/"
+                hash="contact"
+                className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Start a project →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
+    </main>
+  );
+}
