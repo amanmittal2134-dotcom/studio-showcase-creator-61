@@ -38,6 +38,8 @@
 
 :root {
   --radius: 1.25rem;
+  color-scheme: light;
+
 
   --background: oklch(0.99 0 0);
   --foreground: oklch(0.13 0 0);
