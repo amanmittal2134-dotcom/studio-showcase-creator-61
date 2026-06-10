@@ -137,7 +137,7 @@ function BlogIndexPage() {
             {POSTS.map((post) => (
               <li key={post.slug} className="group">
                 <Link
-                  to={`/blog/${post.slug}` as "/blog/how-to-write-ui-ux-case-study"}
+                  to={("/blog/" + post.slug) as "/blog/how-to-write-ui-ux-case-study"}
                   className="block py-8 transition-colors hover:bg-muted/30 -mx-6 px-6"
                 >
                   <article>
