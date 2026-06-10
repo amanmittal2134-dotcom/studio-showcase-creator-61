@@ -21,6 +21,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { LaborIllusion, type LaborStep } from "@/components/portfolio/LaborIllusion";
+
+const LOGIN_STEPS: LaborStep[] = [
+  { label: "Verifying credentials", ms: 700 },
+  { label: "Checking permissions", ms: 650 },
+  { label: "Loading dashboard", ms: 600 },
+];
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
