@@ -149,21 +149,31 @@ export function WorkCard({ p }: { p: WorkItem }) {
   const linkClass =
     "group flex flex-col cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1.5 rounded-2xl focus-visible:outline-none";
 
-  return p.internal && p.href ? (
-    <Link to={p.href} aria-label={p.title} className={linkClass}>
-      {cardInner}
-    </Link>
-  ) : (
-    <a
-      href={p.href ?? "https://www.behance.net/amanmittal17"}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={p.title}
-      className={linkClass}
-    >
-      {cardInner}
-    </a>
+  return (
+    <>
+      {p.internal && p.href ? (
+        <Link to={p.href} aria-label={p.title} className={linkClass} onClick={handleInternalClick}>
+          {cardInner}
+        </Link>
+      ) : (
+        <a
+          href={p.href ?? "https://www.behance.net/amanmittal17"}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={p.title}
+          className={linkClass}
+        >
+          {cardInner}
+        </a>
+      )}
+      {loading && (
+        <div className="fixed inset-0 z-[100] bg-background/70 backdrop-blur-sm grid place-items-center px-6">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl">
+            <div className="text-sm font-medium text-foreground mb-1">{p.title}</div>
+            <LaborIllusion steps={OPEN_STEPS} active title="Opening case study" compact />
+          </div>
+        </div>
+      )}
+    </>
   );
-
-
 }
