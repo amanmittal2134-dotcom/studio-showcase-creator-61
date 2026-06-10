@@ -39,7 +39,7 @@ export function caseStudyHead(input: CaseStudyHeadInput) {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "CreativeWork",
+          "@type": "Article",
           headline: input.ogTitle,
           name: input.ogTitle,
           description: input.description,
