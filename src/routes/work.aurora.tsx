@@ -13,10 +13,33 @@ import pricingSlice from "@/assets/aurora/pricing.jpg.asset.json";
 import faqSlice from "@/assets/aurora/faq.jpg.asset.json";
 import finalSlice from "@/assets/aurora/final.jpg.asset.json";
 
+const auroraFaq: { q: string; a: string }[] = [
+  {
+    q: "What was the core problem with the original Aurora product?",
+    a: "A sprawling toolset with no clear entry point — new users couldn't tell what Aurora actually did in the first 30 seconds, so activation stalled.",
+  },
+  {
+    q: "How long did the redesign take?",
+    a: "Roughly twelve weeks end-to-end: two weeks of research, four weeks of IA and flows, and six weeks of UI, design-system and dev hand-off.",
+  },
+  {
+    q: "Why a dark-first interface?",
+    a: "Aurora is used for long creative sessions on image and video output, so a dark surface reduces eye fatigue and lets generated artwork pop without UI chrome competing for attention.",
+  },
+  {
+    q: "What did the redesign measurably move?",
+    a: "Activation lifted, week-1 retention improved, and paid conversion rose after the pricing page and FAQ section were rebuilt around the top objections from support tickets.",
+  },
+  {
+    q: "Is the design system reusable on other products?",
+    a: "Yes — it's token-driven in Figma variables and mirrored 1:1 in code, so the same primitives can be re-skinned for adjacent products without rebuilding components.",
+  },
+];
+
 export const Route = createFileRoute("/work/aurora")({
   ssr: false,
-  head: () =>
-    caseStudyHead({
+  head: () => {
+    const base = caseStudyHead({
       path: "/work/aurora",
       title: "Aurora AI — Design Platform Case Study · Aman Mittal",
       description:
@@ -25,7 +48,26 @@ export const Route = createFileRoute("/work/aurora")({
       ogDescription:
         "End-to-end product design for an AI creative platform. Research, IA, dark UI system, pricing, FAQ and a measurable conversion lift.",
       image: landing.url,
-    }),
+    });
+    return {
+      ...base,
+      scripts: [
+        ...(base.scripts ?? []),
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: auroraFaq.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          }),
+        },
+      ],
+    };
+  },
   component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
@@ -599,6 +641,24 @@ function CaseStudy() {
               caption="Final CTA — 'Ready to Design Smarter?' with a single Get Started button."
             />
           </div>
+
+          <Reveal>
+            <div className="mt-16 max-w-3xl mx-auto">
+              <h3 className="text-xl md:text-2xl font-medium tracking-tight mb-6">
+                Frequently asked questions
+              </h3>
+              <dl className="divide-y divide-border border-y border-border">
+                {auroraFaq.map((item) => (
+                  <div key={item.q} className="py-5">
+                    <dt className="text-base font-medium text-foreground">{item.q}</dt>
+                    <dd className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed">
+                      {item.a}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
         </div>
       </section>
 
