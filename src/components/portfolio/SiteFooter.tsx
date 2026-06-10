@@ -14,7 +14,7 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-3">
-            <div className="text-xs uppercase tracking-[0.2em] text-background/50">Contact</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-background/75">Contact</div>
             <ul className="mt-6 space-y-4 text-base">
               <li>
                 <a href="mailto:work@uxaman.space" className="hover:text-accent transition-colors">
@@ -30,7 +30,7 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-2">
-            <div className="text-xs uppercase tracking-[0.2em] text-background/50">Navigate</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-background/75">Navigate</div>
             <ul className="mt-6 space-y-4 text-base">
               <li><a href="#work" className="hover:text-accent transition-colors">Work</a></li>
               <li><a href="#process" className="hover:text-accent transition-colors">Process</a></li>
@@ -39,7 +39,7 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-2">
-            <div className="text-xs uppercase tracking-[0.2em] text-background/50">Elsewhere</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-background/75">Elsewhere</div>
             <ul className="mt-6 space-y-4 text-base">
               <li>
                 <a href="https://www.linkedin.com/in/aman-mittal-30867a360/" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
