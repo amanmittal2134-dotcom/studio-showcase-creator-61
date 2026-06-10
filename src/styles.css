@@ -38,6 +38,8 @@
 
 :root {
   --radius: 1.25rem;
+  color-scheme: light;
+
 
   --background: oklch(0.99 0 0);
   --foreground: oklch(0.13 0 0);
@@ -72,8 +74,10 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.14 0.01 270);
   --foreground: oklch(0.97 0 0);
+
 
   --card: oklch(0.18 0.01 270);
   --card-foreground: oklch(0.97 0 0);
@@ -123,9 +127,10 @@
   *,
   *::before,
   *::after {
-    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-    transition-duration: 350ms;
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 400ms;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -288,3 +293,24 @@
 
 
 
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

@@ -28,7 +28,23 @@ export function ThemeToggle() {
   }, [theme, mounted]);
 
   const isDark = theme === "dark";
-  const toggle = () => setTheme(isDark ? "light" : "dark");
+  const toggle = () => {
+    const next: Theme = isDark ? "light" : "dark";
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    if (!prefersReduced && typeof doc.startViewTransition === "function") {
+      doc.startViewTransition(() => {
+        setTheme(next);
+      });
+    } else {
+      setTheme(next);
+    }
+  };
+
 
   return (
     <button
