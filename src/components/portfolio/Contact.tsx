@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
+import { LaborIllusion, type LaborStep } from "./LaborIllusion";
 
-type Step = { label: string; ms: number };
-
-const STEPS: Step[] = [
+const STEPS: LaborStep[] = [
   { label: "Validating your details", ms: 650 },
   { label: "Encrypting message", ms: 800 },
   { label: "Routing to inbox", ms: 700 },
