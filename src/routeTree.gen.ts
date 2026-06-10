@@ -28,8 +28,12 @@ import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
 import { Route as WorkAuroraRouteImport } from './routes/work.aurora'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
+import { Route as BlogUxResearchOnABudgetRouteImport } from './routes/blog.ux-research-on-a-budget'
+import { Route as BlogUxPortfolioMistakesRouteImport } from './routes/blog.ux-portfolio-mistakes'
 import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
 import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
+import { Route as BlogFigmaDesignSystemGuideRouteImport } from './routes/blog.figma-design-system-guide'
+import { Route as BlogDesignerDeveloperHandoffRouteImport } from './routes/blog.designer-developer-handoff'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -126,6 +130,16 @@ const WorkAdvatekRoute = WorkAdvatekRouteImport.update({
   path: '/work/advatek',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogUxResearchOnABudgetRoute = BlogUxResearchOnABudgetRouteImport.update({
+  id: '/blog/ux-research-on-a-budget',
+  path: '/blog/ux-research-on-a-budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogUxPortfolioMistakesRoute = BlogUxPortfolioMistakesRouteImport.update({
+  id: '/blog/ux-portfolio-mistakes',
+  path: '/blog/ux-portfolio-mistakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogUxCaseStudyTemplateRoute = BlogUxCaseStudyTemplateRouteImport.update({
   id: '/blog/ux-case-study-template',
   path: '/blog/ux-case-study-template',
@@ -137,13 +151,29 @@ const BlogHowToWriteUiUxCaseStudyRoute =
     path: '/blog/how-to-write-ui-ux-case-study',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogFigmaDesignSystemGuideRoute =
+  BlogFigmaDesignSystemGuideRouteImport.update({
+    id: '/blog/figma-design-system-guide',
+    path: '/blog/figma-design-system-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogDesignerDeveloperHandoffRoute =
+  BlogDesignerDeveloperHandoffRouteImport.update({
+    id: '/blog/designer-developer-handoff',
+    path: '/blog/designer-developer-handoff',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
+  '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
+  '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
+  '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -165,8 +195,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
+  '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
+  '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
+  '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -189,8 +223,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
+  '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
+  '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
+  '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -214,8 +252,12 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/sitemap.xml'
+    | '/blog/designer-developer-handoff'
+    | '/blog/figma-design-system-guide'
     | '/blog/how-to-write-ui-ux-case-study'
     | '/blog/ux-case-study-template'
+    | '/blog/ux-portfolio-mistakes'
+    | '/blog/ux-research-on-a-budget'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -237,8 +279,12 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/sitemap.xml'
+    | '/blog/designer-developer-handoff'
+    | '/blog/figma-design-system-guide'
     | '/blog/how-to-write-ui-ux-case-study'
     | '/blog/ux-case-study-template'
+    | '/blog/ux-portfolio-mistakes'
+    | '/blog/ux-research-on-a-budget'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -260,8 +306,12 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/sitemap.xml'
+    | '/blog/designer-developer-handoff'
+    | '/blog/figma-design-system-guide'
     | '/blog/how-to-write-ui-ux-case-study'
     | '/blog/ux-case-study-template'
+    | '/blog/ux-portfolio-mistakes'
+    | '/blog/ux-research-on-a-budget'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -284,8 +334,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogDesignerDeveloperHandoffRoute: typeof BlogDesignerDeveloperHandoffRoute
+  BlogFigmaDesignSystemGuideRoute: typeof BlogFigmaDesignSystemGuideRoute
   BlogHowToWriteUiUxCaseStudyRoute: typeof BlogHowToWriteUiUxCaseStudyRoute
   BlogUxCaseStudyTemplateRoute: typeof BlogUxCaseStudyTemplateRoute
+  BlogUxPortfolioMistakesRoute: typeof BlogUxPortfolioMistakesRoute
+  BlogUxResearchOnABudgetRoute: typeof BlogUxResearchOnABudgetRoute
   WorkAdvatekRoute: typeof WorkAdvatekRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
   WorkAuroraRoute: typeof WorkAuroraRoute
@@ -439,6 +493,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkAdvatekRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/ux-research-on-a-budget': {
+      id: '/blog/ux-research-on-a-budget'
+      path: '/blog/ux-research-on-a-budget'
+      fullPath: '/blog/ux-research-on-a-budget'
+      preLoaderRoute: typeof BlogUxResearchOnABudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-portfolio-mistakes': {
+      id: '/blog/ux-portfolio-mistakes'
+      path: '/blog/ux-portfolio-mistakes'
+      fullPath: '/blog/ux-portfolio-mistakes'
+      preLoaderRoute: typeof BlogUxPortfolioMistakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/ux-case-study-template': {
       id: '/blog/ux-case-study-template'
       path: '/blog/ux-case-study-template'
@@ -453,6 +521,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowToWriteUiUxCaseStudyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/figma-design-system-guide': {
+      id: '/blog/figma-design-system-guide'
+      path: '/blog/figma-design-system-guide'
+      fullPath: '/blog/figma-design-system-guide'
+      preLoaderRoute: typeof BlogFigmaDesignSystemGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/designer-developer-handoff': {
+      id: '/blog/designer-developer-handoff'
+      path: '/blog/designer-developer-handoff'
+      fullPath: '/blog/designer-developer-handoff'
+      preLoaderRoute: typeof BlogDesignerDeveloperHandoffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -460,8 +542,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogDesignerDeveloperHandoffRoute: BlogDesignerDeveloperHandoffRoute,
+  BlogFigmaDesignSystemGuideRoute: BlogFigmaDesignSystemGuideRoute,
   BlogHowToWriteUiUxCaseStudyRoute: BlogHowToWriteUiUxCaseStudyRoute,
   BlogUxCaseStudyTemplateRoute: BlogUxCaseStudyTemplateRoute,
+  BlogUxPortfolioMistakesRoute: BlogUxPortfolioMistakesRoute,
+  BlogUxResearchOnABudgetRoute: BlogUxResearchOnABudgetRoute,
   WorkAdvatekRoute: WorkAdvatekRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
   WorkAuroraRoute: WorkAuroraRoute,

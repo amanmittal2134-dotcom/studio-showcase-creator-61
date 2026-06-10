@@ -36,6 +36,42 @@ const POSTS: Post[] = [
     readingTime: "5 min read",
     tag: "Free Resource",
   },
+  {
+    slug: "ux-portfolio-mistakes",
+    title: "10 UX Portfolio Mistakes That Cost You Interviews (2026)",
+    description:
+      "The most common UX portfolio mistakes hiring managers reject in under a minute — and how to fix them with stronger framing, visuals, and outcomes.",
+    date: "2026-06-10",
+    readingTime: "8 min read",
+    tag: "Portfolio",
+  },
+  {
+    slug: "figma-design-system-guide",
+    title: "Build a Figma Design System from Scratch (2026 Guide)",
+    description:
+      "A pragmatic guide to building a Figma design system: tokens, variables, components, and the handoff workflow that survives real product teams.",
+    date: "2026-06-10",
+    readingTime: "14 min read",
+    tag: "Design Systems",
+  },
+  {
+    slug: "ux-research-on-a-budget",
+    title: "UX Research on a Budget: 7 Methods That Actually Work",
+    description:
+      "Lean UX research methods for startups and solo designers — practical techniques that produce real insight without a research team or six-figure budget.",
+    date: "2026-06-10",
+    readingTime: "10 min read",
+    tag: "Research",
+  },
+  {
+    slug: "designer-developer-handoff",
+    title: "Designer–Developer Handoff: A Checklist That Prevents Rework",
+    description:
+      "A field-tested designer to developer handoff checklist that reduces rework, ships pixel-accurate UI, and keeps engineering trust intact.",
+    date: "2026-06-10",
+    readingTime: "9 min read",
+    tag: "Process",
+  },
 ];
 
 function fmtDate(iso: string) {

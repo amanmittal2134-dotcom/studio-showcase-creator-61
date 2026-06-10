@@ -33,6 +33,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog", changefreq: "weekly", priority: "0.8" },
           { path: "/blog/how-to-write-ui-ux-case-study", changefreq: "monthly", priority: "0.7" },
           { path: "/blog/ux-case-study-template", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/ux-portfolio-mistakes", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/figma-design-system-guide", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/ux-research-on-a-budget", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/designer-developer-handoff", changefreq: "monthly", priority: "0.7" },
         ];
 
         const urls = entries.map((e) =>
