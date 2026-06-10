@@ -68,6 +68,14 @@ export function Nav() {
               </li>
             );
           })}
+          <li>
+            <Link
+              to="/blog"
+              className="relative px-4 py-2 transition-colors duration-200 hover:text-accent text-foreground"
+            >
+              Blog
+            </Link>
+          </li>
         </ul>
 
         <div className="flex items-center gap-2">
