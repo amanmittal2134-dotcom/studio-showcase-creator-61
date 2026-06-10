@@ -641,6 +641,24 @@ function CaseStudy() {
               caption="Final CTA — 'Ready to Design Smarter?' with a single Get Started button."
             />
           </div>
+
+          <Reveal>
+            <div className="mt-16 max-w-3xl mx-auto">
+              <h3 className="text-xl md:text-2xl font-medium tracking-tight mb-6">
+                Frequently asked questions
+              </h3>
+              <dl className="divide-y divide-border border-y border-border">
+                {auroraFaq.map((item) => (
+                  <div key={item.q} className="py-5">
+                    <dt className="text-base font-medium text-foreground">{item.q}</dt>
+                    <dd className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed">
+                      {item.a}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
         </div>
       </section>
 
