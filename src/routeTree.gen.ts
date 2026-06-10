@@ -13,6 +13,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as WorkVisionhubRouteImport } from './routes/work.visionhub'
 import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
 import { Route as WorkRealestateRouteImport } from './routes/work.realestate'
@@ -48,6 +49,11 @@ const IndexRoute = IndexRouteImport.update({
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkVisionhubRoute = WorkVisionhubRouteImport.update({
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/work/realestate': typeof WorkRealestateRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
   '/work/visionhub': typeof WorkVisionhubRoute
+  '/blog/': typeof BlogIndexRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/work/realestate': typeof WorkRealestateRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
   '/work/visionhub': typeof WorkVisionhubRoute
+  '/blog': typeof BlogIndexRoute
   '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/work/realestate': typeof WorkRealestateRoute
   '/work/snapbuzz': typeof WorkSnapbuzzRoute
   '/work/visionhub': typeof WorkVisionhubRoute
+  '/blog/': typeof BlogIndexRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
     | '/work/realestate'
     | '/work/snapbuzz'
     | '/work/visionhub'
+    | '/blog/'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/work/realestate'
     | '/work/snapbuzz'
     | '/work/visionhub'
+    | '/blog'
     | '/work'
   id:
     | '__root__'
@@ -265,6 +276,7 @@ export interface FileRouteTypes {
     | '/work/realestate'
     | '/work/snapbuzz'
     | '/work/visionhub'
+    | '/blog/'
     | '/work/'
   fileRoutesById: FileRoutesById
 }
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   WorkRealestateRoute: typeof WorkRealestateRoute
   WorkSnapbuzzRoute: typeof WorkSnapbuzzRoute
   WorkVisionhubRoute: typeof WorkVisionhubRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
@@ -319,6 +332,13 @@ declare module '@tanstack/react-router' {
       path: '/work'
       fullPath: '/work/'
       preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/visionhub': {
@@ -456,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkRealestateRoute: WorkRealestateRoute,
   WorkSnapbuzzRoute: WorkSnapbuzzRoute,
   WorkVisionhubRoute: WorkVisionhubRoute,
+  BlogIndexRoute: BlogIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
