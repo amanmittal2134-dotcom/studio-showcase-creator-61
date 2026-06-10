@@ -85,13 +85,13 @@ export function Process() {
               >
                 <AccordionTrigger className="group py-6 hover:no-underline">
                   <div className="flex flex-1 items-center gap-6 text-left">
-                    <span className="font-display text-sm tabular-nums text-background/50 transition-colors group-hover:text-accent">
+                    <span className="font-display text-sm tabular-nums text-background/75 transition-colors group-hover:text-accent">
                       {s.n}
                     </span>
                     <span className="font-display text-2xl md:text-3xl font-medium transition-transform duration-500 group-hover:translate-x-1">
                       {s.t}
                     </span>
-                    <span className="ml-auto pr-4 text-[11px] uppercase tracking-[0.18em] text-background/50">
+                    <span className="ml-auto pr-4 text-[11px] uppercase tracking-[0.18em] text-background/75">
                       {s.w}
                     </span>
                   </div>
@@ -118,7 +118,7 @@ export function Process() {
           </Accordion>
         </motion.div>
 
-        <p className="mt-10 text-sm text-background/50 text-center">
+        <p className="mt-10 text-sm text-background/75 text-center">
           Iterative loops at every step — research never really stops.
         </p>
       </div>

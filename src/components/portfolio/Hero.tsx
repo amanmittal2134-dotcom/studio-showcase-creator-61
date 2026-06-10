@@ -266,6 +266,11 @@ export function Hero() {
             <motion.img
               src={portrait.url}
               alt="Portrait of Aman Mittal"
+              width={460}
+              height={575}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
               className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
