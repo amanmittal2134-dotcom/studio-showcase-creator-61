@@ -356,6 +356,9 @@ function LoginForm({
           />
         </div>
         {error && <p className="text-sm text-destructive">{error}</p>}
+        {busy && (
+          <LaborIllusion steps={LOGIN_STEPS} active={busy} />
+        )}
         <button
           type="submit"
           disabled={busy}
