@@ -52,26 +52,38 @@ export function Nav() {
 
         <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
           {links.map((l) => {
-            const isActive = active === l.id;
+            const isActive = isHome && active === l.id;
+            const className = `relative px-4 py-2 transition-colors duration-200 hover:text-accent ${
+              isActive ? "text-accent" : "text-foreground"
+            }`;
+            const underline = (
+              <span
+                className={`pointer-events-none absolute left-4 right-4 -bottom-0.5 h-px bg-accent origin-left transition-transform duration-300 ease-out ${
+                  isActive ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
+            );
             return (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`relative px-4 py-2 transition-colors duration-200 hover:text-accent ${
-                    isActive ? "text-accent" : "text-foreground"
-                  }`}
-                >
-                  {l.label}
-                  <span
-                    className={`pointer-events-none absolute left-4 right-4 -bottom-0.5 h-px bg-accent origin-left transition-transform duration-300 ease-out ${
-                      isActive ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
-                </a>
+                {isHome ? (
+                  <a
+                    href={l.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={className}
+                  >
+                    {l.label}
+                    {underline}
+                  </a>
+                ) : (
+                  <Link to="/" hash={l.id} className={className}>
+                    {l.label}
+                    {underline}
+                  </Link>
+                )}
               </li>
             );
           })}
+
           <li>
             <Link
               to="/blog"
