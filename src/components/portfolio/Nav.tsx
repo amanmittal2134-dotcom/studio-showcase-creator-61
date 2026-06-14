@@ -105,14 +105,27 @@ export function Nav() {
             <span className="hidden sm:inline">Download CV</span>
             <span aria-hidden>↓</span>
           </a>
-          <a
-            href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
-            style={{ background: "var(--gradient-cta)" }}
-          >
-            <span className="sm:hidden">Start Project</span>
-            <span className="hidden sm:inline">START A PROJECT</span>
-          </a>
+          {isHome ? (
+            <a
+              href="#contact"
+              className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+              style={{ background: "var(--gradient-cta)" }}
+            >
+              <span className="sm:hidden">Start Project</span>
+              <span className="hidden sm:inline">START A PROJECT</span>
+            </a>
+          ) : (
+            <Link
+              to="/"
+              hash="contact"
+              className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+              style={{ background: "var(--gradient-cta)" }}
+            >
+              <span className="sm:hidden">Start Project</span>
+              <span className="hidden sm:inline">START A PROJECT</span>
+            </Link>
+          )}
+
         </div>
       </nav>
     </header>
