@@ -12,11 +12,13 @@ export function ScrollReveal() {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Only enable on case-study and blog post pages.
+    // Enable on home, case-study and blog post pages.
     const enabled =
+      pathname === "/" ||
       (pathname.startsWith("/work/") && pathname !== "/work/") ||
       (pathname.startsWith("/blog/") && pathname !== "/blog/" && pathname !== "/blog");
     if (!enabled) return;
+
 
     const selector =
       "main h1, main h2, main h3, main p, main img, main figure, main blockquote, main ul, main ol, main [data-reveal]";
