@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import resumeAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
+
 
 const links = [
   { label: "About", href: "#about", id: "about" },
@@ -12,6 +13,9 @@ const links = [
 
 export function Nav() {
   const [active, setActive] = useState<string>("");
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+
 
   useEffect(() => {
     const sections = links
@@ -48,26 +52,38 @@ export function Nav() {
 
         <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
           {links.map((l) => {
-            const isActive = active === l.id;
+            const isActive = isHome && active === l.id;
+            const className = `relative px-4 py-2 transition-colors duration-200 hover:text-accent ${
+              isActive ? "text-accent" : "text-foreground"
+            }`;
+            const underline = (
+              <span
+                className={`pointer-events-none absolute left-4 right-4 -bottom-0.5 h-px bg-accent origin-left transition-transform duration-300 ease-out ${
+                  isActive ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
+            );
             return (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`relative px-4 py-2 transition-colors duration-200 hover:text-accent ${
-                    isActive ? "text-accent" : "text-foreground"
-                  }`}
-                >
-                  {l.label}
-                  <span
-                    className={`pointer-events-none absolute left-4 right-4 -bottom-0.5 h-px bg-accent origin-left transition-transform duration-300 ease-out ${
-                      isActive ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
-                </a>
+                {isHome ? (
+                  <a
+                    href={l.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={className}
+                  >
+                    {l.label}
+                    {underline}
+                  </a>
+                ) : (
+                  <Link to="/" hash={l.id} className={className}>
+                    {l.label}
+                    {underline}
+                  </Link>
+                )}
               </li>
             );
           })}
+
           <li>
             <Link
               to="/blog"
@@ -89,14 +105,27 @@ export function Nav() {
             <span className="hidden sm:inline">Download CV</span>
             <span aria-hidden>↓</span>
           </a>
-          <a
-            href="#contact"
-            className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
-            style={{ background: "var(--gradient-cta)" }}
-          >
-            <span className="sm:hidden">Start Project</span>
-            <span className="hidden sm:inline">START A PROJECT</span>
-          </a>
+          {isHome ? (
+            <a
+              href="#contact"
+              className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+              style={{ background: "var(--gradient-cta)" }}
+            >
+              <span className="sm:hidden">Start Project</span>
+              <span className="hidden sm:inline">START A PROJECT</span>
+            </a>
+          ) : (
+            <Link
+              to="/"
+              hash="contact"
+              className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+              style={{ background: "var(--gradient-cta)" }}
+            >
+              <span className="sm:hidden">Start Project</span>
+              <span className="hidden sm:inline">START A PROJECT</span>
+            </Link>
+          )}
+
         </div>
       </nav>
     </header>
