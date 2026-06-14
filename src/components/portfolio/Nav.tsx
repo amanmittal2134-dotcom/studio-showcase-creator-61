@@ -13,6 +13,9 @@ const links = [
 
 export function Nav() {
   const [active, setActive] = useState<string>("");
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+
 
   useEffect(() => {
     const sections = links
