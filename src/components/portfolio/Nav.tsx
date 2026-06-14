@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import resumeAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
+
 
 const links = [
   { label: "About", href: "#about", id: "about" },
