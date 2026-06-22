@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
@@ -12,7 +11,6 @@ import { Testimonials } from "@/components/portfolio/Testimonials";
 import { Contact } from "@/components/portfolio/Contact";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
-import { PageSkeleton } from "@/components/portfolio/PageSkeleton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
