@@ -12,16 +12,9 @@ export function ScrollReveal() {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Enable on home, case-study and blog post pages.
-    const enabled =
-      pathname === "/" ||
-      (pathname.startsWith("/work/") && pathname !== "/work/") ||
-      (pathname.startsWith("/blog/") && pathname !== "/blog/" && pathname !== "/blog");
-    if (!enabled) return;
-
-
+    // Enable across the whole site.
     const selector =
-      "main h1, main h2, main h3, main p, main img, main figure, main blockquote, main ul, main ol, main [data-reveal]";
+      "main h1, main h2, main h3, main h4, main p, main img, main figure, main blockquote, main ul, main ol, main [data-reveal], main article, main section > div";
 
     // Defer to next frame so route content has mounted.
     const raf = requestAnimationFrame(() => {
@@ -29,6 +22,8 @@ export function ScrollReveal() {
         if (el.closest("[data-no-reveal]")) return false;
         // Skip elements inside a framer-motion Reveal (they animate themselves)
         if (el.closest(".motion-reveal")) return false;
+        // Skip nested matches (parent is already a reveal target)
+        if (el.parentElement?.closest(".sr-reveal")) return false;
         return true;
       });
 
@@ -36,14 +31,17 @@ export function ScrollReveal() {
 
       const io = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
+          entries.forEach((entry, i) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("sr-in");
-              io.unobserve(entry.target);
+              const el = entry.target as HTMLElement;
+              // Subtle stagger when multiple items reveal in one batch
+              el.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
+              el.classList.add("sr-in");
+              io.unobserve(el);
             }
           });
         },
-        { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
       );
 
       nodes.forEach((el) => {
