@@ -42,24 +42,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (document.readyState === "complete") {
-      setReady(true);
-      return;
-    }
-    const onLoad = () => setReady(true);
-    window.addEventListener("load", onLoad);
-    const t = window.setTimeout(() => setReady(true), 2500);
-    return () => {
-      window.removeEventListener("load", onLoad);
-      window.clearTimeout(t);
-    };
-  }, []);
-
-  if (!ready) return <PageSkeleton />;
-
   return (
     <main className="bg-background text-foreground">
       <Nav />
