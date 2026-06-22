@@ -108,17 +108,7 @@ export function Hero() {
             show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
           }}
         >
-          <span aria-hidden="true" className="block overflow-hidden">
-            <motion.span
-              className="block"
-              variants={{
-                hidden: { y: "110%", opacity: 0 },
-                show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: easeOutExpo } },
-              }}
-            >
-              Aman Mittal
-            </motion.span>
-          </span>
+          <span className="sr-only">Aman Mittal</span>
 
           <span aria-hidden="true" className="block overflow-hidden">
             <motion.span
