@@ -99,7 +99,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
         <div className="text-center lg:text-left">
         <motion.h1
-          aria-label="Crafting Intuitive Experiences as a UI/UX Product Designer"
+          aria-label="Aman Mittal — UI/UX Product Designer, Crafting Intuitive Experiences"
           className="font-display font-light leading-[1.05] tracking-[-0.03em] text-[clamp(1.85rem,8vw,4.5rem)]"
           initial="hidden"
           animate="show"
@@ -108,7 +108,31 @@ export function Hero() {
             show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
           }}
         >
-          {["Crafting Intuitive", "Experiences as a"].map((line) => (
+          <span aria-hidden="true" className="block overflow-hidden">
+            <motion.span
+              className="block"
+              variants={{
+                hidden: { y: "110%", opacity: 0 },
+                show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: easeOutExpo } },
+              }}
+            >
+              Aman Mittal
+            </motion.span>
+          </span>
+
+          <span aria-hidden="true" className="block overflow-hidden">
+            <motion.span
+              className="block italic font-semibold tracking-tight"
+              variants={{
+                hidden: { y: "110%", opacity: 0 },
+                show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: easeOutExpo } },
+              }}
+            >
+              UI/UX Product Designer
+            </motion.span>
+          </span>
+
+          {["Crafting Intuitive", "Experiences"].map((line) => (
             <span key={line} aria-hidden="true" className="block overflow-hidden">
               <motion.span
                 className="block"
@@ -121,18 +145,6 @@ export function Hero() {
               </motion.span>
             </span>
           ))}
-
-          <span aria-hidden="true" className="block overflow-hidden">
-            <motion.span
-              className="block italic font-semibold tracking-tight"
-              variants={{
-                hidden: { y: "110%", opacity: 0 },
-                show: { y: "0%", opacity: 1, transition: { duration: 1, ease: easeOutExpo } },
-              }}
-            >
-              UI/UX Product Designer
-            </motion.span>
-          </span>
         </motion.h1>
 
         <motion.p
