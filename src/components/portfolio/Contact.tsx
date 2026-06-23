@@ -1,38 +1,13 @@
-import { useState } from "react";
-import { toast } from "sonner";
 import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
 
 export function Contact() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [sending, setSending] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (sending) return;
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      toast.error("Please fill in all fields");
-      return;
-    }
-    setSending(true);
-
-    setTimeout(() => {
-      setSending(false);
-      toast.success("Message ready — opening your mail app");
-      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-      const subject = encodeURIComponent(`Project inquiry from ${name}`);
-      window.location.href = `mailto:work@uxaman.space?subject=${subject}&body=${body}`;
-    }, 800);
-  };
-
   return (
     <section id="contact" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <div className="rounded-[2rem] bg-foreground text-background p-10 md:p-16 relative overflow-hidden">
           <div className="absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
-          <div className="relative grid lg:grid-cols-2 gap-14">
-            <div>
+          <div className="relative">
+            <div className="max-w-2xl">
               <div className="text-xs uppercase tracking-widest text-background/60">
                 Let's build something
               </div>
@@ -63,62 +38,6 @@ export function Contact() {
                 </a>
               </div>
             </div>
-
-            <form onSubmit={handleSubmit} className="rounded-2xl bg-background/5 border border-background/10 p-6 md:p-8 backdrop-blur-sm">
-              <div className="space-y-4">
-                <div>
-                  <label htmlFor="c-name" className="text-xs uppercase tracking-widest text-background/60">Name</label>
-                  <input
-                    id="c-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    disabled={sending}
-                    className="mt-2 w-full h-12 rounded-lg bg-background/10 border border-background/15 px-4 text-background placeholder:text-background/40 focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="c-email" className="text-xs uppercase tracking-widest text-background/60">Email</label>
-                  <input
-                    id="c-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={sending}
-                    className="mt-2 w-full h-12 rounded-lg bg-background/10 border border-background/15 px-4 text-background placeholder:text-background/40 focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
-                    placeholder="you@company.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="c-msg" className="text-xs uppercase tracking-widest text-background/60">Project brief</label>
-                  <textarea
-                    id="c-msg"
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    disabled={sending}
-                    className="mt-2 w-full rounded-lg bg-background/10 border border-background/15 px-4 py-3 text-background placeholder:text-background/40 focus:outline-none focus:border-accent transition-colors resize-none disabled:opacity-60"
-                    placeholder="Tell me about your product, timeline, and goals."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.01] disabled:opacity-90 disabled:hover:scale-100"
-                >
-                  {sending ? (
-                    <>
-                      <span className="h-4 w-4 rounded-full border-2 border-accent-foreground/30 border-t-accent-foreground animate-spin" aria-hidden />
-                      Sending…
-                    </>
-                  ) : (
-                    <>Send message →</>
-                  )}
-                </button>
-              </div>
-            </form>
           </div>
 
           <div className="relative mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-background/10">
