@@ -390,13 +390,12 @@ main article:hover {
   @keyframes hero-parallax {
     0% {
       transform: translateY(0) scale(1);
-      opacity: 1;
     }
     100% {
-      transform: translateY(-80px) scale(1.04);
-      opacity: 0.55;
+      transform: translateY(-60px) scale(1.03);
     }
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
