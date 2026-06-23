@@ -1,25 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
-import { LaborIllusion, type LaborStep } from "./LaborIllusion";
-
-const STEPS: LaborStep[] = [
-  { label: "Validating your details", ms: 650 },
-  { label: "Encrypting message", ms: 800 },
-  { label: "Routing to inbox", ms: 700 },
-  { label: "Confirming delivery", ms: 600 },
-];
 
 export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
-  const [stepIndex, setStepIndex] = useState(-1);
-  const [done, setDone] = useState(false);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  useEffect(() => () => { timers.current.forEach(clearTimeout); }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,23 +16,14 @@ export function Contact() {
       return;
     }
     setSending(true);
-    setDone(false);
-    setStepIndex(0);
 
-    let acc = 0;
-    STEPS.forEach((s, i) => {
-      acc += s.ms;
-      timers.current.push(setTimeout(() => setStepIndex(i + 1), acc));
-    });
-
-    timers.current.push(setTimeout(() => {
-      setDone(true);
+    setTimeout(() => {
       setSending(false);
       toast.success("Message ready — opening your mail app");
       const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
       const subject = encodeURIComponent(`Project inquiry from ${name}`);
       window.location.href = `mailto:work@uxaman.space?subject=${subject}&body=${body}`;
-    }, acc + 400));
+    }, 800);
   };
 
   return (
@@ -135,18 +113,10 @@ export function Contact() {
                       <span className="h-4 w-4 rounded-full border-2 border-accent-foreground/30 border-t-accent-foreground animate-spin" aria-hidden />
                       Sending…
                     </>
-                  ) : done ? (
-                    <>Sent ✓ — send another</>
                   ) : (
                     <>Send message →</>
                   )}
                 </button>
-
-                <div className={`overflow-hidden transition-all duration-300 ${sending || done ? "max-h-60 mt-2 opacity-100" : "max-h-0 opacity-0"}`}>
-                  <div className="rounded-lg bg-background/5 border border-background/10 p-4 text-background">
-                    <LaborIllusion steps={STEPS} active={sending || done} done={done} compact />
-                  </div>
-                </div>
               </div>
             </form>
           </div>
