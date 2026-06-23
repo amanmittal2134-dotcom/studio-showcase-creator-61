@@ -31,18 +31,22 @@ export function ScrollReveal() {
 
       const io = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry, i) => {
-            if (entry.isIntersecting) {
-              const el = entry.target as HTMLElement;
-              // Subtle stagger when multiple items reveal in one batch
-              el.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
-              el.classList.add("sr-in");
-              io.unobserve(el);
-            }
+          // Group entries that intersect together so siblings stagger nicely
+          const visible = entries.filter((e) => e.isIntersecting);
+          visible.forEach((entry, i) => {
+            const el = entry.target as HTMLElement;
+            const isImage = el.tagName === "IMG" || el.tagName === "FIGURE";
+            // Images get a longer, more cinematic stagger; text gets a snappier one
+            const step = isImage ? 110 : 60;
+            const max = isImage ? 480 : 240;
+            el.style.transitionDelay = `${Math.min(i * step, max)}ms`;
+            el.classList.add("sr-in");
+            io.unobserve(el);
           });
         },
         { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
       );
+
 
       nodes.forEach((el) => {
         const rect = el.getBoundingClientRect();
