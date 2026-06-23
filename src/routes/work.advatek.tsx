@@ -48,11 +48,11 @@ const elec = "oklch(0.62 0.18 250)";
 /* ----------------- Helpers ----------------- */
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 0, y: 24 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
   },
 };
 
@@ -72,7 +72,7 @@ function Reveal({
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ delay }}
-      className={className}
+      className={className ? `${className} motion-reveal` : "motion-reveal"}
     >
       {children}
     </motion.div>
@@ -195,7 +195,7 @@ function CaseStudy() {
             style={{ scale: heroScale }}
             initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="mt-16"
           >
             <Frame src={homepage.url} alt="Advatek pro lighting homepage hero" />
@@ -508,7 +508,7 @@ function CaseStudy() {
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
               <Frame src={showcase.url} alt="Advatek customer install showcase gallery" />
             </motion.div>
@@ -516,7 +516,7 @@ function CaseStudy() {
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="md:translate-y-10"
             >
               <Frame src={showtime.url} alt="Advatek Showtime synchronized lighting feature" />
