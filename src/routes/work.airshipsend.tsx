@@ -626,10 +626,10 @@ function CaseStudy() {
           </h3>
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="mailto:amanmittal.work@gmail.com"
+              href="/#send-message"
               className="inline-flex h-14 items-center rounded-full bg-accent px-8 text-accent-foreground text-sm font-medium tracking-tight hover:opacity-90 transition-opacity"
             >
-              Start a conversation
+              Get in touch
             </a>
             <Link
               to="/"
