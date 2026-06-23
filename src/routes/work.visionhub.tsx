@@ -44,11 +44,11 @@ export const Route = createFileRoute("/work/visionhub")({
 /* ---------- helpers ---------- */
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 0, y: 24 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
   },
 };
 
@@ -68,7 +68,7 @@ function Reveal({
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ delay }}
-      className={className}
+      className={className ? `${className} motion-reveal` : "motion-reveal"}
     >
       {children}
     </motion.div>
@@ -174,14 +174,14 @@ function CaseStudy() {
             <motion.div
               initial={{ opacity: 0, y: 80 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={dashboard1.url} alt="Vision Hub dashboard" label="visionhub.app / dashboard" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 60, y: 40 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="hidden md:block absolute -right-6 -bottom-12 w-[55%]"
             >
               <Browser src={vacanciesList.url} alt="Vacancies list" label="/vacancies" />
@@ -296,7 +296,7 @@ function CaseStudy() {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Browser src={s.url} alt={`Dashboard view ${i + 1}`} />
                 </motion.div>
@@ -328,7 +328,7 @@ function CaseStudy() {
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={vacanciesList.url} alt="Vacancies list" label="/vacancies" />
             </motion.div>
@@ -336,7 +336,7 @@ function CaseStudy() {
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={vacanciesCard.url} alt="Vacancies card grid" label="/vacancies?view=grid" />
             </motion.div>
@@ -344,7 +344,7 @@ function CaseStudy() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={addVacancy.url} alt="Add a vacancy" label="/vacancies/new" />
             </motion.div>
@@ -352,7 +352,7 @@ function CaseStudy() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={vacancyDetails.url} alt="Vacancy detail" label="/vacancies/:id" />
             </motion.div>
@@ -370,7 +370,7 @@ function CaseStudy() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Browser src={vacancyCandidates.url} alt="Vacancy candidates" />
               </motion.div>
@@ -378,7 +378,7 @@ function CaseStudy() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Browser src={applicants.url} alt="Applicants list" />
               </motion.div>
@@ -386,7 +386,7 @@ function CaseStudy() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Browser src={applicantDetail.url} alt="Applicant detail" />
               </motion.div>
@@ -467,7 +467,7 @@ function CaseStudy() {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.9, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Browser src={s.url} alt="Employees view" />
                 </motion.div>
@@ -505,7 +505,7 @@ function CaseStudy() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Browser src={s.src.url} alt={s.label} label={s.label} />
               </motion.div>
@@ -523,7 +523,7 @@ function CaseStudy() {
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={calendar.url} alt="Team calendar" label="/calendar" />
             </motion.div>
@@ -531,7 +531,7 @@ function CaseStudy() {
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={signIn.url} alt="Sign in" label="/sign-in" />
             </motion.div>

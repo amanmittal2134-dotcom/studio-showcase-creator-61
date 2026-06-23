@@ -71,10 +71,10 @@ export const Route = createFileRoute("/work/aurora")({
   component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.16, 1, 0.3, 1] as const;
 const fadeUp = {
-  hidden: { opacity: 0, y: 36 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
 };
 
 function Reveal({
@@ -93,7 +93,7 @@ function Reveal({
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ delay }}
-      className={className}
+      className={className ? `${className} motion-reveal` : "motion-reveal"}
     >
       {children}
     </motion.div>

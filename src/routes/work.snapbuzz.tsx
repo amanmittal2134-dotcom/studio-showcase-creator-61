@@ -40,8 +40,8 @@ export const Route = createFileRoute("/work/snapbuzz")({
 /* ----------------- Helpers ----------------- */
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 function Reveal({
@@ -60,7 +60,7 @@ function Reveal({
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ delay }}
-      className={className}
+      className={className ? `${className} motion-reveal` : "motion-reveal"}
     >
       {children}
     </motion.div>
@@ -149,7 +149,7 @@ function CaseStudy() {
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="pt-10"
             >
               <Phone src={onboarding.url} alt="Onboarding" />
@@ -157,14 +157,14 @@ function CaseStudy() {
             <motion.div
               initial={{ opacity: 0, y: 80 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
               <Phone src={homeScreen.url} alt="Home feed" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="pt-10"
             >
               <Phone src={profile.url} alt="Profile" />
@@ -278,7 +278,7 @@ function CaseStudy() {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Phone src={s.url} alt="Onboarding screen" />
                 </motion.div>
@@ -300,7 +300,7 @@ function CaseStudy() {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   className={i === 1 ? "translate-y-6" : ""}
                 >
                   <Phone src={s.url} alt="Feed screen" />
@@ -365,7 +365,7 @@ function CaseStudy() {
                 initial={{ opacity: 0, scale: 0.92 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Phone src={s.url} alt="Discovery screen" />
               </motion.div>
@@ -413,7 +413,7 @@ function CaseStudy() {
                 initial={{ opacity: 0, x: i === 0 ? -40 : 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Phone src={s.url} alt="Chat screen" />
               </motion.div>
@@ -449,7 +449,7 @@ function CaseStudy() {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Phone src={s.url} alt="Profile / settings" />
                 </motion.div>

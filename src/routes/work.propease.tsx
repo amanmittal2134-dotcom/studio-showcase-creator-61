@@ -76,8 +76,8 @@ export const Route = createFileRoute("/work/propease")({
 /* ----------------- Helpers ----------------- */
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 function Reveal({
@@ -96,7 +96,7 @@ function Reveal({
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ delay }}
-      className={className}
+      className={className ? `${className} motion-reveal` : "motion-reveal"}
     >
       {children}
     </motion.div>
@@ -157,7 +157,7 @@ function ScreenGrid({ items, cols = 2, compact = false, compactUrls }: { items: 
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
         >
           <Browser src={s.url} alt="Propease screen" compact={compactUrls ? compactUrls.includes(s.url) : compact} />
         </motion.div>
@@ -225,7 +225,7 @@ function CaseStudy() {
             <motion.div
               initial={{ opacity: 0, y: 80 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               <Browser src={mainPage.url} alt="Propease home page" />
             </motion.div>
@@ -233,14 +233,14 @@ function CaseStudy() {
               <motion.div
                 initial={{ opacity: 0, y: 60 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Browser src={listing1.url} alt="Browse listings" />
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 60 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Browser src={propDetail.url} alt="Property detail" />
               </motion.div>
