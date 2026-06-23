@@ -28,6 +28,7 @@ import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
 import { Route as WorkAuroraRouteImport } from './routes/work.aurora'
 import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
 import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
+import { Route as QaHeroParallaxRouteImport } from './routes/qa.hero-parallax'
 import { Route as BlogUxResearchOnABudgetRouteImport } from './routes/blog.ux-research-on-a-budget'
 import { Route as BlogUxPortfolioMistakesRouteImport } from './routes/blog.ux-portfolio-mistakes'
 import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
@@ -130,6 +131,11 @@ const WorkAdvatekRoute = WorkAdvatekRouteImport.update({
   path: '/work/advatek',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QaHeroParallaxRoute = QaHeroParallaxRouteImport.update({
+  id: '/qa/hero-parallax',
+  path: '/qa/hero-parallax',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogUxResearchOnABudgetRoute = BlogUxResearchOnABudgetRouteImport.update({
   id: '/blog/ux-research-on-a-budget',
   path: '/blog/ux-research-on-a-budget',
@@ -174,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
   '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
+  '/qa/hero-parallax': typeof QaHeroParallaxRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
   '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
+  '/qa/hero-parallax': typeof QaHeroParallaxRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
   '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
+  '/qa/hero-parallax': typeof QaHeroParallaxRoute
   '/work/advatek': typeof WorkAdvatekRoute
   '/work/airshipsend': typeof WorkAirshipsendRoute
   '/work/aurora': typeof WorkAuroraRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/blog/ux-case-study-template'
     | '/blog/ux-portfolio-mistakes'
     | '/blog/ux-research-on-a-budget'
+    | '/qa/hero-parallax'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/blog/ux-case-study-template'
     | '/blog/ux-portfolio-mistakes'
     | '/blog/ux-research-on-a-budget'
+    | '/qa/hero-parallax'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -312,6 +323,7 @@ export interface FileRouteTypes {
     | '/blog/ux-case-study-template'
     | '/blog/ux-portfolio-mistakes'
     | '/blog/ux-research-on-a-budget'
+    | '/qa/hero-parallax'
     | '/work/advatek'
     | '/work/airshipsend'
     | '/work/aurora'
@@ -340,6 +352,7 @@ export interface RootRouteChildren {
   BlogUxCaseStudyTemplateRoute: typeof BlogUxCaseStudyTemplateRoute
   BlogUxPortfolioMistakesRoute: typeof BlogUxPortfolioMistakesRoute
   BlogUxResearchOnABudgetRoute: typeof BlogUxResearchOnABudgetRoute
+  QaHeroParallaxRoute: typeof QaHeroParallaxRoute
   WorkAdvatekRoute: typeof WorkAdvatekRoute
   WorkAirshipsendRoute: typeof WorkAirshipsendRoute
   WorkAuroraRoute: typeof WorkAuroraRoute
@@ -493,6 +506,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkAdvatekRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/qa/hero-parallax': {
+      id: '/qa/hero-parallax'
+      path: '/qa/hero-parallax'
+      fullPath: '/qa/hero-parallax'
+      preLoaderRoute: typeof QaHeroParallaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/ux-research-on-a-budget': {
       id: '/blog/ux-research-on-a-budget'
       path: '/blog/ux-research-on-a-budget'
@@ -548,6 +568,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogUxCaseStudyTemplateRoute: BlogUxCaseStudyTemplateRoute,
   BlogUxPortfolioMistakesRoute: BlogUxPortfolioMistakesRoute,
   BlogUxResearchOnABudgetRoute: BlogUxResearchOnABudgetRoute,
+  QaHeroParallaxRoute: QaHeroParallaxRoute,
   WorkAdvatekRoute: WorkAdvatekRoute,
   WorkAirshipsendRoute: WorkAirshipsendRoute,
   WorkAuroraRoute: WorkAuroraRoute,
