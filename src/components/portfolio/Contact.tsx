@@ -63,62 +63,6 @@ export function Contact() {
                 </a>
               </div>
             </div>
-
-            <form onSubmit={handleSubmit} className="rounded-2xl bg-background/5 border border-background/10 p-6 md:p-8 backdrop-blur-sm">
-              <div className="space-y-4">
-                <div>
-                  <label htmlFor="c-name" className="text-xs uppercase tracking-widest text-background/60">Name</label>
-                  <input
-                    id="c-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    disabled={sending}
-                    className="mt-2 w-full h-12 rounded-lg bg-background/10 border border-background/15 px-4 text-background placeholder:text-background/40 focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="c-email" className="text-xs uppercase tracking-widest text-background/60">Email</label>
-                  <input
-                    id="c-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={sending}
-                    className="mt-2 w-full h-12 rounded-lg bg-background/10 border border-background/15 px-4 text-background placeholder:text-background/40 focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
-                    placeholder="you@company.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="c-msg" className="text-xs uppercase tracking-widest text-background/60">Project brief</label>
-                  <textarea
-                    id="c-msg"
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    disabled={sending}
-                    className="mt-2 w-full rounded-lg bg-background/10 border border-background/15 px-4 py-3 text-background placeholder:text-background/40 focus:outline-none focus:border-accent transition-colors resize-none disabled:opacity-60"
-                    placeholder="Tell me about your product, timeline, and goals."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.01] disabled:opacity-90 disabled:hover:scale-100"
-                >
-                  {sending ? (
-                    <>
-                      <span className="h-4 w-4 rounded-full border-2 border-accent-foreground/30 border-t-accent-foreground animate-spin" aria-hidden />
-                      Sending…
-                    </>
-                  ) : (
-                    <>Send message →</>
-                  )}
-                </button>
-              </div>
-            </form>
           </div>
 
           <div className="relative mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-background/10">
