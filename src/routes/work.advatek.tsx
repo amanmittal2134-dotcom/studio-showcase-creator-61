@@ -803,7 +803,7 @@ function CaseStudy() {
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-4 justify-center">
               <a
-                href="/#contact"
+                href="/#send-message"
                 className="inline-flex items-center rounded-full px-7 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
                 style={{ background: orange, color: ink }}
               >

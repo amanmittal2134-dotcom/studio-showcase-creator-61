@@ -722,13 +722,22 @@ function CaseStudy() {
             </p>
           </Reveal>
           <Reveal delay={0.2}>
-            <Link
-              to="/"
-              className="mt-12 inline-flex items-center gap-2 h-12 px-7 rounded-full text-sm font-medium"
-              style={{ background: ink, color: cream }}
-            >
-              See more case studies →
-            </Link>
+            <div className="mt-12 flex flex-wrap gap-4 justify-center">
+              <a
+                href="/#send-message"
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-full text-sm font-medium"
+                style={{ background: ink, color: cream }}
+              >
+                Get in touch
+              </a>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-full border text-sm font-medium"
+                style={{ borderColor: ink, color: ink }}
+              >
+                See more case studies →
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -785,15 +785,23 @@ function CaseStudy() {
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <Link
-              to="/"
-              className="mt-12 inline-flex items-center gap-2 h-12 px-7 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity"
-            >
-              Explore more work
-              <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
-              </svg>
-            </Link>
+            <div className="mt-12 flex flex-wrap gap-4">
+              <a
+                href="/#send-message"
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
+              >
+                Get in touch
+              </a>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-full border border-foreground/30 text-foreground text-sm font-medium hover:bg-foreground/5 transition-colors"
+              >
+                Explore more work
+                <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
+                </svg>
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
