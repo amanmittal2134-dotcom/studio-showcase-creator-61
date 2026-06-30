@@ -47,16 +47,16 @@ export function Industries() {
                   i !== industries.length - 1 ? "border-b" : ""
                 } ${i % 2 === 0 ? "md:border-r" : "md:border-b-0"} ${
                   i % 3 !== 2 ? "lg:border-r" : ""
-                } ${i < 3 ? "lg:border-b" : "lg:border-b-0"} ${it.highlight ? "bg-muted/40" : "bg-background"} hover:bg-foreground`}
+                } ${i < 3 ? "lg:border-b" : "lg:border-b-0"} ${it.highlight ? "bg-muted/40" : "bg-background"} hover:bg-muted/40`}
               >
                 {/* Accent sweep */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent/0 blur-3xl transition-all duration-700 group-hover:bg-accent/30"
+                  className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent/0 blur-3xl transition-all duration-700 group-hover:bg-accent/20"
                 />
                 <Link to={it.href} className="relative block p-8 md:p-10 min-h-[320px] flex flex-col">
                   <div className="flex items-start justify-between">
-                    <span className="text-sm tracking-widest text-muted-foreground transition-colors duration-300 group-hover:text-background/60">
+                    <span className="text-sm tracking-widest text-muted-foreground">
                       {it.num} / 06
                     </span>
                     <span
@@ -69,10 +69,10 @@ export function Industries() {
                   </div>
 
                   <div className="mt-auto pt-16">
-                    <h3 className="text-4xl md:text-5xl font-medium tracking-tight transition-all duration-500 group-hover:text-background group-hover:translate-x-1">
+                    <h3 className="text-4xl md:text-5xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-1">
                       {it.title}
                     </h3>
-                    <p className="mt-5 text-base text-muted-foreground max-w-xs leading-relaxed transition-colors duration-300 group-hover:text-background/70">
+                    <p className="mt-5 text-base text-muted-foreground max-w-xs leading-relaxed">
                       {it.desc}
                     </p>
 
@@ -81,7 +81,7 @@ export function Industries() {
                         See case study
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                       </span>
-                      <span className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-background/50">
+                      <span className="text-sm text-muted-foreground">
                         {it.brand}
                       </span>
                     </div>
