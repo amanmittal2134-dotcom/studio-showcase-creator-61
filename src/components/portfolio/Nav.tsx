@@ -99,12 +99,16 @@ export function Nav() {
           <a
             href={resumeAsset.url}
             download={resumeAsset.original_filename}
+            onClick={() => trackResumeDownload("nav")}
             aria-label="Download CV"
+            data-analytics="resume-download"
+            data-analytics-location="nav"
             className="inline-flex items-center gap-2 rounded-full border border-border h-9 sm:h-auto px-3 sm:px-4 sm:py-2 text-sm font-medium text-foreground hover:border-foreground/50 transition-colors"
           >
             <span className="hidden sm:inline">Download CV</span>
             <span aria-hidden>↓</span>
           </a>
+
           {isHome ? (
             <a
               href="#contact"
