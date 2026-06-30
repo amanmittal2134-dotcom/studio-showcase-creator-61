@@ -1,4 +1,6 @@
 import cvAsset from "@/assets/Aman Resume.pdf.asset.json";
+import { trackResumeDownload } from "@/lib/track-resume";
+
 
 export function Contact() {
   return (
