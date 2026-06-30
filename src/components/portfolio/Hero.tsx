@@ -281,7 +281,7 @@ export function Hero() {
 
             {/* availability pill */}
             <motion.div
-              className="absolute z-20 top-[6%] right-0 flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-3.5 py-2 text-[11px] font-medium shadow-lg"
+              className="absolute z-20 top-[16%] right-0 flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-3.5 py-2 text-[11px] font-medium shadow-lg"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.1 }}
