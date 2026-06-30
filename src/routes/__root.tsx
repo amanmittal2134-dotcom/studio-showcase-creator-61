@@ -122,6 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: "https://uxaman.space",
           image: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp",
           email: "mailto:work@uxaman.space",
+          telephone: "+91-70606-84462",
           description:
             "Aman Mittal is a research-driven UI/UX & Product Designer crafting intuitive digital experiences across real estate, logistics, fintech, SaaS and hospitality.",
           address: {
@@ -131,6 +132,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             addressCountry: "IN",
           },
           worksFor: { "@type": "Organization", name: "UpGlocal" },
+          hasOccupation: {
+            "@type": "Occupation",
+            name: "UI/UX & Product Designer",
+            occupationLocation: {
+              "@type": "City",
+              name: "Meerut, Uttar Pradesh, India",
+            },
+            skills: [
+              "UI Design",
+              "UX Design",
+              "Product Design",
+              "Design Systems",
+              "Figma",
+              "User Research",
+              "Prototyping",
+              "Accessibility",
+              "Mobile App Design",
+              "SaaS Design",
+            ],
+            responsibilities:
+              "Research-driven product design, design systems, prototyping, and end-to-end UX for web and mobile products.",
+          },
           knowsAbout: [
             "UI Design",
             "UX Design",
@@ -143,14 +166,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "Mobile App Design",
             "SaaS Design",
           ],
+          knowsLanguage: ["English", "Hindi"],
           sameAs: [
             "https://www.linkedin.com/in/aman-mittal-30867a360/",
             "https://www.behance.net/amanmittal17",
             "https://www.instagram.com/amanuxui",
           ],
+          subjectOf: {
+            "@id": "https://uxaman.space/#resume",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "DigitalDocument",
+          "@id": "https://uxaman.space/#resume",
+          name: "Aman Mittal — Resume / CV",
+          alternateName: ["Aman Mittal CV", "Aman Mittal Resume"],
+          description:
+            "Downloadable resume of Aman Mittal — UI/UX & Product Designer based in Meerut, India.",
+          url: "https://uxaman.space/#contact",
+          encodingFormat: "application/pdf",
+          inLanguage: "en",
+          author: { "@id": "https://uxaman.space/#person" },
+          about: { "@id": "https://uxaman.space/#person" },
+          mainEntity: { "@id": "https://uxaman.space/#person" },
         }),
       },
     ],
+
   }),
   shellComponent: RootShell,
   component: RootComponent,
