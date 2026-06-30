@@ -398,7 +398,36 @@ main article:hover {
 
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Glassmorphism utilities
+   Frosted translucent surface with subtle inner highlight + soft shadow.
+   Works on both light and dark themes by mixing with the current background. */
+@utility glass {
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent) inset,
+    0 8px 24px -12px color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent) inset,
+    0 12px 32px -14px color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+@utility glass-card {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent) inset,
+    0 16px 40px -18px color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
   main figure,
   main img,
   main article {
