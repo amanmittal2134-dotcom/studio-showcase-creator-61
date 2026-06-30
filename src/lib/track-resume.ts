@@ -45,6 +45,20 @@ export function trackResumeDownload(location: "nav" | "contact" | string = "unkn
     // Custom event for any other listener
     window.dispatchEvent(new CustomEvent("resume:download", { detail: payload }));
 
+    // Persist to backend for admin panel notifications
+    import("@/integrations/supabase/client")
+      .then(({ supabase }) =>
+        supabase.from("resume_downloads").insert({
+          location: String(location).slice(0, 50),
+          page_path: payload.page_path.slice(0, 500),
+          user_agent: (navigator.userAgent || "").slice(0, 500),
+          referrer: (document.referrer || "").slice(0, 500),
+        }),
+      )
+      .catch(() => {
+        // Tracking must never break the download.
+      });
+
     // Dev-time visibility
     if (import.meta.env.DEV) {
       // eslint-disable-next-line no-console
