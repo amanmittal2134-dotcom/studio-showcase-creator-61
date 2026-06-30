@@ -105,7 +105,7 @@ export function Nav() {
             aria-label="Download CV"
             data-analytics="resume-download"
             data-analytics-location="nav"
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 sm:h-auto sm:px-4 sm:py-2"
+            className="glass inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 sm:h-auto sm:px-4 sm:py-2"
           >
             <span className="hidden sm:inline">Download CV</span>
             <span aria-hidden>↓</span>
