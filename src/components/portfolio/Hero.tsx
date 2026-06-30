@@ -149,7 +149,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="mt-7 sm:mt-10 lg:mt-14 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 sm:gap-x-8 gap-y-5 sm:gap-y-6 md:gap-10"
+          className="mx-auto mt-7 grid w-full max-w-[22rem] grid-cols-2 items-start gap-4 sm:mx-0 sm:mt-10 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-6 md:gap-10 lg:mt-14 lg:justify-start"
           initial="hidden"
           animate="show"
           variants={{
@@ -163,7 +163,7 @@ export function Hero() {
           ].map((s) => (
             <motion.div
               key={s.l}
-              className="flex items-center gap-3"
+              className="flex min-w-0 flex-col items-center justify-start gap-2 text-center sm:flex-row sm:gap-3 sm:text-left"
               variants={{
                 hidden: { opacity: 0, y: 20, scale: 0.9 },
                 show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: easeOutExpo } },
@@ -179,7 +179,7 @@ export function Hero() {
                 </motion.span>
                 <span className="font-display text-lg sm:text-xl font-semibold">{s.n}</span>
               </div>
-              <span className="text-left text-[13px] sm:text-sm font-medium leading-tight whitespace-pre-line">
+              <span className="max-w-[7rem] text-center text-[13px] sm:max-w-none sm:text-left sm:text-sm font-medium leading-tight whitespace-pre-line">
                 {s.l}
               </span>
             </motion.div>
@@ -187,7 +187,7 @@ export function Hero() {
 
           <motion.a
             href="#contact"
-            className="hero-cta inline-flex w-auto justify-center items-center rounded-full px-7 sm:px-10 py-4 sm:py-5 text-[13px] sm:text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
+            className="hero-cta col-span-2 mx-auto mt-1 inline-flex w-auto justify-center items-center rounded-full px-7 sm:mx-0 sm:mt-0 sm:px-10 py-4 sm:py-5 text-[13px] sm:text-sm font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50"
             style={{ background: "var(--gradient-cta)" }}
             variants={{
               hidden: { opacity: 0, y: 20, scale: 0.9 },
