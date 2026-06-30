@@ -67,6 +67,7 @@ export function SiteFooter() {
           <div>© {year} amanuxui — Product Design Portfolio of Aman Mittal</div>
           <div>Meerut · Available worldwide</div>
         </div>
+        </div>
       </div>
     </footer>
   );
