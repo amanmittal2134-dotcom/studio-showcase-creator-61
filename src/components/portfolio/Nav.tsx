@@ -99,7 +99,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
-            href={resumeAsset.url}
+            href={`${resumeAsset.url}?v=${resumeAsset.asset_id}`}
             download={resumeAsset.original_filename}
             onClick={() => trackResumeDownload("nav")}
             aria-label="Download CV"
