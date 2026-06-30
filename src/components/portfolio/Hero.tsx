@@ -219,7 +219,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
         >
-          <div className="relative w-full max-w-[185px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto pt-4 sm:pt-8">
+          <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto pt-4 sm:pt-8">
             {/* tall arch backdrop */}
             <motion.div
               aria-hidden
@@ -286,16 +286,17 @@ export function Hero() {
 
             {/* availability pill */}
             <motion.div
-              className="absolute z-20 top-[16%] right-[-8%] flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] font-medium shadow-lg sm:right-0 sm:px-3.5 sm:py-2 sm:text-[11px]"
+              className="absolute z-20 top-[10%] right-0 flex items-center gap-1.5 rounded-full bg-background/90 backdrop-blur px-2 py-1 text-[9px] font-medium shadow-lg sm:right-0 sm:px-3.5 sm:py-2 sm:text-[11px] sm:gap-2"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.1 }}
             >
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="relative inline-flex h-full w-full rounded-full bg-emerald-500" />
               </span>
-              Available for work
+              Available
+              <span className="hidden sm:inline">for work</span>
             </motion.div>
 
             {/* rotating signature chip */}
