@@ -41,7 +41,7 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="glass-strong fixed top-0 left-0 right-0 z-50 border-b border-border/40">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 py-2 sm:px-6">
         <Link
           to="/"
@@ -105,7 +105,7 @@ export function Nav() {
             aria-label="Download CV"
             data-analytics="resume-download"
             data-analytics-location="nav"
-            className="glass inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 sm:h-auto sm:px-4 sm:py-2"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 sm:h-auto sm:px-4 sm:py-2"
           >
             <span className="hidden sm:inline">Download CV</span>
             <span aria-hidden>↓</span>
