@@ -15,14 +15,14 @@ import { SiteFooter } from "@/components/portfolio/SiteFooter";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aman Mittal — UI/UX Product Designer Portfolio" },
-      { name: "description", content: "Portfolio of Aman Mittal, a research-driven UI/UX designer working across real estate, logistics, fintech, SaaS, hospitality and lighting hardware." },
-      { property: "og:title", content: "Aman Mittal — UI/UX Designer Portfolio" },
-      { property: "og:description", content: "Research-driven. Design-focused. End-to-end product design across web and mobile." },
+      { title: "Aman Mittal — UI/UX & Product Designer Portfolio" },
+      { name: "description", content: "Aman Mittal — UI/UX & Product Designer from Meerut, India. Explore case studies across real estate (Propease), last-mile delivery (Airship Send), fintech, SaaS, hospitality and lighting hardware." },
+      { property: "og:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
+      { property: "og:description", content: "Aman Mittal — research-driven Product Designer. End-to-end product design across web and mobile." },
       { property: "og:url", content: "https://uxaman.space/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aman Mittal — UI/UX Designer Portfolio" },
-      { name: "twitter:description", content: "Research-driven. Design-focused. End-to-end product design across web and mobile." },
+      { name: "twitter:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
+      { name: "twitter:description", content: "Aman Mittal — research-driven Product Designer. End-to-end product design across web and mobile." },
     ],
     links: [{ rel: "canonical", href: "https://uxaman.space/" }],
     scripts: [
@@ -31,9 +31,27 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
+          "@id": "https://uxaman.space/#website",
           name: "Aman Mittal — UI/UX Designer",
+          alternateName: "Aman Mittal Portfolio",
           url: "https://uxaman.space",
-          author: { "@type": "Person", name: "Aman Mittal" },
+          inLanguage: "en",
+          author: { "@id": "https://uxaman.space/#person" },
+          publisher: { "@id": "https://uxaman.space/#person" },
+          about: { "@id": "https://uxaman.space/#person" },
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://uxaman.space/?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          mainEntity: { "@id": "https://uxaman.space/#person" },
         }),
       },
     ],
