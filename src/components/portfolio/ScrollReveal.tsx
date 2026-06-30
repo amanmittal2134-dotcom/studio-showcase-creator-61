@@ -16,8 +16,11 @@ export function ScrollReveal() {
     const selector =
       "main h1, main h2, main h3, main h4, main p, main img, main figure, main blockquote, main ul, main ol, main [data-reveal], main article, main section > div";
 
-    // Defer to next frame so route content has mounted.
-    const raf = requestAnimationFrame(() => {
+    let raf = 0;
+    // Defer until after hydration/lazy route content has settled so classes
+    // are not added while React is still matching server markup.
+    const timer = window.setTimeout(() => {
+      raf = requestAnimationFrame(() => {
       const nodes = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => {
         if (el.closest("[data-no-reveal]")) return false;
         // Skip elements inside a framer-motion Reveal (they animate themselves)
@@ -59,15 +62,14 @@ export function ScrollReveal() {
       });
 
       (window as unknown as { __srIO?: IntersectionObserver }).__srIO = io;
-    });
+      });
+    }, 1200);
 
     return () => {
+      window.clearTimeout(timer);
       cancelAnimationFrame(raf);
       const io = (window as unknown as { __srIO?: IntersectionObserver }).__srIO;
       io?.disconnect();
-      document.querySelectorAll(".sr-reveal").forEach((el) => {
-        el.classList.remove("sr-reveal", "sr-in");
-      });
     };
   }, [pathname]);
 
