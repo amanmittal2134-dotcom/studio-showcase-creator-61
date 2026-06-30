@@ -342,7 +342,7 @@ export function Hero() {
 
             {/* floating star sticker */}
             <motion.div
-              className="absolute z-20 top-[28%] -right-3 grid place-items-center h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-background shadow-lg"
+              className="glass absolute z-20 top-[28%] -right-3 grid place-items-center h-11 w-11 sm:h-12 sm:w-12 rounded-full"
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease: easeOutExpo, delay: 1.35 }}
