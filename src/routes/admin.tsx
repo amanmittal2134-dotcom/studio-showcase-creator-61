@@ -49,9 +49,20 @@ type Message = {
   read_at: string | null;
 };
 
+type Download = {
+  id: string;
+  location: string;
+  page_path: string | null;
+  user_agent: string | null;
+  referrer: string | null;
+  created_at: string;
+};
+
 function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [messages, setMessages] = useState<Message[] | null>(null);
+  const [downloads, setDownloads] = useState<Download[] | null>(null);
+  const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -63,6 +74,7 @@ function AdminPage() {
   const fetchMessages = useServerFn(getContactMessages);
   const markRead = useServerFn(markMessageRead);
   const removeMessage = useServerFn(deleteMessage);
+  const fetchDownloads = useServerFn(getResumeDownloads);
 
   const loadMessages = useCallback(() => {
     setLoading(true);
@@ -76,6 +88,17 @@ function AdminPage() {
       .finally(() => setLoading(false));
   }, [fetchMessages]);
 
+  const loadDownloads = useCallback(() => {
+    fetchDownloads()
+      .then((res) => {
+        setDownloads(res.downloads as Download[]);
+        setDownloadsTotal(res.total);
+      })
+      .catch(() => {
+        /* non-fatal */
+      });
+  }, [fetchDownloads]);
+
   useEffect(() => {
     me()
       .then((res) => setAuthed(res.authenticated))
@@ -83,8 +106,11 @@ function AdminPage() {
   }, [me]);
 
   useEffect(() => {
-    if (authed) loadMessages();
-  }, [authed, loadMessages]);
+    if (authed) {
+      loadMessages();
+      loadDownloads();
+    }
+  }, [authed, loadMessages, loadDownloads]);
 
   const handleCopyEmail = async (id: string, email: string) => {
     try {
