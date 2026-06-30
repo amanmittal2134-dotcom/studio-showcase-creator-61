@@ -10,6 +10,7 @@ import {
   getContactMessages,
   markMessageRead,
   deleteMessage,
+  getResumeDownloads,
 } from "@/lib/admin.functions";
 import {
   AlertDialog,
