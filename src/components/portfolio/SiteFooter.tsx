@@ -2,7 +2,10 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="px-6 pb-10">
-      <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-foreground text-background px-8 md:px-14 py-14 md:py-20">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-foreground text-background px-8 md:px-14 py-14 md:py-20">
+        <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 h-72 w-72 rounded-full bg-accent/40 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
+        <div className="glass-strong relative rounded-[1.5rem] px-6 md:px-10 py-10 md:py-14 text-background">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
