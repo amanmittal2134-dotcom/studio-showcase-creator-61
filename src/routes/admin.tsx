@@ -10,6 +10,7 @@ import {
   getContactMessages,
   markMessageRead,
   deleteMessage,
+  getResumeDownloads,
 } from "@/lib/admin.functions";
 import {
   AlertDialog,
@@ -48,9 +49,20 @@ type Message = {
   read_at: string | null;
 };
 
+type Download = {
+  id: string;
+  location: string;
+  page_path: string | null;
+  user_agent: string | null;
+  referrer: string | null;
+  created_at: string;
+};
+
 function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [messages, setMessages] = useState<Message[] | null>(null);
+  const [downloads, setDownloads] = useState<Download[] | null>(null);
+  const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -62,6 +74,7 @@ function AdminPage() {
   const fetchMessages = useServerFn(getContactMessages);
   const markRead = useServerFn(markMessageRead);
   const removeMessage = useServerFn(deleteMessage);
+  const fetchDownloads = useServerFn(getResumeDownloads);
 
   const loadMessages = useCallback(() => {
     setLoading(true);
@@ -75,6 +88,17 @@ function AdminPage() {
       .finally(() => setLoading(false));
   }, [fetchMessages]);
 
+  const loadDownloads = useCallback(() => {
+    fetchDownloads()
+      .then((res) => {
+        setDownloads(res.downloads as Download[]);
+        setDownloadsTotal(res.total);
+      })
+      .catch(() => {
+        /* non-fatal */
+      });
+  }, [fetchDownloads]);
+
   useEffect(() => {
     me()
       .then((res) => setAuthed(res.authenticated))
@@ -82,8 +106,11 @@ function AdminPage() {
   }, [me]);
 
   useEffect(() => {
-    if (authed) loadMessages();
-  }, [authed, loadMessages]);
+    if (authed) {
+      loadMessages();
+      loadDownloads();
+    }
+  }, [authed, loadMessages, loadDownloads]);
 
   const handleCopyEmail = async (id: string, email: string) => {
     try {
@@ -171,6 +198,50 @@ function AdminPage() {
             Sign out
           </button>
         </header>
+
+        <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <div className="flex items-baseline justify-between gap-4 flex-wrap">
+            <div>
+              <h2 className="text-lg font-medium tracking-tight">Resume downloads</h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                People who downloaded your CV.
+              </p>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-semibold tabular-nums">
+                {downloads ? downloadsTotal : "—"}
+              </div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                Total
+              </div>
+            </div>
+          </div>
+          {downloads && downloads.length > 0 && (
+            <ul className="mt-5 divide-y divide-border">
+              {downloads.slice(0, 8).map((d) => (
+                <li
+                  key={d.id}
+                  className="py-2.5 flex items-center justify-between gap-4 text-sm"
+                >
+                  <div className="min-w-0">
+                    <span className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] uppercase tracking-wide text-muted-foreground mr-2">
+                      {d.location || "unknown"}
+                    </span>
+                    <span className="text-muted-foreground truncate">
+                      {d.page_path || "/"}
+                    </span>
+                  </div>
+                  <time className="text-xs text-muted-foreground shrink-0">
+                    {new Date(d.created_at).toLocaleString()}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+          {downloads && downloads.length === 0 && (
+            <p className="mt-5 text-sm text-muted-foreground">No downloads yet.</p>
+          )}
+        </section>
 
         {loading && <p className="text-muted-foreground">Loading messages…</p>}
         {error && <p className="text-destructive">{error}</p>}
