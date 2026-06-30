@@ -136,45 +136,66 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             name: "Certigo India",
             url: "https://certigo.in/",
           },
-          hasOccupation: {
-            "@type": "Occupation",
-            name: "UI/UX & Product Designer",
-            occupationLocation: {
-              "@type": "City",
-              name: "Meerut, Uttar Pradesh, India",
+          hasOccupation: [
+            {
+              "@type": "Occupation",
+              name: "UI/UX Designer (Freelance) — Certigo India",
+              occupationLocation: {
+                "@type": "City",
+                name: "Meerut, Uttar Pradesh, India",
+              },
+              estimatedSalary: undefined,
+              skills: [
+                "UI Design",
+                "UX Design",
+                "Product Design",
+                "Figma",
+                "Design Systems",
+                "Prototyping",
+                "Developer Handoff",
+              ],
+              responsibilities:
+                "Leading freelance design engagements across web and brand surfaces; translating product requirements into clean, accessible UI flows.",
             },
-            skills: [
-              "UI Design",
-              "UX Design",
-              "Product Design",
-              "Design Systems",
-              "Figma",
-              "User Research",
-              "Usability Testing",
-              "Prototyping",
-              "Wireframing",
-              "Journey Mapping",
-              "Mobile-First Design",
-              "Accessibility (WCAG 2.1)",
-              "Component Libraries",
-              "Design Tokens",
-              "Auto Layout",
-              "Developer Handoff",
-              "Agile/Scrum",
-              "Adobe XD",
-              "FigJam",
-              "Photoshop",
-            ],
-            responsibilities:
-              "End-to-end product design: research, wireframing, high-fidelity UI, prototyping, design systems and developer handoff for web and mobile SaaS products.",
-          },
+            {
+              "@type": "Occupation",
+              name: "UI/UX Designer — UpGlocal",
+              occupationLocation: {
+                "@type": "City",
+                name: "Meerut, Uttar Pradesh, India",
+              },
+              skills: [
+                "UI Design",
+                "UX Design",
+                "Product Design",
+                "Design Systems",
+                "Figma",
+                "User Research",
+                "Usability Testing",
+                "Prototyping",
+                "Wireframing",
+                "Journey Mapping",
+                "Mobile-First Design",
+                "Accessibility (WCAG 2.1)",
+                "Component Libraries",
+                "Design Tokens",
+                "Auto Layout",
+                "Developer Handoff",
+                "Agile/Scrum",
+                "Real Estate SaaS",
+                "Last-Mile Delivery",
+              ],
+              responsibilities:
+                "Owned end-to-end UX for Propease (real estate SaaS) and Airship Send (last-mile delivery). Designed 40+ responsive screens, built a reusable Figma component library that cut developer handoff time by 25%, redesigned core flows to reduce task steps by 30%, ran WCAG 2.1 accessibility audits, and shipped six rework-free sprints on a unified design system.",
+            },
+          ],
           hasCredential: [
             {
               "@type": "EducationalOccupationalCredential",
               name: "Google UX Design Specialization",
               credentialCategory: "certification",
               recognizedBy: { "@type": "Organization", name: "Google" },
-              dateCreated: "2026",
+              dateCreated: "2026-01-01",
               url: "https://coursera.org/share/0ba6f557a0efbd9ef170480e99c16f4f",
             },
             {
@@ -182,7 +203,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "Figma UI UX Design Advanced",
               credentialCategory: "certification",
               recognizedBy: { "@type": "Organization", name: "Skillshare" },
-              dateCreated: "2025",
+              dateCreated: "2025-01-01",
               url: "https://skillshare.com/en/certificates/359cf4dd-a069-41b0-9261-2b747688ec34",
             },
             {
@@ -190,12 +211,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "Graphic Design Foundations",
               credentialCategory: "certification",
               recognizedBy: { "@type": "Organization", name: "LinkedIn Learning" },
-              dateCreated: "2026",
+              dateCreated: "2026-01-01",
             },
             {
               "@type": "EducationalOccupationalCredential",
               name: "Bachelor of Technology (B.Tech)",
               credentialCategory: "degree",
+              educationalLevel: "Bachelor",
               recognizedBy: {
                 "@type": "CollegeOrUniversity",
                 name: "Bharat Institute of Technology",
@@ -206,7 +228,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   addressCountry: "IN",
                 },
               },
-              dateCreated: "2025",
+              dateCreated: "2025-06-01",
             },
           ],
           alumniOf: {
@@ -250,39 +272,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           },
         }),
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "OrganizationRole",
-              "@id": "https://uxaman.space/#role-certigo",
-              roleName: "UI/UX Designer (Freelance)",
-              startDate: "2025-12",
-              member: { "@id": "https://uxaman.space/#person" },
-              memberOf: {
-                "@type": "Organization",
-                name: "Certigo India",
-                url: "https://certigo.in/",
-              },
-              description:
-                "Leading freelance design engagements across web and brand surfaces; translating product requirements into clean, accessible UI flows.",
-            },
-            {
-              "@type": "OrganizationRole",
-              "@id": "https://uxaman.space/#role-upglocal",
-              roleName: "UI/UX Designer",
-              startDate: "2024-10",
-              endDate: "2025-11",
-              member: { "@id": "https://uxaman.space/#person" },
-              memberOf: { "@type": "Organization", name: "UpGlocal" },
-              description:
-                "Owned end-to-end UX for Propease (real estate SaaS) and Airship Send (last-mile delivery). Designed 40+ responsive screens, built a reusable Figma component library that cut developer handoff time by 25%, redesigned core flows to reduce task steps by 30%, ran WCAG 2.1 accessibility audits, and shipped six rework-free sprints on a unified design system.",
-            },
-          ],
-        }),
-      },
+
 
       {
         type: "application/ld+json",
