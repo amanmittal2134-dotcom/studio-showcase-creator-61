@@ -199,6 +199,50 @@ function AdminPage() {
           </button>
         </header>
 
+        <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <div className="flex items-baseline justify-between gap-4 flex-wrap">
+            <div>
+              <h2 className="text-lg font-medium tracking-tight">Resume downloads</h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                People who downloaded your CV.
+              </p>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-semibold tabular-nums">
+                {downloads ? downloadsTotal : "—"}
+              </div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                Total
+              </div>
+            </div>
+          </div>
+          {downloads && downloads.length > 0 && (
+            <ul className="mt-5 divide-y divide-border">
+              {downloads.slice(0, 8).map((d) => (
+                <li
+                  key={d.id}
+                  className="py-2.5 flex items-center justify-between gap-4 text-sm"
+                >
+                  <div className="min-w-0">
+                    <span className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] uppercase tracking-wide text-muted-foreground mr-2">
+                      {d.location || "unknown"}
+                    </span>
+                    <span className="text-muted-foreground truncate">
+                      {d.page_path || "/"}
+                    </span>
+                  </div>
+                  <time className="text-xs text-muted-foreground shrink-0">
+                    {new Date(d.created_at).toLocaleString()}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+          {downloads && downloads.length === 0 && (
+            <p className="mt-5 text-sm text-muted-foreground">No downloads yet.</p>
+          )}
+        </section>
+
         {loading && <p className="text-muted-foreground">Loading messages…</p>}
         {error && <p className="text-destructive">{error}</p>}
 
