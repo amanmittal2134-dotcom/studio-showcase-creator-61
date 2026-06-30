@@ -91,3 +91,23 @@ export const deleteMessage = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
+  async () => {
+    await requireSession();
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { data: rows, error } = await supabaseAdmin
+      .from("resume_downloads")
+      .select("id, location, page_path, user_agent, referrer, created_at")
+      .order("created_at", { ascending: false })
+      .limit(200);
+    if (error) throw new Error(error.message);
+    const { count } = await supabaseAdmin
+      .from("resume_downloads")
+      .select("*", { count: "exact", head: true });
+    return { downloads: rows ?? [], total: count ?? rows?.length ?? 0 };
+  },
+);
+
