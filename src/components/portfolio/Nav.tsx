@@ -42,10 +42,10 @@ export function Nav() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 py-2 sm:px-6">
         <Link
           to="/"
-          className="font-display font-bold tracking-tight text-2xl sm:text-3xl leading-none transition-opacity hover:opacity-80"
+          className="font-display font-bold tracking-tight text-[1.65rem] leading-none transition-opacity hover:opacity-80 sm:text-3xl"
           aria-label="amanuxui — Aman Mittal, UI/UX Designer"
         >
           <span className="text-foreground">aman</span>
@@ -96,7 +96,7 @@ export function Nav() {
           </li>
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <a
             href={`${resumeAsset.url}?v=${resumeAsset.asset_id}`}
@@ -105,7 +105,7 @@ export function Nav() {
             aria-label="Download CV"
             data-analytics="resume-download"
             data-analytics-location="nav"
-            className="inline-flex items-center gap-2 rounded-full border border-border h-9 sm:h-auto px-3 sm:px-4 sm:py-2 text-sm font-medium text-foreground hover:border-foreground/50 transition-colors"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 sm:h-auto sm:px-4 sm:py-2"
           >
             <span className="hidden sm:inline">Download CV</span>
             <span aria-hidden>↓</span>
@@ -114,7 +114,7 @@ export function Nav() {
           {isHome ? (
             <a
               href="#contact"
-              className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+              className="hero-cta inline-flex items-center whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-semibold text-accent-foreground shadow-lg shadow-accent/30 sm:px-6 sm:py-3 sm:text-sm"
               style={{ background: "var(--gradient-cta)" }}
             >
               <span className="sm:hidden">Start Project</span>
@@ -124,7 +124,7 @@ export function Nav() {
             <Link
               to="/"
               hash="contact"
-              className="hero-cta inline-flex items-center rounded-full px-3 py-2 text-[11px] sm:px-6 sm:py-3 sm:text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30"
+              className="hero-cta inline-flex items-center whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-semibold text-accent-foreground shadow-lg shadow-accent/30 sm:px-6 sm:py-3 sm:text-sm"
               style={{ background: "var(--gradient-cta)" }}
             >
               <span className="sm:hidden">Start Project</span>
