@@ -65,9 +65,6 @@ export function ScrollReveal() {
       cancelAnimationFrame(raf);
       const io = (window as unknown as { __srIO?: IntersectionObserver }).__srIO;
       io?.disconnect();
-      document.querySelectorAll(".sr-reveal").forEach((el) => {
-        el.classList.remove("sr-reveal", "sr-in");
-      });
     };
   }, [pathname]);
 
