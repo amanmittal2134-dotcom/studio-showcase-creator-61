@@ -41,7 +41,7 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
+    <header className="glass-strong fixed top-0 left-0 right-0 z-50 border-b border-border/40">
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 py-2 sm:px-6">
         <Link
           to="/"
