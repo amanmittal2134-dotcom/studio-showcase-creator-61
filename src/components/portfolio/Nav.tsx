@@ -94,6 +94,16 @@ export function Nav() {
               Blog
             </Link>
           </li>
+          <li>
+            <Link
+              to="/glass"
+              className="relative px-4 py-2 transition-colors duration-200 hover:text-accent text-foreground"
+              activeProps={{ className: "relative px-4 py-2 text-accent" }}
+            >
+              Glass
+            </Link>
+          </li>
+
         </ul>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
