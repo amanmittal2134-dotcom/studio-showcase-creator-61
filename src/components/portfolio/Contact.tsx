@@ -1,4 +1,4 @@
-import cvAsset from "@/assets/Aman_Mittal_Resume.pdf.asset.json";
+import cvAsset from "@/assets/Aman Resume.pdf.asset.json";
 
 export function Contact() {
   return (
@@ -29,7 +29,7 @@ export function Contact() {
                 </a>
                 <a
                   href={cvAsset.url}
-                  download="Aman_Mittal_Resume.pdf"
+                  download="Aman Resume.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex h-14 items-center rounded-full border border-background/20 px-6 text-sm font-medium hover:bg-background/10 transition-colors"
