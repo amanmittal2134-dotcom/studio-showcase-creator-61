@@ -223,16 +223,21 @@ export function Hero() {
             {/* tall arch backdrop */}
             <motion.div
               aria-hidden
-              className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[88%] h-[86%]"
+              className="absolute left-1/2 -bottom-12 -translate-x-1/2 w-[88%] h-[92%]"
               style={{
                 background:
                   "linear-gradient(180deg, oklch(0.78 0.16 70) 0%, oklch(0.86 0.13 75) 60%, oklch(0.92 0.08 80) 100%)",
-                borderRadius: "100% 100% 24px 24px / 60% 60% 24px 24px",
+                borderRadius: "100% 100% 0 0 / 60% 60% 0 0",
+                maskImage:
+                  "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
               }}
               initial={{ scaleY: 0.6, opacity: 0 }}
               animate={{ scaleY: 1, opacity: 1 }}
               transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.4 }}
             />
+
 
             {/* dotted halo ring */}
             <motion.svg
