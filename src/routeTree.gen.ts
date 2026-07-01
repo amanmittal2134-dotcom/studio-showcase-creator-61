@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
@@ -39,6 +40,11 @@ import { Route as BlogDesignerDeveloperHandoffRouteImport } from './routes/blog.
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -173,6 +179,7 @@ const BlogDesignerDeveloperHandoffRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/design-system': typeof DesignSystemRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/design-system': typeof DesignSystemRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
@@ -230,6 +238,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/design-system': typeof DesignSystemRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
@@ -260,6 +269,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/design-system'
     | '/sitemap.xml'
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/design-system'
     | '/sitemap.xml'
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/design-system'
     | '/sitemap.xml'
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
@@ -345,6 +357,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  DesignSystemRoute: typeof DesignSystemRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogDesignerDeveloperHandoffRoute: typeof BlogDesignerDeveloperHandoffRoute
   BlogFigmaDesignSystemGuideRoute: typeof BlogFigmaDesignSystemGuideRoute
@@ -378,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -561,6 +581,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  DesignSystemRoute: DesignSystemRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogDesignerDeveloperHandoffRoute: BlogDesignerDeveloperHandoffRoute,
   BlogFigmaDesignSystemGuideRoute: BlogFigmaDesignSystemGuideRoute,
