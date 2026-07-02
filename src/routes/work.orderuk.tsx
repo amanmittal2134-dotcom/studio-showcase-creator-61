@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
-  TopBar,
   SectionLabel,
   Reveal,
 } from "@/components/case-study";
@@ -71,8 +70,7 @@ function CaseStudy() {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      <TopBar name="Order.uk" />
+    <PageShell variant="case-study" name="Order.uk">
 
       {/* HERO */}
       <section
@@ -687,6 +685,6 @@ function CaseStudy() {
           </Reveal>
         </div>
       </section>
-    </main>
+    </PageShell>
   );
 }
