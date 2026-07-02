@@ -220,11 +220,14 @@ function AdminPage() {
     );
     try {
       await markRead({ data: { id } });
-    } catch {
-      toast.error("Couldn't mark as read");
+    } catch (e: unknown) {
+      devLog("markRead failed", e);
+      const { title, description, category } = describeError(e);
+      toast.error(title, { description });
       setMessages((prev) =>
         prev ? prev.map((m) => (m.id === id ? { ...m, read_at: null } : m)) : prev,
       );
+      if (category === "auth") setAuthed(false);
     }
   };
 
@@ -234,11 +237,33 @@ function AdminPage() {
     try {
       await removeMessage({ data: { id } });
       toast.success("Message deleted");
-    } catch {
-      toast.error("Couldn't delete message");
+    } catch (e: unknown) {
+      devLog("deleteMessage failed", e);
+      const { title, description, category } = describeError(e);
+      toast.error(title, { description });
       setMessages(snapshot);
+      if (category === "auth") setAuthed(false);
     }
   };
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast.success("Signed out");
+    } catch (e: unknown) {
+      devLog("logout failed", e);
+      const { title, description } = describeError(e);
+      toast.error(title, { description });
+    } finally {
+      // Always drop local session state — even a failed server logout
+      // shouldn't leave the UI stuck in an authenticated view.
+      setAuthed(false);
+      setMessages(null);
+      setDownloads(null);
+      setActivity(null);
+    }
+  };
+
 
   if (authed === null) {
     return (
