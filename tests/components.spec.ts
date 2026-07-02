@@ -18,7 +18,8 @@
  * Regenerate baselines after an intentional change:
  *   bun run test:visual:update -- components.spec.ts
  */
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
+import { stabilize, resettle } from "./helpers/stabilize";
 
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 900 },
@@ -45,27 +46,19 @@ const TARGETS: Target[] = [
   { route: "/work/propease", testid: "case-stats", name: "case-stats" },
 ];
 
-async function settle(page: Page, route: string) {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  const response = await page.goto(route, { waitUntil: "networkidle" });
-  expect(response, `expected a response for ${route}`).not.toBeNull();
-  expect(response!.status(), `HTTP for ${route}`).toBeLessThan(400);
-  await page.evaluate(() => document.fonts.ready);
-}
-
 test.describe("component visual regression", () => {
   for (const t of TARGETS) {
     for (const vp of VIEWPORTS) {
       test(`${t.name} @ ${vp.name}`, async ({ page }) => {
         await page.setViewportSize({ width: vp.width, height: vp.height });
-        await settle(page, t.route);
+        await stabilize(page, t.route);
 
         const el = page.getByTestId(t.testid);
         await el.waitFor({ state: "visible" });
         await el.scrollIntoViewIfNeeded();
-        // Reveal + framer-motion reduced-motion still runs the opening
-        // transition once; give it a tick to settle before snapping.
-        await page.waitForTimeout(300);
+        // Some sections (case-hero, work-grid) contain lazy images that
+        // only start decoding after the section enters the viewport.
+        await resettle(page);
 
         await expect(el).toHaveScreenshot(`${t.name}-${vp.name}.png`);
       });

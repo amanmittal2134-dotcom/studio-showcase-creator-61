@@ -12,6 +12,7 @@
  *   bun run test:visual:update -- tokens.spec.ts
  */
 import { test, expect } from "@playwright/test";
+import { stabilize, resettle } from "./helpers/stabilize";
 
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 900 },
@@ -23,15 +24,10 @@ test.describe("token drift — HeroCopy", () => {
   for (const vp of VIEWPORTS) {
     test(`HeroCopy @ ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/", { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
+      await stabilize(page, "/");
 
       const hero = page.getByTestId("hero-copy");
       await hero.waitFor({ state: "visible" });
-      // Reduced-motion mode still runs the framer stagger's opening
-      // transition; give it a tick to settle before snapping.
-      await page.waitForTimeout(200);
 
       await expect(hero).toHaveScreenshot(`hero-copy-${vp.name}.png`);
     });
@@ -45,29 +41,25 @@ test.describe("token drift — case-study Reveal", () => {
   for (const vp of VIEWPORTS) {
     test(`first Reveal @ ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/work/propease", { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
+      await stabilize(page, "/work/propease");
 
       // Scroll the first Reveal into view so its `whileInView` show
       // state is applied (a no-op under reduced motion, but keeps the
       // element in the viewport for the element screenshot).
       const first = page.getByTestId("reveal").first();
       await first.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(300);
+      await resettle(page);
 
       await expect(first).toHaveScreenshot(`reveal-first-${vp.name}.png`);
     });
 
     test(`second Reveal @ ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/work/propease", { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
+      await stabilize(page, "/work/propease");
 
       const second = page.getByTestId("reveal").nth(1);
       await second.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(300);
+      await resettle(page);
 
       await expect(second).toHaveScreenshot(`reveal-second-${vp.name}.png`);
     });

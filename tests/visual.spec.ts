@@ -13,6 +13,7 @@
  *   bun run test:visual:update
  */
 import { test, expect } from "@playwright/test";
+import { stabilize } from "./helpers/stabilize";
 
 const ROUTES = [
   "/",
@@ -58,16 +59,7 @@ test.describe("visual regression", () => {
     for (const vp of VIEWPORTS) {
       test(`renders ${route} @ ${vp.name}`, async ({ page }) => {
         await page.setViewportSize({ width: vp.width, height: vp.height });
-        // Force a stable reduced-motion so infinite animations (Browser
-        // compact pan, ambient rotations) don't move between runs.
-        await page.emulateMedia({ reducedMotion: "reduce" });
-
-        const response = await page.goto(route, { waitUntil: "networkidle" });
-        expect(response, `expected a response for ${route}`).not.toBeNull();
-        expect(response!.status(), `HTTP for ${route}`).toBeLessThan(400);
-
-        // Wait for web fonts to finish loading so text glyphs are stable.
-        await page.evaluate(() => document.fonts.ready);
+        await stabilize(page, route);
 
         await expect(page).toHaveScreenshot(`${slug(route)}-${vp.name}.png`, {
           fullPage: true,

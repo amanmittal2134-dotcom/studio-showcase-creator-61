@@ -29,15 +29,28 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     viewport: { width: 1280, height: 900 },
-    // Freeze all CSS + JS animations so screenshots are deterministic.
-    // Individual tests can override.
+    // Pin every environment knob that could shift a pixel between runs:
+    // font-hinting/DPR, timezone-formatted strings, locale-formatted
+    // numbers, dark-mode / high-contrast overrides, and OS-level
+    // reduced motion. Individual tests can override.
+    deviceScaleFactor: 1,
+    timezoneId: "UTC",
+    locale: "en-US",
+    colorScheme: "light",
+    forcedColors: "none",
+    reducedMotion: "reduce",
   },
   expect: {
     toHaveScreenshot: {
       // Allow tiny anti-aliasing shifts (~0.5% of the frame) so the check
       // fails only on real layout/color regressions.
       maxDiffPixelRatio: 0.005,
+      // Playwright freezes CSS animations at snapshot time; the shared
+      // `stabilize()` helper additionally kills transitions + smooth
+      // scroll during the wait phase.
       animations: "disabled",
+      caret: "hide",
+      scale: "css",
     },
   },
   projects: [
