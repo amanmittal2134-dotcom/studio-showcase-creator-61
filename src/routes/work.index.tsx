@@ -115,7 +115,7 @@ function WorkIndex() {
         </div>
       </section>
 
-      <section className="px-6 pb-28 pt-8" aria-labelledby="projects-heading">
+      <section data-testid="work-grid" className="px-6 pb-28 pt-8" aria-labelledby="projects-heading">
         <h2 id="projects-heading" className="sr-only">Projects</h2>
         <div className="mx-auto max-w-7xl">
           {filtered.length === 0 ? (
