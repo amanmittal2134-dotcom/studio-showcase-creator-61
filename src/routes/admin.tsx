@@ -12,6 +12,7 @@ import {
   markMessageRead,
   deleteMessage,
   getResumeDownloads,
+  getResumeDownloadSources,
   getAdminActivityLog,
   getResumeInfo,
   uploadResume,
