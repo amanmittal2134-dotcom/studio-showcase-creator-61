@@ -257,9 +257,16 @@ const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = { downloads: [], total: 0 };
 export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
   async (): Promise<AdminReadResult<ResumeDownloadsData>> => {
     const cookie = getRequestHeader("cookie");
-    if (!cookie) return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_MISSING");
-    if (!(await hasValidSession()))
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getResumeDownloads" });
+      return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getResumeDownloads" });
       return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_EXPIRED");
+    }
+
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
