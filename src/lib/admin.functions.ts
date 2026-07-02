@@ -340,6 +340,7 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         });
       if (data?.from) query = query.gte("created_at", data.from);
       if (data?.to) query = query.lte("created_at", data.to);
+      if (data?.source) query = query.eq("location", data.source);
       const { data: rows, error, count } = await query
         .order("created_at", { ascending: sort === "oldest" })
         .range(from, to);
