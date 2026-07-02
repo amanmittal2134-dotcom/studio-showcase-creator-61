@@ -232,8 +232,8 @@ function AdminPage() {
             </div>
           </div>
           {downloads && downloads.length > 0 && (
-            <ul className="mt-5 divide-y divide-border">
-              {downloads.slice(0, 8).map((d) => (
+            <ul className="mt-5 max-h-96 overflow-y-auto divide-y divide-border pr-1">
+              {downloads.map((d) => (
                 <li
                   key={d.id}
                   className="py-2.5 flex items-center justify-between gap-4 text-sm"
@@ -255,6 +255,9 @@ function AdminPage() {
           )}
           {downloads && downloads.length === 0 && (
             <p className="mt-5 text-sm text-muted-foreground">No downloads yet.</p>
+          )}
+          {!downloads && (
+            <p className="mt-5 text-sm text-muted-foreground">Loading downloads…</p>
           )}
         </section>
 
