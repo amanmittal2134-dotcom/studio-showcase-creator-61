@@ -153,6 +153,7 @@ function AdminPage() {
   const markRead = useServerFn(markMessageRead);
   const removeMessage = useServerFn(deleteMessage);
   const fetchDownloads = useServerFn(getResumeDownloads);
+  const fetchDownloadSources = useServerFn(getResumeDownloadSources);
   const fetchActivity = useServerFn(getAdminActivityLog);
   const fetchResumeInfo = useServerFn(getResumeInfo);
   const uploadResumeFn = useServerFn(uploadResume);
