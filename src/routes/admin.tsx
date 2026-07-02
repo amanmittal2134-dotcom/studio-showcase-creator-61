@@ -621,44 +621,74 @@ function AdminPage() {
               ))}
             </ul>
           )}
-          {downloadsTotal > downloadsPageSize && (
-            <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground">
-              <span>
-                Page {downloadsPage} of {Math.max(1, Math.ceil(downloadsTotal / downloadsPageSize))}
-                {" · "}
-                {(downloadsPage - 1) * downloadsPageSize + 1}
-                –
-                {Math.min(downloadsPage * downloadsPageSize, downloadsTotal)}
-                {" of "}
-                {downloadsTotal}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  disabled={downloadsPage <= 1 || !downloads}
-                  onClick={() => setDownloadsPage((p) => Math.max(1, p - 1))}
-                  className="rounded-full border border-border px-3 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  Previous
-                </button>
-                <button
-                  type="button"
-                  disabled={
-                    !downloads ||
-                    downloadsPage >= Math.ceil(downloadsTotal / downloadsPageSize)
-                  }
-                  onClick={() =>
-                    setDownloadsPage((p) =>
-                      Math.min(Math.ceil(downloadsTotal / downloadsPageSize), p + 1),
-                    )
-                  }
-                  className="rounded-full border border-border px-3 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  Next
-                </button>
+          {downloadsTotal > downloadsPageSize && (() => {
+            const totalPages = Math.max(1, Math.ceil(downloadsTotal / downloadsPageSize));
+            const from = (downloadsPage - 1) * downloadsPageSize + 1;
+            const to = Math.min(downloadsPage * downloadsPageSize, downloadsTotal);
+            return (
+              <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground flex-wrap">
+                <span>
+                  Showing {from}–{to} of {downloadsTotal}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="First page"
+                    disabled={downloadsPage <= 1 || !downloads}
+                    onClick={() => setDownloadsPage(1)}
+                    className="rounded-full border border-border px-2.5 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    «
+                  </button>
+                  <button
+                    type="button"
+                    disabled={downloadsPage <= 1 || !downloads}
+                    onClick={() => setDownloadsPage((p) => Math.max(1, p - 1))}
+                    className="rounded-full border border-border px-3 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    Previous
+                  </button>
+                  <div className="inline-flex items-center gap-1">
+                    <span>Page</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={totalPages}
+                      value={downloadsPage}
+                      disabled={!downloads}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        if (!Number.isFinite(n)) return;
+                        const clamped = Math.min(totalPages, Math.max(1, Math.floor(n)));
+                        setDownloadsPage(clamped);
+                      }}
+                      className="w-14 rounded-md border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/30"
+                    />
+                    <span>of {totalPages}</span>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={!downloads || downloadsPage >= totalPages}
+                    onClick={() =>
+                      setDownloadsPage((p) => Math.min(totalPages, p + 1))
+                    }
+                    className="rounded-full border border-border px-3 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    Next
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Last page"
+                    disabled={!downloads || downloadsPage >= totalPages}
+                    onClick={() => setDownloadsPage(totalPages)}
+                    className="rounded-full border border-border px-2.5 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    »
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </section>
         </SectionErrorBoundary>
 
