@@ -312,7 +312,12 @@ function AdminPage() {
   const handleExportCsv = async () => {
     setCsvExporting(true);
     try {
-      const res = await exportCsvFn({ data: computeRangeIso() });
+      const res = await exportCsvFn({
+        data: {
+          ...computeRangeIso(),
+          ...(downloadsSource !== "all" ? { source: downloadsSource } : {}),
+        },
+      });
       if (!res.authenticated) {
         setAuthed(false);
         return;
