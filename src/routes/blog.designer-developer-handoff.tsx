@@ -120,6 +120,16 @@ function HandoffPage() {
               compounds; process documents don't.
             </p>
           </Section>
+
+          <RelatedCaseStudies
+            heading="Case studies with clean hand-offs"
+            lead="Each of these shipped with the states, tokens and motion notes the checklist argues for."
+            cases={[
+              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk — a faster way to feast", blurb: "Documented states, motion specs and edge cases in Figma before engineering touched the file." },
+              { slug: "ecom", industry: "E-commerce · Web", title: "E-commerce storefront", blurb: "Component-level hand-off with tokens, redlines and responsive breakpoints in one place." },
+              { slug: "visionhub", industry: "HR SaaS · Web", title: "Vision Hub HR dashboard", blurb: "Data-density and empty-state variants specified up-front to avoid mid-sprint rework." },
+            ]}
+          />
         </div>
       </article>
     </PageShell>
