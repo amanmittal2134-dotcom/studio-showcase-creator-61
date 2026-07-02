@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
+  TopBar,
   SectionLabel,
   Reveal,
 } from "@/components/case-study";

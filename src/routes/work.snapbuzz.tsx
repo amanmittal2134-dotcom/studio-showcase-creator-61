@@ -3,6 +3,7 @@ import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   TopBar,
   SectionLabel,
+  Phone,
   Reveal,
 } from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
