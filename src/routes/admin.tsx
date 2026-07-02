@@ -12,6 +12,7 @@ import {
   deleteMessage,
   getResumeDownloads,
 } from "@/lib/admin.functions";
+import { describeError, devLog } from "@/lib/error-messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -81,9 +82,11 @@ function AdminPage() {
     setError(null);
     fetchMessages()
       .then((res) => setMessages(res.messages as Message[]))
-      .catch((e: Error) => {
-        setError(e.message);
-        if (e.message.toLowerCase().includes("unauth")) setAuthed(false);
+      .catch((e: unknown) => {
+        devLog("loadMessages failed", e);
+        const { description, category } = describeError(e);
+        setError(description);
+        if (category === "auth") setAuthed(false);
       })
       .finally(() => setLoading(false));
   }, [fetchMessages]);
@@ -391,7 +394,9 @@ function LoginForm({
           try {
             await onLogin(email, password);
           } catch (err) {
-            setError((err as Error).message);
+            devLog("admin login failed", err);
+            const { description } = describeError(err);
+            setError(description);
           } finally {
             setBusy(false);
           }

@@ -1,6 +1,26 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { describeError, devLog } from "@/lib/error-messages";
+
+const contactSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: "Please enter your name." })
+    .max(100, { message: "Name must be under 100 characters." }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address." })
+    .max(255, { message: "Email must be under 255 characters." }),
+  description: z
+    .string()
+    .trim()
+    .min(10, { message: "Please share a few details (at least 10 characters)." })
+    .max(1500, { message: "Description must be under 1500 characters." }),
+});
 
 export function ContactForm() {
   const [form, setForm] = useState({
@@ -14,27 +34,22 @@ export function ContactForm() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const { error } = await supabase.from("contact_messages").insert({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        description: form.description.trim(),
-      });
-      if (error) {
-        console.error("contact_messages insert failed", error);
-        toast.error("Couldn't send your message. Please try again.");
-        return;
-      }
+      const parsed = contactSchema.parse(form);
+      const { error } = await supabase.from("contact_messages").insert(parsed);
+      if (error) throw error;
       toast.success("Thank you for connecting with us", {
         description: "I will connect with you shortly.",
       });
       setForm({ name: "", email: "", description: "" });
     } catch (err) {
-      console.error(err);
-      toast.error("Something went wrong. Please try again.");
+      devLog("contact_messages submit failed", err);
+      const { title, description } = describeError(err);
+      toast.error(title, { description });
     } finally {
       setSubmitting(false);
     }
   };
+
 
   const label = "text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium";
   const field =
