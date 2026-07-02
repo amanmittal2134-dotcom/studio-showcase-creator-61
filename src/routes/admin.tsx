@@ -81,6 +81,8 @@ function AdminPage() {
   const markRead = useServerFn(markMessageRead);
   const removeMessage = useServerFn(deleteMessage);
   const fetchDownloads = useServerFn(getResumeDownloads);
+  const fetchActivity = useServerFn(getAdminActivityLog);
+
 
   const loadMessages = useCallback(() => {
     setLoading(true);
