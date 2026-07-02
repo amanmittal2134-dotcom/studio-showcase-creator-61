@@ -308,6 +308,8 @@ function AdminPage() {
       setMessages(null);
       setDownloads(null);
       setActivity(null);
+      setResumeInfo(null);
+      setResumeFile(null);
     }
   };
 
