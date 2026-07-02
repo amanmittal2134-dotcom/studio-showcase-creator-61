@@ -103,7 +103,17 @@ export const generateAdminPasswordHash = createServerFn({ method: "POST" })
     const { getSessionCookieFromHeader, verifySessionToken, verifyAdminCredentials, hashPassword } =
       await import("./admin.server");
     const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
-    if (!verifySessionToken(token)) throw new Error("Unauthorized");
+    if (!verifySessionToken(token)) {
+      const { recordAdminActivity } = await import("./admin-activity.server");
+      recordAdminActivity({
+        event: "forbidden",
+        ip: getClientIp(),
+        path: "generateAdminPasswordHash",
+        detail: token ? "invalid_or_expired_token" : "no_cookie",
+      });
+      throw new Error("Unauthorized");
+    }
+
     const email = process.env.ADMIN_EMAIL ?? "";
     if (!verifyAdminCredentials(email, data.password)) {
       throw new Error("Password does not match current admin password");
