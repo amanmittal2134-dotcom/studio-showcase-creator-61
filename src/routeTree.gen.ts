@@ -35,6 +35,7 @@ import { Route as QaHeroParallaxRouteImport } from './routes/qa.hero-parallax'
 import { Route as BlogUxResearchOnABudgetRouteImport } from './routes/blog.ux-research-on-a-budget'
 import { Route as BlogUxPortfolioMistakesRouteImport } from './routes/blog.ux-portfolio-mistakes'
 import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
+import { Route as BlogUxCaseStudyExamplesRouteImport } from './routes/blog.ux-case-study-examples'
 import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
 import { Route as BlogFigmaDesignSystemGuideRouteImport } from './routes/blog.figma-design-system-guide'
 import { Route as BlogDesignerDeveloperHandoffRouteImport } from './routes/blog.designer-developer-handoff'
@@ -170,6 +171,11 @@ const BlogUxCaseStudyTemplateRoute = BlogUxCaseStudyTemplateRouteImport.update({
   path: '/blog/ux-case-study-template',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogUxCaseStudyExamplesRoute = BlogUxCaseStudyExamplesRouteImport.update({
+  id: '/blog/ux-case-study-examples',
+  path: '/blog/ux-case-study-examples',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogHowToWriteUiUxCaseStudyRoute =
   BlogHowToWriteUiUxCaseStudyRouteImport.update({
     id: '/blog/how-to-write-ui-ux-case-study',
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/ux-case-study-examples': typeof BlogUxCaseStudyExamplesRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
   '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/ux-case-study-examples': typeof BlogUxCaseStudyExamplesRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
   '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
@@ -268,6 +276,7 @@ export interface FileRoutesById {
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/ux-case-study-examples': typeof BlogUxCaseStudyExamplesRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
   '/blog/ux-portfolio-mistakes': typeof BlogUxPortfolioMistakesRoute
   '/blog/ux-research-on-a-budget': typeof BlogUxResearchOnABudgetRoute
@@ -302,6 +311,7 @@ export interface FileRouteTypes {
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/ux-case-study-examples'
     | '/blog/ux-case-study-template'
     | '/blog/ux-portfolio-mistakes'
     | '/blog/ux-research-on-a-budget'
@@ -334,6 +344,7 @@ export interface FileRouteTypes {
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/ux-case-study-examples'
     | '/blog/ux-case-study-template'
     | '/blog/ux-portfolio-mistakes'
     | '/blog/ux-research-on-a-budget'
@@ -366,6 +377,7 @@ export interface FileRouteTypes {
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/ux-case-study-examples'
     | '/blog/ux-case-study-template'
     | '/blog/ux-portfolio-mistakes'
     | '/blog/ux-research-on-a-budget'
@@ -399,6 +411,7 @@ export interface RootRouteChildren {
   BlogDesignerDeveloperHandoffRoute: typeof BlogDesignerDeveloperHandoffRoute
   BlogFigmaDesignSystemGuideRoute: typeof BlogFigmaDesignSystemGuideRoute
   BlogHowToWriteUiUxCaseStudyRoute: typeof BlogHowToWriteUiUxCaseStudyRoute
+  BlogUxCaseStudyExamplesRoute: typeof BlogUxCaseStudyExamplesRoute
   BlogUxCaseStudyTemplateRoute: typeof BlogUxCaseStudyTemplateRoute
   BlogUxPortfolioMistakesRoute: typeof BlogUxPortfolioMistakesRoute
   BlogUxResearchOnABudgetRoute: typeof BlogUxResearchOnABudgetRoute
@@ -607,6 +620,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogUxCaseStudyTemplateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/ux-case-study-examples': {
+      id: '/blog/ux-case-study-examples'
+      path: '/blog/ux-case-study-examples'
+      fullPath: '/blog/ux-case-study-examples'
+      preLoaderRoute: typeof BlogUxCaseStudyExamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-to-write-ui-ux-case-study': {
       id: '/blog/how-to-write-ui-ux-case-study'
       path: '/blog/how-to-write-ui-ux-case-study'
@@ -647,6 +667,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogDesignerDeveloperHandoffRoute: BlogDesignerDeveloperHandoffRoute,
   BlogFigmaDesignSystemGuideRoute: BlogFigmaDesignSystemGuideRoute,
   BlogHowToWriteUiUxCaseStudyRoute: BlogHowToWriteUiUxCaseStudyRoute,
+  BlogUxCaseStudyExamplesRoute: BlogUxCaseStudyExamplesRoute,
   BlogUxCaseStudyTemplateRoute: BlogUxCaseStudyTemplateRoute,
   BlogUxPortfolioMistakesRoute: BlogUxPortfolioMistakesRoute,
   BlogUxResearchOnABudgetRoute: BlogUxResearchOnABudgetRoute,
