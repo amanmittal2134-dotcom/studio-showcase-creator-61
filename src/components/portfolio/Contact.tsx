@@ -1,8 +1,9 @@
-import cvAsset from "@/assets/Aman Resume.pdf.asset.json";
 import { trackResumeDownload } from "@/lib/track-resume";
+import { useResumeUrl } from "@/lib/use-resume-url";
 
 
 export function Contact() {
+  const { url: resumeUrl, filename: resumeFilename } = useResumeUrl();
   return (
     <section id="contact" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
