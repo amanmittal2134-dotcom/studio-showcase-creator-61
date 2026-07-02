@@ -121,6 +121,22 @@ function AdminPage() {
       });
   }, [fetchDownloads]);
 
+  const loadActivity = useCallback(() => {
+    fetchActivity()
+      .then((res) => {
+        if (!res.authenticated) {
+          setAuthed(false);
+          return;
+        }
+        setActivity(res.data.entries);
+      })
+      .catch((e: unknown) => {
+        devLog("loadActivity failed", e);
+        const { category } = describeError(e);
+        if (category === "auth") setAuthed(false);
+      });
+  }, [fetchActivity]);
+
   useEffect(() => {
     me()
       .then((res) => setAuthed(res.authenticated))
@@ -131,8 +147,10 @@ function AdminPage() {
     if (authed) {
       loadMessages();
       loadDownloads();
+      loadActivity();
     }
-  }, [authed, loadMessages, loadDownloads]);
+  }, [authed, loadMessages, loadDownloads, loadActivity]);
+
 
   const handleCopyEmail = async (id: string, email: string) => {
     try {
