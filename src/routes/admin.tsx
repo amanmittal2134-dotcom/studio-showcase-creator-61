@@ -501,7 +501,21 @@ function AdminPage() {
                 People who downloaded your CV.
               </p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 flex-wrap">
+              <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="uppercase tracking-widest">Sort</span>
+                <select
+                  value={downloadsSort}
+                  onChange={(e) => {
+                    setDownloadsSort(e.target.value as "newest" | "oldest");
+                    setDownloadsPage(1);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/30 transition"
+                >
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                </select>
+              </label>
               <button
                 type="button"
                 onClick={handleExportCsv}
