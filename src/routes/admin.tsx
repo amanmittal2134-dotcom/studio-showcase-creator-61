@@ -335,8 +335,11 @@ function AdminPage() {
             <p className="mt-5 text-sm text-muted-foreground">Loading downloads…</p>
           )}
         </section>
+        </SectionErrorBoundary>
 
+        <SectionErrorBoundary label="admin activity" onRetry={loadActivity}>
         <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+
           <div className="flex items-baseline justify-between gap-4 flex-wrap">
             <div>
               <h2 className="text-lg font-medium tracking-tight">Admin activity</h2>
