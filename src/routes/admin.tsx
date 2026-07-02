@@ -177,7 +177,13 @@ function AdminPage() {
   const loadDownloads = useCallback(() => {
     setDownloads(null);
     setDownloadsError(null);
-    fetchDownloads({ data: { page: downloadsPage, pageSize: downloadsPageSize } })
+    fetchDownloads({
+      data: {
+        page: downloadsPage,
+        pageSize: downloadsPageSize,
+        sort: downloadsSort,
+      },
+    })
       .then((res) => {
         if (!res.authenticated) {
           setAuthed(false);
@@ -197,7 +203,7 @@ function AdminPage() {
         });
         if (info.category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads, downloadsPage]);
+  }, [fetchDownloads, downloadsPage, downloadsSort]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
