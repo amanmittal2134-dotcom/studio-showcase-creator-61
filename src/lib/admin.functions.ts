@@ -277,6 +277,16 @@ const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = {
 
 export type ResumeDownloadsSort = "newest" | "oldest";
 
+const dateRangeSchema = z
+  .object({
+    from: z.string().datetime().optional(),
+    to: z.string().datetime().optional(),
+  })
+  .refine(
+    (v) => !v.from || !v.to || new Date(v.from).getTime() <= new Date(v.to).getTime(),
+    { message: "`from` must be before `to`" },
+  );
+
 export const getResumeDownloads = createServerFn({ method: "POST" })
   .inputValidator(
     z
@@ -284,6 +294,14 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         page: z.number().int().min(1).optional(),
         pageSize: z.number().int().min(1).max(MAX_PAGE_SIZE).optional(),
         sort: z.enum(["newest", "oldest"]).optional(),
+        from: z.string().datetime().optional(),
+        to: z.string().datetime().optional(),
+      })
+      .superRefine((v, ctx) => {
+        const r = dateRangeSchema.safeParse({ from: v.from, to: v.to });
+        if (!r.success) {
+          for (const i of r.error.issues) ctx.addIssue(i);
+        }
       })
       .optional(),
   )
@@ -314,11 +332,14 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
       const { supabaseAdmin } = await import(
         "@/integrations/supabase/client.server"
       );
-      const { data: rows, error, count } = await supabaseAdmin
+      let query = supabaseAdmin
         .from("resume_downloads")
         .select("id, location, page_path, user_agent, referrer, created_at", {
           count: "exact",
-        })
+        });
+      if (data?.from) query = query.gte("created_at", data.from);
+      if (data?.to) query = query.lte("created_at", data.to);
+      const { data: rows, error, count } = await query
         .order("created_at", { ascending: sort === "oldest" })
         .range(from, to);
       if (error) throw new Error(error.message);
@@ -360,51 +381,63 @@ function csvEscape(value: string | number | null | undefined): string {
   return s;
 }
 
-export const exportResumeDownloadsCsv = createServerFn({ method: "POST" }).handler(
-  async (): Promise<
-    AdminReadResult<{ csv: string; filename: string; rowCount: number }>
-  > => {
-    const cookie = getRequestHeader("cookie");
-    const { recordAdminActivity } = await import("./admin-activity.server");
-    const empty = { csv: "", filename: "", rowCount: 0 };
-    if (!cookie) {
-      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "exportResumeDownloadsCsv" });
-      return unauthenticated(empty, "SESSION_MISSING");
-    }
-    if (!(await hasValidSession())) {
-      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "exportResumeDownloadsCsv" });
-      return unauthenticated(empty, "SESSION_EXPIRED");
-    }
-    const { supabaseAdmin } = await import(
-      "@/integrations/supabase/client.server"
-    );
-    const { data: rows, error } = await supabaseAdmin
-      .from("resume_downloads")
-      .select("location, page_path, referrer, user_agent, created_at")
-      .order("created_at", { ascending: false })
-      .limit(10000);
-    if (error) throw new Error(error.message);
-    const header = ["source", "page_path", "referrer", "user_agent", "downloaded_at"];
-    const lines = [header.join(",")];
-    for (const r of rows ?? []) {
-      lines.push(
-        [
-          csvEscape(r.location ?? "unknown"),
-          csvEscape(r.page_path),
-          csvEscape(r.referrer),
-          csvEscape(r.user_agent),
-          csvEscape(r.created_at),
-        ].join(","),
+export const exportResumeDownloadsCsv = createServerFn({ method: "POST" })
+  .inputValidator(
+    z
+      .object({
+        from: z.string().datetime().optional(),
+        to: z.string().datetime().optional(),
+      })
+      .optional(),
+  )
+  .handler(
+    async ({ data }): Promise<
+      AdminReadResult<{ csv: string; filename: string; rowCount: number }>
+    > => {
+      const cookie = getRequestHeader("cookie");
+      const { recordAdminActivity } = await import("./admin-activity.server");
+      const empty = { csv: "", filename: "", rowCount: 0 };
+      if (!cookie) {
+        recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "exportResumeDownloadsCsv" });
+        return unauthenticated(empty, "SESSION_MISSING");
+      }
+      if (!(await hasValidSession())) {
+        recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "exportResumeDownloadsCsv" });
+        return unauthenticated(empty, "SESSION_EXPIRED");
+      }
+      const { supabaseAdmin } = await import(
+        "@/integrations/supabase/client.server"
       );
-    }
-    const stamp = new Date().toISOString().slice(0, 10);
-    return ok({
-      csv: lines.join("\n"),
-      filename: `resume-downloads-${stamp}.csv`,
-      rowCount: rows?.length ?? 0,
-    });
-  },
-);
+      let query = supabaseAdmin
+        .from("resume_downloads")
+        .select("location, page_path, referrer, user_agent, created_at");
+      if (data?.from) query = query.gte("created_at", data.from);
+      if (data?.to) query = query.lte("created_at", data.to);
+      const { data: rows, error } = await query
+        .order("created_at", { ascending: false })
+        .limit(10000);
+      if (error) throw new Error(error.message);
+      const header = ["source", "page_path", "referrer", "user_agent", "downloaded_at"];
+      const lines = [header.join(",")];
+      for (const r of rows ?? []) {
+        lines.push(
+          [
+            csvEscape(r.location ?? "unknown"),
+            csvEscape(r.page_path),
+            csvEscape(r.referrer),
+            csvEscape(r.user_agent),
+            csvEscape(r.created_at),
+          ].join(","),
+        );
+      }
+      const stamp = new Date().toISOString().slice(0, 10);
+      return ok({
+        csv: lines.join("\n"),
+        filename: `resume-downloads-${stamp}.csv`,
+        rowCount: rows?.length ?? 0,
+      });
+    },
+  );
 
 
 // -------- Resume upload management --------

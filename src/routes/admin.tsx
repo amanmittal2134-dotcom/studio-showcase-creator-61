@@ -120,6 +120,9 @@ function AdminPage() {
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [downloadsPage, setDownloadsPage] = useState<number>(1);
   const [downloadsSort, setDownloadsSort] = useState<"newest" | "oldest">("newest");
+  const [downloadsRange, setDownloadsRange] = useState<"all" | "7d" | "30d" | "90d" | "custom">("all");
+  const [downloadsFrom, setDownloadsFrom] = useState<string>(""); // yyyy-mm-dd
+  const [downloadsTo, setDownloadsTo] = useState<string>(""); // yyyy-mm-dd
   const [downloadsError, setDownloadsError] = useState<{
     title: string;
     description: string;
@@ -174,14 +177,35 @@ function AdminPage() {
       .finally(() => setLoading(false));
   }, [fetchMessages]);
 
+  const computeRangeIso = useCallback((): { from?: string; to?: string } => {
+    if (downloadsRange === "all") return {};
+    if (downloadsRange === "custom") {
+      const range: { from?: string; to?: string } = {};
+      if (downloadsFrom) {
+        const d = new Date(`${downloadsFrom}T00:00:00`);
+        if (!Number.isNaN(d.getTime())) range.from = d.toISOString();
+      }
+      if (downloadsTo) {
+        const d = new Date(`${downloadsTo}T23:59:59.999`);
+        if (!Number.isNaN(d.getTime())) range.to = d.toISOString();
+      }
+      return range;
+    }
+    const days = downloadsRange === "7d" ? 7 : downloadsRange === "30d" ? 30 : 90;
+    const from = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+    return { from: from.toISOString() };
+  }, [downloadsRange, downloadsFrom, downloadsTo]);
+
   const loadDownloads = useCallback(() => {
     setDownloads(null);
     setDownloadsError(null);
+    const range = computeRangeIso();
     fetchDownloads({
       data: {
         page: downloadsPage,
         pageSize: downloadsPageSize,
         sort: downloadsSort,
+        ...range,
       },
     })
       .then((res) => {
@@ -203,7 +227,7 @@ function AdminPage() {
         });
         if (info.category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads, downloadsPage, downloadsSort]);
+  }, [fetchDownloads, downloadsPage, downloadsSort, computeRangeIso]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
@@ -271,7 +295,7 @@ function AdminPage() {
   const handleExportCsv = async () => {
     setCsvExporting(true);
     try {
-      const res = await exportCsvFn();
+      const res = await exportCsvFn({ data: computeRangeIso() });
       if (!res.authenticated) {
         setAuthed(false);
         return;
@@ -502,6 +526,50 @@ function AdminPage() {
               </p>
             </div>
             <div className="flex items-center gap-3 flex-wrap">
+              <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="uppercase tracking-widest">Range</span>
+                <select
+                  value={downloadsRange}
+                  onChange={(e) => {
+                    setDownloadsRange(e.target.value as typeof downloadsRange);
+                    setDownloadsPage(1);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/30 transition"
+                >
+                  <option value="all">All time</option>
+                  <option value="7d">Last 7 days</option>
+                  <option value="30d">Last 30 days</option>
+                  <option value="90d">Last 90 days</option>
+                  <option value="custom">Custom…</option>
+                </select>
+              </label>
+              {downloadsRange === "custom" && (
+                <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                  <input
+                    type="date"
+                    value={downloadsFrom}
+                    max={downloadsTo || undefined}
+                    onChange={(e) => {
+                      setDownloadsFrom(e.target.value);
+                      setDownloadsPage(1);
+                    }}
+                    className="rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/30"
+                    aria-label="From date"
+                  />
+                  <span>→</span>
+                  <input
+                    type="date"
+                    value={downloadsTo}
+                    min={downloadsFrom || undefined}
+                    onChange={(e) => {
+                      setDownloadsTo(e.target.value);
+                      setDownloadsPage(1);
+                    }}
+                    className="rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/30"
+                    aria-label="To date"
+                  />
+                </div>
+              )}
               <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="uppercase tracking-widest">Sort</span>
                 <select
