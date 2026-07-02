@@ -12,6 +12,7 @@
  *   bun run test:visual:update -- tokens.spec.ts
  */
 import { test, expect } from "@playwright/test";
+import { stabilize, resettle } from "./helpers/stabilize";
 
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 900 },
