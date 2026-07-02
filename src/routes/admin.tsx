@@ -81,7 +81,13 @@ function AdminPage() {
     setLoading(true);
     setError(null);
     fetchMessages()
-      .then((res) => setMessages(res.messages as Message[]))
+      .then((res) => {
+        if ((res as { authenticated?: boolean }).authenticated === false) {
+          setAuthed(false);
+          return;
+        }
+        setMessages(res.messages as Message[]);
+      })
       .catch((e: unknown) => {
         devLog("loadMessages failed", e);
         const { description, category } = describeError(e);
@@ -94,11 +100,17 @@ function AdminPage() {
   const loadDownloads = useCallback(() => {
     fetchDownloads()
       .then((res) => {
+        if ((res as { authenticated?: boolean }).authenticated === false) {
+          setAuthed(false);
+          return;
+        }
         setDownloads(res.downloads as Download[]);
         setDownloadsTotal(res.total);
       })
-      .catch(() => {
-        /* non-fatal */
+      .catch((e: unknown) => {
+        devLog("loadDownloads failed", e);
+        const { category } = describeError(e);
+        if (category === "auth") setAuthed(false);
       });
   }, [fetchDownloads]);
 
@@ -220,8 +232,8 @@ function AdminPage() {
             </div>
           </div>
           {downloads && downloads.length > 0 && (
-            <ul className="mt-5 divide-y divide-border">
-              {downloads.slice(0, 8).map((d) => (
+            <ul className="mt-5 max-h-96 overflow-y-auto divide-y divide-border pr-1">
+              {downloads.map((d) => (
                 <li
                   key={d.id}
                   className="py-2.5 flex items-center justify-between gap-4 text-sm"
@@ -243,6 +255,9 @@ function AdminPage() {
           )}
           {downloads && downloads.length === 0 && (
             <p className="mt-5 text-sm text-muted-foreground">No downloads yet.</p>
+          )}
+          {!downloads && (
+            <p className="mt-5 text-sm text-muted-foreground">Loading downloads…</p>
           )}
         </section>
 
