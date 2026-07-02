@@ -118,6 +118,11 @@ function AdminPage() {
   const [downloads, setDownloads] = useState<Download[] | null>(null);
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [downloadsPage, setDownloadsPage] = useState<number>(1);
+  const [downloadsError, setDownloadsError] = useState<{
+    title: string;
+    description: string;
+    category: string;
+  } | null>(null);
   const downloadsPageSize = 20;
   const [activity, setActivity] = useState<AdminActivityEntry[] | null>(null);
   const [loading, setLoading] = useState(false);
