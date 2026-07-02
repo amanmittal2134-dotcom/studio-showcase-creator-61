@@ -36,6 +36,7 @@ import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-ca
 import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
 import { Route as BlogFigmaDesignSystemGuideRouteImport } from './routes/blog.figma-design-system-guide'
 import { Route as BlogDesignerDeveloperHandoffRouteImport } from './routes/blog.designer-developer-handoff'
+import { Route as ApiPublicResumeRouteImport } from './routes/api/public/resume'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -175,6 +176,11 @@ const BlogDesignerDeveloperHandoffRoute =
     path: '/blog/designer-developer-handoff',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicResumeRoute = ApiPublicResumeRouteImport.update({
+  id: '/api/public/resume',
+  path: '/api/public/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/work/visionhub': typeof WorkVisionhubRoute
   '/blog/': typeof BlogIndexRoute
   '/work/': typeof WorkIndexRoute
+  '/api/public/resume': typeof ApiPublicResumeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/work/visionhub': typeof WorkVisionhubRoute
   '/blog': typeof BlogIndexRoute
   '/work': typeof WorkIndexRoute
+  '/api/public/resume': typeof ApiPublicResumeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -263,6 +271,7 @@ export interface FileRoutesById {
   '/work/visionhub': typeof WorkVisionhubRoute
   '/blog/': typeof BlogIndexRoute
   '/work/': typeof WorkIndexRoute
+  '/api/public/resume': typeof ApiPublicResumeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -294,6 +303,7 @@ export interface FileRouteTypes {
     | '/work/visionhub'
     | '/blog/'
     | '/work/'
+    | '/api/public/resume'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -323,6 +333,7 @@ export interface FileRouteTypes {
     | '/work/visionhub'
     | '/blog'
     | '/work'
+    | '/api/public/resume'
   id:
     | '__root__'
     | '/'
@@ -352,6 +363,7 @@ export interface FileRouteTypes {
     | '/work/visionhub'
     | '/blog/'
     | '/work/'
+    | '/api/public/resume'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -382,6 +394,7 @@ export interface RootRouteChildren {
   WorkVisionhubRoute: typeof WorkVisionhubRoute
   BlogIndexRoute: typeof BlogIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
+  ApiPublicResumeRoute: typeof ApiPublicResumeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -575,6 +588,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDesignerDeveloperHandoffRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/resume': {
+      id: '/api/public/resume'
+      path: '/api/public/resume'
+      fullPath: '/api/public/resume'
+      preLoaderRoute: typeof ApiPublicResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -606,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkVisionhubRoute: WorkVisionhubRoute,
   BlogIndexRoute: BlogIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
+  ApiPublicResumeRoute: ApiPublicResumeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
