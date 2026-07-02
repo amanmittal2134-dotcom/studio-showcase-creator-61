@@ -125,7 +125,7 @@ export const adminMe = createServerFn({ method: "POST" }).handler(async () => {
 
 export const getContactMessages = createServerFn({ method: "POST" }).handler(
   async () => {
-    await requireSession();
+    if (!(await hasValidSession())) return { messages: [], authenticated: false };
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -135,7 +135,7 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
       .order("created_at", { ascending: false })
       .limit(500);
     if (error) throw new Error(error.message);
-    return { messages: rows ?? [] };
+    return { messages: rows ?? [], authenticated: true };
   },
 );
 
