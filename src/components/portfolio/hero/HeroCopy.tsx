@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { easeOutExpo } from "./tokens";
+import { DURATION } from "@/lib/motion-tokens";
+
 
 const STATS = [
   { n: "1.5+", l: "Years of\nExperience", icon: "★" },
@@ -26,7 +28,7 @@ export function HeroCopy() {
             className="block italic font-semibold tracking-tight"
             variants={{
               hidden: { y: "110%", opacity: 0 },
-              show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: easeOutExpo } },
+              show: { y: "0%", opacity: 1, transition: { duration: DURATION.slow, ease: easeOutExpo } },
             }}
           >
             UI/UX Product Designer
@@ -39,7 +41,7 @@ export function HeroCopy() {
               className="block"
               variants={{
                 hidden: { y: "110%", opacity: 0 },
-                show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: easeOutExpo } },
+                show: { y: "0%", opacity: 1, transition: { duration: DURATION.slow, ease: easeOutExpo } },
               }}
             >
               {line}
@@ -52,7 +54,7 @@ export function HeroCopy() {
         className="mx-auto lg:mx-0 mt-3 sm:mt-8 max-w-2xl text-[13px] leading-relaxed sm:text-base md:text-lg text-muted-foreground text-balance"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.6 }}
+        transition={{ duration: DURATION.slow, ease: easeOutExpo, delay: 0.6 }}
       >
         I'm <span className="text-foreground font-medium">Aman Mittal</span> — a research-driven
         designer merging strategy with craft to build products across real estate, logistics,
@@ -74,7 +76,7 @@ export function HeroCopy() {
             className="flex min-w-0 items-center justify-center gap-2 text-left sm:gap-3"
             variants={{
               hidden: { opacity: 0, y: 20, scale: 0.9 },
-              show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: easeOutExpo } },
+              show: { opacity: 1, y: 0, scale: 1, transition: { duration: DURATION.base, ease: easeOutExpo } },
             }}
           >
             <div className="relative grid h-[3.25rem] w-[3.25rem] shrink-0 sm:h-16 sm:w-16 place-items-center rounded-full bg-[color:var(--accent-soft)]">
@@ -99,7 +101,7 @@ export function HeroCopy() {
           style={{ background: "var(--gradient-cta)" }}
           variants={{
             hidden: { opacity: 0, y: 20, scale: 0.9 },
-            show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: easeOutExpo } },
+            show: { opacity: 1, y: 0, scale: 1, transition: { duration: DURATION.base, ease: easeOutExpo } },
           }}
           whileHover={{ y: -3, scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
@@ -112,7 +114,7 @@ export function HeroCopy() {
         className="mt-8 hidden sm:mt-12 sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] sm:text-xs"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.3 }}
+        transition={{ duration: DURATION.base, ease: easeOutExpo, delay: 1.3 }}
       >
         <span className="uppercase tracking-widest text-muted-foreground">Reviewed on</span>
         <span className="font-display font-bold">Behance</span>
