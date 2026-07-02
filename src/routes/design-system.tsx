@@ -11,8 +11,24 @@ export const Route = createFileRoute("/design-system")({
         content:
           "A complete color token & theme design system built on the Midnight Indigo palette with Space Grotesk & DM Sans.",
       },
+      { property: "og:title", content: "Design System — Midnight Indigo" },
+      {
+        property: "og:description",
+        content:
+          "Semantic color tokens, dual themes, gradients and elevation — engineered around a deep-space indigo palette.",
+      },
+      { property: "og:url", content: "https://uxaman.space/design-system" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Design System — Midnight Indigo" },
+      {
+        name: "twitter:description",
+        content:
+          "Semantic color tokens, dual themes, gradients and elevation — engineered around a deep-space indigo palette.",
+      },
     ],
     links: [
+      { rel: "canonical", href: "https://uxaman.space/design-system" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
