@@ -277,6 +277,16 @@ const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = {
 
 export type ResumeDownloadsSort = "newest" | "oldest";
 
+const dateRangeSchema = z
+  .object({
+    from: z.string().datetime().optional(),
+    to: z.string().datetime().optional(),
+  })
+  .refine(
+    (v) => !v.from || !v.to || new Date(v.from).getTime() <= new Date(v.to).getTime(),
+    { message: "`from` must be before `to`" },
+  );
+
 export const getResumeDownloads = createServerFn({ method: "POST" })
   .inputValidator(
     z
@@ -284,6 +294,14 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         page: z.number().int().min(1).optional(),
         pageSize: z.number().int().min(1).max(MAX_PAGE_SIZE).optional(),
         sort: z.enum(["newest", "oldest"]).optional(),
+        from: z.string().datetime().optional(),
+        to: z.string().datetime().optional(),
+      })
+      .superRefine((v, ctx) => {
+        const r = dateRangeSchema.safeParse({ from: v.from, to: v.to });
+        if (!r.success) {
+          for (const i of r.error.issues) ctx.addIssue(i);
+        }
       })
       .optional(),
   )
@@ -314,11 +332,14 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
       const { supabaseAdmin } = await import(
         "@/integrations/supabase/client.server"
       );
-      const { data: rows, error, count } = await supabaseAdmin
+      let query = supabaseAdmin
         .from("resume_downloads")
         .select("id, location, page_path, user_agent, referrer, created_at", {
           count: "exact",
-        })
+        });
+      if (data?.from) query = query.gte("created_at", data.from);
+      if (data?.to) query = query.lte("created_at", data.to);
+      const { data: rows, error, count } = await query
         .order("created_at", { ascending: sort === "oldest" })
         .range(from, to);
       if (error) throw new Error(error.message);
