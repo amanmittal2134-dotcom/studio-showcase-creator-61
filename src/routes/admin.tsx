@@ -15,6 +15,7 @@ import {
   getAdminActivityLog,
   getResumeInfo,
   uploadResume,
+  exportResumeDownloadsCsv,
 } from "@/lib/admin.functions";
 import type { AdminActivityEntry } from "@/lib/admin-activity.server";
 
