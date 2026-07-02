@@ -527,6 +527,50 @@ function AdminPage() {
             </div>
             <div className="flex items-center gap-3 flex-wrap">
               <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="uppercase tracking-widest">Range</span>
+                <select
+                  value={downloadsRange}
+                  onChange={(e) => {
+                    setDownloadsRange(e.target.value as typeof downloadsRange);
+                    setDownloadsPage(1);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/30 transition"
+                >
+                  <option value="all">All time</option>
+                  <option value="7d">Last 7 days</option>
+                  <option value="30d">Last 30 days</option>
+                  <option value="90d">Last 90 days</option>
+                  <option value="custom">Custom…</option>
+                </select>
+              </label>
+              {downloadsRange === "custom" && (
+                <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                  <input
+                    type="date"
+                    value={downloadsFrom}
+                    max={downloadsTo || undefined}
+                    onChange={(e) => {
+                      setDownloadsFrom(e.target.value);
+                      setDownloadsPage(1);
+                    }}
+                    className="rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/30"
+                    aria-label="From date"
+                  />
+                  <span>→</span>
+                  <input
+                    type="date"
+                    value={downloadsTo}
+                    min={downloadsFrom || undefined}
+                    onChange={(e) => {
+                      setDownloadsTo(e.target.value);
+                      setDownloadsPage(1);
+                    }}
+                    className="rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/30"
+                    aria-label="To date"
+                  />
+                </div>
+              )}
+              <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="uppercase tracking-widest">Sort</span>
                 <select
                   value={downloadsSort}
