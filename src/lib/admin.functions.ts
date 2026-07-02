@@ -105,6 +105,15 @@ async function requireSession() {
   if (!verifySessionToken(token)) throw new Error("Unauthorized");
 }
 
+async function hasValidSession(): Promise<boolean> {
+  const { getSessionCookieFromHeader, verifySessionToken } = await import(
+    "./admin.server"
+  );
+  return verifySessionToken(
+    getSessionCookieFromHeader(getRequestHeader("cookie")),
+  );
+}
+
 export const adminMe = createServerFn({ method: "POST" }).handler(async () => {
   try {
     await requireSession();
@@ -116,7 +125,7 @@ export const adminMe = createServerFn({ method: "POST" }).handler(async () => {
 
 export const getContactMessages = createServerFn({ method: "POST" }).handler(
   async () => {
-    await requireSession();
+    if (!(await hasValidSession())) return { messages: [], authenticated: false };
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -126,7 +135,7 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
       .order("created_at", { ascending: false })
       .limit(500);
     if (error) throw new Error(error.message);
-    return { messages: rows ?? [] };
+    return { messages: rows ?? [], authenticated: true };
   },
 );
 
@@ -162,7 +171,8 @@ export const deleteMessage = createServerFn({ method: "POST" })
 
 export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
   async () => {
-    await requireSession();
+    if (!(await hasValidSession()))
+      return { downloads: [], total: 0, authenticated: false };
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -175,7 +185,11 @@ export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
     const { count } = await supabaseAdmin
       .from("resume_downloads")
       .select("*", { count: "exact", head: true });
-    return { downloads: rows ?? [], total: count ?? rows?.length ?? 0 };
+    return {
+      downloads: rows ?? [],
+      total: count ?? rows?.length ?? 0,
+      authenticated: true,
+    };
   },
 );
 
