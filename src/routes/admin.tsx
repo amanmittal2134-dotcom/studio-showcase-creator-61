@@ -301,15 +301,12 @@ function AdminPage() {
             </p>
           </div>
           <button
-            onClick={async () => {
-              await logout();
-              setAuthed(false);
-              setMessages(null);
-            }}
+            onClick={handleLogout}
             className="rounded-full border border-border px-4 py-2 text-sm hover:border-foreground/40 transition-colors"
           >
             Sign out
           </button>
+
         </header>
 
         <SectionErrorBoundary label="resume downloads" onRetry={loadDownloads}>
