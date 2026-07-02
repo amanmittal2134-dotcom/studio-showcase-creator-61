@@ -55,8 +55,15 @@ export const adminLogin = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const ip = getClientIp();
+    const { recordAdminActivity } = await import("./admin-activity.server");
     const rl = checkLoginRateLimit(ip);
     if (!rl.allowed) {
+      recordAdminActivity({
+        event: "login_rate_limited",
+        ip,
+        email: data.email,
+        detail: `retryAfterSec=${rl.retryAfterSec}`,
+      });
       throw new Error(
         `Too many login attempts. Try again in ${Math.ceil(rl.retryAfterSec / 60)} minute(s).`,
       );
@@ -68,20 +75,25 @@ export const adminLogin = createServerFn({ method: "POST" })
     } = await import("./admin.server");
     if (!verifyAdminCredentials(data.email, data.password)) {
       recordFailedLogin(ip);
+      recordAdminActivity({ event: "login_failed", ip, email: data.email });
       throw new Error("Invalid email or password");
     }
     clearLoginAttempts(ip);
     const token = issueSessionToken();
     setResponseHeader("Set-Cookie", buildSessionCookie(token));
+    recordAdminActivity({ event: "login_success", ip, email: data.email });
     return { ok: true };
   });
 
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
   const { buildClearSessionCookie } = await import("./admin.server");
+  const { recordAdminActivity } = await import("./admin-activity.server");
   setResponseHeader("Set-Cookie", buildClearSessionCookie());
+  recordAdminActivity({ event: "logout", ip: getClientIp() });
   return { ok: true };
 });
+
 
 // One-time helper: verify the current password, then return a scrypt hash
 // string to paste into the ADMIN_PASSWORD_HASH secret. Gated by admin session.
