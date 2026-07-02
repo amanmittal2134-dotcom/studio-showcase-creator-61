@@ -279,10 +279,11 @@ function AdminPage() {
     if (authed) {
       loadMessages();
       loadDownloads();
+      loadDownloadSources();
       loadActivity();
       loadResumeInfo();
     }
-  }, [authed, loadMessages, loadDownloads, loadActivity, loadResumeInfo]);
+  }, [authed, loadMessages, loadDownloads, loadDownloadSources, loadActivity, loadResumeInfo]);
 
   const handleResumeUpload = async () => {
     if (!resumeFile) return;
