@@ -131,6 +131,16 @@ function PortfolioMistakesPage() {
               to rebuild a study in a weekend.
             </p>
           </Section>
+
+          <RelatedCaseStudies
+            heading="Portfolios that avoid these mistakes"
+            lead="Each of these was written with the framing, visuals and outcomes the article argues for — skim any one to see the pattern in production."
+            cases={[
+              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease — the whole property journey", blurb: "70-screen MVP, 5 user types, outcome numbers up front." },
+              { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "Positioning, IA and hero copy that leads with the win." },
+              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk — a faster way to feast", blurb: "End-to-end ordering flow framed around user + business goals." },
+            ]}
+          />
         </div>
       </article>
     </PageShell>
