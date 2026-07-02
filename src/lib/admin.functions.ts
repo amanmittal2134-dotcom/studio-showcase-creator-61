@@ -379,8 +379,11 @@ export const getAdminActivityLog = createServerFn({ method: "POST" }).handler(
 function csvEscape(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return "";
   const s = String(value);
-  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
+  // Neutralize spreadsheet formula-trigger characters (=, +, -, @, tab, CR)
+  // by prefixing with a single quote so Excel/Sheets treats the cell as text.
+  const neutralized = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  if (/[",\n\r]/.test(neutralized)) return `"${neutralized.replace(/"/g, '""')}"`;
+  return neutralized;
 }
 
 export const getResumeDownloadSources = createServerFn({ method: "POST" }).handler(
