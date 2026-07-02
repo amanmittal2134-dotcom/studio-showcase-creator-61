@@ -119,6 +119,7 @@ function AdminPage() {
   const [downloads, setDownloads] = useState<Download[] | null>(null);
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [downloadsPage, setDownloadsPage] = useState<number>(1);
+  const [downloadsSort, setDownloadsSort] = useState<"newest" | "oldest">("newest");
   const [downloadsError, setDownloadsError] = useState<{
     title: string;
     description: string;
