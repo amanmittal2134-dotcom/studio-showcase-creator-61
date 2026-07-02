@@ -2,6 +2,48 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 
+// Ad-hoc in-memory per-IP rate limiter for admin login.
+// Note: state is per Worker isolate, not global — best-effort brute-force slowdown.
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const loginAttempts = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(): string {
+  const cf = getRequestHeader("cf-connecting-ip");
+  if (cf) return cf;
+  const xff = getRequestHeader("x-forwarded-for");
+  if (xff) return xff.split(",")[0].trim();
+  const real = getRequestHeader("x-real-ip");
+  return real ?? "unknown";
+}
+
+function checkLoginRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const entry = loginAttempts.get(ip);
+  if (!entry || entry.resetAt < now) {
+    loginAttempts.set(ip, { count: 0, resetAt: now + LOGIN_WINDOW_MS });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (entry.count >= LOGIN_MAX_ATTEMPTS) {
+    return { allowed: false, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function recordFailedLogin(ip: string) {
+  const now = Date.now();
+  const entry = loginAttempts.get(ip);
+  if (!entry || entry.resetAt < now) {
+    loginAttempts.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+  } else {
+    entry.count += 1;
+  }
+}
+
+function clearLoginAttempts(ip: string) {
+  loginAttempts.delete(ip);
+}
+
 export const adminLogin = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
@@ -10,18 +52,28 @@ export const adminLogin = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
+    const ip = getClientIp();
+    const rl = checkLoginRateLimit(ip);
+    if (!rl.allowed) {
+      throw new Error(
+        `Too many login attempts. Try again in ${Math.ceil(rl.retryAfterSec / 60)} minute(s).`,
+      );
+    }
     const {
       verifyAdminCredentials,
       issueSessionToken,
       buildSessionCookie,
     } = await import("./admin.server");
     if (!verifyAdminCredentials(data.email, data.password)) {
+      recordFailedLogin(ip);
       throw new Error("Invalid email or password");
     }
+    clearLoginAttempts(ip);
     const token = issueSessionToken();
     setResponseHeader("Set-Cookie", buildSessionCookie(token));
     return { ok: true };
   });
+
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
   const { buildClearSessionCookie } = await import("./admin.server");
