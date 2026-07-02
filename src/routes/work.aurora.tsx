@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -12,7 +16,6 @@ import proofSlice from "@/assets/aurora/proof.jpg.asset.json";
 import pricingSlice from "@/assets/aurora/pricing.jpg.asset.json";
 import faqSlice from "@/assets/aurora/faq.jpg.asset.json";
 import finalSlice from "@/assets/aurora/final.jpg.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 import { ease } from "@/components/case-study/tokens";
 
 const auroraFaq: { q: string; a: string }[] = [
@@ -74,19 +77,6 @@ export const Route = createFileRoute("/work/aurora")({
 });
 
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10 bg-foreground/30" />
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 /** Browser-chromed image frame for a pre-cropped UI section. */
 function Slice({

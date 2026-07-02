@@ -1,11 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
 
 import landing from "@/assets/flavorize/landing.png.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/flavorize")({
   ssr: false,
@@ -26,19 +29,6 @@ export const Route = createFileRoute("/work/flavorize")({
 /* ---------- helpers ---------- */
 
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10 bg-foreground/30" />
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 function Slice({
   top,

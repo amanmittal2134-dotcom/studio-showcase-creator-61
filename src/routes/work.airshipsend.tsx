@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  SectionLabel,
+} from "@/components/case-study";
 import { caseStudyHead } from "@/lib/seo";
 
 import home from "@/assets/airship/home.jpg.asset.json";
@@ -23,7 +26,6 @@ import routesCreating from "@/assets/airship/routes-creating.png.asset.json";
 import riderHome from "@/assets/airship/rider-home.png.asset.json";
 import riderOrderDetails from "@/assets/airship/rider-order-details.png.asset.json";
 import riderVerify from "@/assets/airship/rider-verify.png.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/airshipsend")({
   head: () =>
@@ -41,16 +43,6 @@ export const Route = createFileRoute("/work/airshipsend")({
 });
 
 /* ---------- Tiny presentational helpers ---------- */
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <div className="inline-flex items-center gap-3 mb-8">
-      <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-        {index} — {label}
-      </span>
-    </div>
-  );
-}
 
 function Phone({ src, alt }: { src: string; alt: string }) {
   return (

@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -24,7 +28,6 @@ import payroll from "@/assets/visionhub/payroll.png.asset.json";
 import payrollAdd from "@/assets/visionhub/payroll-add-salary.png.asset.json";
 import calendar from "@/assets/visionhub/calendar.png.asset.json";
 import signIn from "@/assets/visionhub/sing-in.png.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/visionhub")({
   ssr: false,
@@ -45,19 +48,6 @@ export const Route = createFileRoute("/work/visionhub")({
 /* ---------- helpers ---------- */
 
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10 bg-foreground/30" />
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 function Browser({ src, alt, label }: { src: string; alt: string; label?: string }) {
   return (
