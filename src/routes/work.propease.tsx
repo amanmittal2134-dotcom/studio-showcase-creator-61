@@ -497,46 +497,10 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* CLOSING */}
-      <section className="px-6 py-28 lg:py-36 text-center">
-        <div className="mx-auto max-w-3xl">
-          <Reveal>
-            <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase mb-6">
-              Reflection
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
-              Real estate is anxious. The app shouldn't be.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
-              Propease proved that a single, calm product can hold an entire industry. The win
-              wasn't the screen count — it was the silence between them.
-            </p>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <div className="mt-12 flex flex-wrap gap-4">
-              <a
-                href="/#send-message"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
-              >
-                Get in touch
-              </a>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-full border border-foreground/30 text-foreground text-sm font-medium hover:bg-foreground/5 transition-colors"
-              >
-                Explore more work
-                <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
-                </svg>
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <CTAFooter
+        heading="Real estate is anxious. The app shouldn't be."
+        body="Propease proved that a single, calm product can hold an entire industry. The win wasn't the screen count — it was the silence between them."
+      />
     </main>
   );
 }
