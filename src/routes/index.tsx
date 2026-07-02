@@ -11,6 +11,7 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
+import portrait from "@/assets/aman-portrait-cutout.png.asset.json";
 import { About } from "@/components/portfolio/About";
 import { Process } from "@/components/portfolio/Process";
 import { Experience } from "@/components/portfolio/Experience";
