@@ -595,6 +595,13 @@ function AdminPage() {
               <p className="mt-1 text-xs text-muted-foreground">
                 When someone downloads your CV, it will show up here with the source and timestamp.
               </p>
+              <button
+                type="button"
+                onClick={loadDownloads}
+                className="mt-4 rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 transition"
+              >
+                Check again
+              </button>
             </div>
           )}
           {!downloadsError && !downloads && (
