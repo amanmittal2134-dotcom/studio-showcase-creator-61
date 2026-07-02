@@ -518,6 +518,16 @@ function AdminPage() {
               </label>
               <button
                 type="button"
+                onClick={loadDownloads}
+                disabled={!downloads}
+                aria-label="Refresh resume downloads"
+                title="Refresh"
+                className="rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {downloads ? "Refresh" : "Refreshing…"}
+              </button>
+              <button
+                type="button"
                 onClick={handleExportCsv}
                 disabled={csvExporting || !downloads || downloadsTotal === 0}
                 className="rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
