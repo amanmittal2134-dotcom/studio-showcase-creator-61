@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import { PageShell } from "@/components/layout/PageShell";
+import { RelatedCaseStudies } from "@/components/blog/RelatedCaseStudies";
 import { blogArticleHead } from "@/lib/seo";
 
 const TITLE = "10 UX Portfolio Mistakes That Cost You Interviews (2026)";
