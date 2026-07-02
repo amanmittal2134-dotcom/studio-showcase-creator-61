@@ -8,7 +8,8 @@ export type AdminActivityEvent =
   | "logout"
   | "forbidden"
   | "session_missing"
-  | "session_expired";
+  | "session_expired"
+  | "resume_uploaded";
 
 export interface AdminActivityEntry {
   timestamp: string; // ISO
