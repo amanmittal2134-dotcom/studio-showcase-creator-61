@@ -16,9 +16,6 @@ export const Route = createFileRoute("/blog/figma-design-system-guide")({
       description: DESCRIPTION,
       datePublished: PUBLISHED,
     }),
-      },
-    ],
-  }),
   component: () => (
     <LoadGate>
       <DesignSystemPage />

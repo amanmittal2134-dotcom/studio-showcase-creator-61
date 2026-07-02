@@ -16,9 +16,6 @@ export const Route = createFileRoute("/blog/ux-portfolio-mistakes")({
       description: DESCRIPTION,
       datePublished: PUBLISHED,
     }),
-      },
-    ],
-  }),
   component: () => (
     <LoadGate>
       <PortfolioMistakesPage />

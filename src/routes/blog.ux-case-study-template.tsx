@@ -16,9 +16,6 @@ export const Route = createFileRoute("/blog/ux-case-study-template")({
       description: DESCRIPTION,
       datePublished: PUBLISHED,
     }),
-      },
-    ],
-  }),
   component: () => (
     <LoadGate>
       <TemplatePage />

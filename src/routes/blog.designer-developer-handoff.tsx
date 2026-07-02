@@ -16,9 +16,6 @@ export const Route = createFileRoute("/blog/designer-developer-handoff")({
       description: DESCRIPTION,
       datePublished: PUBLISHED,
     }),
-      },
-    ],
-  }),
   component: () => (
     <LoadGate>
       <HandoffPage />

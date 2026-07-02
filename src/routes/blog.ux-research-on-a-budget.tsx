@@ -16,9 +16,6 @@ export const Route = createFileRoute("/blog/ux-research-on-a-budget")({
       description: DESCRIPTION,
       datePublished: PUBLISHED,
     }),
-      },
-    ],
-  }),
   component: () => (
     <LoadGate>
       <ResearchPage />
