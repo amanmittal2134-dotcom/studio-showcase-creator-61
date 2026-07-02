@@ -120,6 +120,9 @@ function AdminPage() {
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [downloadsPage, setDownloadsPage] = useState<number>(1);
   const [downloadsSort, setDownloadsSort] = useState<"newest" | "oldest">("newest");
+  const [downloadsRange, setDownloadsRange] = useState<"all" | "7d" | "30d" | "90d" | "custom">("all");
+  const [downloadsFrom, setDownloadsFrom] = useState<string>(""); // yyyy-mm-dd
+  const [downloadsTo, setDownloadsTo] = useState<string>(""); // yyyy-mm-dd
   const [downloadsError, setDownloadsError] = useState<{
     title: string;
     description: string;
