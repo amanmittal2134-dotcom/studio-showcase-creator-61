@@ -124,6 +124,8 @@ function AdminPage() {
   const [downloadsRange, setDownloadsRange] = useState<"all" | "7d" | "30d" | "90d" | "custom">("all");
   const [downloadsFrom, setDownloadsFrom] = useState<string>(""); // yyyy-mm-dd
   const [downloadsTo, setDownloadsTo] = useState<string>(""); // yyyy-mm-dd
+  const [downloadsSource, setDownloadsSource] = useState<string>("all");
+  const [downloadsSources, setDownloadsSources] = useState<string[]>([]);
   const [downloadsError, setDownloadsError] = useState<{
     title: string;
     description: string;
