@@ -19,6 +19,7 @@ import { Industries } from "@/components/portfolio/Industries";
 import { Testimonials } from "@/components/portfolio/Testimonials";
 import { Contact } from "@/components/portfolio/Contact";
 import { ContactForm } from "@/components/portfolio/ContactForm";
+import { Faq, FAQ_ITEMS } from "@/components/portfolio/Faq";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 
 export const Route = createFileRoute("/")({
