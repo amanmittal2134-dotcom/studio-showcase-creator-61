@@ -118,6 +118,16 @@ function DesignSystemPage() {
               consistently abused without a system.
             </p>
           </Section>
+
+          <RelatedCaseStudies
+            heading="Design systems in the wild"
+            lead="These case studies show the tokens, components and hand-off patterns from this guide applied on real product engagements."
+            cases={[
+              { slug: "advatek", industry: "Hardware Brand · Web", title: "Advatek — pro lighting brand & web", blurb: "Component library, product-catalogue tokens and a marketing-site hand-off in one Figma file." },
+              { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "System-driven marketing site — tokens, variables and component states shared with engineering." },
+              { slug: "visionhub", industry: "HR SaaS · Web", title: "Vision Hub HR dashboard", blurb: "Data-heavy admin UI built on a small, opinionated system of tables, filters and modals." },
+            ]}
+          />
         </div>
       </article>
     </PageShell>
