@@ -82,11 +82,11 @@ function AdminPage() {
     setError(null);
     fetchMessages()
       .then((res) => {
-        if ((res as { authenticated?: boolean }).authenticated === false) {
+        if (!res.authenticated) {
           setAuthed(false);
           return;
         }
-        setMessages(res.messages as Message[]);
+        setMessages(res.data.messages as Message[]);
       })
       .catch((e: unknown) => {
         devLog("loadMessages failed", e);
@@ -100,12 +100,12 @@ function AdminPage() {
   const loadDownloads = useCallback(() => {
     fetchDownloads()
       .then((res) => {
-        if ((res as { authenticated?: boolean }).authenticated === false) {
+        if (!res.authenticated) {
           setAuthed(false);
           return;
         }
-        setDownloads(res.downloads as Download[]);
-        setDownloadsTotal(res.total);
+        setDownloads(res.data.downloads as Download[]);
+        setDownloadsTotal(res.data.total);
       })
       .catch((e: unknown) => {
         devLog("loadDownloads failed", e);
