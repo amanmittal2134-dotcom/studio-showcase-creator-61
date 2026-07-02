@@ -31,8 +31,8 @@ export function Contact() {
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-foreground text-background transition-transform group-hover:translate-x-0.5">→</span>
                 </a>
                 <a
-                  href={`${cvAsset.url}?v=${cvAsset.asset_id}`}
-                  download="Aman Resume.pdf"
+                  href={resumeUrl}
+                  download={resumeFilename}
                   onClick={() => trackResumeDownload("contact")}
                   data-analytics="resume-download"
                   data-analytics-location="contact"
