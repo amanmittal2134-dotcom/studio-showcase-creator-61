@@ -96,6 +96,7 @@ function Index() {
       <Testimonials />
       <Contact />
       <ContactForm />
+      <Faq />
       <SiteFooter />
     </main>
   );
