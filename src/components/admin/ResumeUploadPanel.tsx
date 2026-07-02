@@ -1,3 +1,12 @@
+/**
+ * Admin resume-upload panel.
+ *
+ * Shows metadata about the currently-served resume (size, updated time)
+ * and provides a PDF picker + upload button. Uploads go through the
+ * `uploadResume` server function, which validates size/type and stores the
+ * file at `resumes/current.pdf`. Successful uploads refresh the display
+ * so the new size/timestamp appear immediately.
+ */
 import { useCallback, useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";

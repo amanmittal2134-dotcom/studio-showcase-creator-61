@@ -1,3 +1,9 @@
+/**
+ * "Industries" grid — six vertical cards linking to a flagship case study
+ * per vertical (SaaS, Fintech, Real Estate, Hospitality, Logistics,
+ * Lighting). Border classes conditionally paint dividers so the grid reads
+ * as one connected block at every breakpoint.
+ */
 import { Link } from "@tanstack/react-router";
 import { LayoutGrid, Wallet, Building2, Hotel, Truck, Lightbulb, ArrowUpRight, type LucideIcon } from "lucide-react";
 

@@ -1,5 +1,12 @@
-// In-memory admin activity log (per Worker isolate, best-effort).
-// Useful for tracing Unauthorized errors with timestamps. Not durable.
+/**
+ * In-memory admin activity log (per Worker isolate, best-effort).
+ *
+ * Records login/logout/forbidden events and session state changes so the
+ * admin dashboard can render a "recent activity" feed for tracing
+ * Unauthorized errors and brute-force attempts. Not durable — restarts /
+ * isolate churn will drop entries. For durable auditing, forward
+ * `console.log` output to your logging backend.
+ */
 
 export type AdminActivityEvent =
   | "login_success"

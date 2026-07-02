@@ -1,3 +1,8 @@
+/**
+ * Infinite horizontal marquee of skill tags between the hero and about
+ * sections. The skills list is duplicated so the CSS `marquee` animation
+ * (defined in styles.css) can loop seamlessly.
+ */
 const skills = [
   "UI Design", "UX Research", "Figma", "Wireframing", "Prototyping",
   "Design Systems", "Journey Mapping", "Usability Testing", "A/B Testing",

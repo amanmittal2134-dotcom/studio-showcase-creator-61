@@ -1,3 +1,7 @@
+/**
+ * Experience timeline — hardcoded list of roles with period, org link, and
+ * bullet-point accomplishments. Edit this array to update the CV section.
+ */
 const roles = [
   {
     title: "UI/UX Designer · Freelance",

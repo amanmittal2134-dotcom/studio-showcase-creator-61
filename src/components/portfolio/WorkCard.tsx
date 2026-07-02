@@ -1,3 +1,12 @@
+/**
+ * Card for a single project inside the Work grid.
+ *
+ * Renders either a mobile-mockup fan or a laptop-window preview depending
+ * on `p.kind`, plus tags, likes, and views. For internal case studies, the
+ * click handler defers navigation until a short LaborIllusion sequence
+ * finishes, providing perceived-progress feedback. External projects open
+ * in a new tab. Modifier-clicks and middle-clicks bypass the intercept.
+ */
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { LaborIllusion, type LaborStep } from "./LaborIllusion";

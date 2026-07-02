@@ -1,3 +1,11 @@
+/**
+ * Admin sign-in form.
+ *
+ * Purely presentational — the parent (`AdminPage`) owns the auth flow and
+ * passes a submit handler via `onLogin`. Errors thrown from the handler are
+ * caught here, sanitized through `describeError`, and shown inline; the
+ * LaborIllusion checklist plays while `busy` is true.
+ */
 import { useState } from "react";
 import { LaborIllusion, type LaborStep } from "@/components/portfolio/LaborIllusion";
 import { describeError, devLog } from "@/lib/error-messages";

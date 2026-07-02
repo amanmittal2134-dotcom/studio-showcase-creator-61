@@ -1,3 +1,11 @@
+/**
+ * First-paint skeleton for the portfolio.
+ *
+ * Renders a low-detail approximation of the nav + hero layout with pulsing
+ * placeholders, plus a floating LaborIllusion checklist so the wait feels
+ * intentional rather than empty. Displayed by <LoadGate/> until the real
+ * page assets finish loading.
+ */
 import { LaborIllusion, type LaborStep } from "./LaborIllusion";
 
 const STEPS: LaborStep[] = [

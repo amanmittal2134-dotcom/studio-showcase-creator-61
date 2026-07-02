@@ -1,3 +1,13 @@
+/**
+ * Framer-motion helpers for the marketing pages.
+ *
+ * - `<Reveal>` — fade+lift a block into view once (or on every re-enter
+ *   via `once={false}`). Honors `prefers-reduced-motion` and skips
+ *   animation for those users.
+ * - `staggerContainer` / `staggerItem` — variants that, when composed on
+ *   a parent + children, produce the staggered entry used by the work
+ *   grid and testimonial cards.
+ */
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { type ReactNode } from "react";
 

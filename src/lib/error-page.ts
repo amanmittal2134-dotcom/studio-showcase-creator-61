@@ -1,3 +1,8 @@
+/**
+ * Static fallback error page rendered by the server when React SSR itself
+ * fails and no route-level errorComponent can run. Kept inline (no imports)
+ * so it stays serializable and works even if the app bundle is broken.
+ */
 export function renderErrorPage(): string {
   return `<!doctype html>
 <html lang="en">

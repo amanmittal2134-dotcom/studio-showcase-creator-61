@@ -1,3 +1,7 @@
+/**
+ * "Kind words" testimonials section — three static quotes from collaborators.
+ * Content is intentionally hardcoded (no CMS) since it changes rarely.
+ */
 const quotes = [
   {
     q: "Aman owned the design end-to-end and shipped a polished product faster than we expected. His Figma library cut our handoff time dramatically.",

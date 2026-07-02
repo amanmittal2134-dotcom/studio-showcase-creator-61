@@ -1,3 +1,8 @@
+/**
+ * Site-wide footer — logo/tagline, contact links, in-page navigation,
+ * social links, and the copyright line. The year is computed at render
+ * time so it stays fresh without a rebuild.
+ */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
