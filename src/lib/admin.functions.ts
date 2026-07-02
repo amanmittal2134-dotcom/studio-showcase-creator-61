@@ -261,41 +261,71 @@ export type ResumeDownloadsData = {
     created_at: string;
   }>;
   total: number;
+  page: number;
+  pageSize: number;
 };
 
-const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = { downloads: [], total: 0 };
+const DEFAULT_PAGE_SIZE = 20;
+const MAX_PAGE_SIZE = 100;
 
-export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
-  async (): Promise<AdminReadResult<ResumeDownloadsData>> => {
-    const cookie = getRequestHeader("cookie");
-    const { recordAdminActivity } = await import("./admin-activity.server");
-    if (!cookie) {
-      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getResumeDownloads" });
-      return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_MISSING");
-    }
-    if (!(await hasValidSession())) {
-      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getResumeDownloads" });
-      return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_EXPIRED");
-    }
+const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = {
+  downloads: [],
+  total: 0,
+  page: 1,
+  pageSize: DEFAULT_PAGE_SIZE,
+};
 
-    const { supabaseAdmin } = await import(
-      "@/integrations/supabase/client.server"
-    );
-    const { data: rows, error } = await supabaseAdmin
-      .from("resume_downloads")
-      .select("id, location, page_path, user_agent, referrer, created_at")
-      .order("created_at", { ascending: false })
-      .limit(200);
-    if (error) throw new Error(error.message);
-    const { count } = await supabaseAdmin
-      .from("resume_downloads")
-      .select("*", { count: "exact", head: true });
-    return ok({
-      downloads: (rows ?? []) as ResumeDownloadsData["downloads"],
-      total: count ?? rows?.length ?? 0,
-    });
-  },
-);
+export const getResumeDownloads = createServerFn({ method: "POST" })
+  .inputValidator(
+    z
+      .object({
+        page: z.number().int().min(1).optional(),
+        pageSize: z.number().int().min(1).max(MAX_PAGE_SIZE).optional(),
+      })
+      .optional(),
+  )
+  .handler(
+    async ({ data }): Promise<AdminReadResult<ResumeDownloadsData>> => {
+      const page = data?.page ?? 1;
+      const pageSize = data?.pageSize ?? DEFAULT_PAGE_SIZE;
+      const emptyForPage: ResumeDownloadsData = {
+        ...EMPTY_RESUME_DOWNLOADS,
+        page,
+        pageSize,
+      };
+      const cookie = getRequestHeader("cookie");
+      const { recordAdminActivity } = await import("./admin-activity.server");
+      if (!cookie) {
+        recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getResumeDownloads" });
+        return unauthenticated(emptyForPage, "SESSION_MISSING");
+      }
+      if (!(await hasValidSession())) {
+        recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getResumeDownloads" });
+        return unauthenticated(emptyForPage, "SESSION_EXPIRED");
+      }
+
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize - 1;
+
+      const { supabaseAdmin } = await import(
+        "@/integrations/supabase/client.server"
+      );
+      const { data: rows, error, count } = await supabaseAdmin
+        .from("resume_downloads")
+        .select("id, location, page_path, user_agent, referrer, created_at", {
+          count: "exact",
+        })
+        .order("created_at", { ascending: false })
+        .range(from, to);
+      if (error) throw new Error(error.message);
+      return ok({
+        downloads: (rows ?? []) as ResumeDownloadsData["downloads"],
+        total: count ?? rows?.length ?? 0,
+        page,
+        pageSize,
+      });
+    },
+  );
 
 
 export type AdminActivityData = { entries: AdminActivityEntry[] };
