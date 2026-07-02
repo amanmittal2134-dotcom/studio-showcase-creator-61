@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
-  Browser,
-  Phone,
 } from "@/components/case-study";
 import { caseStudyHead } from "@/lib/seo";
 
