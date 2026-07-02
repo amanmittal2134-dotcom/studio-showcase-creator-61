@@ -210,6 +210,7 @@ function AdminPage() {
         pageSize: downloadsPageSize,
         sort: downloadsSort,
         ...range,
+        ...(downloadsSource !== "all" ? { source: downloadsSource } : {}),
       },
     })
       .then((res) => {
@@ -231,7 +232,18 @@ function AdminPage() {
         });
         if (info.category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads, downloadsPage, downloadsSort, computeRangeIso]);
+  }, [fetchDownloads, downloadsPage, downloadsSort, downloadsSource, computeRangeIso]);
+
+  const loadDownloadSources = useCallback(() => {
+    fetchDownloadSources()
+      .then((res) => {
+        if (!res.authenticated) return;
+        setDownloadsSources(res.data.sources);
+      })
+      .catch((e: unknown) => {
+        devLog("loadDownloadSources failed", e);
+      });
+  }, [fetchDownloadSources]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
