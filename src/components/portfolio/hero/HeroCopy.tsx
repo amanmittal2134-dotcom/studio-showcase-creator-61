@@ -12,7 +12,7 @@ const STATS = [
 
 export function HeroCopy() {
   return (
-    <div className="text-center lg:text-left">
+    <div data-testid="hero-copy" className="text-center lg:text-left">
       <motion.h1
         aria-label="Aman Mittal — UI/UX Product Designer, Crafting Intuitive Experiences"
         className="font-display font-light leading-[1.02] tracking-[-0.03em] text-[clamp(1.65rem,7.4vw,4.5rem)] sm:text-[clamp(1.85rem,8vw,4.5rem)]"

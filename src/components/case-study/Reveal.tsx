@@ -19,6 +19,7 @@ export function Reveal({
   const reduce = useReducedMotion();
   return (
     <motion.div
+      data-testid="reveal"
       variants={reduce ? undefined : fadeUp}
       initial={reduce ? undefined : "hidden"}
       whileInView={reduce ? undefined : "show"}
