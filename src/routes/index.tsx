@@ -10,6 +10,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
+import { SeoIntro } from "@/components/portfolio/SeoIntro";
 import { About } from "@/components/portfolio/About";
 import { Process } from "@/components/portfolio/Process";
 import { Experience } from "@/components/portfolio/Experience";
@@ -23,14 +24,14 @@ import { SiteFooter } from "@/components/portfolio/SiteFooter";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aman Mittal — UI/UX & Product Designer Portfolio" },
-      { name: "description", content: "Aman Mittal — UI/UX & Product Designer. Case studies across real estate, last-mile delivery, fintech, SaaS, hospitality and lighting hardware." },
-      { property: "og:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
-      { property: "og:description", content: "Aman Mittal — research-driven Product Designer. End-to-end product design across web and mobile." },
+      { title: "UI/UX Portfolio — Aman Mittal, Product Designer (Meerut, India)" },
+      { name: "description", content: "UI/UX portfolio of Aman Mittal — product designer in Meerut, India, working remotely with SaaS, fintech, real-estate, delivery and healthcare teams. 15 case studies + design blog." },
+      { property: "og:title", content: "UI/UX Portfolio — Aman Mittal, Product Designer (Meerut, India)" },
+      { property: "og:description", content: "Product design case studies across real estate, delivery, fintech, SaaS and healthcare. Based in India, working remotely worldwide." },
       { property: "og:url", content: "https://uxaman.space/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
-      { name: "twitter:description", content: "Aman Mittal — research-driven Product Designer. End-to-end product design across web and mobile." },
+      { name: "twitter:title", content: "UI/UX Portfolio — Aman Mittal, Product Designer" },
+      { name: "twitter:description", content: "15 case studies + a design blog from a research-driven product designer based in Meerut, India." },
     ],
     links: [{ rel: "canonical", href: "https://uxaman.space/" }],
     scripts: [
@@ -73,6 +74,7 @@ function Index() {
       <Nav />
       <Hero />
       <Marquee />
+      <SeoIntro />
       <About />
       <Process />
       <Experience />

@@ -3,6 +3,7 @@
  * social links, and the copyright line. The year is computed at render
  * time so it stays fresh without a rebuild.
  */
+import { Link } from "@tanstack/react-router";
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
@@ -37,7 +38,8 @@ export function SiteFooter() {
           <div className="md:col-span-2">
             <div className="text-xs uppercase tracking-[0.2em] text-background/75">Navigate</div>
             <ul className="mt-6 space-y-4 text-base">
-              <li><a href="#work" className="hover:text-accent transition-colors">Work</a></li>
+              <li><Link to="/work" className="hover:text-accent transition-colors">Case studies</Link></li>
+              <li><Link to="/blog" className="hover:text-accent transition-colors">Design blog</Link></li>
               <li><a href="#process" className="hover:text-accent transition-colors">Process</a></li>
               <li><a href="#about" className="hover:text-accent transition-colors">About</a></li>
             </ul>
