@@ -15,7 +15,16 @@
 import { test, expect } from "@playwright/test";
 
 const ROUTES = [
+  "/",
   "/admin",
+  "/design-system",
+  "/blog",
+  "/blog/designer-developer-handoff",
+  "/blog/figma-design-system-guide",
+  "/blog/how-to-write-ui-ux-case-study",
+  "/blog/ux-case-study-template",
+  "/blog/ux-portfolio-mistakes",
+  "/blog/ux-research-on-a-budget",
   "/work",
   "/work/propease",
   "/work/orderuk",
