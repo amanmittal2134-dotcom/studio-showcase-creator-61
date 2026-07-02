@@ -155,7 +155,8 @@ function AdminPage() {
   }, [fetchMessages]);
 
   const loadDownloads = useCallback(() => {
-    fetchDownloads()
+    setDownloads(null);
+    fetchDownloads({ data: { page: downloadsPage, pageSize: downloadsPageSize } })
       .then((res) => {
         if (!res.authenticated) {
           setAuthed(false);
@@ -169,7 +170,7 @@ function AdminPage() {
         const { category } = describeError(e);
         if (category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads]);
+  }, [fetchDownloads, downloadsPage]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
