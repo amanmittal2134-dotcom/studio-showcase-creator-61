@@ -1,44 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Nav } from "@/components/portfolio/Nav";
-import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import { PageShell } from "@/components/layout/PageShell";
+import { blogArticleHead } from "@/lib/seo";
 
-const URL = "https://uxaman.space/blog/ux-portfolio-mistakes";
 const TITLE = "10 UX Portfolio Mistakes That Cost You Interviews (2026)";
 const DESCRIPTION =
   "The most common UX portfolio mistakes hiring managers reject in under a minute — and how to fix them with stronger framing, visuals, and outcomes.";
 const PUBLISHED = "2026-06-10";
 
 export const Route = createFileRoute("/blog/ux-portfolio-mistakes")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: URL },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: TITLE,
-          description: DESCRIPTION,
-          datePublished: PUBLISHED,
-          dateModified: PUBLISHED,
-          author: { "@type": "Person", name: "Aman Mittal", url: "https://uxaman.space" },
-          mainEntityOfPage: URL,
-        }),
-      },
-    ],
-  }),
+  head: () =>
+    blogArticleHead({
+      path: "/blog/ux-portfolio-mistakes",
+      title: TITLE,
+      description: DESCRIPTION,
+      datePublished: PUBLISHED,
+    }),
   component: () => (
     <LoadGate>
       <PortfolioMistakesPage />
@@ -112,9 +89,7 @@ const MISTAKES = [
 
 function PortfolioMistakesPage() {
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      <Nav />
-
+    <PageShell variant="blog">
       <article className="px-6 pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
@@ -157,8 +132,6 @@ function PortfolioMistakesPage() {
           </Section>
         </div>
       </article>
-
-      <SiteFooter />
-    </main>
+    </PageShell>
   );
 }

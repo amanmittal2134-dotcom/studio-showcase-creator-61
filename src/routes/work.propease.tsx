@@ -4,13 +4,13 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
 import {
-  TopBar,
   SectionLabel,
   Browser,
   ScreenGrid,
   CTAFooter,
   Reveal,
 } from "@/components/case-study";
+import { PageShell } from "@/components/layout/PageShell";
 
 import mainPage from "@/assets/propease/propease-main-page.png.asset.json";
 import loginMain from "@/assets/propease/propease-login-main-page.png.asset.json";
@@ -100,8 +100,7 @@ function CaseStudy() {
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      <TopBar name="Propease" />
+    <PageShell variant="case-study" name="Propease">
 
       {/* HERO */}
       <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
@@ -501,6 +500,6 @@ function CaseStudy() {
         heading="Real estate is anxious. The app shouldn't be."
         body="Propease proved that a single, calm product can hold an entire industry. The win wasn't the screen count — it was the silence between them."
       />
-    </main>
+    </PageShell>
   );
 }

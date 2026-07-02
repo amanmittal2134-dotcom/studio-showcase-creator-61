@@ -67,3 +67,66 @@ export function caseStudyHead(input: CaseStudyHeadInput) {
     ],
   };
 }
+
+type BlogArticleHeadInput = {
+  /** Route path, e.g. "/blog/ux-portfolio-mistakes". */
+  path: string;
+  title: string;
+  description: string;
+  /** ISO date, e.g. "2026-06-10". Used for datePublished + dateModified. */
+  datePublished: string;
+  /** Optional override for the modification date; defaults to `datePublished`. */
+  dateModified?: string;
+  /** Optional Open Graph image (absolute or site-relative). */
+  image?: string;
+};
+
+/**
+ * Standard head payload for blog articles under `/blog/*`.
+ * Emits title/description, Open Graph, Twitter card, canonical link,
+ * and a JSON-LD `Article` block. Keeps every article's SEO shape identical.
+ */
+export function blogArticleHead(input: BlogArticleHeadInput) {
+  const url = absUrl(input.path);
+  const image = input.image ? absUrl(input.image) : undefined;
+  const modified = input.dateModified ?? input.datePublished;
+
+  const meta: Array<Record<string, string>> = [
+    { title: input.title },
+    { name: "description", content: input.description },
+    { property: "og:title", content: input.title },
+    { property: "og:description", content: input.description },
+    { property: "og:url", content: url },
+    { property: "og:type", content: "article" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: input.title },
+    { name: "twitter:description", content: input.description },
+  ];
+  if (image) {
+    meta.push(
+      { property: "og:image", content: image },
+      { name: "twitter:image", content: image },
+    );
+  }
+
+  return {
+    meta,
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: input.title,
+          description: input.description,
+          datePublished: input.datePublished,
+          dateModified: modified,
+          author: { "@type": "Person", name: "Aman Mittal", url: SITE_URL },
+          mainEntityOfPage: url,
+          ...(image ? { image } : {}),
+        }),
+      },
+    ],
+  };
+}

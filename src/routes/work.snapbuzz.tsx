@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
-  TopBar,
   SectionLabel,
   Reveal,
 } from "@/components/case-study";
+import { PageShell } from "@/components/layout/PageShell";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -67,8 +67,7 @@ function CaseStudy() {
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      <TopBar name="Snapbuzz" />
+    <PageShell variant="case-study" name="Snapbuzz">
 
       {/* HERO */}
       <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
@@ -542,6 +541,6 @@ function CaseStudy() {
           </Reveal>
         </div>
       </section>
-    </main>
+    </PageShell>
   );
 }

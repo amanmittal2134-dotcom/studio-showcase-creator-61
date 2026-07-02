@@ -1,44 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Nav } from "@/components/portfolio/Nav";
-import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import { PageShell } from "@/components/layout/PageShell";
+import { blogArticleHead } from "@/lib/seo";
 
-const URL = "https://uxaman.space/blog/how-to-write-ui-ux-case-study";
 const TITLE = "How to Write a UI/UX Case Study (2026 Guide)";
 const DESCRIPTION =
   "Step-by-step guide to writing UI/UX case studies hiring managers actually read — structure, storytelling, visuals, and examples.";
 const PUBLISHED = "2026-06-09";
 
 export const Route = createFileRoute("/blog/how-to-write-ui-ux-case-study")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: URL },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: TITLE,
-          description: DESCRIPTION,
-          datePublished: PUBLISHED,
-          dateModified: PUBLISHED,
-          author: { "@type": "Person", name: "Aman Mittal", url: "https://uxaman.space" },
-          mainEntityOfPage: URL,
-        }),
-      },
-    ],
-  }),
+  head: () =>
+    blogArticleHead({
+      path: "/blog/how-to-write-ui-ux-case-study",
+      title: TITLE,
+      description: DESCRIPTION,
+      datePublished: PUBLISHED,
+    }),
   component: () => (
     <LoadGate>
       <GuidePage />
@@ -59,9 +36,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function GuidePage() {
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      <Nav />
-
+    <PageShell variant="blog">
       <article className="px-6 pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link
@@ -211,8 +186,6 @@ function GuidePage() {
           </div>
         </div>
       </article>
-
-      <SiteFooter />
-    </main>
+    </PageShell>
   );
 }
