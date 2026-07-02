@@ -466,7 +466,34 @@ function AdminPage() {
               </div>
             </div>
           </div>
-          {downloads && downloads.length > 0 && (
+          {downloadsError && (
+            <div
+              role="alert"
+              className="mt-5 rounded-xl border border-destructive/40 bg-destructive/5 p-5"
+            >
+              <div className="flex items-start justify-between gap-4 flex-wrap">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-destructive">
+                    {downloadsError.title}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {downloadsError.description}
+                  </p>
+                  <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">
+                    Category · {downloadsError.category}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadDownloads}
+                  className="rounded-full border border-destructive/40 px-3 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/10 transition"
+                >
+                  Retry
+                </button>
+              </div>
+            </div>
+          )}
+          {!downloadsError && downloads && downloads.length > 0 && (
             <ul className="mt-5 divide-y divide-border pr-1">
               {downloads.map((d) => (
                 <li
@@ -484,7 +511,7 @@ function AdminPage() {
               ))}
             </ul>
           )}
-          {downloads && downloads.length === 0 && downloadsPage === 1 && (
+          {!downloadsError && downloads && downloads.length === 0 && downloadsPage === 1 && (
             <div className="mt-5 rounded-xl border border-dashed border-border p-8 text-center">
               <p className="text-sm font-medium">No resume downloads yet</p>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -492,7 +519,7 @@ function AdminPage() {
               </p>
             </div>
           )}
-          {!downloads && (
+          {!downloadsError && !downloads && (
             <ul
               className="mt-5 divide-y divide-border pr-1"
               aria-busy="true"
