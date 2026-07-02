@@ -223,7 +223,8 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
 export const markMessageRead = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    await requireSession();
+    await requireSession("markMessageRead");
+
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
