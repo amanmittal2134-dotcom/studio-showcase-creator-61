@@ -392,7 +392,9 @@ function LoginForm({
           try {
             await onLogin(email, password);
           } catch (err) {
-            setError((err as Error).message);
+            devLog("admin login failed", err);
+            const { description } = describeError(err);
+            setError(description);
           } finally {
             setBusy(false);
           }
