@@ -13,6 +13,7 @@
  *   bun run test:visual:update
  */
 import { test, expect } from "@playwright/test";
+import { stabilize } from "./helpers/stabilize";
 
 const ROUTES = [
   "/",
