@@ -296,6 +296,7 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         sort: z.enum(["newest", "oldest"]).optional(),
         from: z.string().datetime().optional(),
         to: z.string().datetime().optional(),
+        source: z.string().min(1).max(50).optional(),
       })
       .superRefine((v, ctx) => {
         const r = dateRangeSchema.safeParse({ from: v.from, to: v.to });
