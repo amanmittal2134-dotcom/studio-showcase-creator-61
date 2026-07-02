@@ -23,6 +23,7 @@ import routesCreating from "@/assets/airship/routes-creating.png.asset.json";
 import riderHome from "@/assets/airship/rider-home.png.asset.json";
 import riderOrderDetails from "@/assets/airship/rider-order-details.png.asset.json";
 import riderVerify from "@/assets/airship/rider-verify.png.asset.json";
+import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/airshipsend")({
   head: () =>

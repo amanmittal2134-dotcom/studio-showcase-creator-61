@@ -15,6 +15,7 @@ import login from "@/assets/luxehaven/11_login.jpg.asset.json";
 import roomList from "@/assets/luxehaven/14_room_list.jpg.asset.json";
 import roomDetails1 from "@/assets/luxehaven/15_room_details.jpg.asset.json";
 import roomDetails2 from "@/assets/luxehaven/16_room_details.jpg.asset.json";
+import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/luxehaven")({
   ssr: false,
@@ -40,37 +41,7 @@ const cream = "oklch(0.96 0.02 85)";
 
 /* ----------------- Helpers ----------------- */
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-      className={className ? `${className} motion-reveal` : "motion-reveal"}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
   return (

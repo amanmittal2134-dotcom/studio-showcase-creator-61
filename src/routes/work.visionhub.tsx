@@ -24,6 +24,7 @@ import payroll from "@/assets/visionhub/payroll.png.asset.json";
 import payrollAdd from "@/assets/visionhub/payroll-add-salary.png.asset.json";
 import calendar from "@/assets/visionhub/calendar.png.asset.json";
 import signIn from "@/assets/visionhub/sing-in.png.asset.json";
+import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/visionhub")({
   ssr: false,
@@ -43,37 +44,7 @@ export const Route = createFileRoute("/work/visionhub")({
 
 /* ---------- helpers ---------- */
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-      className={className ? `${className} motion-reveal` : "motion-reveal"}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
   return (

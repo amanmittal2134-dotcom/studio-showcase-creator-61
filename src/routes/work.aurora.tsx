@@ -12,6 +12,8 @@ import proofSlice from "@/assets/aurora/proof.jpg.asset.json";
 import pricingSlice from "@/assets/aurora/pricing.jpg.asset.json";
 import faqSlice from "@/assets/aurora/faq.jpg.asset.json";
 import finalSlice from "@/assets/aurora/final.jpg.asset.json";
+import { Reveal } from "@/components/case-study/Reveal";
+import { ease } from "@/components/case-study/tokens";
 
 const auroraFaq: { q: string; a: string }[] = [
   {
@@ -71,34 +73,7 @@ export const Route = createFileRoute("/work/aurora")({
   component: () => (<LoadGate><CaseStudy /></LoadGate>),
 });
 
-const ease = [0.16, 1, 0.3, 1] as const;
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
-};
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-      className={className ? `${className} motion-reveal` : "motion-reveal"}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
   return (
