@@ -18,7 +18,8 @@
  * Regenerate baselines after an intentional change:
  *   bun run test:visual:update -- components.spec.ts
  */
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
+import { stabilize, resettle } from "./helpers/stabilize";
 
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 900 },
