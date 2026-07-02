@@ -209,7 +209,7 @@ function CaseStudy() {
       </section>
 
       {/* STATS */}
-      <section className="px-6 py-20 border-y border-border bg-foreground text-background">
+      <section data-testid="case-stats" className="px-6 py-20 border-y border-border bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
           {[
             { n: "100+", l: "Screens shipped" },
