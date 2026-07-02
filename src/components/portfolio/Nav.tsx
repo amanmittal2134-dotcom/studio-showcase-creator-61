@@ -17,6 +17,7 @@ export function Nav() {
   const [active, setActive] = useState<string>("");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
+  const { url: resumeUrl, filename: resumeFilename } = useResumeUrl();
 
 
   useEffect(() => {
