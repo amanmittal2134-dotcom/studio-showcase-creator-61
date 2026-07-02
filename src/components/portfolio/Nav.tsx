@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import resumeAsset from "@/assets/Aman Resume.pdf.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
 import { trackResumeDownload } from "@/lib/track-resume";
+import { useResumeUrl } from "@/lib/use-resume-url";
 
 
 
