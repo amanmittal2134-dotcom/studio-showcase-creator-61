@@ -494,7 +494,7 @@ function AdminPage() {
               );
             })}
           </ul>
-          </ul>
+
         )}
         </SectionErrorBoundary>
       </div>
