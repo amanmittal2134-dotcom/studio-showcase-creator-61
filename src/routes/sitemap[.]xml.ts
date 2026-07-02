@@ -42,6 +42,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/figma-design-system-guide", lastmod: "2026-06-10", changefreq: "monthly", priority: "0.7" },
           { path: "/blog/ux-research-on-a-budget", lastmod: "2026-06-10", changefreq: "monthly", priority: "0.7" },
           { path: "/blog/designer-developer-handoff", lastmod: "2026-06-10", changefreq: "monthly", priority: "0.7" },
+          { path: "/design-system", lastmod: "2026-07-02", changefreq: "monthly", priority: "0.5" },
         ];
 
         const urls = entries.map((e) =>
