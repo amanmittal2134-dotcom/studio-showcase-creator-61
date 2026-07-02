@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "test:a11y": "node scripts/a11y.mjs",
     "test:smoke": "node scripts/smoke.mjs",
-    "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs"
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs && playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
