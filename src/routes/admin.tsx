@@ -177,14 +177,35 @@ function AdminPage() {
       .finally(() => setLoading(false));
   }, [fetchMessages]);
 
+  const computeRangeIso = useCallback((): { from?: string; to?: string } => {
+    if (downloadsRange === "all") return {};
+    if (downloadsRange === "custom") {
+      const range: { from?: string; to?: string } = {};
+      if (downloadsFrom) {
+        const d = new Date(`${downloadsFrom}T00:00:00`);
+        if (!Number.isNaN(d.getTime())) range.from = d.toISOString();
+      }
+      if (downloadsTo) {
+        const d = new Date(`${downloadsTo}T23:59:59.999`);
+        if (!Number.isNaN(d.getTime())) range.to = d.toISOString();
+      }
+      return range;
+    }
+    const days = downloadsRange === "7d" ? 7 : downloadsRange === "30d" ? 30 : 90;
+    const from = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+    return { from: from.toISOString() };
+  }, [downloadsRange, downloadsFrom, downloadsTo]);
+
   const loadDownloads = useCallback(() => {
     setDownloads(null);
     setDownloadsError(null);
+    const range = computeRangeIso();
     fetchDownloads({
       data: {
         page: downloadsPage,
         pageSize: downloadsPageSize,
         sort: downloadsSort,
+        ...range,
       },
     })
       .then((res) => {
@@ -206,7 +227,7 @@ function AdminPage() {
         });
         if (info.category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads, downloadsPage, downloadsSort]);
+  }, [fetchDownloads, downloadsPage, downloadsSort, computeRangeIso]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
