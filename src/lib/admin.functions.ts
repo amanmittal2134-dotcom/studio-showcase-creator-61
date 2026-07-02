@@ -81,6 +81,22 @@ export const adminLogout = createServerFn({ method: "POST" }).handler(async () =
   return { ok: true };
 });
 
+// One-time helper: verify the current password, then return a scrypt hash
+// string to paste into the ADMIN_PASSWORD_HASH secret. Gated by admin session.
+export const generateAdminPasswordHash = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ password: z.string().min(1).max(200) }))
+  .handler(async ({ data }) => {
+    const { getSessionCookieFromHeader, verifySessionToken, verifyAdminCredentials, hashPassword } =
+      await import("./admin.server");
+    const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
+    if (!verifySessionToken(token)) throw new Error("Unauthorized");
+    const email = process.env.ADMIN_EMAIL ?? "";
+    if (!verifyAdminCredentials(email, data.password)) {
+      throw new Error("Password does not match current admin password");
+    }
+    return { hash: hashPassword(data.password) };
+  });
+
 async function requireSession() {
   const { getSessionCookieFromHeader, verifySessionToken } = await import(
     "./admin.server"
