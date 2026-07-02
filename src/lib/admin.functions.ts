@@ -348,3 +348,87 @@ export const getAdminActivityLog = createServerFn({ method: "POST" }).handler(
     return ok({ entries: readAdminActivity() });
   },
 );
+
+
+// -------- Resume upload management --------
+
+const RESUME_BUCKET = "resumes";
+const RESUME_OBJECT_KEY = "current.pdf";
+const RESUME_MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+
+export type ResumeInfo = {
+  hasUpload: boolean;
+  updatedAt: string | null;
+  size: number | null;
+};
+
+/**
+ * Public server fn: returns metadata about the currently uploaded resume so
+ * the site can build a stable download URL with a cache-busting version.
+ * Returns `hasUpload:false` when no admin upload exists yet; callers fall
+ * back to the bundled asset.
+ */
+export const getResumeInfo = createServerFn({ method: "GET" }).handler(
+  async (): Promise<ResumeInfo> => {
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { data, error } = await supabaseAdmin.storage
+      .from(RESUME_BUCKET)
+      .list("", { search: RESUME_OBJECT_KEY, limit: 1 });
+    if (error) return { hasUpload: false, updatedAt: null, size: null };
+    const obj = data?.find((o) => o.name === RESUME_OBJECT_KEY);
+    if (!obj) return { hasUpload: false, updatedAt: null, size: null };
+    const size =
+      (obj.metadata as { size?: number } | null)?.size ?? null;
+    return {
+      hasUpload: true,
+      updatedAt: obj.updated_at ?? obj.created_at ?? null,
+      size,
+    };
+  },
+);
+
+export const uploadResume = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => {
+    if (!(data instanceof FormData)) {
+      throw new Error("Expected multipart/form-data upload");
+    }
+    const file = data.get("file");
+    if (!(file instanceof File)) {
+      throw new Error("Missing file");
+    }
+    if (file.size === 0) throw new Error("File is empty");
+    if (file.size > RESUME_MAX_BYTES) {
+      throw new Error(
+        `File too large (max ${Math.round(RESUME_MAX_BYTES / (1024 * 1024))}MB)`,
+      );
+    }
+    if (file.type && file.type !== "application/pdf") {
+      throw new Error("Only PDF files are allowed");
+    }
+    return { file };
+  })
+  .handler(async ({ data }) => {
+    await requireSession("uploadResume");
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const bytes = new Uint8Array(await data.file.arrayBuffer());
+    const { error } = await supabaseAdmin.storage
+      .from(RESUME_BUCKET)
+      .upload(RESUME_OBJECT_KEY, bytes, {
+        contentType: "application/pdf",
+        upsert: true,
+        cacheControl: "300",
+      });
+    if (error) throw new Error(error.message);
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    recordAdminActivity({
+      event: "resume_uploaded",
+      ip: getClientIp(),
+      detail: `size=${data.file.size}`,
+    });
+    return { ok: true, size: data.file.size, updatedAt: new Date().toISOString() };
+  });
+

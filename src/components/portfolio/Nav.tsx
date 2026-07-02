@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import resumeAsset from "@/assets/Aman Resume.pdf.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
 import { trackResumeDownload } from "@/lib/track-resume";
+import { useResumeUrl } from "@/lib/use-resume-url";
 
 
 
@@ -17,6 +17,7 @@ export function Nav() {
   const [active, setActive] = useState<string>("");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
+  const { url: resumeUrl, filename: resumeFilename } = useResumeUrl();
 
 
   useEffect(() => {
@@ -102,8 +103,8 @@ export function Nav() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <a
-            href={`${resumeAsset.url}?v=${resumeAsset.asset_id}`}
-            download={resumeAsset.original_filename}
+            href={resumeUrl}
+            download={resumeFilename}
             onClick={() => trackResumeDownload("nav")}
             aria-label="Download CV"
             data-analytics="resume-download"
