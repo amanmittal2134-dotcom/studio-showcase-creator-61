@@ -67,10 +67,12 @@ function AdminPage() {
   const [messages, setMessages] = useState<Message[] | null>(null);
   const [downloads, setDownloads] = useState<Download[] | null>(null);
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
+  const [activity, setActivity] = useState<AdminActivityEntry[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+
 
   const login = useServerFn(adminLogin);
   const logout = useServerFn(adminLogout);
