@@ -105,6 +105,15 @@ async function requireSession() {
   if (!verifySessionToken(token)) throw new Error("Unauthorized");
 }
 
+async function hasValidSession(): Promise<boolean> {
+  const { getSessionCookieFromHeader, verifySessionToken } = await import(
+    "./admin.server"
+  );
+  return verifySessionToken(
+    getSessionCookieFromHeader(getRequestHeader("cookie")),
+  );
+}
+
 export const adminMe = createServerFn({ method: "POST" }).handler(async () => {
   try {
     await requireSession();
