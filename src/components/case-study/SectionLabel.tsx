@@ -3,6 +3,7 @@
  * Wrapped in <Reveal> so it fades in with the surrounding content.
  */
 import { Reveal } from "./Reveal";
+import { TYPO } from "@/lib/design-tokens";
 
 export function SectionLabel({
   index,
@@ -18,7 +19,7 @@ export function SectionLabel({
     <Reveal>
       <div className="inline-flex items-center gap-3 mb-6">
         {withRule && <span className="h-px w-10 bg-foreground/30" />}
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
+        <span className={`${TYPO.eyebrow} text-muted-foreground`}>
           {index} — {label}
         </span>
       </div>

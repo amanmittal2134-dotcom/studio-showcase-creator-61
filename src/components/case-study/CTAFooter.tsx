@@ -11,6 +11,7 @@
  * links back to the work index / home.
  */
 import { Link } from "@tanstack/react-router";
+import { SPACING, TYPO } from "@/lib/design-tokens";
 
 type Tone = "light" | "dark";
 
@@ -35,28 +36,28 @@ export function CTAFooter({
 }) {
   const isDark = tone === "dark";
   const sectionClass = isDark
-    ? "px-6 py-28 lg:py-36 bg-foreground text-background"
-    : "px-6 py-28 lg:py-36 text-center";
+    ? `${SPACING.gutterX} ${SPACING.sectionYLg} bg-foreground text-background`
+    : `${SPACING.gutterX} ${SPACING.sectionYLg} text-center`;
   const secondaryClass = isDark
     ? "inline-flex items-center gap-2 h-12 px-7 rounded-full border border-background/30 text-background text-sm font-medium hover:bg-background/10 transition-colors"
     : "inline-flex items-center gap-2 h-12 px-7 rounded-full border border-foreground/30 text-foreground text-sm font-medium hover:bg-foreground/5 transition-colors";
 
   return (
     <section className={sectionClass}>
-      <div className={`mx-auto max-w-3xl ${isDark ? "" : "text-center"}`}>
+      <div className={`${SPACING.containerNarrow} ${isDark ? "" : "text-center"}`}>
         <p
-          className={`text-[10px] font-bold tracking-[0.3em] uppercase mb-6 ${
+          className={`${TYPO.eyebrow} mb-6 ${
             isDark ? "text-background/60" : "text-muted-foreground"
           }`}
         >
           {eyebrow}
         </p>
-        <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
+        <h2 className={TYPO.sectionHeading}>
           {heading}
         </h2>
         {body && (
           <p
-            className={`mt-8 text-lg leading-relaxed ${
+            className={`mt-8 ${TYPO.bodyLg} ${
               isDark ? "text-background/70" : "text-muted-foreground"
             }`}
           >

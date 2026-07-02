@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { easeOutExpo } from "./tokens";
 import { DURATION } from "@/lib/motion-tokens";
+import { TYPO } from "@/lib/design-tokens";
+
 
 
 const STATS = [
@@ -111,15 +113,15 @@ export function HeroCopy() {
       </motion.div>
 
       <motion.div
-        className="mt-8 hidden sm:mt-12 sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] sm:text-xs"
+        className="mt-8 hidden sm:mt-12 sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: DURATION.base, ease: easeOutExpo, delay: 1.3 }}
       >
-        <span className="uppercase tracking-widest text-muted-foreground">Reviewed on</span>
-        <span className="font-display font-bold">Behance</span>
-        <span className="text-accent">★★★★★</span>
-        <span className="text-muted-foreground">731+ views</span>
+        <span className={`${TYPO.eyebrowLoose} text-muted-foreground`}>Reviewed on</span>
+        <span className="font-display font-bold text-xs">Behance</span>
+        <span className="text-accent text-xs">★★★★★</span>
+        <span className="text-muted-foreground text-xs">731+ views</span>
       </motion.div>
     </div>
   );
