@@ -494,12 +494,22 @@ function AdminPage() {
                 People who downloaded your CV.
               </p>
             </div>
-            <div className="text-right">
-              <div className="text-3xl font-semibold tabular-nums">
-                {downloads ? downloadsTotal : "—"}
-              </div>
-              <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                Total
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                disabled={csvExporting || !downloads || downloadsTotal === 0}
+                className="rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {csvExporting ? "Exporting…" : "Export CSV"}
+              </button>
+              <div className="text-right">
+                <div className="text-3xl font-semibold tabular-nums">
+                  {downloads ? downloadsTotal : "—"}
+                </div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                  Total
+                </div>
               </div>
             </div>
           </div>
