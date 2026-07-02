@@ -199,6 +199,14 @@ function AdminPage() {
       });
   }, [fetchActivity]);
 
+  const loadResumeInfo = useCallback(() => {
+    fetchResumeInfo()
+      .then((info) => setResumeInfo(info))
+      .catch((e: unknown) => {
+        devLog("loadResumeInfo failed", e);
+      });
+  }, [fetchResumeInfo]);
+
   useEffect(() => {
     me()
       .then((res) => setAuthed(res.authenticated))
@@ -210,8 +218,33 @@ function AdminPage() {
       loadMessages();
       loadDownloads();
       loadActivity();
+      loadResumeInfo();
     }
-  }, [authed, loadMessages, loadDownloads, loadActivity]);
+  }, [authed, loadMessages, loadDownloads, loadActivity, loadResumeInfo]);
+
+  const handleResumeUpload = async () => {
+    if (!resumeFile) return;
+    if (resumeFile.type && resumeFile.type !== "application/pdf") {
+      toast.error("Only PDF files are allowed");
+      return;
+    }
+    setResumeUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", resumeFile);
+      await uploadResumeFn({ data: fd });
+      toast.success("Resume updated");
+      setResumeFile(null);
+      loadResumeInfo();
+    } catch (e: unknown) {
+      devLog("uploadResume failed", e);
+      const { title, description, category } = describeError(e);
+      toast.error(title, { description });
+      if (category === "auth") setAuthed(false);
+    } finally {
+      setResumeUploading(false);
+    }
+  };
 
 
   const handleCopyEmail = async (id: string, email: string) => {
