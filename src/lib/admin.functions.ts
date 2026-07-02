@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
+import type { AdminActivityEntry } from "./admin-activity.server";
+
 
 // Ad-hoc in-memory per-IP rate limiter for admin login.
 // Note: state is per Worker isolate, not global — best-effort brute-force slowdown.
@@ -53,8 +55,15 @@ export const adminLogin = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const ip = getClientIp();
+    const { recordAdminActivity } = await import("./admin-activity.server");
     const rl = checkLoginRateLimit(ip);
     if (!rl.allowed) {
+      recordAdminActivity({
+        event: "login_rate_limited",
+        ip,
+        email: data.email,
+        detail: `retryAfterSec=${rl.retryAfterSec}`,
+      });
       throw new Error(
         `Too many login attempts. Try again in ${Math.ceil(rl.retryAfterSec / 60)} minute(s).`,
       );
@@ -66,20 +75,25 @@ export const adminLogin = createServerFn({ method: "POST" })
     } = await import("./admin.server");
     if (!verifyAdminCredentials(data.email, data.password)) {
       recordFailedLogin(ip);
+      recordAdminActivity({ event: "login_failed", ip, email: data.email });
       throw new Error("Invalid email or password");
     }
     clearLoginAttempts(ip);
     const token = issueSessionToken();
     setResponseHeader("Set-Cookie", buildSessionCookie(token));
+    recordAdminActivity({ event: "login_success", ip, email: data.email });
     return { ok: true };
   });
 
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
   const { buildClearSessionCookie } = await import("./admin.server");
+  const { recordAdminActivity } = await import("./admin-activity.server");
   setResponseHeader("Set-Cookie", buildClearSessionCookie());
+  recordAdminActivity({ event: "logout", ip: getClientIp() });
   return { ok: true };
 });
+
 
 // One-time helper: verify the current password, then return a scrypt hash
 // string to paste into the ADMIN_PASSWORD_HASH secret. Gated by admin session.
@@ -89,7 +103,17 @@ export const generateAdminPasswordHash = createServerFn({ method: "POST" })
     const { getSessionCookieFromHeader, verifySessionToken, verifyAdminCredentials, hashPassword } =
       await import("./admin.server");
     const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
-    if (!verifySessionToken(token)) throw new Error("Unauthorized");
+    if (!verifySessionToken(token)) {
+      const { recordAdminActivity } = await import("./admin-activity.server");
+      recordAdminActivity({
+        event: "forbidden",
+        ip: getClientIp(),
+        path: "generateAdminPasswordHash",
+        detail: token ? "invalid_or_expired_token" : "no_cookie",
+      });
+      throw new Error("Unauthorized");
+    }
+
     const email = process.env.ADMIN_EMAIL ?? "";
     if (!verifyAdminCredentials(email, data.password)) {
       throw new Error("Password does not match current admin password");
@@ -97,12 +121,21 @@ export const generateAdminPasswordHash = createServerFn({ method: "POST" })
     return { hash: hashPassword(data.password) };
   });
 
-async function requireSession() {
+async function requireSession(path?: string) {
   const { getSessionCookieFromHeader, verifySessionToken } = await import(
     "./admin.server"
   );
   const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
-  if (!verifySessionToken(token)) throw new Error("Unauthorized");
+  if (!verifySessionToken(token)) {
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    recordAdminActivity({
+      event: "forbidden",
+      ip: getClientIp(),
+      path: path ?? null,
+      detail: token ? "invalid_or_expired_token" : "no_cookie",
+    });
+    throw new Error("Unauthorized");
+  }
 }
 
 async function hasValidSession(): Promise<boolean> {
@@ -113,6 +146,7 @@ async function hasValidSession(): Promise<boolean> {
     getSessionCookieFromHeader(getRequestHeader("cookie")),
   );
 }
+
 
 /**
  * Standard shape for admin read-only server functions.
@@ -163,9 +197,15 @@ const EMPTY_CONTACT_MESSAGES: ContactMessagesData = { messages: [] };
 export const getContactMessages = createServerFn({ method: "POST" }).handler(
   async (): Promise<AdminReadResult<ContactMessagesData>> => {
     const cookie = getRequestHeader("cookie");
-    if (!cookie) return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_MISSING");
-    if (!(await hasValidSession()))
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getContactMessages" });
+      return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getContactMessages" });
       return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_EXPIRED");
+    }
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -179,10 +219,12 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
   },
 );
 
+
 export const markMessageRead = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    await requireSession();
+    await requireSession("markMessageRead");
+
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -197,7 +239,7 @@ export const markMessageRead = createServerFn({ method: "POST" })
 export const deleteMessage = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    await requireSession();
+    await requireSession("deleteMessage");
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -226,9 +268,16 @@ const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = { downloads: [], total: 0 };
 export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
   async (): Promise<AdminReadResult<ResumeDownloadsData>> => {
     const cookie = getRequestHeader("cookie");
-    if (!cookie) return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_MISSING");
-    if (!(await hasValidSession()))
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getResumeDownloads" });
+      return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getResumeDownloads" });
       return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_EXPIRED");
+    }
+
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -248,3 +297,24 @@ export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
   },
 );
 
+
+export type AdminActivityData = { entries: AdminActivityEntry[] };
+const EMPTY_ADMIN_ACTIVITY: AdminActivityData = { entries: [] };
+
+export const getAdminActivityLog = createServerFn({ method: "POST" }).handler(
+  async (): Promise<AdminReadResult<AdminActivityData>> => {
+    const { recordAdminActivity, readAdminActivity } = await import(
+      "./admin-activity.server"
+    );
+    const cookie = getRequestHeader("cookie");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getAdminActivityLog" });
+      return unauthenticated(EMPTY_ADMIN_ACTIVITY, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getAdminActivityLog" });
+      return unauthenticated(EMPTY_ADMIN_ACTIVITY, "SESSION_EXPIRED");
+    }
+    return ok({ entries: readAdminActivity() });
+  },
+);
