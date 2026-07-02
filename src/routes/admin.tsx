@@ -295,7 +295,7 @@ function AdminPage() {
   const handleExportCsv = async () => {
     setCsvExporting(true);
     try {
-      const res = await exportCsvFn();
+      const res = await exportCsvFn({ data: computeRangeIso() });
       if (!res.authenticated) {
         setAuthed(false);
         return;
