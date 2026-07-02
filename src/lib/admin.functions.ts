@@ -297,3 +297,24 @@ export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
   },
 );
 
+
+export type AdminActivityData = { entries: AdminActivityEntry[] };
+const EMPTY_ADMIN_ACTIVITY: AdminActivityData = { entries: [] };
+
+export const getAdminActivityLog = createServerFn({ method: "POST" }).handler(
+  async (): Promise<AdminReadResult<AdminActivityData>> => {
+    const { recordAdminActivity, readAdminActivity } = await import(
+      "./admin-activity.server"
+    );
+    const cookie = getRequestHeader("cookie");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getAdminActivityLog" });
+      return unauthenticated(EMPTY_ADMIN_ACTIVITY, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getAdminActivityLog" });
+      return unauthenticated(EMPTY_ADMIN_ACTIVITY, "SESSION_EXPIRED");
+    }
+    return ok({ entries: readAdminActivity() });
+  },
+);
