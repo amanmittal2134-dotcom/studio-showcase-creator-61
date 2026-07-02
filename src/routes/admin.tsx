@@ -13,6 +13,8 @@ import {
   deleteMessage,
   getResumeDownloads,
   getAdminActivityLog,
+  getResumeInfo,
+  uploadResume,
 } from "@/lib/admin.functions";
 import type { AdminActivityEntry } from "@/lib/admin-activity.server";
 
