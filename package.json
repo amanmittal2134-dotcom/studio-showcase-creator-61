@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "test:a11y": "node scripts/a11y.mjs",
     "test:smoke": "node scripts/smoke.mjs",
-    "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs"
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs && playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -73,6 +75,7 @@
   "devDependencies": {
     "@eslint/js": "^9.32.0",
     "@lovable.dev/vite-tanstack-config": "2.6.4",
+    "@playwright/test": "^1.61.1",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
