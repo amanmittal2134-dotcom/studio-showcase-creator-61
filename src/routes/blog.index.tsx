@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import { RelatedCaseStudies } from "@/components/blog/RelatedCaseStudies";
 
 const URL = "https://uxaman.space/blog";
 const TITLE = "Blog — UX Writing, Case Studies & Design Resources | Aman Mittal";
