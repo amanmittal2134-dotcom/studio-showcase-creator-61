@@ -129,10 +129,10 @@ function GalleryPage() {
   );
 
   const setQuery = (next: string) => {
-    void navigate({ search: (prev) => ({ ...prev, q: next }), replace: true });
+    void navigate({ search: (prev: GallerySearch) => ({ ...prev, q: next }), replace: true });
   };
   const setTag = (next: string) => {
-    void navigate({ search: (prev) => ({ ...prev, tag: next }), replace: true });
+    void navigate({ search: (prev: GallerySearch) => ({ ...prev, tag: next }), replace: true });
   };
   const clearAll = () => {
     void navigate({ search: { q: "", tag: "" }, replace: true });
