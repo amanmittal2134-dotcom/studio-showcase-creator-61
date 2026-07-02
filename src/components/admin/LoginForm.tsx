@@ -27,7 +27,7 @@ export function LoginForm({
   const [busy, setBusy] = useState(false);
 
   return (
-    <main className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 py-12">
+    <main data-testid="admin-login" className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 py-12">
       <form
         onSubmit={async (e) => {
           e.preventDefault();
