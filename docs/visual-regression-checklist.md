@@ -16,6 +16,11 @@ Run these first — if any fail, fix before doing the visual pass.
 - [ ] `bun run build` — production build succeeds, no warnings
 - [ ] `bunx tsgo --noEmit` — no TypeScript errors
 - [ ] `bun run lint` — no new ESLint errors
+- [ ] `bun run test:a11y` — automated axe-core scan of `/admin` and every
+      `/work/*` route. Fails on any new **serious** or **critical**
+      violation. Requires a dev server on `http://localhost:8080` (or
+      set `BASE_URL`) and one-time `bunx playwright install --with-deps
+      chromium`.
 - [ ] Browser DevTools **Console** clean on `/`, `/admin`, `/work/propease`
       (no red errors, no hydration warnings)
 - [ ] Browser DevTools **Network** — no 404s for images, fonts, or JSON
