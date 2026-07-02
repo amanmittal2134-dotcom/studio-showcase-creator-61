@@ -593,6 +593,27 @@ function AdminPage() {
                 </div>
               )}
               <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="uppercase tracking-widest">Source</span>
+                <select
+                  value={downloadsSource}
+                  onChange={(e) => {
+                    setDownloadsSource(e.target.value);
+                    setDownloadsPage(1);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/30 transition capitalize"
+                >
+                  <option value="all">All sources</option>
+                  {downloadsSources.map((s) => (
+                    <option key={s} value={s} className="capitalize">
+                      {s}
+                    </option>
+                  ))}
+                  {downloadsSource !== "all" && !downloadsSources.includes(downloadsSource) && (
+                    <option value={downloadsSource}>{downloadsSource}</option>
+                  )}
+                </select>
+              </label>
+              <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="uppercase tracking-widest">Sort</span>
                 <select
                   value={downloadsSort}
