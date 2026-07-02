@@ -84,7 +84,7 @@ function WorkIndex() {
         </div>
       </section>
 
-      <section className="px-6 pb-6" aria-labelledby="filter-heading">
+      <section data-testid="work-filters" className="px-6 pb-6" aria-labelledby="filter-heading">
         <h2 id="filter-heading" className="sr-only">Filter projects</h2>
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center justify-between gap-4 mb-4">
