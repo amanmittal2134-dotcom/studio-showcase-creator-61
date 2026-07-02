@@ -77,9 +77,17 @@ function WorkIndex() {
             <h1 className="lg:col-span-7 text-5xl md:text-6xl font-medium tracking-tight text-balance leading-[0.95]">
               Every case study <br className="hidden md:block" />& shipped product.
             </h1>
-            <p className="lg:col-span-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-md lg:pb-2 lg:ml-auto">
-              {work.length} projects across product, web, and mobile — from research to delivery.
-            </p>
+            <div className="lg:col-span-5 lg:ml-auto lg:pb-2 max-w-md space-y-3">
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                {work.length} projects across product, web, and mobile — from research to delivery.
+              </p>
+              <Link
+                to="/work/gallery"
+                className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline decoration-accent underline-offset-4 hover:text-accent transition-colors"
+              >
+                Search the gallery <span aria-hidden>→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
