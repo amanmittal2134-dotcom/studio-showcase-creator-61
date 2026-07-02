@@ -350,10 +350,29 @@ function AdminPage() {
             </ul>
           )}
           {downloads && downloads.length === 0 && downloadsPage === 1 && (
-            <p className="mt-5 text-sm text-muted-foreground">No downloads yet.</p>
+            <div className="mt-5 rounded-xl border border-dashed border-border p-8 text-center">
+              <p className="text-sm font-medium">No resume downloads yet</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                When someone downloads your CV, it will show up here with the source and timestamp.
+              </p>
+            </div>
           )}
           {!downloads && (
-            <p className="mt-5 text-sm text-muted-foreground">Loading downloads…</p>
+            <ul
+              className="mt-5 divide-y divide-border pr-1"
+              aria-busy="true"
+              aria-label="Loading resume downloads"
+            >
+              {Array.from({ length: Math.min(downloadsPageSize, 6) }).map((_, i) => (
+                <li
+                  key={i}
+                  className="py-2.5 flex items-center justify-between gap-4"
+                >
+                  <span className="h-5 w-20 rounded-full bg-muted animate-pulse" />
+                  <span className="h-3 w-40 rounded bg-muted animate-pulse" />
+                </li>
+              ))}
+            </ul>
           )}
           {downloadsTotal > downloadsPageSize && (
             <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground">
