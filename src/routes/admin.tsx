@@ -358,6 +358,83 @@ function AdminPage() {
 
         </header>
 
+        <SectionErrorBoundary label="resume upload" onRetry={loadResumeInfo}>
+        <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <div className="flex items-baseline justify-between gap-4 flex-wrap">
+            <div>
+              <h2 className="text-lg font-medium tracking-tight">Resume file</h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                Upload a PDF to replace the CV shown on the site. Max 10&nbsp;MB.
+              </p>
+            </div>
+            {resumeInfo?.hasUpload && (
+              <a
+                href={`/api/public/resume?v=${encodeURIComponent(
+                  resumeInfo.updatedAt ?? Date.now().toString(),
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 transition"
+              >
+                View current
+              </a>
+            )}
+          </div>
+
+          <div className="mt-4 text-xs text-muted-foreground">
+            {resumeInfo === null && "Loading current version…"}
+            {resumeInfo && !resumeInfo.hasUpload && (
+              <>No custom upload yet — the site is serving the bundled default CV.</>
+            )}
+            {resumeInfo?.hasUpload && (
+              <>
+                Current: <span className="font-mono">current.pdf</span>
+                {resumeInfo.size != null && (
+                  <> · {(resumeInfo.size / 1024).toFixed(0)} KB</>
+                )}
+                {resumeInfo.updatedAt && (
+                  <> · updated {new Date(resumeInfo.updatedAt).toLocaleString()}</>
+                )}
+              </>
+            )}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <label className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm cursor-pointer hover:border-foreground/40 transition">
+              <input
+                type="file"
+                accept="application/pdf,.pdf"
+                className="sr-only"
+                onChange={(e) => setResumeFile(e.target.files?.[0] ?? null)}
+              />
+              <span>{resumeFile ? "Change file" : "Choose PDF"}</span>
+            </label>
+            {resumeFile && (
+              <span className="text-xs text-muted-foreground truncate max-w-[220px]">
+                {resumeFile.name} · {(resumeFile.size / 1024).toFixed(0)} KB
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleResumeUpload}
+              disabled={!resumeFile || resumeUploading}
+              className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {resumeUploading ? "Uploading…" : "Upload & replace"}
+            </button>
+            {resumeFile && !resumeUploading && (
+              <button
+                type="button"
+                onClick={() => setResumeFile(null)}
+                className="text-xs text-muted-foreground hover:text-foreground transition"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </section>
+        </SectionErrorBoundary>
+
         <SectionErrorBoundary label="resume downloads" onRetry={loadDownloads}>
         <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
 
