@@ -162,7 +162,7 @@ function CaseStudy() {
       </section>
 
       {/* META */}
-      <section className="border-y border-border bg-secondary/30 px-6 py-14">
+      <section data-testid="case-meta" className="border-y border-border bg-secondary/30 px-6 py-14">
         <div className="mx-auto max-w-[1200px] grid grid-cols-2 md:grid-cols-5 gap-8">
           {[
             { k: "Client", v: "Propease" },
