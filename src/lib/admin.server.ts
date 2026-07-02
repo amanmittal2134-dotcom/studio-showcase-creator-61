@@ -1,8 +1,15 @@
 // Server-only admin helpers. Never imported by client code.
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
 const COOKIE_NAME = "uxaman_admin_session";
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+
+// scrypt parameters (OWASP-aligned defaults for interactive auth on Workers)
+const SCRYPT_N = 16384; // 2^14
+const SCRYPT_r = 8;
+const SCRYPT_p = 1;
+const SCRYPT_KEYLEN = 64;
+const SCRYPT_SALT_BYTES = 16;
 
 function getSecret(): string {
   const s = process.env.ADMIN_SESSION_SECRET;
@@ -12,23 +19,75 @@ function getSecret(): string {
   return s;
 }
 
-export function getAdminCredentials() {
+function getAdminEmail(): string {
   const email = process.env.ADMIN_EMAIL;
-  const password = process.env.ADMIN_PASSWORD;
-  if (!email || !password) {
-    throw new Error("Server misconfigured: ADMIN_EMAIL / ADMIN_PASSWORD missing");
+  if (!email) throw new Error("Server misconfigured: ADMIN_EMAIL missing");
+  return email;
+}
+
+/**
+ * Hash a password using scrypt. Output format:
+ *   scrypt$<N>$<r>$<p>$<saltB64>$<hashB64>
+ * Store the whole string as ADMIN_PASSWORD_HASH.
+ */
+export function hashPassword(password: string): string {
+  const salt = randomBytes(SCRYPT_SALT_BYTES);
+  const hash = scryptSync(password, salt, SCRYPT_KEYLEN, {
+    N: SCRYPT_N,
+    r: SCRYPT_r,
+    p: SCRYPT_p,
+  });
+  return `scrypt$${SCRYPT_N}$${SCRYPT_r}$${SCRYPT_p}$${salt.toString("base64")}$${hash.toString("base64")}`;
+}
+
+/** Constant-time verify of a plaintext password against a stored scrypt hash. */
+export function verifyPasswordHash(password: string, stored: string): boolean {
+  const parts = stored.split("$");
+  if (parts.length !== 6 || parts[0] !== "scrypt") return false;
+  const N = Number(parts[1]);
+  const r = Number(parts[2]);
+  const p = Number(parts[3]);
+  if (!Number.isFinite(N) || !Number.isFinite(r) || !Number.isFinite(p)) return false;
+  let salt: Buffer;
+  let expected: Buffer;
+  try {
+    salt = Buffer.from(parts[4], "base64");
+    expected = Buffer.from(parts[5], "base64");
+  } catch {
+    return false;
   }
-  return { email, password };
+  let actual: Buffer;
+  try {
+    actual = scryptSync(password, salt, expected.length, { N, r, p });
+  } catch {
+    return false;
+  }
+  if (actual.length !== expected.length) return false;
+  return timingSafeEqual(actual, expected);
 }
 
 export function verifyAdminCredentials(email: string, password: string): boolean {
-  const creds = getAdminCredentials();
-  const emailOk = email.trim().toLowerCase() === creds.email.trim().toLowerCase();
-  // Constant-time password compare
+  const expectedEmail = getAdminEmail();
+  const emailOk =
+    email.trim().toLowerCase() === expectedEmail.trim().toLowerCase();
+  if (!emailOk) return false;
+
+  const storedHash = process.env.ADMIN_PASSWORD_HASH;
+  if (storedHash && storedHash.startsWith("scrypt$")) {
+    return verifyPasswordHash(password, storedHash);
+  }
+
+  // Backward-compat fallback: plaintext ADMIN_PASSWORD.
+  // Remove ADMIN_PASSWORD once ADMIN_PASSWORD_HASH is set.
+  const plaintext = process.env.ADMIN_PASSWORD;
+  if (!plaintext) {
+    throw new Error(
+      "Server misconfigured: set ADMIN_PASSWORD_HASH (preferred) or ADMIN_PASSWORD",
+    );
+  }
   const a = Buffer.from(password);
-  const b = Buffer.from(creds.password);
-  const passwordOk = a.length === b.length && timingSafeEqual(a, b);
-  return emailOk && passwordOk;
+  const b = Buffer.from(plaintext);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 function sign(payload: string): string {
