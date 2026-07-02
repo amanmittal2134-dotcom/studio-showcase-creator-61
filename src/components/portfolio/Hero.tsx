@@ -1,3 +1,10 @@
+/**
+ * Landing-page hero section.
+ *
+ * Composes the decorative background, the copy column (headline + CTA), and
+ * the portrait column into a responsive two-column grid. Sub-components live
+ * in `./hero/` and can be swapped independently.
+ */
 import { HeroBackground } from "./hero/HeroBackground";
 import { HeroCopy } from "./hero/HeroCopy";
 import { HeroPortrait } from "./hero/HeroPortrait";

@@ -1,3 +1,13 @@
+/**
+ * /admin route — private dashboard.
+ *
+ * Bootstraps by calling `adminMe()` to detect an existing session cookie.
+ * If unauthenticated, renders <LoginForm/>; otherwise renders the four
+ * dashboard panels (resume upload, resume downloads, activity log, contact
+ * messages). Each panel receives an `onSessionExpired` callback that drops
+ * the local auth state so a mid-session token expiry bounces the user back
+ * to the login form. `robots: noindex,nofollow` keeps the page out of search.
+ */
 import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";

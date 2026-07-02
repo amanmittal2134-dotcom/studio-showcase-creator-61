@@ -1,3 +1,12 @@
+/**
+ * Bridge to the Lovable preview's global error-reporting hook.
+ *
+ * When the app runs inside a Lovable preview, `window.__lovableEvents` is
+ * injected by the host frame. Calling `reportLovableError()` forwards a
+ * caught error (typically from a React error boundary) along with route
+ * context so it shows up in the preview's error panel. In production,
+ * `__lovableEvents` is undefined and this is a no-op.
+ */
 type LovableErrorOptions = {
   mechanism?: "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
   handled?: boolean;

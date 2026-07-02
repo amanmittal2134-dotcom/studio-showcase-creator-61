@@ -1,3 +1,11 @@
+/**
+ * Admin activity feed panel.
+ *
+ * Fetches the in-memory activity log via `getAdminActivityLog` on mount and
+ * on user-triggered refresh. Auth failures bubble up through
+ * `onSessionExpired`, letting the parent surface the login screen without
+ * this panel needing to know about routing.
+ */
 import { useCallback, useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getAdminActivityLog } from "@/lib/admin.functions";

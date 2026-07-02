@@ -1,3 +1,12 @@
+/**
+ * "Selected work" section on the home page.
+ *
+ * Renders a filterable bento grid of the six most recent projects from
+ * `work-data.ts`. Filter pills act as tabs (All / Web / Mobile / Case Study)
+ * with per-filter counts; changing the filter animates the grid via
+ * framer-motion. When more than 6 projects match, a "See all" link routes
+ * to `/work`.
+ */
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@tanstack/react-router";

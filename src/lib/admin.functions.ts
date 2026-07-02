@@ -1,3 +1,19 @@
+/**
+ * Admin server functions.
+ *
+ * All endpoints for the /admin dashboard: authentication (login/logout/me),
+ * password-hash generation, contact-message CRUD, resume-download reads +
+ * CSV export, admin activity log, and resume file upload.
+ *
+ * Read-only endpoints use `withAdminRead` (from admin-read.server.ts) and
+ * return the `AdminReadResult<T>` envelope so the client can distinguish
+ * an unauthenticated session from an empty result set. Mutations call
+ * `requireSession()` and throw "Unauthorized" on failure.
+ *
+ * Server-only modules (`./admin.server`, `./admin-activity.server`,
+ * `@/integrations/supabase/client.server`) are dynamically imported inside
+ * each handler so they never enter the client bundle.
+ */
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";

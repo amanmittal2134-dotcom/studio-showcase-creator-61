@@ -1,3 +1,11 @@
+/**
+ * Home route (`/`).
+ *
+ * Composes every home-page section in vertical order. The `head()` block
+ * defines the page metadata (title, description, Open Graph, Twitter card,
+ * canonical link) plus two JSON-LD blocks (`WebSite` + `ProfilePage`) that
+ * help search engines understand the site's structure and author.
+ */
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";

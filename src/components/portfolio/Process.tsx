@@ -1,3 +1,8 @@
+/**
+ * Design-process accordion — six steps from Discover to Deliver, each with
+ * a rough duration, description, and deliverables. Uses the shadcn
+ * Accordion primitive; the first step is expanded by default.
+ */
 import { motion } from "framer-motion";
 import {
   Accordion,

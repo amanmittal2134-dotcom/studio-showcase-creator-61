@@ -1,3 +1,12 @@
+/**
+ * Public contact form.
+ *
+ * Validates input client-side with Zod (name/email/description limits) and
+ * inserts into the `contact_messages` table via the browser Supabase client.
+ * RLS on that table restricts SELECT/UPDATE/DELETE to the admin; anon INSERT
+ * is allowed so visitors can submit. Errors are mapped through
+ * `describeError` so provider details never leak into toast copy.
+ */
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";

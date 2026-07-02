@@ -1,3 +1,13 @@
+/**
+ * Fixed top navigation.
+ *
+ * - Renders in-page anchor links on the home route and cross-route Links
+ *   (with hash targets) everywhere else.
+ * - Uses an IntersectionObserver to highlight the section closest to the
+ *   viewport top as the user scrolls.
+ * - Exposes a resume-download CTA and a "Start a project" contact CTA,
+ *   plus the light/dark theme toggle.
+ */
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ThemeToggle } from "./ThemeToggle";

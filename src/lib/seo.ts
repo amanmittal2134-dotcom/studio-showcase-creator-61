@@ -1,5 +1,16 @@
+/**
+ * SEO helpers shared by every route's `head()` function.
+ *
+ * - `SITE_URL` — canonical origin used to absolutize relative paths.
+ * - `absUrl()` — converts a path or absolute URL into an absolute https URL.
+ * - `caseStudyHead()` — builds the standard head payload for a case study:
+ *   `<title>`, description, Open Graph (title/description/image/url/type),
+ *   Twitter card metadata, a canonical link, and a JSON-LD `Article` block.
+ */
+
 export const SITE_URL = "https://uxaman.space";
 
+/** Turn a relative path into an absolute https URL. Absolute inputs pass through. */
 export function absUrl(path: string): string {
   if (!path) return SITE_URL;
   if (path.startsWith("http://") || path.startsWith("https://")) return path;

@@ -1,3 +1,8 @@
+/**
+ * About section — bio, working style, quick facts (location, education,
+ * tools, focus). Uses an oversized "About" watermark as a visual anchor
+ * when the user scrolls to the #about hash.
+ */
 import { Reveal } from "./Reveal";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
