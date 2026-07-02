@@ -114,18 +114,58 @@ async function hasValidSession(): Promise<boolean> {
   );
 }
 
+/**
+ * Standard shape for admin read-only server functions.
+ * `authenticated:false` means the session cookie was missing/expired; `data`
+ * is the typed empty result so callers never need to null-check the payload.
+ */
+export type AdminReadErrorCode =
+  | "SESSION_MISSING"
+  | "SESSION_EXPIRED"
+  | "INTERNAL_ERROR";
+
+export type AdminReadResult<T> =
+  | { authenticated: true; errorCode: null; data: T }
+  | { authenticated: false; errorCode: AdminReadErrorCode; data: T };
+
+function unauthenticated<T>(
+  empty: T,
+  errorCode: AdminReadErrorCode,
+): AdminReadResult<T> {
+  return { authenticated: false, errorCode, data: empty };
+}
+
+function ok<T>(data: T): AdminReadResult<T> {
+  return { authenticated: true, errorCode: null, data };
+}
+
 export const adminMe = createServerFn({ method: "POST" }).handler(async () => {
-  try {
-    await requireSession();
-    return { authenticated: true };
-  } catch {
-    return { authenticated: false };
-  }
+  const authenticated = await hasValidSession();
+  return {
+    authenticated,
+    errorCode: authenticated ? null : ("SESSION_MISSING" as const),
+  };
 });
 
+export type ContactMessagesData = {
+  messages: Array<{
+    id: string;
+    name: string;
+    email: string;
+    description: string;
+    created_at: string;
+    read_at: string | null;
+  }>;
+};
+
+const EMPTY_CONTACT_MESSAGES: ContactMessagesData = { messages: [] };
+
 export const getContactMessages = createServerFn({ method: "POST" }).handler(
-  async () => {
-    if (!(await hasValidSession())) return { messages: [], authenticated: false };
+  async (): Promise<AdminReadResult<ContactMessagesData>> => {
+    const cookie = getRequestHeader("cookie");
+    if (!cookie) return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_MISSING");
+    if (!(await hasValidSession()))
+      return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_EXPIRED");
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -135,7 +175,7 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
       .order("created_at", { ascending: false })
       .limit(500);
     if (error) throw new Error(error.message);
-    return { messages: rows ?? [], authenticated: true };
+    return ok({ messages: (rows ?? []) as ContactMessagesData["messages"] });
   },
 );
 
@@ -169,10 +209,26 @@ export const deleteMessage = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export type ResumeDownloadsData = {
+  downloads: Array<{
+    id: string;
+    location: string;
+    page_path: string | null;
+    user_agent: string | null;
+    referrer: string | null;
+    created_at: string;
+  }>;
+  total: number;
+};
+
+const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = { downloads: [], total: 0 };
+
 export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
-  async () => {
+  async (): Promise<AdminReadResult<ResumeDownloadsData>> => {
+    const cookie = getRequestHeader("cookie");
+    if (!cookie) return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_MISSING");
     if (!(await hasValidSession()))
-      return { downloads: [], total: 0, authenticated: false };
+      return unauthenticated(EMPTY_RESUME_DOWNLOADS, "SESSION_EXPIRED");
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -185,11 +241,10 @@ export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
     const { count } = await supabaseAdmin
       .from("resume_downloads")
       .select("*", { count: "exact", head: true });
-    return {
-      downloads: rows ?? [],
+    return ok({
+      downloads: (rows ?? []) as ResumeDownloadsData["downloads"],
       total: count ?? rows?.length ?? 0,
-      authenticated: true,
-    };
+    });
   },
 );
 
