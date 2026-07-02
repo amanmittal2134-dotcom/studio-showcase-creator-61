@@ -21,6 +21,7 @@ import resources from "@/assets/advatek/resources.jpg.asset.json";
 import dealer from "@/assets/advatek/dealer.jpg.asset.json";
 import dealerEurope from "@/assets/advatek/dealer-europe.jpg.asset.json";
 import contact from "@/assets/advatek/contact.jpg.asset.json";
+import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/advatek")({
   ssr: false,
@@ -47,37 +48,7 @@ const elec = "oklch(0.62 0.18 250)";
 
 /* ----------------- Helpers ----------------- */
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-      className={className ? `${className} motion-reveal` : "motion-reveal"}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
   return (

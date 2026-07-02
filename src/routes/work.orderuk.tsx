@@ -9,6 +9,7 @@ import homeLight from "@/assets/orderuk/home-desktop-lighter-version.png.asset.j
 import ordering from "@/assets/orderuk/ordering-page.png.asset.json";
 import restaurantA from "@/assets/orderuk/restaurant-detail-page-desktop.png.asset.json";
 import restaurantB from "@/assets/orderuk/restaurant-detail-page-desktop-1.png.asset.json";
+import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/orderuk")({
   ssr: false,
@@ -32,37 +33,7 @@ const ember = "oklch(0.72 0.19 50)"; // brand orange
 const cream = "oklch(0.97 0.02 70)";
 
 /* ---------------- Helpers ---------------- */
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
 
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-      className={className ? `${className} motion-reveal` : "motion-reveal"}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
   return (

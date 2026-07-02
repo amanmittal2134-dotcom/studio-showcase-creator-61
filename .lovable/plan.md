@@ -1,81 +1,90 @@
-# SEO Plan — uxaman.space (Aman Mittal Portfolio)
+# Refactor plan
 
-Baseline (Semrush): 1 organic keyword, ~0 monthly organic traffic. Site is technically solid (canonicals, per-route metadata, JSON-LD, sitemap, blog) but has near-zero authority and no Search Console connection. The plan below covers **technical fixes → on-page optimization → content growth → off-page authority**, phased so quick wins ship first.
+Four independent refactors, shipped one phase per turn so each is reviewable in isolation. No behavior changes — pure reorganization. Types stay strict; every phase runs a typecheck before I move on.
 
----
+## Phase 1 — Admin server functions (smallest, unlocks the rest)
 
-## Phase 1 — Technical foundation (this week)
+Extract the repeated cookie → session_missing/expired → activity log boilerplate that runs in `getContactMessages`, `getResumeDownloads`, `getAdminActivityLog`, `getResumeDownloadSources`, and `exportResumeDownloadsCsv`.
 
-Fix the 4 open SEO findings and lock down crawler basics.
+New file `src/lib/admin-read.server.ts`:
 
-1. **Google Search Console** — connect via the `google_search_console` connector, verify `https://uxaman.space/` with the META tag flow, submit `https://uxaman.space/sitemap.xml`. Unblocks impression/click data + indexing insights.
-2. **Sitemap gaps** — `/admin` is flagged; audit `src/routeTree.gen.ts` vs `src/routes/sitemap[.]xml.ts` and either add missing public routes or `noindex` private ones (`/admin`, `/qa/*` should be `noindex` + omitted from sitemap, not added).
-3. **LCP performance** — Hero image on `/` needs explicit `width`/`height`, `fetchpriority="high"`, no `loading="lazy"`, and preload via route `head().links`. Add `font-display: swap` to Space Grotesk / DM Sans / JetBrains Mono.
-4. **Accessibility contrast** — replace low-contrast `text-muted-foreground/50` and arbitrary gray shades with token defaults (`text-muted-foreground` / `text-foreground`). Fixes AA + indirectly helps rankings.
-5. **Robots + noindex** — keep `public/robots.txt` open, add `Sitemap:` directive, add `noindex` meta on `/admin` and `/qa/hero-parallax`.
+```ts
+withAdminRead<T>(empty: T, path: string, fn: () => Promise<T>): Promise<AdminReadResult<T>>
+```
 
-## Phase 2 — On-page optimization (week 2)
+Each server fn's body collapses from ~15 lines to:
 
-Every route already has a `head()` — tighten it for keyword coverage.
+```ts
+return withAdminRead(EMPTY, "getContactMessages", async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  // …query…
+  return { messages: rows };
+});
+```
 
-- **Homepage** title/description → target `"UI/UX Designer Portfolio | Aman Mittal"` + secondary intent (`SaaS`, `mobile`, `product design India`). Current title reads fine but description is weak on primary keywords.
-- **Case study pages** (`/work/*`) — audit each for:
-  - Title pattern: `{Project} — {Category} Case Study | Aman Mittal`
-  - Description: outcome + tools + industry keywords (150–160 chars)
-  - `og:image` set to a real cover (leaf route only)
-  - `CreativeWork` or `Article` JSON-LD with `author`, `datePublished`, `image`
-  - H1 unique per page, alt text on every project screenshot
-- **Blog posts** — already have `Article` schema; add `BreadcrumbList` schema and internal links between related posts (e.g. case-study-template ↔ how-to-write-case-study).
-- **Internal linking** — add a "Related work" strip on each case study, and link from blog posts into relevant case studies.
+`src/lib/admin.functions.ts` drops ~120 lines. No API surface change.
 
-## Phase 3 — Content strategy (weeks 3–8)
+## Phase 2 — admin.tsx panel split
 
-The blog is the fastest path to organic traffic. Current 6 posts target competitive keywords (KD 50+). Add **long-tail, low-difficulty** posts a new site can actually rank for:
+Current `admin.tsx` (1068 lines) becomes a thin route file (~150 lines) plus:
 
-Target clusters (Semrush-validated before writing):
-- **Portfolio craft** — "UX case study examples", "product designer portfolio india", "figma case study layout"
-- **Practical tutorials** — "how to write problem statement UX", "user flow vs user journey", "usability testing script template"
-- **Tools/templates** — Figma freebies (each = a landing page + gated download → email signup)
-- **Local intent** — "product designer meerut / delhi ncr", "freelance UX designer india"
+```text
+src/components/admin/
+├── AdminShell.tsx           header, tabs, logout
+├── ContactMessagesPanel.tsx
+├── ResumeDownloadsPanel.tsx  filters, table, pagination, CSV export
+├── ResumeUploadPanel.tsx
+├── ActivityLogPanel.tsx
+└── use-admin-query.ts        shared React Query wrapper with SESSION_EXPIRED handling
+```
 
-Cadence: 2 posts/month. Each post ≥ 1500 words, one FAQ block (FAQPage schema), one internal link to a case study, one CTA to `/contact`.
+Each panel owns its own state and queries. Cross-panel concerns (auth check, layout, tab state) stay in the route. Props stay minimal — panels are self-contained.
 
-## Phase 4 — Off-page authority (ongoing)
+## Phase 3 — Case study primitives
 
-Semrush shows near-zero backlinks. Priority sources:
-- **Design directories** — Bento, Read.cv, Awwwards, SiteInspire, Godly, Land-book (portfolio submissions)
-- **Community** — Dribbble, Behance, Layers, Designer Hangout, Reddit r/userexperience (case study crossposts with canonical back to uxaman.space)
-- **Guest posts** — UX Collective (Medium), Smashing Magazine, Prototypr, UX Planet
-- **Directories/profiles** — LinkedIn Featured, GitHub profile README, Product Hunt (if launching a template)
+Every `work.*` route (14 files, 700–825 lines each) repeats the same `Reveal`, `fadeUp`, section header, image gallery, and CTA blocks. Extract to:
 
-Target: 10 referring domains in 90 days, DR-20+ average.
+```text
+src/components/case-study/
+├── Reveal.tsx            single implementation with prefers-reduced-motion
+├── CaseStudySection.tsx  eyebrow + title + body wrapper
+├── CaseStudyGallery.tsx  responsive image grid
+├── CaseStudyHero.tsx     top hero block
+├── CaseStudyFooterCTA.tsx  "Next project" + "Book a call"
+└── tokens.ts             shared fadeUp variants + easing
+```
 
-## Phase 5 — Measurement (continuous)
+Migrate 3 routes as proof (advatek, aurora, snapbuzz), then the remaining 11 in the same phase. Per-project design tokens (`ink`, `orange`, etc.) stay local — only the structural primitives move.
 
-- Weekly: GSC clicks/impressions, top queries, CTR by page
-- Monthly: Semrush `seo_trend`, `top_pages`, competitor gap (`competitive_analysis` vs 2–3 designer portfolios)
-- Quarterly: rerun full Lovable SEO scan, refresh oldest 2 blog posts
+## Phase 4 — Hero.tsx split
 
----
+`src/components/portfolio/Hero.tsx` (363 lines) becomes:
 
-## Technical section — files that will change
+```text
+src/components/portfolio/hero/
+├── Hero.tsx           orchestrator (~60 lines)
+├── HeroCopy.tsx       heading, tagline, CTAs
+├── HeroPortrait.tsx   portrait + parallax
+├── HeroMarquee.tsx    scrolling brand strip
+└── HeroLaborIllusion.tsx  lazy-loaded via React.lazy + Suspense
+```
 
-- `src/routes/sitemap[.]xml.ts` — add missing routes, remove/`noindex` `/admin`
-- `src/routes/admin.tsx`, `src/routes/qa.hero-parallax.tsx` — add `{ name: "robots", content: "noindex, nofollow" }`
-- `src/routes/__root.tsx` — add `og:site_name`, WebSite + Person JSON-LD (already partial in `/`)
-- `src/components/portfolio/Hero.tsx` — image `fetchpriority`, dims, no lazy
-- `src/styles.css` — `font-display: swap` on each `@font-face`
-- `src/routes/work.*.tsx` — tighten titles/descriptions, add `CreativeWork` schema
-- `src/routes/blog.*.tsx` — add `BreadcrumbList` schema, internal cross-links
-- `public/robots.txt` — add `Sitemap: https://uxaman.space/sitemap.xml`
+`LaborIllusion` is heavy and below-the-fold, so it lazy-loads with a placeholder.
 
----
+## Technical notes
 
-## Suggested execution order
+- Every phase is import-only changes at call sites; no route paths, no server-fn signatures, no CSS tokens change.
+- After each phase I typecheck and view the affected route in preview to confirm no runtime regression.
+- Test files: none exist today, so no tests to update.
+- If a phase reveals a real behavior bug (e.g. a duplicate motion variant), I flag it separately instead of quietly changing behavior.
 
-1. **Now (1 turn)**: fix all 4 SEO findings + robots/noindex → ship + publish + trigger rescan
-2. **Next (2–3 turns)**: on-page pass across `/work/*` and blog schema
-3. **Then**: keyword research for post #7–#10 with Semrush and draft outlines
-4. **Ongoing**: link building + monthly content
+## Rollout order
 
-Want me to start with Phase 1 (fix all open findings + publish) now?
+Confirm the order or reshuffle:
+
+1. Admin server fns (30 min, low risk)
+2. admin.tsx panel split (depends on #1's shape but not blocking)
+3. Case study primitives (biggest — 14 files touched)
+4. Hero.tsx split
+
+One phase per turn. I'll stop after each so you can eyeball the diff before the next.
