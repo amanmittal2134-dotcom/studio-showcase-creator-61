@@ -124,6 +124,13 @@ function AdminPage() {
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [resumeInfo, setResumeInfo] = useState<{
+    hasUpload: boolean;
+    updatedAt: string | null;
+    size: number | null;
+  } | null>(null);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [resumeUploading, setResumeUploading] = useState(false);
 
 
   const login = useServerFn(adminLogin);
@@ -134,6 +141,8 @@ function AdminPage() {
   const removeMessage = useServerFn(deleteMessage);
   const fetchDownloads = useServerFn(getResumeDownloads);
   const fetchActivity = useServerFn(getAdminActivityLog);
+  const fetchResumeInfo = useServerFn(getResumeInfo);
+  const uploadResumeFn = useServerFn(uploadResume);
 
 
   const loadMessages = useCallback(() => {
