@@ -48,76 +48,95 @@ function HandoffPage() {
             Process · 9 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            A handoff checklist that stops design rework before it starts.
+            The handoff always breaks at the same seam.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Most handoff problems aren't communication problems. They're missing-state and
-            missing-spec problems that surface during implementation. Cover these and your
-            engineering trust score climbs in a single sprint.
+            It isn&rsquo;t communication. It&rsquo;s the gap between what the design shows and what
+            the build has to answer for. Everything on this checklist is a way to close that
+            gap before an engineer has to guess.
           </p>
 
-          <Section id="states" title="Cover every state, not just the happy path">
+          <Section id="states" title="The happy path is a fifth of the work">
             <p>
-              Before handoff, every screen needs: empty, loading, error, partial, and over-flow
-              variants. If you only shipped the success state, you've handed engineering an
-              ambiguous brief and they will guess.
+              A screen that only exists in its success state isn&rsquo;t a screen. It&rsquo;s a
+              slide. The moment an engineer wires it up, they have to invent an empty state,
+              a loading state, an error state, a partial-data state, and a rule for what
+              happens when a value overflows.
+            </p>
+            <p>
+              Design those variants yourself, or accept that someone else will design them
+              for you in a rush at eleven at night. Ship all five before the ticket moves.
             </p>
           </Section>
 
-          <Section id="tokens" title="Use design tokens, not raw values">
+          <Section id="tokens" title="Reference the token, not the value">
             <p>
-              Hex codes and pixel values in a spec mean an engineer has to map each one to a
-              CSS variable. Reference token names directly: <code>color.bg.default</code>,
-              <code>space.4</code>, <code>radius.md</code>. The same names should already
-              exist in the codebase.
+              A spec that reads <code>#0E1524</code> forces a manual lookup. A spec that
+              reads <code>color.bg.default</code>, <code>space.4</code>, <code>radius.md</code>
+              is already half-implemented, because the names match what&rsquo;s in the codebase.
+            </p>
+            <p>
+              If the token doesn&rsquo;t exist in code yet, that&rsquo;s the conversation to have —
+              not the paint chip.
             </p>
           </Section>
 
-          <Section id="responsive" title="Specify behavior, not just sizes">
+          <Section id="responsive" title="Two breakpoints is not a system">
             <p>
-              A 1440 frame and a 375 frame aren't responsive design — they're two snapshots.
-              Annotate breakpoint behavior, content reflow rules, and which elements collapse
-              or hide. If the rule isn't written down, engineering invents one.
+              A 1440 frame and a 375 frame are two snapshots. They tell an engineer nothing
+              about the 900 pixels in between. What collapses first? What hides? Where does
+              a three-column grid fall to two, then one?
+            </p>
+            <p>
+              Write the reflow rule down. If it isn&rsquo;t written, the build will invent one,
+              and the review will surface it as a bug.
             </p>
           </Section>
 
-          <Section id="motion" title="Motion specs in milliseconds and easing curves">
+          <Section id="motion" title="Motion in milliseconds, or not at all">
             <p>
-              "Smooth fade" is not a spec. Give duration, easing, and trigger explicitly:
-              <code>200ms ease-out on hover, 150ms ease-in on leave</code>. Use a Lottie or
-              video reference for anything more complex than a single transition.
+              &ldquo;Smooth fade&rdquo; isn&rsquo;t a spec. Give the number. <code>200ms ease-out on
+              hover, 150ms ease-in on leave</code>. If the transition is more than a single
+              property, drop a short video or a Lottie in the ticket. Two seconds of
+              reference footage saves an hour of back-and-forth.
             </p>
           </Section>
 
-          <Section id="content" title="Real content, real limits">
+          <Section id="content" title="Real strings, longest plausible values">
             <p>
-              Lorem ipsum hides layout bugs. Use real product strings, then test with the
-              longest plausible value (a 64-character product name, a four-digit count, an
-              email that wraps). Truncation rules belong in the spec.
+              Lorem ipsum hides layout bugs. Ship the spec with real product copy, then
+              double-check every text slot with the longest value a real user might see: a
+              64-character product name, a four-digit count, an email that wraps twice.
+            </p>
+            <p>
+              Truncation is a decision, not an accident. Pick where the ellipsis lives
+              before an engineer has to.
             </p>
           </Section>
 
-          <Section id="walkthrough" title="A 20-minute walkthrough beats a 40-page spec">
+          <Section id="walkthrough" title="Twenty minutes on video beats forty pages of spec">
             <p>
-              Record a Loom going through the flow end-to-end. Engineers replay it at 2x and
-              catch ambiguity faster than they would skimming a Figma file. Pin it to the
-              ticket.
+              Record the flow end-to-end and narrate it. Engineers will replay it at double
+              speed while they build and catch ambiguity that would take an hour to type
+              out. Pin it to the ticket. Update it when the design changes.
             </p>
           </Section>
 
-          <Section id="review" title="Review against the design, not against memory">
+          <Section id="review" title="Review side by side, not from memory">
             <p>
-              Sit with the engineer during implementation review and open the Figma file side
-              by side with the build. Half the 'pixel issues' resolve themselves when you can
-              point at the source of truth in real time.
+              The &ldquo;pixel bug&rdquo; that turns out to be a spec ambiguity is the most
+              expensive kind of bug. Half of them disappear when the reviewer opens the
+              Figma file and the build in two windows and points at the source of truth in
+              real time.
             </p>
           </Section>
 
-          <Section id="next" title="Adopt one thing this sprint">
+          <Section id="next" title="Start with the one thing engineering complains about">
             <p>
-              Don't try to roll this out as a process document. Pick the one item engineering
-              complains about most often — usually states or motion — and start there. Trust
-              compounds; process documents don't.
+              Don&rsquo;t roll this out as a process document. Nobody reads process documents.
+              Ask engineering which of these gaps hurts the most — it&rsquo;s almost always
+              states or motion — and fix that one on the next feature. Trust compounds.
+              Checklists don&rsquo;t.
             </p>
           </Section>
 

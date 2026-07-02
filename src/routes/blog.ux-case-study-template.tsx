@@ -53,12 +53,13 @@ function TemplatePage() {
             Free Resource · Figma Template
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            A free UX case study template designed in Figma
+            The Figma file that saves you a weekend on layout.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            A clean, opinionated Figma file you can duplicate to write a portfolio-ready
-            case study in a weekend — built around the same 7-part framework used in our
-            full writing guide.
+            Every page in this file exists because a hiring manager expects to find
+            it inside the first ninety seconds. Duplicate it, replace the placeholder
+            content with your own, and you have a portfolio-ready case study by
+            Sunday night.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -82,48 +83,51 @@ function TemplatePage() {
             Free to duplicate · Figma Community file · No sign-up
           </p>
 
-          <Section id="what-you-get" title="What's inside the template">
+          <Section id="what-you-get" title="Seven pages, one per section a reviewer looks for">
             <p>
-              The file is a structured Figma UX design sample — not a marketing freebie
-              padded with screens you'll throw away. Every page maps to a section a hiring
-              manager looks for when they skim a case study in under a minute.
+              This isn&rsquo;t a mood board with a cover slide. It&rsquo;s a working structure
+              — one page per section, sized for portfolio site or PDF, wired with the
+              variables you&rsquo;ll want to customise once and then leave alone.
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Cover & TL;DR — role, timeline, outcome, one hero visual.</li>
+              <li>Cover and TL;DR — role, timeline, outcome, one hero visual.</li>
               <li>Context — the business, the user, the constraint.</li>
               <li>Problem — the specific friction, framed as a question.</li>
               <li>Research — what you did, what surprised you, what you cut.</li>
               <li>Decisions — two or three trade-offs with the reasoning.</li>
               <li>Solution — annotated screens, not a screenshot dump.</li>
-              <li>Impact — numbers when you have them, qualitative when you don't.</li>
+              <li>Impact — numbers when you have them, qualitative when you don&rsquo;t.</li>
             </ul>
           </Section>
 
-          <Section id="who-its-for" title="Who this is for">
+          <Section id="who-its-for" title="Who this is aimed at">
             <p>
-              Junior and mid-level product designers who keep restarting their portfolio,
-              and senior designers who want a faster way to write up shipped work without
-              burning a weekend on layout.
+              Junior and mid-level designers who keep restarting the same portfolio,
+              and senior designers who&rsquo;d rather write about the work than lay it
+              out. Anyone who has ever opened Figma to &ldquo;update the portfolio&rdquo; and
+              spent three hours on a hero grid instead.
             </p>
           </Section>
 
-          <Section id="how-to-use" title="How to use the template">
+          <Section id="how-to-use" title="How to work through it">
             <ol className="list-decimal pl-6 space-y-2">
-              <li>Open the file in Figma and duplicate it to your drafts.</li>
+              <li>Duplicate the file into your drafts. Rename it after the project.</li>
               <li>
-                Fill the TL;DR first — if you can't summarise the outcome in three lines,
-                the rest won't hold together.
+                Write the TL;DR first. If the outcome doesn&rsquo;t compress into three
+                lines, the rest won&rsquo;t hold together — and it&rsquo;s better to find
+                that out on page one.
               </li>
-              <li>Replace placeholder screens with your real artefacts at full fidelity.</li>
-              <li>Cut anything that doesn't change the reader's understanding.</li>
-              <li>Export to PDF or paste into your portfolio site.</li>
+              <li>Swap the placeholder screens for the real ones, at full fidelity, with real content.</li>
+              <li>Delete anything that doesn&rsquo;t change what the reader understands. Most drafts lose a third of their content in this pass.</li>
+              <li>Export to PDF, or paste the frames straight into your portfolio site.</li>
             </ol>
           </Section>
 
-          <Section id="examples" title="See it applied">
+          <Section id="examples" title="Two case studies that use this structure">
             <p>
-              Two case studies on this site follow the same structure end-to-end. Use them
-              as reference for tone and depth:
+              Both of the studies below follow the same seven-part shape end to end.
+              They&rsquo;re useful reference for tone and how much to leave out at each
+              step.
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -139,17 +143,18 @@ function TemplatePage() {
             </ul>
           </Section>
 
-          <Section id="next" title="Pair it with the writing guide">
+          <Section id="next" title="The template covers structure. The words are on you">
             <p>
-              The template gives you structure. The{" "}
+              A structure is only half of a case study. The other half — how to
+              frame the problem, what to leave out, which metrics land with a
+              recruiter — is in the{" "}
               <Link
                 to="/blog/how-to-write-ui-ux-case-study"
                 className="underline hover:text-foreground"
               >
                 writing guide
-              </Link>{" "}
-              covers the words — how to frame the problem, what to leave out, and which
-              metrics actually land with recruiters.
+              </Link>
+              . Read that before you write the TL;DR and it&rsquo;ll take half as long.
             </p>
           </Section>
 
@@ -158,7 +163,7 @@ function TemplatePage() {
               Ready to write yours?
             </p>
             <h3 className="mt-3 text-2xl md:text-3xl font-medium tracking-tight">
-              Duplicate the file and start with the TL;DR.
+              Duplicate the file. Start with the TL;DR.
             </h3>
             <div className="mt-6">
               <a

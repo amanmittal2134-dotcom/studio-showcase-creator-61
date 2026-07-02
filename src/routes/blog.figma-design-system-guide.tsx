@@ -48,74 +48,89 @@ function DesignSystemPage() {
             Design Systems · 14 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            Build a Figma design system that survives a real product team.
+            Most design systems die of neglect, not of gaps.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Most design systems die in their second quarter — too rigid, too clever, or too
-            slow to update. Here's the pragmatic stack I use to keep one alive.
+            The library that survives isn&rsquo;t the one with the most components. It&rsquo;s the
+            one people actually reach for at 4 p.m. on a Thursday. Everything below is
+            aimed at that.
           </p>
 
-          <Section id="start-small" title="Start with the smallest useful system">
+          <Section id="adoption" title="Adoption is the only metric that matters">
             <p>
-              The first version of your system should fit in one Figma page: color tokens,
-              type ramp, spacing scale, and three components — Button, Input, Card. If you
-              can't ship a working screen with those four primitives, you don't have a system,
-              you have a wishlist.
+              A library with three components used everywhere beats a library with three
+              hundred that nobody trusts. Before adding anything new, ask a simple
+              question: is the last thing we added being used? If the answer is no, fix
+              that first. New surface area only makes the gap wider.
+            </p>
+            <p>
+              Coverage looks impressive in a screenshot. Adoption looks like a shorter
+              handoff and fewer redlines. Optimise for the second.
             </p>
           </Section>
 
-          <Section id="tokens" title="Tokens before components">
+          <Section id="start-small" title="Ship a system on day one, not day ninety">
             <p>
-              Color, spacing, radius, and type sizes go into Figma Variables first. Every
-              component then references variables, never raw values. The rule of thumb: if
-              you typed a hex code inside a component, you've already created tech debt.
+              The first version should fit on a single Figma page. Color tokens, a type
+              ramp, a spacing scale, and three components — Button, Input, Card. If a
+              working screen can&rsquo;t be built from those primitives, it isn&rsquo;t a system
+              yet. It&rsquo;s a wishlist waiting for a designer to reject it.
+            </p>
+          </Section>
+
+          <Section id="architecture" title="The architecture spine: tokens under components, always">
+            <p>
+              Everything begins in Figma Variables. Components pull from variables;
+              variables never live inside a component. The rule is simple, and worth
+              treating as non-negotiable: a hex value typed inside a component is tech
+              debt the moment it lands.
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Color: primitive scale (gray.50–950) plus semantic tokens (bg, fg, border, accent).</li>
-              <li>Spacing: a 4px base scale — 4, 8, 12, 16, 24, 32, 48, 64.</li>
-              <li>Radius: three values total. Anything more is decoration, not a system.</li>
-              <li>Type: a six-step ramp paired with a single line-height function.</li>
+              <li>Color — a primitive scale (gray.50–950) plus semantic tokens (bg, fg, border, accent). Semantic is what components reference.</li>
+              <li>Spacing — a 4px base scale: 4, 8, 12, 16, 24, 32, 48, 64. Any &ldquo;in-between&rdquo; value is a smell.</li>
+              <li>Radius — three values, total. More than that is decoration pretending to be structure.</li>
+              <li>Type — a six-step ramp with one line-height function. Not one per weight.</li>
             </ul>
-          </Section>
-
-          <Section id="components" title="Components: variants over duplicates">
             <p>
-              A Button with five variants beats five Button components. Use Figma's variant
-              properties for state (default, hover, disabled), size (sm, md, lg), and intent
-              (primary, secondary, ghost). Boolean properties for icon slots, never separate
-              components.
+              Components are then variants of one thing, not five separate things. A single
+              Button with size, intent, and state properties beats five Button components
+              that will drift apart within a quarter.
             </p>
           </Section>
 
-          <Section id="naming" title="Naming that engineers can grep">
+          <Section id="naming" title="Names your engineers can grep">
             <p>
-              Your component and token names will end up in code. Match the engineering
-              convention from day one — kebab-case tokens, PascalCase components, slash-based
-              Figma hierarchy that maps to folder paths.
+              Component and token names end up in code, verbatim. Match the engineering
+              convention from day one — kebab-case tokens, PascalCase components,
+              slash-based Figma hierarchy that maps cleanly to folder paths. Rename once,
+              at the start; it&rsquo;s free. Rename later and every consumer breaks.
             </p>
           </Section>
 
-          <Section id="handoff" title="Handoff: docs live next to the components">
+          <Section id="docs" title="Documentation lives on the component, not in Notion">
             <p>
-              Don't maintain a separate Notion page nobody reads. Add a description to every
-              published component covering when to use it, when not to, and which props matter.
-              That's your documentation.
+              A separate documentation site is a second product to maintain. Instead,
+              write the description into the component itself: when to use it, when not
+              to, and which props actually matter. That&rsquo;s the doc a designer sees at
+              the moment they need it.
             </p>
           </Section>
 
-          <Section id="governance" title="Governance: one owner, weekly triage">
+          <Section id="governance" title="One owner, thirty minutes a week">
             <p>
-              Systems rot without an owner. Pick one designer accountable for the library and
-              a thirty-minute weekly triage to review change requests. Everything else is
-              process theater.
+              Systems rot without an owner. Pick one designer, accountable for the
+              library. Give them a thirty-minute weekly triage to review change requests,
+              merge additions, and kill duplicates. Anything more elaborate than that
+              becomes process theatre and, six months in, quietly gets skipped.
             </p>
           </Section>
 
-          <Section id="next" title="What to build next">
+          <Section id="next" title="What to add second">
             <p>
-              Once Button, Input, and Card are stable, add Form Field, Modal, and Toast in
-              that order. They're the components every product needs and the ones most
-              consistently abused without a system.
+              Once Button, Input, and Card are stable, the next three should be Form
+              Field, Modal, and Toast — in that order. They&rsquo;re the components every
+              product ends up needing, and the ones most consistently reinvented in
+              slightly wrong ways when a system doesn&rsquo;t own them.
             </p>
           </Section>
 
