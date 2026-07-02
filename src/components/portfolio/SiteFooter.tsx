@@ -3,6 +3,7 @@
  * social links, and the copyright line. The year is computed at render
  * time so it stays fresh without a rebuild.
  */
+import { Link } from "@tanstack/react-router";
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
