@@ -172,6 +172,7 @@ function AdminPage() {
 
   const loadDownloads = useCallback(() => {
     setDownloads(null);
+    setDownloadsError(null);
     fetchDownloads({ data: { page: downloadsPage, pageSize: downloadsPageSize } })
       .then((res) => {
         if (!res.authenticated) {
@@ -183,8 +184,14 @@ function AdminPage() {
       })
       .catch((e: unknown) => {
         devLog("loadDownloads failed", e);
-        const { category } = describeError(e);
-        if (category === "auth") setAuthed(false);
+        const info = describeError(e);
+        toast.error(info.title, { description: info.description });
+        setDownloadsError({
+          title: info.title,
+          description: info.description,
+          category: info.category,
+        });
+        if (info.category === "auth") setAuthed(false);
       });
   }, [fetchDownloads, downloadsPage]);
 
