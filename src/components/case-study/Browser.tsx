@@ -9,8 +9,11 @@
  *  - `caption` — optional caption below the image.
  *  - `label` — optional URL-bar text in the chrome.
  *  - `hover` — enable/disable the lift-on-hover motion (default: enabled).
+ *
+ * Respects `prefers-reduced-motion: reduce` — the compact auto-scroll and
+ * the hover-lift are both suppressed and the frame renders as a static image.
  */
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export function Browser({
   src,
@@ -29,6 +32,8 @@ export function Browser({
   label?: string;
   hover?: boolean;
 }) {
+  const reduce = useReducedMotion();
+
   const chrome = (
     <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
       <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
@@ -46,14 +51,19 @@ export function Browser({
 
   const body = compact ? (
     <div className="relative h-[280px] md:h-[320px] overflow-hidden">
-      <motion.img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        className="block w-full h-auto"
-        animate={{ y: ["0%", "-65%", "0%"] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-      />
+      {reduce ? (
+        // Reduced motion: static screenshot pinned to the top, no infinite pan.
+        <img src={src} alt={alt} loading="lazy" className="block w-full h-auto" />
+      ) : (
+        <motion.img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="block w-full h-auto"
+          animate={{ y: ["0%", "-65%", "0%"] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        />
+      )}
     </div>
   ) : maxHeight ? (
     <div
@@ -86,7 +96,8 @@ export function Browser({
     </>
   );
 
-  if (!hover) return <figure className={baseClass}>{inner}</figure>;
+  // Skip the hover-lift entirely when hover is disabled OR the user prefers reduced motion.
+  if (!hover || reduce) return <figure className={baseClass}>{inner}</figure>;
 
   return (
     <motion.figure
