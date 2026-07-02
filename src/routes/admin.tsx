@@ -287,7 +287,9 @@ function AdminPage() {
           </button>
         </header>
 
+        <SectionErrorBoundary label="resume downloads" onRetry={loadDownloads}>
         <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+
           <div className="flex items-baseline justify-between gap-4 flex-wrap">
             <div>
               <h2 className="text-lg font-medium tracking-tight">Resume downloads</h2>
