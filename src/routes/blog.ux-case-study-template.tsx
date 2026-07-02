@@ -1,41 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Nav } from "@/components/portfolio/Nav";
-import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import { PageShell } from "@/components/layout/PageShell";
+import { blogArticleHead } from "@/lib/seo";
 
-const URL = "https://uxaman.space/blog/ux-case-study-template";
 const TITLE = "UX Case Study Template — Free Figma File (7-Part Framework)";
 const DESCRIPTION =
   "A free Figma UX case study template built around a 7-part framework. Includes layouts, sample sections, and a structured Figma UX design sample for portfolios.";
 const PUBLISHED = "2026-06-09";
 
 export const Route = createFileRoute("/blog/ux-case-study-template")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: URL },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: TITLE,
-          description: DESCRIPTION,
-          datePublished: PUBLISHED,
-          dateModified: PUBLISHED,
-          author: { "@type": "Person", name: "Aman Mittal", url: "https://uxaman.space" },
-          mainEntityOfPage: URL,
-        }),
+  head: () =>
+    blogArticleHead({
+      path: "/blog/ux-case-study-template",
+      title: TITLE,
+      description: DESCRIPTION,
+      datePublished: PUBLISHED,
+    }),
       },
     ],
   }),
@@ -62,9 +42,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function TemplatePage() {
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      <Nav />
-
+    <PageShell variant="blog">
       <article className="px-6 pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link
@@ -198,8 +176,6 @@ function TemplatePage() {
           </div>
         </div>
       </article>
-
-      <SiteFooter />
-    </main>
+    </PageShell>
   );
 }
