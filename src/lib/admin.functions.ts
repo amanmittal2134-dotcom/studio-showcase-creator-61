@@ -349,6 +349,59 @@ export const getAdminActivityLog = createServerFn({ method: "POST" }).handler(
   },
 );
 
+function csvEscape(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return "";
+  const s = String(value);
+  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+export const exportResumeDownloadsCsv = createServerFn({ method: "POST" }).handler(
+  async (): Promise<
+    AdminReadResult<{ csv: string; filename: string; rowCount: number }>
+  > => {
+    const cookie = getRequestHeader("cookie");
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    const empty = { csv: "", filename: "", rowCount: 0 };
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "exportResumeDownloadsCsv" });
+      return unauthenticated(empty, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "exportResumeDownloadsCsv" });
+      return unauthenticated(empty, "SESSION_EXPIRED");
+    }
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { data: rows, error } = await supabaseAdmin
+      .from("resume_downloads")
+      .select("location, page_path, referrer, user_agent, created_at")
+      .order("created_at", { ascending: false })
+      .limit(10000);
+    if (error) throw new Error(error.message);
+    const header = ["source", "page_path", "referrer", "user_agent", "downloaded_at"];
+    const lines = [header.join(",")];
+    for (const r of rows ?? []) {
+      lines.push(
+        [
+          csvEscape(r.location ?? "unknown"),
+          csvEscape(r.page_path),
+          csvEscape(r.referrer),
+          csvEscape(r.user_agent),
+          csvEscape(r.created_at),
+        ].join(","),
+      );
+    }
+    const stamp = new Date().toISOString().slice(0, 10);
+    return ok({
+      csv: lines.join("\n"),
+      filename: `resume-downloads-${stamp}.csv`,
+      rowCount: rows?.length ?? 0,
+    });
+  },
+);
+
 
 // -------- Resume upload management --------
 
