@@ -204,6 +204,16 @@ function BlogIndexPage() {
             ))}
           </ul>
 
+          <RelatedCaseStudies
+            heading="Featured case studies"
+            lead="Every article here draws on live product work. Skim a case study to see the ideas applied end-to-end."
+            cases={[
+              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease — the whole property journey", blurb: "70 screens, 5 user types, one calm real-estate product." },
+              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk — a faster way to feast", blurb: "Last-mile ordering and courier operations at scale." },
+              { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "Positioning, IA and hero copy that leads with the win." },
+            ]}
+          />
+
           <div className="mt-16 rounded-2xl border border-border p-8 text-center">
             <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-muted-foreground">
               Want to work together?
@@ -211,7 +221,13 @@ function BlogIndexPage() {
             <h3 className="mt-3 text-2xl md:text-3xl font-medium tracking-tight">
               I take on a handful of product design engagements each quarter.
             </h3>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/work"
+                className="inline-flex items-center justify-center rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-secondary/40"
+              >
+                Browse all case studies →
+              </Link>
               <Link
                 to="/"
                 hash="contact"
