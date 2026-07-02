@@ -35,56 +35,73 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-const MISTAKES = [
+type Mistake = {
+  id: string;
+  title: string;
+  cost: string;
+  fix: string;
+};
+
+const MISTAKES: Mistake[] = [
   {
     id: "no-tldr",
     title: "1. No TL;DR at the top",
-    body: "Reviewers skim. If your role, the problem, and the outcome aren't visible in the first scroll, the case study is already losing. Add a three-line summary above the hero image.",
+    cost: "A reviewer scrolls once, twice, closes the tab. The role, the problem, and the result never made it above the fold.",
+    fix: "Three lines above the hero image. Role. Problem. Outcome. That&rsquo;s the whole edit.",
   },
   {
     id: "process-theater",
-    title: "2. Process theater instead of decisions",
-    body: "A wall of personas, journey maps, and affinity diagrams without a single trade-off reads as performance, not judgment. Cut anything that didn't change a decision.",
+    title: "2. Process theatre instead of decisions",
+    cost: "A wall of personas, journey maps, and affinity diagrams reads as performance. It shows what you did, not what you decided.",
+    fix: "Keep the artefacts that changed a decision. Cut the rest. If you can&rsquo;t remember the trade-off a map informed, it wasn&rsquo;t informing anything.",
   },
   {
     id: "no-outcome",
-    title: "3. No outcome — qualitative or quantitative",
-    body: "If you can't quantify it, qualify it: a quote from a stakeholder, a shipped flag, a measurable reduction in support tickets. Silence on outcomes reads as work that didn't ship.",
+    title: "3. No outcome, quantitative or qualitative",
+    cost: "Silence on outcomes reads as work that never shipped. Recruiters assume the worst when the story stops before the launch.",
+    fix: "Name something. A stakeholder quote, a support-ticket drop, a feature flag flipped to on. Any evidence that the work touched a real user.",
   },
   {
     id: "screenshot-dump",
     title: "4. Screenshot dumps with no annotation",
-    body: "Twenty screens with captions like 'Dashboard v2' don't tell a story. Annotate the two or three pixels that changed the user's experience and explain why.",
+    cost: "Twenty frames labelled &ldquo;Dashboard v2&rdquo; are twenty frames a reviewer can&rsquo;t parse. Nothing is doing the work of explanation.",
+    fix: "Two or three annotations per screen, pointing at the pixels that changed the user&rsquo;s experience and saying why.",
   },
   {
     id: "fake-problems",
-    title: "5. Inventing a problem to fit the solution",
-    body: "Hiring managers can smell a problem statement reverse-engineered to justify a redesign. State the real constraint, even if it was 'our CEO asked for this'.",
+    title: "5. A problem statement reverse-engineered to fit the solution",
+    cost: "Hiring managers can smell it. The problem sounds too tidy, the solution too heroic, and the case study loses credibility in a paragraph.",
+    fix: "State the real constraint. &ldquo;The CEO asked for this&rdquo; is a legitimate problem statement — the interesting part is what you did next.",
   },
   {
     id: "no-role",
-    title: "6. Hiding your actual role",
-    body: "On team projects, be specific: 'I led discovery and IA; my colleague handled visual design.' Vague ownership is treated as no ownership.",
+    title: "6. Vague ownership",
+    cost: "&ldquo;We designed&rdquo; on a team project is treated as no ownership at all. Nobody knows which parts to interview you about.",
+    fix: "One sentence: &ldquo;I led discovery and IA; a colleague owned visual design.&rdquo; Specific ownership beats humble ownership.",
   },
   {
     id: "default-fonts",
-    title: "7. Default Figma fonts everywhere",
-    body: "Inter on white with a purple gradient is the default AI aesthetic. Pick a typeface that matches the product's tone — even one small typographic choice signals taste.",
+    title: "7. The default AI aesthetic",
+    cost: "Inter, a soft purple gradient, a stock UI kit. Every reviewer this quarter has already seen this portfolio, three times.",
+    fix: "Pick a typeface that fits the product. Pick one visual detail that isn&rsquo;t the default. Taste is signalled in the small choices.",
   },
   {
     id: "too-long",
     title: "8. Case studies that read like dissertations",
-    body: "If a section doesn't change the reader's understanding, delete it. Most case studies should be three to five screens of scroll, not fifteen.",
+    cost: "The best material is buried under a scroll it never earned. The reader gives up before it appears.",
+    fix: "If a section doesn&rsquo;t change what the reader understands, delete it. Most case studies fit in three to five screens.",
   },
   {
     id: "broken-links",
     title: "9. Broken links, missing images, slow loads",
-    body: "A 404 on your hero image ends the review. Open your portfolio in an incognito window on mobile before sending it anywhere.",
+    cost: "A 404 on the hero image ends the review. Nothing that follows is going to save it.",
+    fix: "Open the portfolio in an incognito window on a phone before sending it anywhere. Fix what breaks before a stranger sees it.",
   },
   {
     id: "no-contact",
-    title: "10. No clear way to contact you",
-    body: "An email address in the footer is the minimum. A short 'currently open to roles in X' line above it converts far better than a generic Contact page.",
+    title: "10. No obvious way to reach you",
+    cost: "An interested reviewer bounces at the friction of finding an email. Interest doesn&rsquo;t survive a scavenger hunt.",
+    fix: "An email in the footer at minimum. Above it, one line: &ldquo;Currently open to product design roles in X.&rdquo; That single sentence lifts conversion more than any redesign.",
   },
 ];
 
@@ -101,34 +118,44 @@ function PortfolioMistakesPage() {
             Portfolio · 8 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            10 UX portfolio mistakes that cost you interviews.
+            The ten mistakes that quietly cost interviews.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            After reviewing hundreds of UX portfolios, the same ten mistakes show up over and
-            over. Fix these and you'll already be ahead of most candidates.
+            After enough portfolio reviews, the same ten problems show up in every
+            other file. Each one is the reason a strong designer got skipped for a
+            weaker one with a cleaner write-up. Each one is fixable in an evening.
           </p>
 
           {MISTAKES.map((m) => (
             <Section key={m.id} id={m.id} title={m.title}>
-              <p>{m.body}</p>
+              <p>
+                <strong className="text-foreground font-medium">Why it costs you — </strong>
+                <span dangerouslySetInnerHTML={{ __html: m.cost }} />
+              </p>
+              <p>
+                <strong className="text-foreground font-medium">The fix — </strong>
+                <span dangerouslySetInnerHTML={{ __html: m.fix }} />
+              </p>
             </Section>
           ))}
 
-          <Section id="next" title="What to do next">
+          <Section id="next" title="Where to start">
             <p>
-              Open your most recent case study and run it through this list. If three or more
-              apply, rewrite the TL;DR first — it does more for conversion than any other edit.
+              Open your most recent case study and walk it through the list. If three
+              or more apply, rewrite the TL;DR first. It moves the conversion number
+              faster than any other edit, and it makes every subsequent fix easier to
+              scope.
             </p>
             <p>
-              Pair this with the{" "}
+              For the longer version of the fix, pair this with the{" "}
               <Link to="/blog/how-to-write-ui-ux-case-study" className="underline hover:text-foreground">
-                full writing guide
+                writing guide
               </Link>{" "}
-              and the{" "}
+              and drop the story into the{" "}
               <Link to="/blog/ux-case-study-template" className="underline hover:text-foreground">
                 free Figma template
-              </Link>{" "}
-              to rebuild a study in a weekend.
+              </Link>
+              .
             </p>
           </Section>
 

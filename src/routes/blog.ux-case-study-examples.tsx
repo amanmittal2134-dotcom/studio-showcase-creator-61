@@ -48,9 +48,9 @@ const EXAMPLES: Example[] = [
     title: "Aurora AI — repositioning a sprawling AI toolset",
     industry: "AI · SaaS",
     problem:
-      "A dense product no one could describe in one sentence. Activation stalled because new users couldn't tell what Aurora did in the first 30 seconds.",
+      "A dense product no one could describe in a single sentence. Activation stalled because a new user couldn't tell what Aurora actually did in the first thirty seconds.",
     lesson:
-      "Open with the business problem, not the deliverable. The strongest sections here are the pre-redesign screenshots and the exact metrics that moved after launch.",
+      "Open with the business problem, not the deliverable. The strongest sections here are the pre-redesign screenshots sitting next to the exact metrics that moved after launch — proof, not promise.",
     read: "Positioning-led redesign · dark UI system · 12-week timeline",
   },
   {
@@ -59,9 +59,9 @@ const EXAMPLES: Example[] = [
     title: "Propease — a real-estate app for four different users",
     industry: "Real Estate · Web",
     problem:
-      "Buyers, renters, owners, and agents all needed the same core object (a property) but wildly different flows. The IA had to hold up across all four.",
+      "Buyers, renters, owners, and agents all needed the same core object — a property — but wildly different flows around it. The information architecture had to hold up across all four without turning into a menu.",
     lesson:
-      "Show the research artefact that unlocked the design decision — in this case, a role-based journey map that made the IA obvious.",
+      "Show the research artefact that unlocked the design decision. In this case, a role-based journey map. Once a reader sees that map, the entire IA reads as inevitable, which is the effect a case study is trying to earn.",
     read: "70+ screens · role-based IA · handoff-ready components",
   },
   {
@@ -70,9 +70,9 @@ const EXAMPLES: Example[] = [
     title: "Order.uk — a faster way to feast",
     industry: "Food Delivery · Web",
     problem:
-      "A last-mile ordering flow with too many steps. Customers were dropping off between restaurant selection and checkout.",
+      "A last-mile ordering flow with too many steps. Customers were bouncing between restaurant selection and checkout at a rate the analytics dashboard couldn't hide.",
     lesson:
-      "Great delivery case studies quantify the funnel. Note how the write-up walks step-by-step through the ordering flow and calls out what changed at each screen.",
+      "Delivery case studies live or die on funnel numbers. Walk the reader through each screen in the order they'd see it, and call out what changed and why. Every screenshot earns its place by carrying a decision.",
     read: "Cart flow rebuild · courier ops · marketing site",
   },
   {
@@ -81,9 +81,9 @@ const EXAMPLES: Example[] = [
     title: "FastPay — a consumer wallet with regulatory guardrails",
     industry: "Fintech · Mobile",
     problem:
-      "A wallet that had to feel effortless while quietly enforcing KYC, transaction limits, and dispute flows.",
+      "A wallet that had to feel effortless while quietly enforcing KYC, transaction limits, and dispute flows. The hard part is doing the second thing without the user noticing.",
     lesson:
-      "Fintech case studies live and die on trust cues. The empty states, error copy, and confirmation screens are worth studying — they're the ones users actually remember.",
+      "Fintech case studies live and die on trust cues. The empty states, the error copy, the confirmation screens — those are the ones users actually remember, and they're the ones a reviewer wants to see designed with care.",
     read: "Transfers · cards · trust patterns",
   },
   {
@@ -92,9 +92,9 @@ const EXAMPLES: Example[] = [
     title: "Vision Hub — an HR dashboard that people actually open",
     industry: "SaaS · Internal Tools",
     problem:
-      "An internal HR product where the data was there but no one could find the answer they came for.",
+      "An internal HR product where the data was all present but nobody could find the answer they came for. Every visit ended in an export to Excel.",
     lesson:
-      "Dashboards win on hierarchy, not chart count. This one demonstrates a clear default view and the reasoning behind which metrics earned card space.",
+      "Dashboards win on hierarchy, not chart count. The write-up leads with a clear default view and the reasoning behind which metrics earned card space — a decision every dashboard has to make and few case studies talk about honestly.",
     read: "Employees · vacancies · dashboard IA",
   },
   {
@@ -103,9 +103,9 @@ const EXAMPLES: Example[] = [
     title: "Advatek — a brand-led product site for pro lighting",
     industry: "Web · Hardware",
     problem:
-      "A specialist B2B audience buying pro lighting controllers. The old site was a spec sheet with no story.",
+      "A specialist B2B audience buying professional lighting controllers, arriving at a site that read like a spec sheet with no story. Correct information, no reason to care.",
     lesson:
-      "For hardware, the case study should show how the brand system carries product photography, not fight it. Watch the type/photography pairing across the write-up.",
+      "For hardware, the case study has to show the brand system carrying product photography rather than fighting it. Watch how the type and photography choices sit together across the write-up — that pairing is the whole trick.",
     read: "Brand system · product marketing · showcase",
   },
   {
@@ -114,9 +114,9 @@ const EXAMPLES: Example[] = [
     title: "Luxe Haven — a five-star resort booking platform",
     industry: "Hospitality · Web",
     problem:
-      "A high-touch hotel brand that needed a booking flow as considered as the on-property experience.",
+      "A high-touch hotel brand that needed a booking flow as considered as the on-property experience. Nothing tanks a luxury brand faster than a checkout that feels like a cheap flight.",
     lesson:
-      "Hospitality case studies should demonstrate restraint. The examples here lean on generous whitespace, editorial imagery, and a booking flow that never breaks the mood.",
+      "Hospitality case studies should demonstrate restraint. The examples here lean on generous whitespace, editorial imagery, and a booking flow that never once breaks the mood. Restraint is a design decision worth writing about.",
     read: "Room detail · booking · brand storytelling",
   },
   {
@@ -125,9 +125,9 @@ const EXAMPLES: Example[] = [
     title: "Airship Send — one app, many services",
     industry: "Mobile · Multi-service",
     problem:
-      "Food, errands, and courier bookings inside one super-app without turning it into a bento of unrelated features.",
+      "Food, errands, and courier bookings inside one super-app, without letting it collapse into a bento of unrelated features held together by tabs.",
     lesson:
-      "Multi-service apps stand or fall on tab-level IA. The home-screen breakdown in this study shows the reasoning behind grouping and default state.",
+      "Multi-service apps stand or fall on tab-level IA. The home-screen breakdown in this study shows the reasoning behind the grouping and the default state — the two questions super-apps almost always avoid answering out loud.",
     read: "Super-app IA · home screen · service switching",
   },
   {
@@ -136,9 +136,9 @@ const EXAMPLES: Example[] = [
     title: "E-commerce storefront — product detail to checkout",
     industry: "E-commerce · Web",
     problem:
-      "A storefront where the product detail page was doing too much and the cart wasn't doing enough.",
+      "A storefront where the product detail page was doing too much and the cart wasn't doing enough. Conversion was buried under a page that had answered every possible question except the one the user came with.",
     lesson:
-      "E-commerce case studies should trace one full funnel from browse to checkout. Note the annotations calling out what each block on the PDP is actually for.",
+      "E-commerce case studies should trace one full funnel, browse to checkout, at the screen level. Note the annotations calling out what each block on the PDP is actually there for — most PDPs can't answer that question honestly.",
     read: "PDP · cart · funnel annotations",
   },
   {
@@ -147,9 +147,9 @@ const EXAMPLES: Example[] = [
     title: "Snapbuzz — a social app for creators",
     industry: "Mobile · Social",
     problem:
-      "A social product where the feed, profile, and post-composer all had to feel like one product, not three.",
+      "A social product where the feed, the profile, and the post composer all had to feel like one product rather than three components sharing a login.",
     lesson:
-      "Social case studies should include the composer flow in detail — that's where UX effort compounds. The state-by-state teardown here is the pattern to steal.",
+      "Social case studies should include the composer flow in detail — that's where UX effort compounds, and where most write-ups quietly skip. The state-by-state teardown here is the pattern to steal.",
     read: "Feed · profile · post composer",
   },
 ];
@@ -170,19 +170,20 @@ function ExamplesPage() {
             Portfolio · 11 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            10 UX case study examples you can actually learn from.
+            Ten case studies, ten decisions worth stealing.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Most "UX case study examples" round-ups link to the same five Behance shots.
-            This one is different: every example is a full case study from{" "}
+            Most &ldquo;UX case study examples&rdquo; round-ups link to the same handful of
+            Behance mockups. This one doesn&rsquo;t. Every example is a full case study
+            from{" "}
             <Link
               to="/work"
               className="underline decoration-accent underline-offset-4 hover:text-foreground"
             >
-              my own portfolio
+              this portfolio
             </Link>
-            , covering ten different industries and three different platforms — with the
-            specific structural lesson you can copy into your own write-up.
+            , across ten industries and three platforms, with the specific
+            structural lesson you can lift into your own write-up.
           </p>
 
           <div className="mt-10 rounded-2xl border border-border/60 bg-secondary/30 p-6">
@@ -282,7 +283,7 @@ function ExamplesPage() {
               >
                 searchable gallery
               </Link>{" "}
-              if you want to filter by industry or platform.
+              if you&rsquo;d rather filter by industry or platform than scroll.
             </p>
           </section>
 

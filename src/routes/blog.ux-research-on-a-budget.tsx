@@ -48,74 +48,87 @@ function ResearchPage() {
             Research · 10 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            UX research without a research team or a research budget.
+            Research without a panel, a recruiter, or a research team.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Seven methods you can run yourself this week. None require a panel, a recruiter,
-            or a contract with a research vendor.
+            Seven methods that a designer can run alone, this week, on the budget of a
+            takeaway lunch. Ordered from &ldquo;free and immediate&rdquo; upward. None require
+            a vendor contract, and most produce insight that a formal study would take
+            six weeks to match.
           </p>
 
-          <Section id="five-users" title="1. Five-user usability tests">
+          <Section id="support-mining" title="1. Mine the support inbox">
             <p>
-              Nielsen's old finding still holds: five people will surface roughly 85% of the
-              usability problems in a flow. Recruit from your existing user base, give them a
-              concrete task, and watch silently. Thirty minutes each, five sessions, done in
-              a day.
+              The cheapest, highest-signal research source in the company is already
+              sitting in a queue. Pull the last two hundred tickets, tag them by
+              feature area and friction type, and sort by frequency. Patterns surface
+              in under an hour, and every pattern is grounded in a customer who cared
+              enough to complain in writing.
             </p>
           </Section>
 
-          <Section id="support-mining" title="2. Mine support tickets and reviews">
+          <Section id="five-second" title="2. Five-second tests">
             <p>
-              Your support inbox is the cheapest, highest-signal research source you have.
-              Tag the last 200 tickets by feature area and friction type. Patterns surface in
-              about an hour and they're grounded in real money lost.
+              Show a screen for five seconds, hide it, then ask what the user
+              remembers and what they&rsquo;d do next. It catches hierarchy and clarity
+              problems before a single interaction gets designed. Tools like
+              UsabilityHub cost less than lunch and turn around in a day.
             </p>
           </Section>
 
-          <Section id="five-second" title="3. Five-second tests">
+          <Section id="five-users" title="3. Five-user usability tests">
             <p>
-              Show a screen for five seconds, then ask what the user remembers and what they'd
-              do next. Catches hierarchy and clarity issues before you invest in interaction
-              design. Tools like UsabilityHub cost less than a team lunch.
+              Nielsen&rsquo;s old finding still holds: five people surface about
+              eighty-five percent of the usability problems in a flow. Recruit from
+              the existing user base, hand each one a concrete task, and stay quiet
+              while they work. Thirty minutes each. Five sessions. Done in a day.
             </p>
           </Section>
 
-          <Section id="card-sort" title="4. Open card sorts for IA">
+          <Section id="card-sort" title="4. Open card sorts">
             <p>
-              Information architecture problems are usually mislabeled navigation problems.
-              An unmoderated open card sort with 15–20 participants will tell you which
-              labels match users' mental models — and which don't.
+              Information architecture problems are almost always mislabelled
+              navigation problems. An unmoderated open card sort with fifteen to
+              twenty participants will tell you which labels match users&rsquo; mental
+              models and which are getting in the way. Cheap to run, immediate to
+              act on.
             </p>
           </Section>
 
-          <Section id="diary" title="5. One-week diary studies">
+          <Section id="analytics" title="5. Pair the funnel with a few real conversations">
             <p>
-              Hand five users a shared note doc and ask them to log every time they hit your
-              product in a real context. The qualitative texture you get from a week of
-              ambient notes is impossible to fake in a moderated session.
+              Funnel data tells you where users drop off. It never tells you why.
+              Five moderated sessions on the exact step where the number cliffs will
+              answer the &ldquo;why&rdquo; question in a way analytics alone cannot. Either
+              method on its own leads to the wrong fix; together they&rsquo;re decisive.
             </p>
           </Section>
 
-          <Section id="analytics" title="6. Pair quant with one qualitative pass">
+          <Section id="diary" title="6. One-week diary study">
             <p>
-              Funnel data tells you where users drop off. A handful of moderated sessions
-              tells you why. Either alone is misleading; together they're decisive.
+              Hand five users a shared note doc and ask them to log every time they
+              touch the product in a real context — commute, lunch break, end of day.
+              A week of ambient notes surfaces qualitative texture that no moderated
+              session can fake, and it costs a small thank-you gift per participant.
             </p>
           </Section>
 
-          <Section id="ship-test" title="7. Ship a small thing, then watch">
+          <Section id="ship-test" title="7. Ship a small slice and watch">
             <p>
-              When the question is 'will people use this at all', the cheapest research is
-              shipping a minimum slice behind a feature flag to 5% of users and measuring
-              actual behavior for a week.
+              When the real question is &ldquo;will anyone use this at all&rdquo;, the
+              cheapest research is production traffic. Put the minimum viable slice
+              behind a feature flag, roll it to five percent of users, and watch the
+              behaviour for a week. Real usage is data no study can substitute for.
             </p>
           </Section>
 
-          <Section id="next" title="What this won't give you">
+          <Section id="next" title="What this stack won&rsquo;t do">
             <p>
-              Strategic research — pricing, segmentation, willingness to pay — still benefits
-              from professional moderation. But for product and IA decisions, the methods
-              above will get you 80% of the value at 5% of the cost.
+              Strategic research — pricing, segmentation, willingness to pay —
+              rewards a professional moderator and a proper sample. But for the
+              product and IA decisions that fill most sprints, these seven methods
+              cover the ground at a fraction of the cost. Start with the support
+              inbox tomorrow morning; you already have the data.
             </p>
           </Section>
 
