@@ -10,6 +10,7 @@ import {
   CTAFooter,
   Reveal,
 } from "@/components/case-study";
+import { PageShell } from "@/components/layout/PageShell";
 
 import mainPage from "@/assets/propease/propease-main-page.png.asset.json";
 import loginMain from "@/assets/propease/propease-login-main-page.png.asset.json";
