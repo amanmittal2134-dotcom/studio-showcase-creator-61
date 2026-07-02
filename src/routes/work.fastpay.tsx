@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  TopBar,
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -36,7 +41,6 @@ import topup from "@/assets/fastpay/topup.jpg.asset.json";
 import findAtm from "@/assets/fastpay/find-atm.jpg.asset.json";
 import statistics from "@/assets/fastpay/statistics.jpg.asset.json";
 import profile from "@/assets/fastpay/profile.jpg.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/fastpay")({
   ssr: false,
@@ -57,19 +61,6 @@ export const Route = createFileRoute("/work/fastpay")({
 /* ---------- helpers ---------- */
 
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10 bg-foreground/30" />
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 function Phone({ src, alt }: { src: string; alt: string }) {
   return (
@@ -96,20 +87,7 @@ function CaseStudy() {
 
   return (
     <main className="bg-background text-foreground overflow-x-clip">
-      {/* sticky bar */}
-      <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
-        <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
-          <Link
-            to="/"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to work
-          </Link>
-          <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-            Case Study · FastPay
-          </span>
-        </div>
-      </div>
+      <TopBar name="FastPay" />
 
       {/* HERO */}
       <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">

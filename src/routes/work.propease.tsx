@@ -1,8 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
+import {
+  TopBar,
+  SectionLabel,
+  Browser,
+  ScreenGrid,
+  CTAFooter,
+  Reveal,
+} from "@/components/case-study";
 
 import mainPage from "@/assets/propease/propease-main-page.png.asset.json";
 import loginMain from "@/assets/propease/propease-login-main-page.png.asset.json";
@@ -56,7 +64,8 @@ import submitPopup from "@/assets/propease/submit-popup.png.asset.json";
 import propSubmitThanks from "@/assets/propease/property-submit-thanks.png.asset.json";
 import rentSubmitThanks from "@/assets/propease/rent-submit-thanks.png.asset.json";
 import thankRentAgreement from "@/assets/propease/thankyou-rent-agreement.png.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
+// Shared case-study primitives (TopBar/SectionLabel/Browser/ScreenGrid/CTAFooter/Reveal)
+// come from "@/components/case-study" — imported at the top of the file.
 
 export const Route = createFileRoute("/work/propease")({
   ssr: false,
@@ -76,70 +85,9 @@ export const Route = createFileRoute("/work/propease")({
 
 /* ----------------- Helpers ----------------- */
 
-
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10 bg-foreground/30" />
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
-
-function Browser({ src, alt, compact = false }: { src: string; alt: string; compact?: boolean }) {
-  return (
-    <motion.div
-      whileHover={{ y: -6 }}
-      transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full overflow-hidden rounded-md border border-border bg-background shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
-    >
-      <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-        <span className="ml-3 hidden md:inline-block h-4 flex-1 max-w-[260px] rounded-full bg-background/80" />
-      </div>
-      {compact ? (
-        <div className="relative h-[280px] md:h-[320px] overflow-hidden">
-          <motion.img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            className="block w-full h-auto"
-            animate={{ y: ["0%", "-65%", "0%"] }}
-            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-          />
-        </div>
-      ) : (
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
-      )}
-    </motion.div>
-  );
-}
-
-function ScreenGrid({ items, cols = 2, compact = false, compactUrls }: { items: { url: string }[]; cols?: 1 | 2 | 3; compact?: boolean; compactUrls?: string[] }) {
-  const colClass = cols === 1 ? "md:grid-cols-1" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
-  return (
-    <div className={`grid grid-cols-1 ${colClass} gap-6 md:gap-8`}>
-      {items.map((s, i) => (
-        <motion.div
-          key={s.url}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <Browser src={s.url} alt="Propease screen" compact={compactUrls ? compactUrls.includes(s.url) : compact} />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
+/* Local helpers previously defined here (SectionLabel, Browser, ScreenGrid)
+ * have been moved to `@/components/case-study` and are shared across every
+ * case-study route. */
 
 
 
@@ -153,17 +101,7 @@ function CaseStudy() {
 
   return (
     <main className="bg-background text-foreground overflow-x-clip">
-      {/* Top bar */}
-      <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
-        <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
-          <Link to="/" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-            ← Back to work
-          </Link>
-          <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-            Case Study · Propease
-          </span>
-        </div>
-      </div>
+      <TopBar name="Propease" />
 
       {/* HERO */}
       <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
@@ -559,46 +497,10 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* CLOSING */}
-      <section className="px-6 py-28 lg:py-36 text-center">
-        <div className="mx-auto max-w-3xl">
-          <Reveal>
-            <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase mb-6">
-              Reflection
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
-              Real estate is anxious. The app shouldn't be.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
-              Propease proved that a single, calm product can hold an entire industry. The win
-              wasn't the screen count — it was the silence between them.
-            </p>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <div className="mt-12 flex flex-wrap gap-4">
-              <a
-                href="/#send-message"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
-              >
-                Get in touch
-              </a>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-full border border-foreground/30 text-foreground text-sm font-medium hover:bg-foreground/5 transition-colors"
-              >
-                Explore more work
-                <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
-                </svg>
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <CTAFooter
+        heading="Real estate is anxious. The app shouldn't be."
+        body="Propease proved that a single, calm product can hold an entire industry. The win wasn't the screen count — it was the silence between them."
+      />
     </main>
   );
 }

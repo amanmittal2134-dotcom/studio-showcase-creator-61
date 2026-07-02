@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  TopBar,
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -12,7 +17,6 @@ import proofSlice from "@/assets/aurora/proof.jpg.asset.json";
 import pricingSlice from "@/assets/aurora/pricing.jpg.asset.json";
 import faqSlice from "@/assets/aurora/faq.jpg.asset.json";
 import finalSlice from "@/assets/aurora/final.jpg.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 import { ease } from "@/components/case-study/tokens";
 
 const auroraFaq: { q: string; a: string }[] = [
@@ -74,19 +78,6 @@ export const Route = createFileRoute("/work/aurora")({
 });
 
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10 bg-foreground/30" />
-        <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 /** Browser-chromed image frame for a pre-cropped UI section. */
 function Slice({
@@ -188,17 +179,7 @@ function CaseStudy() {
 
   return (
     <main className="bg-background text-foreground overflow-x-clip">
-      {/* Sub-nav */}
-      <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
-        <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
-          <Link to="/" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-            ← Back to work
-          </Link>
-          <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-            Case Study · Aurora AI
-          </span>
-        </div>
-      </div>
+      <TopBar name="Aurora AI" />
 
       {/* HERO */}
       <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-20 lg:pt-28 lg:pb-28">

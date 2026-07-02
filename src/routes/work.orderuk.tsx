@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  TopBar,
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -9,7 +14,6 @@ import homeLight from "@/assets/orderuk/home-desktop-lighter-version.png.asset.j
 import ordering from "@/assets/orderuk/ordering-page.png.asset.json";
 import restaurantA from "@/assets/orderuk/restaurant-detail-page-desktop.png.asset.json";
 import restaurantB from "@/assets/orderuk/restaurant-detail-page-desktop-1.png.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/orderuk")({
   ssr: false,
@@ -34,22 +38,6 @@ const cream = "oklch(0.97 0.02 70)";
 
 /* ---------------- Helpers ---------------- */
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span className="h-px w-10" style={{ background: ember }} />
-        <span
-          className="text-[10px] font-bold tracking-[0.3em] uppercase"
-          style={{ color: ember }}
-        >
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 function Frame({
   src,
@@ -84,20 +72,7 @@ function CaseStudy() {
 
   return (
     <main className="bg-background text-foreground overflow-x-clip">
-      {/* Top bar */}
-      <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
-        <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
-          <Link
-            to="/"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to work
-          </Link>
-          <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-            Case Study · Order.uk
-          </span>
-        </div>
-      </div>
+      <TopBar name="Order.uk" />
 
       {/* HERO */}
       <section

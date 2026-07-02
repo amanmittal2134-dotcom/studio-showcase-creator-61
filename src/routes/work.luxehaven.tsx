@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
+import {
+  TopBar,
+  SectionLabel,
+  Reveal,
+} from "@/components/case-study";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
@@ -15,7 +20,6 @@ import login from "@/assets/luxehaven/11_login.jpg.asset.json";
 import roomList from "@/assets/luxehaven/14_room_list.jpg.asset.json";
 import roomDetails1 from "@/assets/luxehaven/15_room_details.jpg.asset.json";
 import roomDetails2 from "@/assets/luxehaven/16_room_details.jpg.asset.json";
-import { Reveal } from "@/components/case-study/Reveal";
 
 export const Route = createFileRoute("/work/luxehaven")({
   ssr: false,
@@ -42,25 +46,6 @@ const cream = "oklch(0.96 0.02 85)";
 /* ----------------- Helpers ----------------- */
 
 
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
-  return (
-    <Reveal>
-      <div className="inline-flex items-center gap-3 mb-6">
-        <span
-          className="h-px w-10"
-          style={{ background: gold }}
-        />
-        <span
-          className="text-[10px] font-bold tracking-[0.3em] uppercase"
-          style={{ color: gold }}
-        >
-          {index} — {label}
-        </span>
-      </div>
-    </Reveal>
-  );
-}
 
 function Frame({
   src,
@@ -96,20 +81,7 @@ function CaseStudy() {
 
   return (
     <main className="bg-background text-foreground overflow-x-clip">
-      {/* Top bar */}
-      <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
-        <div className="mx-auto max-w-[1400px] flex items-center justify-between px-6 py-4">
-          <Link
-            to="/"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to work
-          </Link>
-          <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
-            Case Study · Luxe Haven
-          </span>
-        </div>
-      </div>
+      <TopBar name="Luxe Haven" />
 
       {/* HERO */}
       <section
