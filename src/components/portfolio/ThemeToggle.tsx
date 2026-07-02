@@ -3,10 +3,18 @@ import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
+/**
+ * Read the effective theme already applied by the pre-hydration script in
+ * __root.tsx head. Falls back to stored preference, then system preference,
+ * then "light".
+ */
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
-  const stored = localStorage.getItem("theme") as Theme | null;
+  // The blocking head script adds .dark to <html> before hydration, so trust it.
+  if (document.documentElement.classList.contains("dark")) return "dark";
+  const stored = localStorage.getItem("theme");
   if (stored === "light" || stored === "dark") return stored;
+  if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) return "dark";
   return "light";
 }
 
@@ -53,7 +61,7 @@ export function ThemeToggle() {
       aria-checked={isDark}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={toggle}
-      className="relative inline-flex h-9 w-16 items-center rounded-full border border-border bg-secondary/60 backdrop-blur transition-colors duration-300 hover:border-foreground/40 focus-visible:outline-none"
+      className="relative inline-flex h-9 w-16 items-center rounded-full border border-border bg-secondary/60 backdrop-blur transition-colors duration-300 hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <span
         aria-hidden
