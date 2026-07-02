@@ -275,12 +275,15 @@ const EMPTY_RESUME_DOWNLOADS: ResumeDownloadsData = {
   pageSize: DEFAULT_PAGE_SIZE,
 };
 
+export type ResumeDownloadsSort = "newest" | "oldest";
+
 export const getResumeDownloads = createServerFn({ method: "POST" })
   .inputValidator(
     z
       .object({
         page: z.number().int().min(1).optional(),
         pageSize: z.number().int().min(1).max(MAX_PAGE_SIZE).optional(),
+        sort: z.enum(["newest", "oldest"]).optional(),
       })
       .optional(),
   )
@@ -288,6 +291,7 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
     async ({ data }): Promise<AdminReadResult<ResumeDownloadsData>> => {
       const page = data?.page ?? 1;
       const pageSize = data?.pageSize ?? DEFAULT_PAGE_SIZE;
+      const sort: ResumeDownloadsSort = data?.sort ?? "newest";
       const emptyForPage: ResumeDownloadsData = {
         ...EMPTY_RESUME_DOWNLOADS,
         page,
@@ -315,7 +319,7 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         .select("id, location, page_path, user_agent, referrer, created_at", {
           count: "exact",
         })
-        .order("created_at", { ascending: false })
+        .order("created_at", { ascending: sort === "oldest" })
         .range(from, to);
       if (error) throw new Error(error.message);
       return ok({

@@ -119,6 +119,7 @@ function AdminPage() {
   const [downloads, setDownloads] = useState<Download[] | null>(null);
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
   const [downloadsPage, setDownloadsPage] = useState<number>(1);
+  const [downloadsSort, setDownloadsSort] = useState<"newest" | "oldest">("newest");
   const [downloadsError, setDownloadsError] = useState<{
     title: string;
     description: string;
@@ -176,7 +177,13 @@ function AdminPage() {
   const loadDownloads = useCallback(() => {
     setDownloads(null);
     setDownloadsError(null);
-    fetchDownloads({ data: { page: downloadsPage, pageSize: downloadsPageSize } })
+    fetchDownloads({
+      data: {
+        page: downloadsPage,
+        pageSize: downloadsPageSize,
+        sort: downloadsSort,
+      },
+    })
       .then((res) => {
         if (!res.authenticated) {
           setAuthed(false);
@@ -196,7 +203,7 @@ function AdminPage() {
         });
         if (info.category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads, downloadsPage]);
+  }, [fetchDownloads, downloadsPage, downloadsSort]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
@@ -494,7 +501,21 @@ function AdminPage() {
                 People who downloaded your CV.
               </p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 flex-wrap">
+              <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="uppercase tracking-widest">Sort</span>
+                <select
+                  value={downloadsSort}
+                  onChange={(e) => {
+                    setDownloadsSort(e.target.value as "newest" | "oldest");
+                    setDownloadsPage(1);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/30 transition"
+                >
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                </select>
+              </label>
               <button
                 type="button"
                 onClick={handleExportCsv}
