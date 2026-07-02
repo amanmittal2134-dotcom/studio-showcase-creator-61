@@ -19,6 +19,7 @@ import { Industries } from "@/components/portfolio/Industries";
 import { Testimonials } from "@/components/portfolio/Testimonials";
 import { Contact } from "@/components/portfolio/Contact";
 import { ContactForm } from "@/components/portfolio/ContactForm";
+import { Faq, FAQ_ITEMS } from "@/components/portfolio/Faq";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 
 export const Route = createFileRoute("/")({
@@ -63,6 +64,18 @@ export const Route = createFileRoute("/")({
           mainEntity: { "@id": "https://uxaman.space/#person" },
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ_ITEMS.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }),
+      },
     ],
   }),
   component: Index,
@@ -83,6 +96,7 @@ function Index() {
       <Testimonials />
       <Contact />
       <ContactForm />
+      <Faq />
       <SiteFooter />
     </main>
   );
