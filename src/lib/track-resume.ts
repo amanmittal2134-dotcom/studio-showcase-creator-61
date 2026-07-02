@@ -1,9 +1,27 @@
 // Lightweight, provider-agnostic tracker for resume downloads.
 // Fires events to any analytics tools present on the page without
 // requiring a hard dependency on any of them.
+import { toast } from "sonner";
+import { describeError, devLog } from "@/lib/error-messages";
+
+type UnknownWindow = Window & {
+  gtag?: (...args: unknown[]) => void;
+  dataLayer?: unknown[];
+  plausible?: (event: string, options?: { props?: Record<string, string> }) => void;
+  fathom?: { trackEvent?: (name: string) => void };
+};
+
+function reportTrackingFailure(scope: string, err: unknown) {
+  devLog(`[track] ${scope} failed`, err);
+  const { title, description } = describeError(err);
+  // Tracking must never break the download — surface a friendly toast only.
+  toast.error(title, { description });
+}
+
 export function trackResumeDownload(location: "nav" | "contact" | string = "unknown") {
   if (typeof window === "undefined") return;
 
+  const w = window as UnknownWindow;
   const payload = {
     event: "resume_download",
     location,
@@ -12,59 +30,64 @@ export function trackResumeDownload(location: "nav" | "contact" | string = "unkn
     timestamp: new Date().toISOString(),
   };
 
-  try {
-    // Google Analytics (gtag.js)
-    const gtag = (window as any).gtag;
-    if (typeof gtag === "function") {
-      gtag("event", "resume_download", {
+  // Fire-and-forget analytics providers. Each wrapped so one broken provider
+  // can't take down the others (or the download).
+  const runProvider = (name: string, fn: () => void) => {
+    try {
+      fn();
+    } catch (err) {
+      reportTrackingFailure(`analytics:${name}`, err);
+    }
+  };
+
+  runProvider("gtag", () => {
+    if (typeof w.gtag === "function") {
+      w.gtag("event", "resume_download", {
         event_category: "engagement",
         event_label: location,
         file_name: payload.file_name,
         transport_type: "beacon",
       });
     }
+  });
 
-    // Google Tag Manager dataLayer
-    const dataLayer = (window as any).dataLayer;
-    if (Array.isArray(dataLayer)) {
-      dataLayer.push(payload);
+  runProvider("dataLayer", () => {
+    if (Array.isArray(w.dataLayer)) w.dataLayer.push(payload);
+  });
+
+  runProvider("plausible", () => {
+    if (typeof w.plausible === "function") {
+      w.plausible("Resume Download", { props: { location } });
     }
+  });
 
-    // Plausible
-    const plausible = (window as any).plausible;
-    if (typeof plausible === "function") {
-      plausible("Resume Download", { props: { location } });
+  runProvider("fathom", () => {
+    if (w.fathom && typeof w.fathom.trackEvent === "function") {
+      w.fathom.trackEvent(`Resume Download – ${location}`);
     }
+  });
 
-    // Fathom
-    const fathom = (window as any).fathom;
-    if (fathom && typeof fathom.trackEvent === "function") {
-      fathom.trackEvent(`Resume Download – ${location}`);
-    }
-
-    // Custom event for any other listener
+  runProvider("customEvent", () => {
     window.dispatchEvent(new CustomEvent("resume:download", { detail: payload }));
+  });
 
-    // Persist to backend for admin panel notifications
-    import("@/integrations/supabase/client")
-      .then(({ supabase }) =>
-        supabase.from("resume_downloads").insert({
-          location: String(location).slice(0, 50),
-          page_path: payload.page_path.slice(0, 500),
-          user_agent: (navigator.userAgent || "").slice(0, 500),
-          referrer: (document.referrer || "").slice(0, 500),
-        }),
-      )
-      .catch(() => {
-        // Tracking must never break the download.
-      });
+  // Persist to backend for admin panel notifications.
+  import("@/integrations/supabase/client")
+    .then(({ supabase }) =>
+      supabase.from("resume_downloads").insert({
+        location: String(location).slice(0, 50),
+        page_path: payload.page_path.slice(0, 500),
+        user_agent: (navigator.userAgent || "").slice(0, 500),
+        referrer: (document.referrer || "").slice(0, 500),
+      }),
+    )
+    .then((res) => {
+      if (res && res.error) reportTrackingFailure("supabase", res.error);
+    })
+    .catch((err: unknown) => reportTrackingFailure("supabase", err));
 
-    // Dev-time visibility
-    if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
-      console.info("[track] resume_download", payload);
-    }
-  } catch {
-    // Tracking must never break the download.
+  if (import.meta.env.DEV) {
+    // eslint-disable-next-line no-console
+    console.info("[track] resume_download", payload);
   }
 }
