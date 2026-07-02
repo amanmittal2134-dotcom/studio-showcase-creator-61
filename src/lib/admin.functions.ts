@@ -187,9 +187,15 @@ const EMPTY_CONTACT_MESSAGES: ContactMessagesData = { messages: [] };
 export const getContactMessages = createServerFn({ method: "POST" }).handler(
   async (): Promise<AdminReadResult<ContactMessagesData>> => {
     const cookie = getRequestHeader("cookie");
-    if (!cookie) return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_MISSING");
-    if (!(await hasValidSession()))
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getContactMessages" });
+      return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getContactMessages" });
       return unauthenticated(EMPTY_CONTACT_MESSAGES, "SESSION_EXPIRED");
+    }
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -202,6 +208,7 @@ export const getContactMessages = createServerFn({ method: "POST" }).handler(
     return ok({ messages: (rows ?? []) as ContactMessagesData["messages"] });
   },
 );
+
 
 export const markMessageRead = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
