@@ -84,7 +84,7 @@ function AdminPage() {
       .then((res) => setMessages(res.messages as Message[]))
       .catch((e: unknown) => {
         devLog("loadMessages failed", e);
-        const { title, description, category } = describeError(e);
+        const { description, category } = describeError(e);
         setError(description);
         if (category === "auth") setAuthed(false);
       })
