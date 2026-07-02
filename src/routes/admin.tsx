@@ -11,7 +11,10 @@ import {
   markMessageRead,
   deleteMessage,
   getResumeDownloads,
+  getAdminActivityLog,
 } from "@/lib/admin.functions";
+import type { AdminActivityEntry } from "@/lib/admin-activity.server";
+
 import { describeError, devLog } from "@/lib/error-messages";
 import {
   AlertDialog,
