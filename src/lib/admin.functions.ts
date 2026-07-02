@@ -171,7 +171,8 @@ export const deleteMessage = createServerFn({ method: "POST" })
 
 export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
   async () => {
-    await requireSession();
+    if (!(await hasValidSession()))
+      return { downloads: [], total: 0, authenticated: false };
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
@@ -184,7 +185,11 @@ export const getResumeDownloads = createServerFn({ method: "POST" }).handler(
     const { count } = await supabaseAdmin
       .from("resume_downloads")
       .select("*", { count: "exact", head: true });
-    return { downloads: rows ?? [], total: count ?? rows?.length ?? 0 };
+    return {
+      downloads: rows ?? [],
+      total: count ?? rows?.length ?? 0,
+      authenticated: true,
+    };
   },
 );
 
