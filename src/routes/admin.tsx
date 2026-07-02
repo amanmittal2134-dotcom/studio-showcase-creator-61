@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+
 import { useServerFn } from "@tanstack/react-start";
 import { Copy, Check, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -27,12 +28,52 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { LaborIllusion, type LaborStep } from "@/components/portfolio/LaborIllusion";
+import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 
 const LOGIN_STEPS: LaborStep[] = [
   { label: "Verifying credentials", ms: 700 },
   { label: "Checking permissions", ms: 650 },
   { label: "Loading dashboard", ms: 600 },
 ];
+
+function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  const router = useRouter();
+  useEffect(() => {
+    devLog("Admin route error", error);
+  }, [error]);
+  return (
+    <main className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 py-12">
+      <div
+        role="alert"
+        className="w-full max-w-md rounded-3xl border border-destructive/40 bg-card p-8 shadow-sm text-center"
+      >
+        <h1 className="text-xl font-medium tracking-tight">Something went wrong</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The admin page hit an unexpected error. You can try again — your session should still be
+          valid.
+        </p>
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              reset();
+              router.invalidate();
+            }}
+            className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="rounded-full border border-border px-4 py-2 text-sm hover:border-foreground/40 transition"
+          >
+            Go home
+          </a>
+        </div>
+      </div>
+    </main>
+  );
+}
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -42,7 +83,14 @@ export const Route = createFileRoute("/admin")({
     ],
   }),
   component: AdminPage,
+  errorComponent: AdminErrorComponent,
+  notFoundComponent: () => (
+    <main className="min-h-screen bg-background text-foreground flex items-center justify-center">
+      <p className="text-muted-foreground">Not found.</p>
+    </main>
+  ),
 });
+
 
 type Message = {
   id: string;
@@ -239,7 +287,9 @@ function AdminPage() {
           </button>
         </header>
 
+        <SectionErrorBoundary label="resume downloads" onRetry={loadDownloads}>
         <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+
           <div className="flex items-baseline justify-between gap-4 flex-wrap">
             <div>
               <h2 className="text-lg font-medium tracking-tight">Resume downloads</h2>
@@ -285,8 +335,11 @@ function AdminPage() {
             <p className="mt-5 text-sm text-muted-foreground">Loading downloads…</p>
           )}
         </section>
+        </SectionErrorBoundary>
 
+        <SectionErrorBoundary label="admin activity" onRetry={loadActivity}>
         <section className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm">
+
           <div className="flex items-baseline justify-between gap-4 flex-wrap">
             <div>
               <h2 className="text-lg font-medium tracking-tight">Admin activity</h2>
@@ -338,6 +391,10 @@ function AdminPage() {
             </ul>
           )}
         </section>
+        </SectionErrorBoundary>
+
+        <SectionErrorBoundary label="contact messages" onRetry={loadMessages}>
+
 
 
         {loading && <p className="text-muted-foreground">Loading messages…</p>}
@@ -437,9 +494,12 @@ function AdminPage() {
               );
             })}
           </ul>
+
         )}
+        </SectionErrorBoundary>
       </div>
       <AlertDialog
+
         open={deleteTargetId !== null}
         onOpenChange={(open) => !open && setDeleteTargetId(null)}
       >
