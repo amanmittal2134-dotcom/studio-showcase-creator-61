@@ -12,6 +12,7 @@ import {
   markMessageRead,
   deleteMessage,
   getResumeDownloads,
+  getResumeDownloadSources,
   getAdminActivityLog,
   getResumeInfo,
   uploadResume,
@@ -123,6 +124,8 @@ function AdminPage() {
   const [downloadsRange, setDownloadsRange] = useState<"all" | "7d" | "30d" | "90d" | "custom">("all");
   const [downloadsFrom, setDownloadsFrom] = useState<string>(""); // yyyy-mm-dd
   const [downloadsTo, setDownloadsTo] = useState<string>(""); // yyyy-mm-dd
+  const [downloadsSource, setDownloadsSource] = useState<string>("all");
+  const [downloadsSources, setDownloadsSources] = useState<string[]>([]);
   const [downloadsError, setDownloadsError] = useState<{
     title: string;
     description: string;
@@ -150,6 +153,7 @@ function AdminPage() {
   const markRead = useServerFn(markMessageRead);
   const removeMessage = useServerFn(deleteMessage);
   const fetchDownloads = useServerFn(getResumeDownloads);
+  const fetchDownloadSources = useServerFn(getResumeDownloadSources);
   const fetchActivity = useServerFn(getAdminActivityLog);
   const fetchResumeInfo = useServerFn(getResumeInfo);
   const uploadResumeFn = useServerFn(uploadResume);
@@ -206,6 +210,7 @@ function AdminPage() {
         pageSize: downloadsPageSize,
         sort: downloadsSort,
         ...range,
+        ...(downloadsSource !== "all" ? { source: downloadsSource } : {}),
       },
     })
       .then((res) => {
@@ -227,7 +232,18 @@ function AdminPage() {
         });
         if (info.category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads, downloadsPage, downloadsSort, computeRangeIso]);
+  }, [fetchDownloads, downloadsPage, downloadsSort, downloadsSource, computeRangeIso]);
+
+  const loadDownloadSources = useCallback(() => {
+    fetchDownloadSources()
+      .then((res) => {
+        if (!res.authenticated) return;
+        setDownloadsSources(res.data.sources);
+      })
+      .catch((e: unknown) => {
+        devLog("loadDownloadSources failed", e);
+      });
+  }, [fetchDownloadSources]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
@@ -263,10 +279,11 @@ function AdminPage() {
     if (authed) {
       loadMessages();
       loadDownloads();
+      loadDownloadSources();
       loadActivity();
       loadResumeInfo();
     }
-  }, [authed, loadMessages, loadDownloads, loadActivity, loadResumeInfo]);
+  }, [authed, loadMessages, loadDownloads, loadDownloadSources, loadActivity, loadResumeInfo]);
 
   const handleResumeUpload = async () => {
     if (!resumeFile) return;
@@ -295,7 +312,12 @@ function AdminPage() {
   const handleExportCsv = async () => {
     setCsvExporting(true);
     try {
-      const res = await exportCsvFn({ data: computeRangeIso() });
+      const res = await exportCsvFn({
+        data: {
+          ...computeRangeIso(),
+          ...(downloadsSource !== "all" ? { source: downloadsSource } : {}),
+        },
+      });
       if (!res.authenticated) {
         setAuthed(false);
         return;
@@ -570,6 +592,27 @@ function AdminPage() {
                   />
                 </div>
               )}
+              <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="uppercase tracking-widest">Source</span>
+                <select
+                  value={downloadsSource}
+                  onChange={(e) => {
+                    setDownloadsSource(e.target.value);
+                    setDownloadsPage(1);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/30 transition capitalize"
+                >
+                  <option value="all">All sources</option>
+                  {downloadsSources.map((s) => (
+                    <option key={s} value={s} className="capitalize">
+                      {s}
+                    </option>
+                  ))}
+                  {downloadsSource !== "all" && !downloadsSources.includes(downloadsSource) && (
+                    <option value={downloadsSource}>{downloadsSource}</option>
+                  )}
+                </select>
+              </label>
               <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="uppercase tracking-widest">Sort</span>
                 <select

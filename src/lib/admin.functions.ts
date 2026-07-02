@@ -296,6 +296,7 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         sort: z.enum(["newest", "oldest"]).optional(),
         from: z.string().datetime().optional(),
         to: z.string().datetime().optional(),
+        source: z.string().min(1).max(50).optional(),
       })
       .superRefine((v, ctx) => {
         const r = dateRangeSchema.safeParse({ from: v.from, to: v.to });
@@ -339,6 +340,7 @@ export const getResumeDownloads = createServerFn({ method: "POST" })
         });
       if (data?.from) query = query.gte("created_at", data.from);
       if (data?.to) query = query.lte("created_at", data.to);
+      if (data?.source) query = query.eq("location", data.source);
       const { data: rows, error, count } = await query
         .order("created_at", { ascending: sort === "oldest" })
         .range(from, to);
@@ -381,12 +383,43 @@ function csvEscape(value: string | number | null | undefined): string {
   return s;
 }
 
+export const getResumeDownloadSources = createServerFn({ method: "POST" }).handler(
+  async (): Promise<AdminReadResult<{ sources: string[] }>> => {
+    const empty = { sources: [] };
+    const cookie = getRequestHeader("cookie");
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    if (!cookie) {
+      recordAdminActivity({ event: "session_missing", ip: getClientIp(), path: "getResumeDownloadSources" });
+      return unauthenticated(empty, "SESSION_MISSING");
+    }
+    if (!(await hasValidSession())) {
+      recordAdminActivity({ event: "session_expired", ip: getClientIp(), path: "getResumeDownloadSources" });
+      return unauthenticated(empty, "SESSION_EXPIRED");
+    }
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    const { data: rows, error } = await supabaseAdmin
+      .from("resume_downloads")
+      .select("location")
+      .limit(10000);
+    if (error) throw new Error(error.message);
+    const set = new Set<string>();
+    for (const r of rows ?? []) {
+      const v = (r.location ?? "").trim();
+      if (v) set.add(v);
+    }
+    return ok({ sources: Array.from(set).sort() });
+  },
+);
+
 export const exportResumeDownloadsCsv = createServerFn({ method: "POST" })
   .inputValidator(
     z
       .object({
         from: z.string().datetime().optional(),
         to: z.string().datetime().optional(),
+        source: z.string().min(1).max(50).optional(),
       })
       .optional(),
   )
@@ -413,6 +446,7 @@ export const exportResumeDownloadsCsv = createServerFn({ method: "POST" })
         .select("location, page_path, referrer, user_agent, created_at");
       if (data?.from) query = query.gte("created_at", data.from);
       if (data?.to) query = query.lte("created_at", data.to);
+      if (data?.source) query = query.eq("location", data.source);
       const { data: rows, error } = await query
         .order("created_at", { ascending: false })
         .limit(10000);
