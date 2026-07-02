@@ -239,7 +239,7 @@ export const markMessageRead = createServerFn({ method: "POST" })
 export const deleteMessage = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    await requireSession();
+    await requireSession("deleteMessage");
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
