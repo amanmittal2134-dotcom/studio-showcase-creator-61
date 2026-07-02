@@ -96,8 +96,6 @@ export const generateAdminPasswordHash = createServerFn({ method: "POST" })
     }
     return { hash: hashPassword(data.password) };
   });
-  return { ok: true };
-});
 
 async function requireSession() {
   const { getSessionCookieFromHeader, verifySessionToken } = await import(
