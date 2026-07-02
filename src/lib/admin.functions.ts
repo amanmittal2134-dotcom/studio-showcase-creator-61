@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
+import type { AdminActivityEntry } from "./admin-activity.server";
+
 
 // Ad-hoc in-memory per-IP rate limiter for admin login.
 // Note: state is per Worker isolate, not global — best-effort brute-force slowdown.
