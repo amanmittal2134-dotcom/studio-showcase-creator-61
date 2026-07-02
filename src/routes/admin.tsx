@@ -391,6 +391,10 @@ function AdminPage() {
             </ul>
           )}
         </section>
+        </SectionErrorBoundary>
+
+        <SectionErrorBoundary label="contact messages" onRetry={loadMessages}>
+
 
 
         {loading && <p className="text-muted-foreground">Loading messages…</p>}
