@@ -115,6 +115,8 @@ function AdminPage() {
   const [messages, setMessages] = useState<Message[] | null>(null);
   const [downloads, setDownloads] = useState<Download[] | null>(null);
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
+  const [downloadsPage, setDownloadsPage] = useState<number>(1);
+  const downloadsPageSize = 20;
   const [activity, setActivity] = useState<AdminActivityEntry[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
