@@ -103,7 +103,7 @@ function CaseStudy() {
     <PageShell variant="case-study" name="Propease">
 
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
+      <section data-testid="case-hero" ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
         <motion.div
           aria-hidden
           className="absolute inset-0 -z-10"
@@ -162,7 +162,7 @@ function CaseStudy() {
       </section>
 
       {/* META */}
-      <section className="border-y border-border bg-secondary/30 px-6 py-14">
+      <section data-testid="case-meta" className="border-y border-border bg-secondary/30 px-6 py-14">
         <div className="mx-auto max-w-[1200px] grid grid-cols-2 md:grid-cols-5 gap-8">
           {[
             { k: "Client", v: "Propease" },
@@ -209,7 +209,7 @@ function CaseStudy() {
       </section>
 
       {/* STATS */}
-      <section className="px-6 py-20 border-y border-border bg-foreground text-background">
+      <section data-testid="case-stats" className="px-6 py-20 border-y border-border bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
           {[
             { n: "100+", l: "Screens shipped" },

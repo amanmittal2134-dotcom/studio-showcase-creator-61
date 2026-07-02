@@ -68,7 +68,7 @@ function WorkIndex() {
   return (
     <main className="bg-background text-foreground overflow-x-clip">
       <Nav />
-      <section className="px-6 pt-28 pb-12 lg:pt-36">
+      <section data-testid="work-hero" className="px-6 pt-28 pb-12 lg:pt-36">
         <div className="mx-auto max-w-7xl">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
             <span>←</span> Back to home
@@ -84,7 +84,7 @@ function WorkIndex() {
         </div>
       </section>
 
-      <section className="px-6 pb-6" aria-labelledby="filter-heading">
+      <section data-testid="work-filters" className="px-6 pb-6" aria-labelledby="filter-heading">
         <h2 id="filter-heading" className="sr-only">Filter projects</h2>
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center justify-between gap-4 mb-4">
@@ -115,7 +115,7 @@ function WorkIndex() {
         </div>
       </section>
 
-      <section className="px-6 pb-28 pt-8" aria-labelledby="projects-heading">
+      <section data-testid="work-grid" className="px-6 pb-28 pt-8" aria-labelledby="projects-heading">
         <h2 id="projects-heading" className="sr-only">Projects</h2>
         <div className="mx-auto max-w-7xl">
           {filtered.length === 0 ? (
