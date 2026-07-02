@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { easeOutExpo } from "./tokens";
+import { DURATION } from "@/lib/motion-tokens";
+
 
 const STATS = [
   { n: "1.5+", l: "Years of\nExperience", icon: "★" },
