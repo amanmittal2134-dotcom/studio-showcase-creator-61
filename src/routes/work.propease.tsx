@@ -103,7 +103,7 @@ function CaseStudy() {
     <PageShell variant="case-study" name="Propease">
 
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
+      <section data-testid="case-hero" ref={heroRef} className="relative overflow-hidden px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
         <motion.div
           aria-hidden
           className="absolute inset-0 -z-10"
