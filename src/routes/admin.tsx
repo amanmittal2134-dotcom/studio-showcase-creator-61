@@ -494,9 +494,12 @@ function AdminPage() {
               );
             })}
           </ul>
+          </ul>
         )}
+        </SectionErrorBoundary>
       </div>
       <AlertDialog
+
         open={deleteTargetId !== null}
         onOpenChange={(open) => !open && setDeleteTargetId(null)}
       >
