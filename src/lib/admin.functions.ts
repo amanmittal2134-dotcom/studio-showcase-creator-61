@@ -111,12 +111,21 @@ export const generateAdminPasswordHash = createServerFn({ method: "POST" })
     return { hash: hashPassword(data.password) };
   });
 
-async function requireSession() {
+async function requireSession(path?: string) {
   const { getSessionCookieFromHeader, verifySessionToken } = await import(
     "./admin.server"
   );
   const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
-  if (!verifySessionToken(token)) throw new Error("Unauthorized");
+  if (!verifySessionToken(token)) {
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    recordAdminActivity({
+      event: "forbidden",
+      ip: getClientIp(),
+      path: path ?? null,
+      detail: token ? "invalid_or_expired_token" : "no_cookie",
+    });
+    throw new Error("Unauthorized");
+  }
 }
 
 async function hasValidSession(): Promise<boolean> {
@@ -127,6 +136,7 @@ async function hasValidSession(): Promise<boolean> {
     getSessionCookieFromHeader(getRequestHeader("cookie")),
   );
 }
+
 
 /**
  * Standard shape for admin read-only server functions.
