@@ -115,6 +115,8 @@ function AdminPage() {
   const [messages, setMessages] = useState<Message[] | null>(null);
   const [downloads, setDownloads] = useState<Download[] | null>(null);
   const [downloadsTotal, setDownloadsTotal] = useState<number>(0);
+  const [downloadsPage, setDownloadsPage] = useState<number>(1);
+  const downloadsPageSize = 20;
   const [activity, setActivity] = useState<AdminActivityEntry[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -153,7 +155,8 @@ function AdminPage() {
   }, [fetchMessages]);
 
   const loadDownloads = useCallback(() => {
-    fetchDownloads()
+    setDownloads(null);
+    fetchDownloads({ data: { page: downloadsPage, pageSize: downloadsPageSize } })
       .then((res) => {
         if (!res.authenticated) {
           setAuthed(false);
@@ -167,7 +170,7 @@ function AdminPage() {
         const { category } = describeError(e);
         if (category === "auth") setAuthed(false);
       });
-  }, [fetchDownloads]);
+  }, [fetchDownloads, downloadsPage]);
 
   const loadActivity = useCallback(() => {
     fetchActivity()
@@ -329,7 +332,7 @@ function AdminPage() {
             </div>
           </div>
           {downloads && downloads.length > 0 && (
-            <ul className="mt-5 max-h-96 overflow-y-auto divide-y divide-border pr-1">
+            <ul className="mt-5 divide-y divide-border pr-1">
               {downloads.map((d) => (
                 <li
                   key={d.id}
@@ -346,11 +349,49 @@ function AdminPage() {
               ))}
             </ul>
           )}
-          {downloads && downloads.length === 0 && (
+          {downloads && downloads.length === 0 && downloadsPage === 1 && (
             <p className="mt-5 text-sm text-muted-foreground">No downloads yet.</p>
           )}
           {!downloads && (
             <p className="mt-5 text-sm text-muted-foreground">Loading downloads…</p>
+          )}
+          {downloadsTotal > downloadsPageSize && (
+            <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+              <span>
+                Page {downloadsPage} of {Math.max(1, Math.ceil(downloadsTotal / downloadsPageSize))}
+                {" · "}
+                {(downloadsPage - 1) * downloadsPageSize + 1}
+                –
+                {Math.min(downloadsPage * downloadsPageSize, downloadsTotal)}
+                {" of "}
+                {downloadsTotal}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={downloadsPage <= 1 || !downloads}
+                  onClick={() => setDownloadsPage((p) => Math.max(1, p - 1))}
+                  className="rounded-full border border-border px-3 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  disabled={
+                    !downloads ||
+                    downloadsPage >= Math.ceil(downloadsTotal / downloadsPageSize)
+                  }
+                  onClick={() =>
+                    setDownloadsPage((p) =>
+                      Math.min(Math.ceil(downloadsTotal / downloadsPageSize), p + 1),
+                    )
+                  }
+                  className="rounded-full border border-border px-3 py-1.5 hover:border-foreground/40 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
           )}
         </section>
         </SectionErrorBoundary>
