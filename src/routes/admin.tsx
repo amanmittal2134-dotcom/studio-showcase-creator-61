@@ -261,6 +261,40 @@ function AdminPage() {
     }
   };
 
+  const handleExportCsv = async () => {
+    setCsvExporting(true);
+    try {
+      const res = await exportCsvFn();
+      if (!res.authenticated) {
+        setAuthed(false);
+        return;
+      }
+      if (res.data.rowCount === 0) {
+        toast.info("Nothing to export yet");
+        return;
+      }
+      const blob = new Blob([res.data.csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.data.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success(`Exported ${res.data.rowCount} downloads`);
+    } catch (e: unknown) {
+      devLog("exportResumeDownloadsCsv failed", e);
+      const { title, description, category } = describeError(e);
+      toast.error(title, { description });
+      if (category === "auth") setAuthed(false);
+    } finally {
+      setCsvExporting(false);
+    }
+  };
+
+
+
 
   const handleCopyEmail = async (id: string, email: string) => {
     try {
