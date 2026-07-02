@@ -335,14 +335,10 @@ function AdminPage() {
                   key={d.id}
                   className="py-2.5 flex items-center justify-between gap-4 text-sm"
                 >
-                  <div className="min-w-0">
-                    <span className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] uppercase tracking-wide text-muted-foreground mr-2">
-                      {d.location || "unknown"}
-                    </span>
-                    <span className="text-muted-foreground truncate">
-                      {d.page_path || "/"}
-                    </span>
-                  </div>
+                  <span className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+                    {d.location || "unknown"}
+                  </span>
+
                   <time className="text-xs text-muted-foreground shrink-0">
                     {new Date(d.created_at).toLocaleString()}
                   </time>
