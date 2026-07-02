@@ -74,6 +74,7 @@ function Index() {
       <Nav />
       <Hero />
       <Marquee />
+      <SeoIntro />
       <About />
       <Process />
       <Experience />
