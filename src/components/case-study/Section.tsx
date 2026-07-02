@@ -6,6 +6,7 @@
  * for the numbered section headers.
  */
 import type { ReactNode } from "react";
+import { SPACING } from "@/lib/design-tokens";
 
 type Tone = "default" | "tinted" | "dark";
 
@@ -34,7 +35,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`px-6 py-24 lg:py-32 ${toneClass} ${className}`.trim()}
+      className={`${SPACING.gutterX} ${SPACING.sectionY} ${toneClass} ${className}`.trim()}
     >
       <div className="mx-auto" style={{ maxWidth }}>
         {children}
