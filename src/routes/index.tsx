@@ -11,6 +11,7 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
+import portrait from "@/assets/aman-portrait-cutout.png.asset.json";
 import { About } from "@/components/portfolio/About";
 import { Process } from "@/components/portfolio/Process";
 import { Experience } from "@/components/portfolio/Experience";
@@ -34,7 +35,17 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "UI/UX Portfolio — Aman Mittal, Product Designer" },
       { name: "twitter:description", content: "15 case studies + a design blog from a research-driven product designer based in Meerut, India." },
     ],
-    links: [{ rel: "canonical", href: "https://uxaman.space/" }],
+    links: [
+      { rel: "canonical", href: "https://uxaman.space/" },
+      // Preload the hero LCP image so it starts downloading in parallel
+      // with the JS bundle, cutting LCP element render delay.
+      {
+        rel: "preload",
+        as: "image",
+        href: portrait.url,
+        fetchpriority: "high",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
