@@ -20,6 +20,15 @@ type Post = {
 
 const POSTS: Post[] = [
   {
+    slug: "ux-case-study-examples",
+    title: "UX Case Study Examples: 10 Portfolio-Ready Studies to Learn From",
+    description:
+      "Ten real UX case study examples across SaaS, fintech, real estate, food delivery, and hospitality — with the structural lessons you can copy into your own portfolio.",
+    date: "2026-06-11",
+    readingTime: "11 min read",
+    tag: "Portfolio",
+  },
+  {
     slug: "how-to-write-ui-ux-case-study",
     title: "How to Write a UI/UX Case Study (2026 Guide)",
     description:
