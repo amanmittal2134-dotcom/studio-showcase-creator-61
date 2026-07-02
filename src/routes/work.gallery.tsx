@@ -29,6 +29,7 @@ const gallerySearchSchema = z.object({
   q: fallback(z.string(), "").default(""),
   tag: fallback(z.string(), "").default(""),
 });
+type GallerySearch = z.infer<typeof gallerySearchSchema>;
 
 export const Route = createFileRoute("/work/gallery")({
   validateSearch: zodValidator(gallerySearchSchema),
