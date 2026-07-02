@@ -23,6 +23,7 @@ import { Route as WorkPropeaseRouteImport } from './routes/work.propease'
 import { Route as WorkOrderukRouteImport } from './routes/work.orderuk'
 import { Route as WorkLuxehavenRouteImport } from './routes/work.luxehaven'
 import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
+import { Route as WorkGalleryRouteImport } from './routes/work.gallery'
 import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
 import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
 import { Route as WorkEcomRouteImport } from './routes/work.ecom'
@@ -107,6 +108,11 @@ const WorkLuxehavenRoute = WorkLuxehavenRouteImport.update({
 const WorkHealthcareRoute = WorkHealthcareRouteImport.update({
   id: '/work/healthcare',
   path: '/work/healthcare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkGalleryRoute = WorkGalleryRouteImport.update({
+  id: '/work/gallery',
+  path: '/work/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkFlavorizeRoute = WorkFlavorizeRouteImport.update({
@@ -208,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
+  '/work/gallery': typeof WorkGalleryRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/luxehaven': typeof WorkLuxehavenRoute
   '/work/orderuk': typeof WorkOrderukRoute
@@ -239,6 +246,7 @@ export interface FileRoutesByTo {
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
+  '/work/gallery': typeof WorkGalleryRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/luxehaven': typeof WorkLuxehavenRoute
   '/work/orderuk': typeof WorkOrderukRoute
@@ -271,6 +279,7 @@ export interface FileRoutesById {
   '/work/ecom': typeof WorkEcomRoute
   '/work/fastpay': typeof WorkFastpayRoute
   '/work/flavorize': typeof WorkFlavorizeRoute
+  '/work/gallery': typeof WorkGalleryRoute
   '/work/healthcare': typeof WorkHealthcareRoute
   '/work/luxehaven': typeof WorkLuxehavenRoute
   '/work/orderuk': typeof WorkOrderukRoute
@@ -304,6 +313,7 @@ export interface FileRouteTypes {
     | '/work/ecom'
     | '/work/fastpay'
     | '/work/flavorize'
+    | '/work/gallery'
     | '/work/healthcare'
     | '/work/luxehaven'
     | '/work/orderuk'
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/work/ecom'
     | '/work/fastpay'
     | '/work/flavorize'
+    | '/work/gallery'
     | '/work/healthcare'
     | '/work/luxehaven'
     | '/work/orderuk'
@@ -366,6 +377,7 @@ export interface FileRouteTypes {
     | '/work/ecom'
     | '/work/fastpay'
     | '/work/flavorize'
+    | '/work/gallery'
     | '/work/healthcare'
     | '/work/luxehaven'
     | '/work/orderuk'
@@ -398,6 +410,7 @@ export interface RootRouteChildren {
   WorkEcomRoute: typeof WorkEcomRoute
   WorkFastpayRoute: typeof WorkFastpayRoute
   WorkFlavorizeRoute: typeof WorkFlavorizeRoute
+  WorkGalleryRoute: typeof WorkGalleryRoute
   WorkHealthcareRoute: typeof WorkHealthcareRoute
   WorkLuxehavenRoute: typeof WorkLuxehavenRoute
   WorkOrderukRoute: typeof WorkOrderukRoute
@@ -508,6 +521,13 @@ declare module '@tanstack/react-router' {
       path: '/work/healthcare'
       fullPath: '/work/healthcare'
       preLoaderRoute: typeof WorkHealthcareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/gallery': {
+      id: '/work/gallery'
+      path: '/work/gallery'
+      fullPath: '/work/gallery'
+      preLoaderRoute: typeof WorkGalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/flavorize': {
@@ -638,6 +658,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkEcomRoute: WorkEcomRoute,
   WorkFastpayRoute: WorkFastpayRoute,
   WorkFlavorizeRoute: WorkFlavorizeRoute,
+  WorkGalleryRoute: WorkGalleryRoute,
   WorkHealthcareRoute: WorkHealthcareRoute,
   WorkLuxehavenRoute: WorkLuxehavenRoute,
   WorkOrderukRoute: WorkOrderukRoute,
