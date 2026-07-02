@@ -149,6 +149,8 @@ function AdminPage() {
   const fetchActivity = useServerFn(getAdminActivityLog);
   const fetchResumeInfo = useServerFn(getResumeInfo);
   const uploadResumeFn = useServerFn(uploadResume);
+  const exportCsvFn = useServerFn(exportResumeDownloadsCsv);
+  const [csvExporting, setCsvExporting] = useState(false);
 
 
   const loadMessages = useCallback(() => {
