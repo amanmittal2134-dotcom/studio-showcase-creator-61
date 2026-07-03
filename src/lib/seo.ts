@@ -74,12 +74,8 @@ export function caseStudyHead(input: CaseStudyHeadInput) {
     { name: "twitter:description", content: input.ogDescription ?? input.description },
     { name: "twitter:image", content: image },
   ];
-  if (input.datePublished) {
-    meta.push({ property: "article:published_time", content: input.datePublished });
-  }
-  if (modified) {
-    meta.push({ property: "article:modified_time", content: modified });
-  }
+  meta.push({ property: "article:published_time", content: published });
+  meta.push({ property: "article:modified_time", content: modified });
   meta.push({ property: "article:author", content: "Aman Mittal" });
   meta.push({ property: "article:section", content: "Case Study" });
 
@@ -103,8 +99,8 @@ export function caseStudyHead(input: CaseStudyHeadInput) {
           creator: { "@id": PERSON_ID },
           publisher: { "@id": PERSON_ID, "@type": "Person", name: "Aman Mittal", url: SITE_URL },
           articleSection: "Case Study",
-          ...(input.datePublished ? { datePublished: input.datePublished } : {}),
-          ...(modified ? { dateModified: modified } : {}),
+          datePublished: published,
+          dateModified: modified,
         }),
       },
       {
