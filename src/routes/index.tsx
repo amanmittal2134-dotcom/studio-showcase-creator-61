@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://uxaman.space/" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "UI/UX Portfolio — Aman Mittal, Product Designer" },
-      { name: "twitter:description", content: "15 case studies + a design blog from a research-driven product designer based in Meerut, India." },
+      { name: "twitter:description", content: "15 case studies + a design blog from Aman Mittal, a product designer based in Meerut, India." },
     ],
     links: [
       { rel: "canonical", href: "https://uxaman.space/" },
