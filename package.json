@@ -16,6 +16,8 @@
     "test:jsonld": "node scripts/validate-jsonld.mjs",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
+    "test:lhci": "lhci collect --config=./lighthouserc.json && lhci assert --config=./lighthouserc.json; node scripts/lhci-report.mjs",
+    "test:lhci:baseline": "lhci collect --config=./lighthouserc.json && node scripts/lhci-report.mjs --update",
     "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs && node scripts/validate-faq-schema.mjs && node scripts/validate-jsonld.mjs && playwright test"
   },
   "dependencies": {

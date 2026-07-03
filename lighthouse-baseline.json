@@ -1,0 +1,5 @@
+{
+  "https://uxaman.space/": { "lcp": 2500, "cls": 0.05, "tbt": 200, "fcp": 1500, "perf": 0.9 },
+  "https://uxaman.space/work": { "lcp": 2400, "cls": 0.05, "tbt": 200, "fcp": 1500, "perf": 0.9 },
+  "https://uxaman.space/blog": { "lcp": 2400, "cls": 0.05, "tbt": 200, "fcp": 1500, "perf": 0.9 }
+}
