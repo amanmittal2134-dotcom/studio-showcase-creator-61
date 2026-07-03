@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -12,7 +11,6 @@ import { caseStudyHead } from "@/lib/seo";
 import landing from "@/assets/healthcare/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/healthcare")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/healthcare",
@@ -24,7 +22,7 @@ export const Route = createFileRoute("/work/healthcare")({
         "Designing a modern medical landing page around trust, clarity, and care — a hero-to-footer walkthrough for AB Healthcare (Diagsa).",
       image: landing.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------- helpers ---------- */

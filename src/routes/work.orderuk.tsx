@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -16,7 +15,6 @@ import restaurantA from "@/assets/orderuk/restaurant-detail-page-desktop.png.ass
 import restaurantB from "@/assets/orderuk/restaurant-detail-page-desktop-1.png.asset.json";
 
 export const Route = createFileRoute("/work/orderuk")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/orderuk",
@@ -28,7 +26,7 @@ export const Route = createFileRoute("/work/orderuk")({
         "Shaping a fast, friendly UK food delivery marketplace — hungry Londoners to their favourite restaurants in three taps.",
       image: homeDesktop.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------------- Tokens ---------------- */

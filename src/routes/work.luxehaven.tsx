@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -22,7 +21,6 @@ import roomDetails1 from "@/assets/luxehaven/15_room_details.jpg.asset.json";
 import roomDetails2 from "@/assets/luxehaven/16_room_details.jpg.asset.json";
 
 export const Route = createFileRoute("/work/luxehaven")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/luxehaven",
@@ -34,7 +32,7 @@ export const Route = createFileRoute("/work/luxehaven")({
         "Designing a five-star hotel booking experience that sells the brand as well as the room — 11 screens, one unified hospitality system.",
       image: home1.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ----------------- Tokens ----------------- */

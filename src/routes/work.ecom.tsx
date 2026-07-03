@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -26,7 +25,6 @@ import blogDetail from "@/assets/ecom/blog-detail.png.asset.json";
 import contact from "@/assets/ecom/contact.png.asset.json";
 
 export const Route = createFileRoute("/work/ecom")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/ecom",
@@ -38,7 +36,7 @@ export const Route = createFileRoute("/work/ecom")({
         "15-screen ecommerce storefront — discovery to confirmation in three taps, editorial content baked into the shopping journey.",
       image: home.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 

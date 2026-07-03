@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
 } from "@/components/case-study";
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/work/airshipsend")({
         "One on-demand app, five services — 175 screens across customer, admin, and rider apps, unified by a single design system.",
       image: home.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------- Tiny presentational helpers ---------- */

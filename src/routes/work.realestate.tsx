@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -12,7 +11,6 @@ import { caseStudyHead } from "@/lib/seo";
 import landing from "@/assets/realestate/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/realestate")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/realestate",
@@ -24,7 +22,7 @@ export const Route = createFileRoute("/work/realestate")({
         "Where Luxury Meets Affordability — designing a real estate landing page without the cold polish of typical property websites.",
       image: landing.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------- helpers ---------- */

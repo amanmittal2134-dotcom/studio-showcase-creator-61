@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -27,7 +26,6 @@ import post from "@/assets/snapbuzz/post.png.asset.json";
 import post1 from "@/assets/snapbuzz/post-1.png.asset.json";
 
 export const Route = createFileRoute("/work/snapbuzz")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/snapbuzz",
@@ -39,7 +37,7 @@ export const Route = createFileRoute("/work/snapbuzz")({
         "Onboarding to chat — designing a social mobile app that feels alive across 16 screens and one cohesive design system.",
       image: homeScreen.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ----------------- Helpers ----------------- */

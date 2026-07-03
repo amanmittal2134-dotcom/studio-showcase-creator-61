@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -28,7 +27,6 @@ import dealerEurope from "@/assets/advatek/dealer-europe.jpg.asset.json";
 import contact from "@/assets/advatek/contact.jpg.asset.json";
 
 export const Route = createFileRoute("/work/advatek")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/advatek",
@@ -40,7 +38,7 @@ export const Route = createFileRoute("/work/advatek")({
         "17-screen brand and web redesign for Advatek — pro pixel LED controllers, product discovery, and a global dealer network in one clear system.",
       image: homepage.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ----------------- Tokens ----------------- */

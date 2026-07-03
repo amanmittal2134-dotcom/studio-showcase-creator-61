@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -12,7 +11,6 @@ import { caseStudyHead } from "@/lib/seo";
 import landing from "@/assets/chaufer/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/chaufer")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/chaufer",
@@ -24,7 +22,7 @@ export const Route = createFileRoute("/work/chaufer")({
         "Designing a premium chauffeur landing page — booking widget as brand statement, editorial rhythm, quiet luxury for a Riyadh audience.",
       image: landing.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------- helpers ---------- */
