@@ -294,7 +294,7 @@ function CaseStudy() {
           "Ideation",
           "Adaptation",
           "Multi-format export",
-          "Seamless revisions",
+          "Painless revisions",
           "Brand-aware",
           "On-brand at scale",
         ]}
@@ -495,7 +495,7 @@ function CaseStudy() {
               <Slice
                 src={featuresSlice.url}
                 alt="Aurora AI feature grid"
-                caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Seamless Revisions."
+                caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Painless Revisions."
               />
             </div>
           </div>
