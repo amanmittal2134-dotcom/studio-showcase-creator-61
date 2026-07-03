@@ -4,12 +4,11 @@ import { easeOutExpo } from "./tokens";
 
 export function HeroPortrait() {
   return (
-    <motion.div
-      className="flex justify-center lg:justify-end order-first lg:order-last"
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.25 }}
-    >
+    // Outer wrapper is intentionally NOT animated: it hosts the LCP <picture>,
+    // and any opacity/transform on the ancestor delays the LCP paint until
+    // hydration + entrance transition finish (~1.1s). Decorative children
+    // (backdrop, halo, badges) keep their own entrance animations.
+    <div className="flex justify-center lg:justify-end order-first lg:order-last">
       <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto pt-4 sm:pt-8">
         {/* tall arch backdrop */}
         <motion.div
