@@ -318,6 +318,11 @@ function ExamplesPage() {
               },
             ]}
           />
+
+          <ClusterNav
+            current="/blog/ux-case-study-examples"
+            nodes={CASE_STUDY_EXAMPLES_CLUSTER}
+          />
         </div>
       </article>
     </PageShell>
