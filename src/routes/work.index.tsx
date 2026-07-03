@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Contact } from "@/components/portfolio/Contact";
@@ -44,7 +43,7 @@ export const Route = createFileRoute("/work/")({
       },
     ],
   }),
-  component: () => (<LoadGate><WorkIndex /></LoadGate>),
+  component: () => (<WorkIndex />),
 });
 
 function WorkIndex() {

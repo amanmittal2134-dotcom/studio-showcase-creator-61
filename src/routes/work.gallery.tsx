@@ -20,7 +20,6 @@ import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import { Nav } from "@/components/portfolio/Nav";
 import { Contact } from "@/components/portfolio/Contact";
 import { work, type WorkItem } from "@/components/portfolio/work-data";

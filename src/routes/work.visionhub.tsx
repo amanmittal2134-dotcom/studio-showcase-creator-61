@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -42,7 +41,7 @@ export const Route = createFileRoute("/work/visionhub")({
         "20 screens of HR SaaS design — hiring funnel, employees, payroll runs, and leave, unified into one calm operating system.",
       image: dashboard1.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------- helpers ---------- */

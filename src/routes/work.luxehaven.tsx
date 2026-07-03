@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -33,7 +32,7 @@ export const Route = createFileRoute("/work/luxehaven")({
         "Designing a five-star hotel booking experience that sells the brand as well as the room — 11 screens, one unified hospitality system.",
       image: home1.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ----------------- Tokens ----------------- */

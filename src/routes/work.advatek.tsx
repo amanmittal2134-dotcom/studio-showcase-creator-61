@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/work/advatek")({
         "17-screen brand and web redesign for Advatek — pro pixel LED controllers, product discovery, and a global dealer network in one clear system.",
       image: homepage.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ----------------- Tokens ----------------- */

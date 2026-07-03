@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LoadGate } from "@/components/portfolio/LoadGate";
 import {
   SectionLabel,
   Reveal,
@@ -54,7 +53,7 @@ export const Route = createFileRoute("/work/fastpay")({
         "32 screens of mobile fintech design — one wallet for scan-to-pay, transfers, cards, and bill splitting, all built around one calm interface.",
       image: home.url,
     }),
-  component: () => (<LoadGate><CaseStudy /></LoadGate>),
+  component: () => (<CaseStudy />),
 });
 
 /* ---------- helpers ---------- */
