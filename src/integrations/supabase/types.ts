@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      case_study_stats: {
+        Row: {
+          likes: number
+          slug: string
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          likes?: number
+          slug: string
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          likes?: number
+          slug?: string
+          updated_at?: string
+          views?: number
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           created_at: string
@@ -73,7 +94,36 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_case_study_view: {
+        Args: { _slug: string }
+        Returns: {
+          likes: number
+          slug: string
+          updated_at: string
+          views: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "case_study_stats"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      toggle_case_study_like: {
+        Args: { _liked: boolean; _slug: string }
+        Returns: {
+          likes: number
+          slug: string
+          updated_at: string
+          views: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "case_study_stats"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
