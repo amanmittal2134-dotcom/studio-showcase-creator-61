@@ -168,6 +168,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "(function(){try{var s=localStorage.getItem('theme');var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s==='dark'||s==='light'?s:(m?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');document.documentElement.style.colorScheme=t;}catch(e){}})();",
       },
       {
+        // Flip the async-loaded fonts stylesheet from media=print to media=all
+        // once it has downloaded. Keeps the initial HTML render non-blocking
+        // while still applying webfonts as soon as they arrive.
+        children:
+          "(function(){var l=document.querySelector('link[data-async-fonts]');if(!l)return;function s(){l.media='all'}if(l.sheet){s()}else{l.addEventListener('load',s,{once:true})}})();",
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
