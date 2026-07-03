@@ -189,7 +189,7 @@ function CaseStudyStatsPanelInner() {
 
 export function CaseStudyStatsPanel() {
   return (
-    <SectionErrorBoundary name="case-study-stats">
+    <SectionErrorBoundary label="case study stats">
       <CaseStudyStatsPanelInner />
     </SectionErrorBoundary>
   );
