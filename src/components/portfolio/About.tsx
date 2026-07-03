@@ -34,27 +34,29 @@ export function About() {
             About<span className="text-accent">.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-            The person behind the pixels — background, tools and how I work.
+            The person behind the pixels — how I ended up in design, and how I actually work.
           </p>
         </Reveal>
 
         <div className="grid md:grid-cols-12 gap-12">
           <Reveal className="md:col-span-5">
             <h3 className="text-3xl md:text-4xl font-medium tracking-tight text-balance">
-              Research-driven design with a human pulse.
+              I design like I'm the one who has to use it.
             </h3>
           </Reveal>
 
           <Reveal delay={0.15} className="md:col-span-6 md:col-start-7 space-y-5 text-base text-muted-foreground leading-relaxed">
             <p>
-              I'm a UI/UX designer with 1+ year of professional experience designing end-to-end
-              digital products across real estate, logistics and SaaS. I love translating user
-              research into high-fidelity prototypes and scalable design systems.
+              I'm a UI/UX designer with a little over a year of full-time work behind me,
+              plus a stack of freelance projects across real estate, logistics and SaaS. I
+              like the messy middle — the part where a founder can't quite explain what they
+              want and I have to draw it before we can argue about it.
             </p>
             <p>
-              I've owned the full design lifecycle — from discovery and wireframing to developer
-              handoff — collaborating closely with cross-functional teams to deliver intuitive,
-              accessible and visually consistent experiences.
+              I've run the whole loop: user interviews, wireframes, Figma libraries, dev
+              handoff, and the "wait, why did we do it this way?" call three months later.
+              I care most about the small stuff — spacing, copy, empty states — because
+              that's usually where good products quietly fall apart.
             </p>
 
             <dl className="grid grid-cols-2 gap-x-8 gap-y-5 pt-8 border-t border-border">

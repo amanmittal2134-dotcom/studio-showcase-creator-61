@@ -16,17 +16,17 @@
 import { Link } from "@tanstack/react-router";
 
 const WORK_LINKS = [
-  { to: "/work", label: "All case studies", desc: "15 shipped projects across product, web and mobile." },
-  { to: "/work/propease", label: "Propease — real-estate app", desc: "70-screen MVP for buyers, renters, owners and agents." },
-  { to: "/work/orderuk", label: "OrderUK — food delivery", desc: "Last-mile ordering and courier operations at scale." },
-  { to: "/work/fastpay", label: "Fastpay — fintech", desc: "Consumer wallet + transfers with regulatory guardrails." },
+  { to: "/work", label: "All case studies", desc: "Fifteen shipped projects across product, web and mobile." },
+  { to: "/work/propease", label: "Propease — real-estate app", desc: "Seventy-screen MVP covering buyers, renters, owners and agents." },
+  { to: "/work/orderuk", label: "OrderUK — food delivery", desc: "Ordering and courier ops for a delivery service that had outgrown its old app." },
+  { to: "/work/fastpay", label: "Fastpay — fintech", desc: "A consumer wallet with the kind of guardrails a regulator would nod at." },
 ] as const;
 
 const BLOG_LINKS = [
-  { to: "/blog", label: "Design writing", desc: "Guides on portfolios, case studies and design systems." },
-  { to: "/blog/how-to-write-ui-ux-case-study", label: "How to write a UI/UX case study", desc: "A structure that actually converts recruiters." },
-  { to: "/blog/ux-case-study-template", label: "UX case study template", desc: "Steal the outline I use for every /work/* page." },
-  { to: "/blog/figma-design-system-guide", label: "Figma design system guide", desc: "Tokens, components and hand-off in one file." },
+  { to: "/blog", label: "Design writing", desc: "Short pieces on portfolios, case studies and design systems." },
+  { to: "/blog/how-to-write-ui-ux-case-study", label: "How to write a UI/UX case study", desc: "The structure I use — the one recruiters actually finish." },
+  { to: "/blog/ux-case-study-template", label: "UX case study template", desc: "The exact outline behind every /work page here. Free Figma file." },
+  { to: "/blog/figma-design-system-guide", label: "Figma design system guide", desc: "Tokens, components, handoff — one file, no drama." },
 ] as const;
 
 export function SeoIntro() {
@@ -45,20 +45,21 @@ export function SeoIntro() {
             id="ux-portfolio-heading"
             className="mt-4 text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance"
           >
-            A UI/UX product designer's portfolio — case studies, process, and design writing.
+            A UI/UX product designer's portfolio — case studies, process, and things I've written along the way.
           </h2>
           <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-            I'm <strong className="text-foreground font-medium">Aman Mittal</strong>, a product
-            designer based in Meerut, India and working with teams worldwide. This portfolio
-            collects{" "}
+            I'm <strong className="text-foreground font-medium">Aman Mittal</strong>. I design
+            products out of Meerut, India for teams pretty much anywhere. On this site
+            you'll find{" "}
             <Link to="/work" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-              15 in-depth UI/UX case studies
+              15 case studies
             </Link>{" "}
-            across real estate, food delivery, fintech, SaaS, healthcare and hospitality — plus a{" "}
+            from real estate, food delivery, fintech, SaaS, healthcare and hospitality
+            projects — plus a{" "}
             <Link to="/blog" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-              design blog
+              small design blog
             </Link>{" "}
-            with templates and guides for designers writing their first case study.
+            with the templates and shortcuts I wish I'd had when I started.
           </p>
         </div>
 

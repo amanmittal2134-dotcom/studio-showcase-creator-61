@@ -16,42 +16,42 @@ const steps = [
     n: "01",
     w: "Week 1",
     t: "Discover",
-    d: "Stakeholder interviews, competitive audits, and primary research to frame the real problem before pixels.",
+    d: "I start by talking to the people who actually use the thing — plus a hard look at whoever's already solving this. The goal is to name the real problem before anyone opens Figma.",
     items: ["Research notes", "Competitive audit", "Stakeholder map"],
   },
   {
     n: "02",
     w: "Week 1–2",
     t: "Define",
-    d: "Synthesize insights into journey maps, personas, and a single sharp problem statement everyone aligns on.",
+    d: "Pile of notes turns into a one-line problem statement, a rough journey, and one or two personas we all agree on. If we can't say it in a sentence, we're not done here.",
     items: ["User journeys", "Personas", "Problem brief"],
   },
   {
     n: "03",
     w: "Week 2",
     t: "Ideate",
-    d: "Sketches, lo-fi flows, and rapid concepts — explore broadly, kill bad ideas early, double down on the best.",
+    d: "Cheap sketches and lo-fi flows. I make a lot, throw most out, and keep the two or three ideas that still feel right after a night's sleep.",
     items: ["Wireframes", "Flow diagrams", "Concept reviews"],
   },
   {
     n: "04",
     w: "Week 3–4",
     t: "Design",
-    d: "Hi-fi screens in Figma grounded in a scalable design system, accessibility, and crisp visual hierarchy.",
+    d: "Hi-fi screens in Figma sitting on top of tokens and components, so the tenth screen doesn't drift from the first. Accessibility isn't a pass at the end — it's baked in.",
     items: ["Hi-fi UI", "Design tokens", "Component library"],
   },
   {
     n: "05",
     w: "Week 4",
     t: "Prototype",
-    d: "Interactive prototypes for usability testing and stakeholder alignment — validate before engineers touch it.",
+    d: "Clickable Figma prototypes I put in front of five real users. Watching someone stumble beats any opinion, mine included. I document what changed and why.",
     items: ["Clickable proto", "Usability sessions", "Iteration log"],
   },
   {
     n: "06",
     w: "Week 5+",
     t: "Deliver",
-    d: "Dev-ready specs, tokens, and close collaboration with engineering through ship — then measure & refine.",
+    d: "I stay in the Slack channel with engineering until the thing ships. Then I go back a few weeks later, look at how it's actually being used, and fix what's off.",
     items: ["Handoff specs", "QA reviews", "Post-launch audit"],
   },
 ];
@@ -66,11 +66,12 @@ export function Process() {
         </div>
         <div className="mt-6 grid md:grid-cols-12 gap-10 items-end">
           <h2 className="md:col-span-7 text-4xl md:text-6xl font-medium tracking-tight text-balance">
-            From discovery to delivery.
+            How I actually get from brief to ship.
           </h2>
           <p className="md:col-span-5 text-background/60 text-base">
-            A flexible six-step framework I follow to turn ambiguous problems into focused,
-            shipped products. Tap any step to expand.
+            Six steps I keep coming back to. It's not a religion — I bend it depending on the
+            project — but this is roughly what a five-to-six-week engagement looks like.
+            Tap any step to open it.
           </p>
         </div>
 
@@ -124,7 +125,8 @@ export function Process() {
         </motion.div>
 
         <p className="mt-10 text-sm text-background/75 text-center">
-          Iterative loops at every step — research never really stops.
+          I keep looping back — usability tests, dev conversations, live data — nothing ever
+          really ends at "delivered".
         </p>
       </div>
     </section>

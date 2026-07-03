@@ -9,8 +9,8 @@ const roles = [
     href: "https://certigo.in/",
     period: "Dec 2025 — Present",
     bullets: [
-      "Leading freelance design engagements across web and brand surfaces.",
-      "Translating product requirements into clean, accessible UI flows.",
+      "Running freelance design work across web and brand — mostly small teams that need the first real designer in the room.",
+      "Turning fuzzy product briefs into flows a developer can actually build without asking me 20 questions.",
     ],
   },
   {
@@ -19,10 +19,10 @@ const roles = [
     href: "#",
     period: "Oct 2024 — Nov 2025",
     bullets: [
-      "Designed 40+ screens for Propease (real estate) — listings, search, agent dashboards & booking flows.",
-      "Built Figma component library, cutting design-to-dev handoff time by ~25%.",
-      "Owned UX for Airship Send — driver mobile app + dispatcher dashboard, zero rework over 6 sprints.",
-      "Contributed typography, color & spacing tokens to a multi-surface design system.",
+      "Designed 40+ screens for Propease — listings, search, agent dashboards, the whole booking loop.",
+      "Built the Figma library the team still uses. Handoff got roughly a quarter faster once it existed.",
+      "Owned UX for Airship Send — driver app and dispatcher dashboard, six sprints without a rebuild.",
+      "Contributed the type, color and spacing tokens that now cover multiple products.",
     ],
   },
 ];
@@ -35,7 +35,7 @@ export function Experience() {
           <span className="h-px w-8 bg-foreground/30" />
           Experience
         </div>
-        <h2 className="mt-6 text-4xl md:text-6xl font-medium tracking-tight">Where I've designed.</h2>
+        <h2 className="mt-6 text-4xl md:text-6xl font-medium tracking-tight">Where I've actually done the work.</h2>
 
         <div className="mt-14 divide-y divide-border border-y border-border">
           {roles.map((r) => (

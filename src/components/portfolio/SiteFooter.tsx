@@ -15,7 +15,7 @@ export function SiteFooter() {
               aman<span className="text-accent">uxui</span>
             </div>
             <p className="mt-6 max-w-sm text-background/60 text-base leading-relaxed">
-              Independent product designer for SaaS, fintech and mobile teams.
+              A one-person design studio for SaaS, fintech and mobile teams — working out of Meerut, shipping worldwide.
             </p>
           </div>
 
