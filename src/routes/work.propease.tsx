@@ -126,9 +126,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                Propease is a complete real-estate platform — discover homes to buy or rent, list
-                your own property, calculate rent, sign agreements and order quick services. One
-                product, every step of the journey.
+                I designed Propease as a complete real-estate platform — home discovery, property listing, rent calculation, agreement signing, and quick services. One product that covers every step without needing a second app.
               </p>
             </Reveal>
           </motion.div>
@@ -189,15 +187,15 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Replace the half-dozen apps people juggle when buying, renting or listing property with one cohesive product — from browsing to signed agreement.",
+              d: "I set out to replace the half-dozen apps people juggle when buying, renting or listing property — building one cohesive product that takes a user from first browse to signed agreement without jumping between tools.",
             },
             {
               t: "Challenge",
-              d: "Five user types (buyer, renter, owner, agent, service-pro) sharing seventy-plus screens. Every flow needed to feel native, never bolted on.",
+              d: "Five user types — buyer, renter, owner, agent, service-pro — sharing 70+ screens. My job was making each flow feel purpose-built for that person, not appended to someone else's journey.",
             },
             {
               t: "Outcome",
-              d: "A 70-screen MVP organised around five hub journeys. Time to first contact with an owner dropped from 9 to 3 taps; listing-creation completion hit 71%.",
+              d: "I shipped a 70-screen MVP organised around five hub journeys. Time to first contact with an owner dropped from 9 to 3 taps; listing-creation completion hit 71%.",
             },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -240,7 +238,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Property apps usually push KYC before value. Propease flips that — browse instantly,
+                  Most property apps demand KYC before showing you anything useful. I flipped that — browse freely,
                   authenticate only when you act. Sign-up, OTP, password recovery and reset all share
                   one rhythmic, four-step pattern.
                 </p>
@@ -248,7 +246,7 @@ function CaseStudy() {
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Browse first, sign up only on intent moments",
+                    "Browse first — sign up only at the moment of real intent",
                     "OTP verification with auto-paste and resend timer",
                     "Forget → Reset → Update password as one unified flow",
                     "Single registration popup, contextual triggers",
@@ -283,9 +281,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The home surface mixes hero categories, curated collections and a location-aware
-                  bar so users land on the right city, the right intent — buy, rent or invest — in
-                  under a second. Listing cards balance media, price and trust signals.
+                  I built the home surface around three layers: hero categories for immediate intent, curated collections for inspiration, and a location-aware bar that drops the user into the right city without a manual search. Listing cards lead with image, price, and the facts a buyer actually scans before tapping through.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -321,9 +317,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              The detail screen is structured as a long, scannable narrative — hero gallery, key
-              specs, amenities, neighborhood and a sticky CTA that follows the user. Photos and
-              videos open into immersive lightboxes; empty states never feel like dead ends.
+              I structured the detail screen as a long, scannable read — hero gallery up top, then key specs, amenities, and neighbourhood context, with a sticky CTA that follows you down the page. Photos and videos open into full lightboxes. When a property has no photos yet, the empty state says why rather than leaving a blank hole.
             </p>
           </Reveal>
 
@@ -345,9 +339,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-background/70 leading-relaxed">
-                Listing is split into bite-sized steps — basics, features, location, media,
-                documents — each with a clear progress signal. Drafts auto-save. Owners can publish
-                in one sitting or come back tomorrow without losing a tap.
+                I split listing into five bite-sized steps — basics, features, location, media, documents — each gated by a clear progress indicator. Drafts save automatically. An owner can publish in one sitting or return the next morning and pick up exactly where they left off.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -384,18 +376,16 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  A rent calculator helps tenants budget before they shortlist. The agreement
-                  builder generates a legally clean draft from the listing — preview, edit, sign,
-                  done. No PDFs emailed back and forth.
+                  I built a rent calculator so tenants can plan their budget before shortlisting, and an agreement builder that generates a clean draft straight from the listing — preview it in-app, adjust the details, sign. No PDFs bouncing around over email.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
                     "Rent calculator with monthly breakdown",
-                    "One-tap agreement generation from a listing",
+                    "One-tap agreement generation — pulls details from the listing automatically",
                     "In-app preview before signing",
-                    "Confirmation that doubles as a celebratory state",
+                    "Confirmation screen that treats the milestone as worth celebrating",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 rounded-full bg-foreground" /> {p}
@@ -422,8 +412,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              New project launches and on-demand home services live one tab away. The same card
-              language extends naturally — discover, request, get a confirmation, done.
+              New project launches and on-demand home services sit one tab away from the main flow. I carried the same card language throughout — discover, request, confirm — so nothing in the product feels like a separate app bolted on.
             </p>
           </Reveal>
           <div className="mt-14">
@@ -445,8 +434,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Profile, professional details and address are layered progressively — required at
-                  the moment of value, never upfront. Messages, FAQ and Contact form a calm support
+                  Profile, professional details and address are collected progressively — surfacing at the moment they matter, never before. Messages, FAQ and Contact form a calm support
                   trio for any moment of doubt.
                 </p>
               </Reveal>
@@ -468,9 +456,7 @@ function CaseStudy() {
                 One language across 70 screens.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                A teal-led palette, generous 8-point spacing, and a single type ramp keep the app
-                feeling unified even as flows diverge. Cards, sheets, chips and CTAs all derive
-                from the same primitive set.
+                I chose a teal-led palette, an 8-point spacing grid, and one type ramp to hold the app together as flows diverge. Cards, bottom sheets, filter chips and CTAs all derive from the same primitives — so adding a new screen never breaks the visual rhythm.
               </p>
             </Reveal>
             <div className="grid grid-cols-2 gap-6">
@@ -498,7 +484,7 @@ function CaseStudy() {
 
       <CTAFooter
         heading="Real estate is anxious. The app shouldn't be."
-        body="Propease proved that a single, calm product can hold an entire industry. The win wasn't the screen count — it was the silence between them."
+        body="Propease showed me that a product's complexity doesn't have to show. The win wasn't the screen count — it was five different user types reaching exactly the right place without ever feeling lost."
       />
     </PageShell>
   );

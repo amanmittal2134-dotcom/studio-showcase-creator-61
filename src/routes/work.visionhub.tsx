@@ -105,14 +105,12 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
-                One dashboard for <br className="hidden md:block" />the whole people org.
+                One dashboard for <br className="hidden md:block" />every HR workflow I could find.
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                Vision Hub is a modern HR platform that brings hiring, employees, payroll and leave
-                management into one calm, data-rich workspace — designed for HR teams who refuse to
-                live in spreadsheets.
+                Vision Hub is an HR platform I designed to pull hiring, employees, payroll and leave management into one calm workspace. My target user was the HR manager who runs five browser tabs and hates all of them.
               </p>
             </Reveal>
           </motion.div>
@@ -166,15 +164,15 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Replace the patchwork of HR tools — ATS, HRIS, payroll, leave tracker — with one cohesive product where HR can run their entire week without context-switching.",
+              d: "My goal was to replace the patchwork of HR tools — ATS, HRIS, payroll, leave tracker — with one product where an HR manager can run their entire week without switching contexts.",
             },
             {
               t: "Challenge",
-              d: "Five distinct workflows (hiring, people, leave, payroll, calendar) and three personas (HR lead, recruiter, finance) had to share one navigation, one type system, and one density model — without anyone feeling crowded out.",
+              d: "Five distinct workflows — hiring, people, leave, payroll, calendar — and three personas — HR lead, recruiter, finance — all had to share one navigation, one type system and one density model without anyone feeling like the product wasn't built for them.",
             },
             {
               t: "Outcome",
-              d: "A 20-screen MVP shipped to internal pilot. Time-to-create a vacancy fell from 6 minutes to 90 seconds. Payroll review cycle dropped a full day. The dashboard became the team's default browser tab.",
+              d: "I shipped a 20-screen MVP to internal pilot. Time-to-create a vacancy fell from 6 minutes to 90 seconds. Payroll review dropped a full day from the cycle. The dashboard became the team's default browser tab.",
             },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -217,18 +215,16 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The dashboard is the first thing HR opens with their coffee. It surfaces the four
-                  things they need before standup: who's joining, who's leaving, who's missing, and
-                  what payroll looks like this cycle. Everything else is one click away.
+                  I designed the dashboard as the first thing HR opens with their coffee. It shows the four things they need before standup: who's joining, who's leaving, who's missing, and what payroll looks like. Everything else is one click away.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Headcount + attrition with a 12-month trend",
-                    "Live hiring funnel grouped by stage",
-                    "Pending leave approvals routed to the viewer",
-                    "Payroll countdown with anomaly flags",
+                    "Headcount and attrition with a 12-month trend chart — I made it the first widget",
+                    "Live hiring funnel grouped by stage so open roles don't hide in a list",
+                    "Pending leave approvals surfaced directly to whoever needs to act on them",
+                    "Payroll countdown with anomaly flags — anything unusual surfaces before the run",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 rounded-full bg-foreground" /> {p}
@@ -260,14 +256,12 @@ function CaseStudy() {
           <SectionLabel index="02" label="Hiring & Vacancies" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              From open role to first interview, in one continuous flow.
+              From open role to first interview, without leaving the page.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Vacancies live in two views: a dense, sortable list for recruiters running the funnel,
-              and an editorial card grid for hiring managers reviewing demand. Creating a role uses a
-              focused single-column form so JD work doesn't fight with metadata work.
+              I gave vacancies two views: a dense sortable list for recruiters tracking the funnel, and an editorial card grid for hiring managers reviewing demand. Creating a role uses a focused single-column form so writing the job description doesn't fight with filling in metadata.
             </p>
           </Reveal>
 
@@ -342,14 +336,12 @@ function CaseStudy() {
             <div className="lg:col-span-5">
               <Reveal>
                 <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                  Every candidate, one click from a decision.
+                  Every candidate, one click from move or reject.
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The candidate surface is built around the action — advance, reject, schedule. CV,
-                  notes, scorecard and history sit in a side rail so the decision context never goes
-                  more than a glance away. Bulk actions live at the list level for funnel hygiene.
+                  I built the candidate surface around the action — advance, reject, schedule. CV, notes, scorecard and history sit in a side rail so the decision context is always a glance away. Bulk actions live at the list level for recruiters managing a messy funnel.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -382,15 +374,12 @@ function CaseStudy() {
             <div className="lg:col-span-5">
               <Reveal>
                 <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                  The people directory, taken seriously.
+                  The people directory, built for actual HR use.
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-background/70 leading-relaxed">
-                  Two views, same data — a dense list for ops queries, a humanized grid for
-                  org-wide browsing. Employee profiles deepen into experience, documents and a
-                  history timeline. Onboarding new joiners is a 3-step form that never asks for the
-                  same field twice.
+                  I built two views on the same data — a dense list for ops queries and a humanised grid for org-wide browsing. Employee profiles deepen into experience, documents and a history timeline. Adding a new joiner is a 3-step form I designed to never ask for the same field twice.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -431,14 +420,12 @@ function CaseStudy() {
           <SectionLabel index="05" label="Leave & Payroll" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              The two flows nobody loves, made boring on purpose.
+              The two flows everyone dreads — I made them routine.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Leave and payroll are high-stakes, low-glamour. The design optimizes for predictability
-              — no surprises, no hidden state, every approval one tap. Anomalies bubble up; happy
-              paths stay quiet.
+              Leave and payroll are high-stakes, low-glamour work. I optimised for predictability: no surprises, no hidden state, every approval one tap. Anomalies surface; happy paths stay quiet.
             </p>
           </Reveal>
           <div className="mt-14 grid lg:grid-cols-2 gap-6">
@@ -486,9 +473,7 @@ function CaseStudy() {
           </div>
           <Reveal delay={0.2}>
             <p className="mt-10 max-w-2xl text-muted-foreground leading-relaxed">
-              The team calendar overlays leave, holidays, interviews and onboarding events on a
-              single month grid — so HR sees coverage gaps the same way they see the day. Sign-in
-              uses a quiet split-screen with a single primary action.
+              I overlaid leave, holidays, interviews and onboarding events on a single month grid in the team calendar — so HR spots coverage gaps the same way they read the day. Sign-in I kept to a quiet split-screen with one primary action.
             </p>
           </Reveal>
         </div>
@@ -501,13 +486,10 @@ function CaseStudy() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <Reveal>
               <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                One token set. Twenty screens. Zero drift.
+                One token set. Twenty screens. I didn't let them drift.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                Vision Hub is built on a deliberately small system — 4 text sizes, 8px spatial grid,
-                a single brand blue with a green accent for positive deltas. Every table, chart,
-                card and dialog routes through the same primitives so the dashboard stays calm even
-                as data volume grows.
+                I built Vision Hub on a deliberately small system — 4 text sizes, an 8px spatial grid, a single brand blue with a green accent for positive deltas. Every table, chart, card and dialog routes through the same primitives. That's what keeps the dashboard calm when data volume grows.
               </p>
             </Reveal>
             <div className="space-y-6">
@@ -568,25 +550,20 @@ function CaseStudy() {
           <SectionLabel index="08" label="Reflection" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              What Vision Hub taught me.
+              What I learned building an HR product from scratch.
             </h2>
           </Reveal>
           <div className="mt-10 grid md:grid-cols-2 gap-10">
             <Reveal delay={0.1}>
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Treating the dashboard as a morning ritual — not a kitchen sink — kept it useful.
-                Locking the table component early meant every list (vacancies, applicants,
-                employees, payroll) inherited the same sorting, density and empty-state behavior
-                for free.
+                Treating the dashboard as a morning ritual — not a kitchen sink — kept it genuinely useful. I locked the table component early so every list (vacancies, applicants, employees, payroll) inherited the same sorting, density and empty-state behaviour automatically.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
-                I'd test the payroll flow with finance earlier. Visual density and approval mental
-                models are very different from recruiting; the first iteration borrowed too much
-                from the hiring views and had to be rebuilt around the approval ladder.
+                I'd test the payroll flow with finance stakeholders earlier. Their mental model for approval is very different from recruiting — the first iteration borrowed too much from the hiring views and I had to rebuild it around the approval ladder.
               </p>
             </Reveal>
           </div>
@@ -598,13 +575,12 @@ function CaseStudy() {
         <div className="mx-auto max-w-[1200px] rounded-md bg-foreground text-background p-12 md:p-20 text-center">
           <Reveal>
             <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight">
-              Building something HR-shaped?
+              Designing an internal tool that people actually need to use?
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-background/70 max-w-xl mx-auto">
-              I take on a small number of product design collaborations each quarter. Bring me
-              messy spreadsheets — I'll bring you a product.
+              I take on a small number of product design projects each quarter. Bring me messy spreadsheets and tribal knowledge — I'll give you a product people use by choice.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
