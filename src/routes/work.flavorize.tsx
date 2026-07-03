@@ -18,10 +18,10 @@ export const Route = createFileRoute("/work/flavorize")({
       path: "/work/flavorize",
       title: "Flavoriz — Culinary Recipe Platform · Case Study",
       description:
-        "A warm, editorial recipe platform where amateur cooks become true chefs — designed with appetite-led imagery, a confident orange accent and a scroll that reads like a magazine.",
+        "Flavoriz recipe website design case study — a warm editorial food platform that turns curious scrollers into a cooking community with appetite-led imagery.",
       ogTitle: "Flavoriz — Culinary Recipe Platform Case Study",
       ogDescription:
-        "Hero to footer — designing a recipe landing experience that turns curious scrollers into a tight-knit cooking community.",
+        "Designing a recipe landing experience — appetite-led imagery, a confident orange accent, and a scroll that reads like a food magazine.",
       image: landing.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

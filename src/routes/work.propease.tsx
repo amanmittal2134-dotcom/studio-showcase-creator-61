@@ -74,10 +74,10 @@ export const Route = createFileRoute("/work/propease")({
       path: "/work/propease",
       title: "Propease — Real Estate Mobile App Case Study · Aman Mittal",
       description:
-        "Propease — a complete real-estate mobile experience for discovering, listing, renting and managing property in one place.",
+        "Propease real estate mobile app case study — 70+ screens for discovering, listing, renting, calculating, and signing on a single property platform.",
       ogTitle: "Propease — Real Estate Mobile App Case Study",
       ogDescription:
-        "70+ screens. Buy, rent, post, calculate, and sign — Propease turns the messy property journey into a single, intuitive flow.",
+        "70+ screens for a real-estate app — buy, rent, post, calculate, and sign. Propease turns a messy property journey into one intuitive flow.",
       image: mainPage.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

@@ -161,7 +161,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
   return (
     <>
       {p.internal && p.href ? (
-        <Link to={p.href} aria-label={p.title} className={linkClass} onClick={handleInternalClick}>
+        <Link to={p.href} aria-label={`${p.title} — ${p.tags.join(", ")} case study (${p.year})`} className={linkClass} onClick={handleInternalClick}>
           {cardInner}
         </Link>
       ) : (
@@ -169,7 +169,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
           href={p.href ?? "https://www.behance.net/amanmittal17"}
           target="_blank"
           rel="noreferrer"
-          aria-label={p.title}
+          aria-label={`${p.title} — ${p.tags.join(", ")} case study (${p.year})`}
           className={linkClass}
         >
           {cardInner}

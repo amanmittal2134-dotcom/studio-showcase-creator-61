@@ -28,10 +28,10 @@ export const Route = createFileRoute("/work/luxehaven")({
       path: "/work/luxehaven",
       title: "Luxe Haven — Five-Star Hotel Platform · Case Study",
       description:
-        "A complete brand and product design system for Luxe Haven — an 11-screen luxury hotel platform spanning discovery, rooms, retail and checkout.",
+        "Luxe Haven hotel website design case study — an 11-screen five-star hospitality platform spanning discovery, rooms, retail, and checkout.",
       ogTitle: "Luxe Haven — Five-Star Hospitality Platform Case Study",
       ogDescription:
-        "Designing a five-star digital experience that books rooms, sells the brand, and feels like the lobby itself.",
+        "Designing a five-star hotel booking experience that sells the brand as well as the room — 11 screens, one unified hospitality system.",
       image: home1.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

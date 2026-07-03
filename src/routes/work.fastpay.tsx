@@ -49,10 +49,10 @@ export const Route = createFileRoute("/work/fastpay")({
       path: "/work/fastpay",
       title: "FastPay — Mobile Finance App Case Study · Aman Mittal",
       description:
-        "Designing FastPay — a mobile-first finance app that turns paying, sending and managing money into a single calm interface.",
+        "FastPay mobile finance app case study — 32 screens covering scan-to-pay, transfers, cards, and bill splitting in one calm fintech interface.",
       ogTitle: "FastPay — Mobile Finance App Case Study",
       ogDescription:
-        "32 screens. One wallet. From scan-to-pay to bill splitting — a deep dive into the design of FastPay.",
+        "32 screens of mobile fintech design — one wallet for scan-to-pay, transfers, cards, and bill splitting, all built around one calm interface.",
       image: home.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

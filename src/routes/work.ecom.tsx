@@ -32,10 +32,10 @@ export const Route = createFileRoute("/work/ecom")({
       path: "/work/ecom",
       title: "E-Commerce Storefront — Case Study · Aman Mittal",
       description:
-        "A modern e-commerce experience designed end-to-end — from discovery and product detail to checkout, confirmation and content.",
+        "Ecommerce storefront UX case study — 15 screens from product discovery to checkout, with a three-tap cart flow and editorial content built in.",
       ogTitle: "E-Commerce Storefront Web Design Case Study",
       ogDescription:
-        "15 screens, one cohesive shopping journey. Cart-to-confirmation in three taps, content built in.",
+        "15-screen ecommerce storefront — discovery to confirmation in three taps, editorial content baked into the shopping journey.",
       image: home.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),
