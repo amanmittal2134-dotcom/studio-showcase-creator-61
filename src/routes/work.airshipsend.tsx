@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   SectionLabel,
+  Phone,
 } from "@/components/case-study";
 import { caseStudyHead } from "@/lib/seo";
 
@@ -43,16 +44,7 @@ export const Route = createFileRoute("/work/airshipsend")({
 
 /* ---------- Tiny presentational helpers ---------- */
 
-function Phone({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div className="relative mx-auto w-full max-w-[260px] self-start rounded-[2.2rem] bg-foreground p-[6px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]">
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 h-5 w-24 rounded-full bg-foreground z-10" />
-      <div className="relative w-full overflow-hidden rounded-[1.9rem] bg-white">
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
-      </div>
-    </div>
-  );
-}
+
 
 function Browser({ src, alt, label }: { src: string; alt: string; label?: string }) {
   return (
