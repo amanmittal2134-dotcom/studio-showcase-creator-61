@@ -110,16 +110,19 @@ function Index() {
       <Hero />
       <Marquee />
       <SeoIntro />
-      <About />
-      <Process />
-      <Experience />
-      <Work />
-      <Industries />
-      <Testimonials />
-      <Contact />
-      <ContactForm />
-      <Faq />
-      <SiteFooter />
+      <Suspense fallback={<div className="min-h-[40vh]" />}>
+        <About />
+        <Process />
+        <Experience />
+        <Work />
+        <Industries />
+        <Testimonials />
+        <Contact />
+        <ContactForm />
+        <Faq />
+        <SiteFooter />
+      </Suspense>
     </main>
   );
 }
+
