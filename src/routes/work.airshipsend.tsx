@@ -176,15 +176,10 @@ function CaseStudy() {
             </h2>
             <div className="lg:col-span-5 space-y-5 text-[16px] leading-relaxed text-muted-foreground lg:pt-2">
               <p>
-                AirshipSend is a comprehensive on-demand platform that consolidates five distinct
-                service categories into a single, unified experience. Users can order food, book
-                transport, send parcels, hire errand runners, or shop from local stores — all from
-                one app.
+                I designed AirshipSend as a comprehensive on-demand platform consolidating five distinct service categories into a single, unified experience — food, transport, parcels, errands and local shopping, all from one app.
               </p>
               <p>
-                Five service verticals, three distinct user types, and a need for visual consistency
-                across mobile and web — without overwhelming any single user group. Every decision
-                was driven by reducing cognitive load while keeping the full platform accessible.
+                Five service verticals, three distinct user types, one design system. My constraint: no single user group should feel overwhelmed. Every decision came back to reducing cognitive load while keeping the full platform accessible.
               </p>
             </div>
           </div>
@@ -206,26 +201,20 @@ function CaseStudy() {
             Serving everyone without confusing anyone.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            Multi-service platforms have a well-known UX trap: trying to serve too many users leads
-            to cluttered interfaces that serve none of them well. AirshipSend needed to avoid this
-            while feeling cohesive, not cobbled together.
+            Multi-service platforms share a well-known trap: trying to serve too many users leads to interfaces that serve none of them well. My brief was to avoid that while making the product feel cohesive, not cobbled together.
           </p>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-lg bg-background border border-border p-8">
               <span className="text-[10px] font-bold tracking-[0.3em] text-accent uppercase">The Goal</span>
               <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">
-                Design a unified experience for customers, admins, and riders — each with radically
-                different needs — that felt native to their context and scaled across five service
-                categories.
+                My goal: design a unified experience for customers, admins, and riders — each with radically different needs — that felt native to their context and scaled across five service categories.
               </p>
             </div>
             <div className="rounded-lg bg-background border border-border p-8">
               <span className="text-[10px] font-bold tracking-[0.3em] text-accent uppercase">The Challenge</span>
               <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">
-                Each service vertical has its own order flow, item types, and interaction patterns.
-                The interface had to adapt to all of them without a context switch that jarred the
-                user.
+                Each service vertical has its own order flow, item types, and interaction patterns. My interface had to adapt to all of them without a context switch that jarred the user.
               </p>
             </div>
           </div>
@@ -275,9 +264,7 @@ function CaseStudy() {
             A home screen that knows what you need.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-background/70">
-            The home screen consolidates all five service entry points into a scannable icon row,
-            with contextual content below — featured restaurants, nearby shops, personalised picks —
-            pulled together without feeling chaotic.
+            I designed the home screen to consolidate all five service entry points into a scannable icon row, with contextual content below — featured restaurants, nearby shops, personalised picks — without feeling chaotic.
           </p>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
@@ -407,9 +394,7 @@ function CaseStudy() {
             Control at a glance.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            The operational backbone for business owners and dispatchers — manage orders, assign
-            riders, monitor live dispatch, and configure every aspect of the service without
-            getting lost in complexity.
+            I built the operational backbone for business owners and dispatchers — manage orders, assign riders, monitor live dispatch, configure every aspect of the service, without getting lost in complexity.
           </p>
 
           {/* Dashboard */}
@@ -475,9 +460,7 @@ function CaseStudy() {
             Designed for eyes on the road.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-background/70">
-            The most operationally critical module. Riders use it while moving — every screen was
-            designed for glanceability: large touch targets, high-contrast text, and a ruthlessly
-            simplified flow.
+            This was the most operationally critical module. Riders use it while moving — I designed every screen for glanceability: large touch targets, high-contrast text, a ruthlessly simplified flow.
           </p>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -559,8 +542,7 @@ function CaseStudy() {
             What was delivered.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            A complete, production-ready design covering every touchpoint of a multi-service
-            on-demand platform — from first-time onboarding through complex multi-stop dispatch.
+            I delivered a complete, production-ready design covering every touchpoint of a multi-service on-demand platform — from first-time onboarding through complex multi-stop dispatch.
           </p>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-border pt-10">
             <Stat value="175+" label="Screens delivered" />

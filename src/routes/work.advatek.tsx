@@ -286,10 +286,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.02 240)" }}
                 >
-                  The homepage opens with two oversized product photographs framing an editorial
-                  headline — "guaranteed to light up your universe." Hard-edge product imagery,
-                  signature orange callouts and full-bleed showcase moments give the page the same
-                  drama as the installations it powers.
+                  I opened with two oversized product photographs framing an editorial headline — "guaranteed to light up your universe." Hard-edge product imagery, signature orange callouts and full-bleed showcase moments give the page the same drama as the installations it powers.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -343,10 +340,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Three product universes — Pro Controllers, Accessories and Clearance — share one
-                  card template. Each tile leads with the hero render, model name, universes-of-data
-                  and a one-line summary. Filters and faceted search live at the top so integrators
-                  can configure a quote in under a minute.
+                  I built three product universes — Pro Controllers, Accessories and Clearance — around one shared card template. Each tile leads with the hero render, model name, output count and a one-line summary. Faceted filters live at the top so integrators can configure a quote in under a minute.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -387,10 +381,7 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.88 0.01 240 / 0.75)" }}
               >
-                The PixLite E16-S detail page is built around a full-bleed product render with a
-                sticky right rail of universes, outputs and certifications. Below, a long-form
-                story walks through use-cases, integrations and a downloadable datasheet — so the
-                same page works for the curious visitor and the engineer cross-referencing pinouts.
+                I built the PixLite E16-S detail page around a full-bleed product render with a sticky right rail of universes, outputs and certifications. Below, a long-form story walks through use-cases, integrations and a downloadable datasheet — so the same page works for the curious visitor and the engineer cross-referencing pinouts.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -438,10 +429,7 @@ function CaseStudy() {
               className="mt-6 max-w-2xl leading-relaxed"
               style={{ color: "oklch(0.40 0.02 240)" }}
             >
-              Showcase is promoted to a first-class destination — a gallery of every install
-              Advatek has powered, from theme parks to art biennales. Each tile is shot like a
-              record sleeve; clicking one opens a full case-study page with controller stack,
-              integrator credit and a behind-the-scenes story.
+              I promoted Showcase to a first-class destination — a gallery of every install Advatek has powered, from theme parks to art biennales. Each tile is shot like a record sleeve; clicking one opens a full case-study page with controller stack, integrator credit and a behind-the-scenes story.
             </p>
           </Reveal>
 
@@ -484,10 +472,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Resources unify firmware, manuals, training videos and release notes into a
-                  single searchable hub. The blog runs in long-form editorial — full-bleed photo,
-                  drop-cap intro, generous body type — so deep tutorials read like the magazine
-                  features lighting designers already love.
+                  I unified firmware, manuals, training videos and release notes into a single searchable hub. The blog runs in long-form editorial — full-bleed photo, drop-cap intro, generous body type — so deep tutorials read like the magazine features lighting designers already love.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -545,9 +530,7 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.40 0.02 240)" }}
               >
-                The dealer locator drops the visitor onto a world map with regional drill-down,
-                contact details and direct quote actions. Every dealer card mirrors the product
-                card layout — so the same visual language carries from discovery to procurement.
+                I built the dealer locator to drop visitors onto a world map with regional drill-down, contact details and direct quote actions. Every dealer card mirrors the product card layout — the same visual language carrying from discovery to procurement.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -583,9 +566,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                Contact replaces five legacy forms with one progressive surface — pick a reason
-                (sales, support, dealer, press, careers) and the page re-routes its fields, copy
-                and team photo in place. No form-overwhelm, no Bermuda-triangle inbox.
+                I replaced five legacy forms with one progressive surface — pick a reason (sales, support, dealer, press, careers) and the page re-routes its fields, copy and team photo in place. No form-overwhelm, no dead-end inbox.
               </p>
             </Reveal>
           </div>

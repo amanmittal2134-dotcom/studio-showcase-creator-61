@@ -100,7 +100,7 @@ function CaseStudy() {
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 Chaufer is a premium chauffeur service operating across Riyadh and the wider
-                Kingdom. The landing experience reframes private hire as a hospitality brand —
+                Kingdom. I reframed private hire as a hospitality brand —
                 quiet luxury, vetted drivers, and a booking widget that gets out of the way the
                 moment a guest knows where they're going.
               </p>
@@ -150,7 +150,7 @@ function CaseStudy() {
             },
             {
               t: "Challenge",
-              d: "Most chauffeur sites lead with fleet photos and a phone number. We had to honour the operational seriousness of corporate fleets while keeping the warmth required by leisure guests and family travellers.",
+              d: "Most chauffeur sites lead with fleet photos and a phone number. I had to honour the operational seriousness of corporate fleets while keeping the warmth required by leisure guests and family travellers.",
             },
             {
               t: "Outcome",
@@ -197,8 +197,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The hero pairs a single dusk shot of a black sedan against the Riyadh skyline
-                  with a four-field booking widget overlaid bottom-left. No "starting from"
+                  I paired a single dusk shot of a black sedan against the Riyadh skyline with a four-field booking widget overlaid bottom-left. No "starting from"
                   pricing, no rotating offers — just pickup, drop-off, date, time, and a confident
                   Book Now CTA in warm gold.
                 </p>
@@ -241,10 +240,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  A four-up service row sits just below the hero — Airport Transfer, Hourly Hire,
-                  Corporate Fleet, and City-to-City. Each card carries a quiet line icon, a
-                  one-sentence value, and a chevron to its full detail page. No upsells, no
-                  starting-from prices.
+                  I placed a four-up service row just below the hero — Airport Transfer, Hourly Hire, Corporate Fleet, and City-to-City. Each card carries a quiet line icon, a one-sentence value, and a chevron to its full detail page. No upsells, no starting-from prices.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -315,9 +311,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Reserve · Meet · Arrive. A numbered triptych replaces the usual feature comparison
-              grid. Each step gets a one-line summary and a quiet illustration — not a stock
-              photo, not a marketing icon — so the page reads as service, not software.
+              Reserve · Meet · Arrive. I replaced the usual feature-comparison grid with a numbered triptych. Each step gets a one-line summary and a quiet illustration — not a stock photo, not a marketing icon — so the page reads as service, not software.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -375,10 +369,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Two full-sentence quotes from a corporate executive and a leisure guest sit
-              side-by-side, with a soft auto-advancing carousel beneath for additional voices.
-              No five-star aggregate score — the brand chose trust by specificity over trust by
-              volume.
+              I placed two full-sentence quotes from a corporate executive and a leisure guest side-by-side, with a soft auto-advancing carousel beneath for additional voices. No five-star aggregate score — the brand chose trust by specificity over trust by volume.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -400,9 +391,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  A dark editorial block introduces the corporate-fleet programme — monthly
-                  invoicing, dedicated account manager, vetted drivers cleared for executive
-                  travel. The CTA is "Talk to our team" not "Sign up" — language matters when
+                  I wrote a dark editorial block to introduce the corporate-fleet programme — monthly invoicing, dedicated account manager, vetted drivers cleared for executive travel. The CTA is "Talk to our team" not "Sign up" — language matters when
                   the buyer is a CFO, not a tourist.
                 </p>
               </Reveal>
@@ -439,10 +428,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              A two-column block introduces the companion iOS and Android app — saved
-              addresses, recurring trips, live driver ETA — without forcing it. Guests can book
-              the whole experience from web; the app is for frequent flyers and corporate
-              accounts.
+              I introduced the companion iOS and Android app in a two-column block — saved addresses, recurring trips, live driver ETA — without pushing it. Guests can book the whole experience from web; the app is there for frequent flyers and corporate accounts.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -462,10 +448,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              The footer flips to deep midnight. A 24/7 dispatch number sits on the left in
-              large display type — the single most-clicked element on the entire page. Service,
-              Company, and Legal columns sit on a tight grid, and a final EN/AR toggle anchors
-              bottom-right.
+              I flipped the footer to deep midnight. The 24/7 dispatch number sits on the left in large display type — the single most-clicked element on the entire page. Service, Company, and Legal columns sit on a tight grid, and a final EN/AR toggle anchors bottom-right.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -484,10 +467,7 @@ function CaseStudy() {
                 Midnight, warm gold, soft cream.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                Chaufer leans on deep navy as the primary surface, with a single warm-gold
-                accent reserved for the booking CTA and the dispatch number. Cream cards
-                interrupt the dark stretches so the eye finds its rest before the next dark
-                hero photo arrives.
+                I built Chaufer's palette around deep navy as the primary surface, with a single warm-gold accent reserved for the booking CTA and the dispatch number. Cream cards interrupt the dark stretches so the eye finds its rest before the next dark hero photo arrives.
               </p>
             </Reveal>
             <div className="space-y-6">
