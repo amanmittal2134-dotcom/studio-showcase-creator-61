@@ -143,9 +143,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
         crossOrigin: "anonymous",
       },
+      // Non-blocking font stylesheet: preload as style so the browser fetches
+      // it with high priority but does NOT block first paint on the CSS
+      // response. A tiny inline script (below) flips it to a real stylesheet
+      // after load, and a <noscript> mirror keeps it working without JS.
+      {
+        rel: "preload",
+        as: "style",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        media: "print",
+        // @ts-expect-error - onLoad on <link> is valid HTML and TanStack passes it through
+        onLoad: "this.media='all'",
       },
     ],
     scripts: [
