@@ -23,6 +23,33 @@ export function absUrl(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/**
+ * Build a schema.org ImageObject JSON-LD payload. Attach to case-study hero
+ * routes to give Google Images a canonical description + author for the shot.
+ */
+export function imageObjectSchema(input: {
+  url: string;
+  caption: string;
+  width?: number;
+  height?: number;
+}) {
+  const url = absUrl(input.url);
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: url,
+    url,
+    caption: input.caption,
+    creditText: "Aman Mittal",
+    creator: { "@id": PERSON_ID, "@type": "Person", name: "Aman Mittal" },
+    copyrightNotice: `© ${new Date().getFullYear()} Aman Mittal`,
+    license: SITE_URL,
+    acquireLicensePage: SITE_URL,
+    ...(input.width ? { width: input.width } : {}),
+    ...(input.height ? { height: input.height } : {}),
+  };
+}
+
 type Crumb = { name: string; item: string };
 
 function breadcrumbListLd(crumbs: Crumb[]) {

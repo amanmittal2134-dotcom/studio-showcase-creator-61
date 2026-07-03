@@ -122,8 +122,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "alternate", hrefLang: "en", href: "https://uxaman.space/" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://uxaman.space/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+
       // Preload the two woff2 files we actually use above the fold so
       // they arrive in parallel with the fonts CSS, cutting FCP/LCP.
       {
