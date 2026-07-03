@@ -15,7 +15,49 @@
  *  - Questions are unique (Google flags duplicates)
  */
 
-const TARGET = process.env.FAQ_VALIDATE_URL || "http://localhost:8080/";
+/**
+ * Base URL resolution (highest precedence first):
+ *   1. --base-url=<url>  or  --base-url <url>  CLI flag
+ *   2. First positional CLI argument (e.g. `node validate-faq-schema.mjs https://staging.example.com`)
+ *   3. FAQ_VALIDATE_URL env var (kept for backwards compatibility)
+ *   4. BASE_URL env var          (matches Playwright / smoke-test convention)
+ *   5. Named env presets: FAQ_VALIDATE_URL_DEV / _STAGING / _PROD selected by
+ *      --env=<name> or the FAQ_VALIDATE_ENV env var
+ *   6. http://localhost:8080/    (default dev server)
+ *
+ * The resolved URL is normalised so `example.com` becomes `https://example.com/`
+ * and a trailing slash is always present — the homepage FAQ block lives at `/`.
+ */
+function resolveTargetUrl(argv, env) {
+  const args = argv.slice(2);
+  let cliFlag;
+  let cliEnvName;
+  const positional = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--base-url" || a === "--url") cliFlag = args[++i];
+    else if (a.startsWith("--base-url=") || a.startsWith("--url=")) cliFlag = a.split("=", 2)[1];
+    else if (a === "--env") cliEnvName = args[++i];
+    else if (a.startsWith("--env=")) cliEnvName = a.split("=", 2)[1];
+    else positional.push(a);
+  }
+  const envName = (cliEnvName || env.FAQ_VALIDATE_ENV || "").toUpperCase();
+  const preset = envName ? env[`FAQ_VALIDATE_URL_${envName}`] : undefined;
+  const raw =
+    cliFlag ||
+    positional[0] ||
+    env.FAQ_VALIDATE_URL ||
+    env.BASE_URL ||
+    preset ||
+    "http://localhost:8080/";
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  const u = new URL(withScheme);
+  if (!u.pathname || u.pathname === "") u.pathname = "/";
+  return u.toString();
+}
+
+const TARGET = resolveTargetUrl(process.argv, process.env);
+
 const errors = [];
 const warnings = [];
 
