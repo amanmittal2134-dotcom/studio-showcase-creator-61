@@ -58,11 +58,29 @@ function resolveTargetUrl(argv, env) {
 
 const TARGET = resolveTargetUrl(process.argv, process.env);
 
+/**
+ * Structured finding — every failure carries the route, block index, JSON
+ * pointer, rule id, and human message so `error:` lines are actionable at a
+ * glance and machine-parseable if we ever pipe them into CI annotations.
+ */
 const errors = [];
 const warnings = [];
 
-function err(msg) { errors.push(msg); }
-function warn(msg) { warnings.push(msg); }
+function record(list, { route, block, path, rule, message }) {
+  list.push({ route, block, path, rule, message });
+}
+
+function formatFinding(f) {
+  const loc = [
+    f.route ? `route=${f.route}` : null,
+    f.block !== undefined ? `block=#${f.block}` : null,
+    f.path ? `at=${f.path}` : null,
+    f.rule ? `rule=${f.rule}` : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return `${loc}\n      → ${f.message}`;
+}
 
 async function fetchJsonLdBlocks(url) {
   const res = await fetch(url, { headers: { "user-agent": "faq-schema-validator" } });
@@ -76,80 +94,106 @@ async function fetchJsonLdBlocks(url) {
 }
 
 async function main() {
+  const route = new URL(TARGET).pathname || "/";
   let blocks = [];
   try {
     blocks = await fetchJsonLdBlocks(TARGET);
   } catch (e) {
-    err(e.message);
+    record(errors, {
+      route,
+      rule: "fetch",
+      message: e.message,
+    });
   }
-
 
   const parsed = [];
   for (const [i, raw] of blocks.entries()) {
     try {
-      parsed.push(JSON.parse(raw));
+      parsed.push({ index: i, node: JSON.parse(raw) });
     } catch (e) {
-      err(`JSON-LD block #${i} is not valid JSON: ${e.message}`);
+      record(errors, {
+        route,
+        block: i,
+        rule: "json.parse",
+        message: `Block is not valid JSON: ${e.message}`,
+      });
     }
   }
 
   const faqBlocks = parsed.filter(
-    (b) => b && (b["@type"] === "FAQPage" || (Array.isArray(b["@graph"]) && b["@graph"].some((g) => g["@type"] === "FAQPage")))
+    ({ node: b }) =>
+      b && (b["@type"] === "FAQPage" || (Array.isArray(b["@graph"]) && b["@graph"].some((g) => g["@type"] === "FAQPage"))),
   );
 
   if (faqBlocks.length === 0) {
-    err("No FAQPage JSON-LD block found on the homepage.");
+    record(errors, {
+      route,
+      rule: "faqpage.missing",
+      message: "No FAQPage JSON-LD block found on the page.",
+    });
   } else if (faqBlocks.length > 1) {
-    warn(`Found ${faqBlocks.length} FAQPage blocks; Google expects one per page.`);
+    record(warnings, {
+      route,
+      rule: "faqpage.duplicate",
+      message: `Found ${faqBlocks.length} FAQPage blocks; Google expects one per page.`,
+    });
   }
 
-  for (const block of faqBlocks) {
-    const faq = block["@type"] === "FAQPage"
-      ? block
-      : block["@graph"].find((g) => g["@type"] === "FAQPage");
+  for (const { index: blockIdx, node: block } of faqBlocks) {
+    const faq =
+      block["@type"] === "FAQPage" ? block : block["@graph"].find((g) => g["@type"] === "FAQPage");
+    const basePath = block["@type"] === "FAQPage" ? "$" : "$.@graph[FAQPage]";
+    const emit = (list, path, rule, message) =>
+      record(list, { route, block: blockIdx, path, rule, message });
 
     if (faq["@context"] !== "https://schema.org" && faq["@context"] !== "http://schema.org") {
-      err(`FAQPage @context invalid: ${JSON.stringify(faq["@context"])}`);
+      emit(errors, `${basePath}.@context`, "faqpage.context", `Invalid @context: ${JSON.stringify(faq["@context"])}`);
     }
 
     const items = faq.mainEntity;
     if (!Array.isArray(items) || items.length === 0) {
-      err("FAQPage.mainEntity must be a non-empty array of Question items.");
+      emit(errors, `${basePath}.mainEntity`, "faqpage.mainEntity", "mainEntity must be a non-empty array of Question items.");
       continue;
     }
 
     const seen = new Set();
     items.forEach((q, idx) => {
-      const label = `Question[${idx}]`;
-      if (q["@type"] !== "Question") err(`${label} @type must be "Question" (got ${q["@type"]}).`);
+      const qPath = `${basePath}.mainEntity[${idx}]`;
+      if (q["@type"] !== "Question") {
+        emit(errors, `${qPath}.@type`, "question.type", `@type must be "Question" (got ${JSON.stringify(q["@type"])}).`);
+      }
       if (!q.name || typeof q.name !== "string" || !q.name.trim()) {
-        err(`${label}.name is missing or empty.`);
+        emit(errors, `${qPath}.name`, "question.name.missing", "Question.name is missing or empty.");
       } else {
-        if (q.name.length > 300) warn(`${label}.name is ${q.name.length} chars (>300).`);
+        if (q.name.length > 300) {
+          emit(warnings, `${qPath}.name`, "question.name.long", `Question.name is ${q.name.length} chars (>300 recommended).`);
+        }
         const key = q.name.trim().toLowerCase();
-        if (seen.has(key)) err(`${label} duplicates an earlier question: "${q.name}"`);
+        if (seen.has(key)) {
+          emit(errors, `${qPath}.name`, "question.name.duplicate", `Duplicates an earlier question: "${q.name}"`);
+        }
         seen.add(key);
       }
       const a = q.acceptedAnswer;
       if (!a || typeof a !== "object") {
-        err(`${label}.acceptedAnswer missing.`);
+        emit(errors, `${qPath}.acceptedAnswer`, "answer.missing", "acceptedAnswer is missing.");
         return;
       }
-      if (a["@type"] !== "Answer") err(`${label}.acceptedAnswer.@type must be "Answer".`);
+      if (a["@type"] !== "Answer") {
+        emit(errors, `${qPath}.acceptedAnswer.@type`, "answer.type", `acceptedAnswer.@type must be "Answer" (got ${JSON.stringify(a["@type"])}).`);
+      }
       if (!a.text || typeof a.text !== "string" || !a.text.trim()) {
-        err(`${label}.acceptedAnswer.text is missing or empty.`);
-      } else {
-        if (a.text.includes("undefined") || /\{\{.+?\}\}/.test(a.text)) {
-          err(`${label}.acceptedAnswer.text contains unresolved template markers.`);
-        }
+        emit(errors, `${qPath}.acceptedAnswer.text`, "answer.text.missing", "acceptedAnswer.text is missing or empty.");
+      } else if (a.text.includes("undefined") || /\{\{.+?\}\}/.test(a.text)) {
+        emit(errors, `${qPath}.acceptedAnswer.text`, "answer.text.template", "acceptedAnswer.text contains unresolved template markers ({{...}} or 'undefined').");
       }
     });
   }
 
   console.log(`[faq-schema] Scanned ${TARGET}`);
   console.log(`[faq-schema] JSON-LD blocks: ${parsed.length}, FAQPage blocks: ${faqBlocks.length}`);
-  for (const w of warnings) console.log(`  warn: ${w}`);
-  for (const e of errors) console.error(`  error: ${e}`);
+  for (const w of warnings) console.log(`  warn: ${formatFinding(w)}`);
+  for (const e of errors) console.error(`  error: ${formatFinding(e)}`);
 
   if (errors.length > 0) {
     console.error(`\n[faq-schema] FAILED with ${errors.length} error(s).`);
