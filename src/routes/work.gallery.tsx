@@ -293,6 +293,13 @@ function GalleryPage() {
             )}
           </div>
         </div>
+
+        <div className="mx-auto max-w-7xl mt-16">
+          <ClusterNav
+            current="/work/gallery"
+            nodes={CASE_STUDY_EXAMPLES_CLUSTER}
+          />
+        </div>
       </section>
 
       <Contact />
