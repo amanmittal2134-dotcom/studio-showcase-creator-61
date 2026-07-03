@@ -45,20 +45,21 @@ export function SeoIntro() {
             id="ux-portfolio-heading"
             className="mt-4 text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance"
           >
-            A UI/UX product designer's portfolio — case studies, process, and design writing.
+            A UI/UX product designer's portfolio — case studies, process, and things I've written along the way.
           </h2>
           <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-            I'm <strong className="text-foreground font-medium">Aman Mittal</strong>, a product
-            designer based in Meerut, India and working with teams worldwide. This portfolio
-            collects{" "}
+            I'm <strong className="text-foreground font-medium">Aman Mittal</strong>. I design
+            products out of Meerut, India for teams pretty much anywhere. On this site
+            you'll find{" "}
             <Link to="/work" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-              15 in-depth UI/UX case studies
+              15 case studies
             </Link>{" "}
-            across real estate, food delivery, fintech, SaaS, healthcare and hospitality — plus a{" "}
+            from real estate, food delivery, fintech, SaaS, healthcare and hospitality
+            projects — plus a{" "}
             <Link to="/blog" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-              design blog
+              small design blog
             </Link>{" "}
-            with templates and guides for designers writing their first case study.
+            with the templates and shortcuts I wish I'd had when I started.
           </p>
         </div>
 
