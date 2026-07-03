@@ -4,6 +4,8 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Contact } from "@/components/portfolio/Contact";
 import { WorkCard } from "@/components/portfolio/WorkCard";
 import { work } from "@/components/portfolio/work-data";
+import { InView } from "@/components/util/InView";
+
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -131,10 +133,24 @@ function WorkIndex() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {filtered.map((p) => (
-                <WorkCard key={p.title} p={p} />
-              ))}
+              {filtered.map((p, i) =>
+                // Eager-mount the first 4 cards (fills 2 rows on desktop, 4 on
+                // mobile) so above-the-fold content is instant and crawlers /
+                // no-JS clients still see the top of the grid. Everything else
+                // is virtualized: the DOM (and its images) only mounts when
+                // IntersectionObserver reports it approaching the viewport,
+                // so the whole 14-card grid never blocks first paint under
+                // throttle. Reserved min-height keeps CLS at 0.
+                i < 4 ? (
+                  <WorkCard key={p.title} p={p} />
+                ) : (
+                  <InView key={p.title} minHeight="720px" rootMargin="800px 0px">
+                    <WorkCard p={p} />
+                  </InView>
+                ),
+              )}
             </div>
+
           )}
         </div>
       </section>
