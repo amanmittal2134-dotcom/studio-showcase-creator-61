@@ -44,11 +44,11 @@ export function Testimonials() {
           Kind Words
         </div>
         <h2 className="mt-6 text-4xl md:text-6xl font-medium tracking-tight">
-          What collaborators say.
+          What people I've worked with say.
         </h2>
         <p className="mt-5 max-w-xl text-base text-muted-foreground">
-          A few notes from the engineers, founders and product leads I've shipped with over
-          the last year.
+          A handful of notes from the founders, PMs and engineers I've been in the trenches
+          with over the last year.
         </p>
 
         <div className="mt-14 grid md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-border/0">
