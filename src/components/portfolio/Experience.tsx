@@ -35,7 +35,7 @@ export function Experience() {
           <span className="h-px w-8 bg-foreground/30" />
           Experience
         </div>
-        <h2 className="mt-6 text-4xl md:text-6xl font-medium tracking-tight">Where I've designed.</h2>
+        <h2 className="mt-6 text-4xl md:text-6xl font-medium tracking-tight">Where I've actually done the work.</h2>
 
         <div className="mt-14 divide-y divide-border border-y border-border">
           {roles.map((r) => (
