@@ -272,9 +272,9 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
-                  The hero is a single editorial frame — a serif headline, a five-star kicker, a
-                  unified date-and-guest picker. Below it, amenities sit in soft pill cards, and a
-                  rounded gallery scroll teases the rooms without overwhelming the fold.
+                  I built the hero around a single editorial frame — a serif headline, a five-star
+                  kicker, a unified date-and-guest picker. Amenities sit in soft pill cards below,
+                  and a rounded gallery scroll teases the rooms without overwhelming the fold.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -367,9 +367,9 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.88 0.02 85 / 0.7)" }}>
-                Luxe Haven's story is told the way a hotel sells itself in print — large captioned
-                photographs, restrained body copy, and quiet ornamental flourishes. The same
-                editorial grid carries through every secondary page on the marketing site.
+                I told Luxe Haven's story the way a hotel sells itself in print — large captioned
+                photographs, restrained body copy, quiet ornamental flourishes. That same
+                editorial grid carries through every secondary page on the site.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -403,9 +403,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
-              Guests don't want to leave the brand world when they shop. The store reuses the hotel
-              type ramp, color and photography — a product grid, a hero-driven PDP and an
-              uncluttered cart, all in the same voice as the room booking flow.
+              I designed the store so guests never feel they've left the brand world. It shares
+              the hotel type ramp, color and photography — a product grid, a hero-driven PDP and
+              an uncluttered cart, all in the same voice as the room booking flow.
             </p>
           </Reveal>
 
@@ -493,9 +493,9 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
-                Login is image-led and quiet — a single full-bleed photograph, a tight form, and a
-                "continue as guest" door that respects the user's time. Social sign-in lives below
-                the fold so it never competes with the primary path.
+                I made login image-led and quiet — a single full-bleed photograph, a tight form,
+                and a "continue as guest" door that respects the user's time. Social sign-in
+                sits below the fold so it never competes with the primary path.
               </p>
             </Reveal>
           </div>

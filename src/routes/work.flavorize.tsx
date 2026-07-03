@@ -231,10 +231,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  A glass card just below the hero carries the brand promises — User-Centered,
-                  Diverse Recipes, Fun Community — paired with a compact Featured Recipe widget
-                  on the right that plays an in-place audio preview. It's social proof without
-                  the usual "as seen in" logo wall.
+                  I placed a glass card just below the hero to carry the brand promises —
+                  User-Centered, Diverse Recipes, Fun Community — paired with a compact Featured
+                  Recipe widget that plays an in-place audio preview. My version of social proof
+                  that skips the usual "as seen in" logo wall.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -267,10 +267,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Four tiles of unequal weight form the value-prop section. The bold orange quote
-                  card anchors the row, flanked by a real-cook testimonial, a live recipe widget
-                  and a chef-kitchen photograph. The asymmetry mimics a magazine spread — every
-                  tile holds its own without competing for click.
+                  I built the value-prop section from four tiles of unequal weight. A bold orange
+                  quote card anchors the row, flanked by a real-cook testimonial, a live recipe
+                  widget and a chef-kitchen photo. I used the asymmetry intentionally — it
+                  mimics a magazine spread where every tile holds its own.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -306,10 +306,10 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Mediterranean Grilled Chicken takes a full-width slate frame — moody backdrop, herb
-              styling, salt block. The copy block sits right with cook-time and chef byline,
-              while a play button on top-right invites a 30-second technique clip without
-              forcing autoplay.
+              I gave Mediterranean Grilled Chicken a full-width slate frame — moody backdrop,
+              herb styling, salt block. I set the copy block to the right with cook-time and
+              chef byline, and placed a play button top-right for the 30-second technique clip
+              — no autoplay, ever.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -334,10 +334,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Popular Recipes Today is a horizontal three-up carousel — Spicy Vermicelli,
-                  Classic Maltagliati, Sour & Spicy Kimchi. Each card layers title over image with
-                  view-count and difficulty pills. A paginator at top-right gives access to the
-                  full archive without dropping a second grid into the page.
+                  I designed Popular Recipes Today as a horizontal three-up carousel — Spicy
+                  Vermicelli, Classic Maltagliati, Sour & Spicy Kimchi. Each card layers title
+                  over image with view-count and difficulty pills. A paginator at top-right
+                  reaches the full archive without a second grid cluttering the page.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -368,9 +368,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              The community block leans on a single hero portrait — a chef in his kitchen, arms
-              folded, calm. A floating Join Our Community chip with member avatars sits top-right;
-              the Explore Recipes CTA mirrors the brand orange. It's the most human moment on the
+              I anchored the community block to a single hero portrait — a chef in his kitchen,
+              arms folded, calm. I floated a Join Our Community chip with member avatars top-right
+              and mirrored the brand orange on the CTA. It became the most human moment on the
               page and the highest-converting block in the funnel.
             </p>
           </Reveal>
@@ -393,10 +393,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Culinary Journal is the editorial outlet — a feature card on the left with a
-                  lush summer-cocktails hero photo, paired with two compact story cards on the
-                  right. The split (60/40) keeps the spread asymmetric while still giving each
-                  story a clickable area large enough for thumbs.
+                  I positioned Culinary Journal as the editorial outlet — a feature card on the
+                  left with a lush summer-cocktails hero photo, paired with two compact story
+                  cards on the right. I chose a 60/40 split to keep the spread asymmetric while
+                  still giving each story a clickable area large enough for thumbs.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -432,9 +432,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              The footer flips the palette to deep charcoal — Company, Support and Contact
-              columns sit on a tight grid, with the newsletter field given the most contrast so
-              it remains the last meaningful interaction before the user leaves.
+              I flipped the footer palette to deep charcoal — Company, Support and Contact
+              columns on a tight grid, with the newsletter field carrying the most contrast
+              so it stays the last meaningful interaction before the user leaves.
             </p>
           </Reveal>
           <div className="mt-10">

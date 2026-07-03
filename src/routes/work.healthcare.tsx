@@ -284,9 +284,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  A high-tech operating-room image, layered with floating capability icons, signals
-                  modern medicine without resorting to jargon. Stacked photo cards add depth and
-                  hint at the breadth of services — General Medicine, Consultations, more on click.
+                  I chose a high-tech operating-room image and layered floating capability icons
+                  over it to signal modern medicine without jargon. Stacked photo cards beneath
+                  add depth and hint at the breadth of services — General Medicine, Consultations,
+                  more on click.
                 </p>
               </Reveal>
             </div>
@@ -308,9 +309,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
-              A full-bleed teal banner with a paper-cut family illustration and a stethoscope acts
-              as the emotional midpoint. Two CTAs — Get Started and Contact Us — give visitors both
-              a fast lane and a safety net.
+              I placed a full-bleed teal banner — paper-cut family illustration, stethoscope —
+              as the emotional midpoint of the page. I gave visitors two CTAs: Get Started for
+              the fast lane, and Contact Us as a safety net.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -335,9 +336,9 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Preventive Health Screenings and Chronic Disease Management get their own
-                  spotlight — paired with a quiet documentary photo of a real check-up. The icons
-                  sit in soft teal squares so the eye can scan benefits without parsing copy first.
+                  I gave Preventive Health Screenings and Chronic Disease Management their own
+                  spotlight, paired with a quiet documentary photo of a real check-up. I set
+                  icons in soft teal squares so the eye scans the benefits before it reads a word.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -372,9 +373,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Three editorial cards close the marketing argument with proof of expertise —
-                  Preventive Care, Long-Term Wellness, Telemedicine. Author + comment count appear
-                  as a subtle pill so the cards stay editorial, not corporate.
+                  I closed the marketing argument with three editorial cards — Preventive Care,
+                  Long-Term Wellness, Telemedicine — to land proof of expertise in a format
+                  people actually read. Author and comment count sit in a subtle pill so the
+                  cards stay editorial rather than corporate.
                 </p>
               </Reveal>
             </div>
@@ -396,9 +398,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
-              The newsletter band uses the brand teal one last time, then hands off to a deep-navy
-              footer that resolves the palette. Contact information is laid out as labelled rows so
-              it reads like a real address card — not a sitemap.
+              I used the brand teal one last time in the newsletter band, then handed off to a
+              deep-navy footer that resolves the palette. I laid contact info out as labelled
+              rows — it reads like a real address card, not a sitemap.
             </p>
           </Reveal>
           <div className="mt-10 grid md:grid-cols-2 gap-6">
