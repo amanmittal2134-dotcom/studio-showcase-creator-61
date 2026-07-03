@@ -22,7 +22,6 @@ import roomDetails1 from "@/assets/luxehaven/15_room_details.jpg.asset.json";
 import roomDetails2 from "@/assets/luxehaven/16_room_details.jpg.asset.json";
 
 export const Route = createFileRoute("/work/luxehaven")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/luxehaven",

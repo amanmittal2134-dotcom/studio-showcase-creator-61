@@ -26,7 +26,6 @@ import blogDetail from "@/assets/ecom/blog-detail.png.asset.json";
 import contact from "@/assets/ecom/contact.png.asset.json";
 
 export const Route = createFileRoute("/work/ecom")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/ecom",

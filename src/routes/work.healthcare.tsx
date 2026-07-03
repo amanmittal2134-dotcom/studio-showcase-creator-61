@@ -12,7 +12,6 @@ import { caseStudyHead } from "@/lib/seo";
 import landing from "@/assets/healthcare/landing.png.asset.json";
 
 export const Route = createFileRoute("/work/healthcare")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/healthcare",

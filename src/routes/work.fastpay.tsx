@@ -43,7 +43,6 @@ import statistics from "@/assets/fastpay/statistics.jpg.asset.json";
 import profile from "@/assets/fastpay/profile.jpg.asset.json";
 
 export const Route = createFileRoute("/work/fastpay")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/fastpay",

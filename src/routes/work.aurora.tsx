@@ -43,7 +43,6 @@ const auroraFaq: { q: string; a: string }[] = [
 ];
 
 export const Route = createFileRoute("/work/aurora")({
-  ssr: false,
   head: () => {
     const base = caseStudyHead({
       path: "/work/aurora",

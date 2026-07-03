@@ -28,7 +28,6 @@ import dealerEurope from "@/assets/advatek/dealer-europe.jpg.asset.json";
 import contact from "@/assets/advatek/contact.jpg.asset.json";
 
 export const Route = createFileRoute("/work/advatek")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/advatek",

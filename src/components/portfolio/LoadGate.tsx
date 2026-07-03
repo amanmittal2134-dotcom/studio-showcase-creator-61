@@ -11,18 +11,13 @@ export function LoadGate({ children, fallback }: { children: ReactNode; fallback
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (typeof document !== "undefined" && document.readyState === "complete") {
-      setReady(true);
-      return;
-    }
-    const onLoad = () => setReady(true);
-    window.addEventListener("load", onLoad);
-    const t = window.setTimeout(() => setReady(true), 2500);
-    return () => {
-      window.removeEventListener("load", onLoad);
-      window.clearTimeout(t);
-    };
+    try { localStorage.setItem("lg_mount", String(Date.now())); } catch {}
+    setReady(true);
   }, []);
+  try { localStorage.setItem("lg_render", (localStorage.getItem("lg_render")||"") + `|${Date.now()}:${ready}`); } catch {}
+
+
+
 
   if (!ready) return <>{fallback ?? <PageSkeleton />}</>;
   return <>{children}</>;

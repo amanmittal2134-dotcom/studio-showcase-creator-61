@@ -16,7 +16,6 @@ import restaurantA from "@/assets/orderuk/restaurant-detail-page-desktop.png.ass
 import restaurantB from "@/assets/orderuk/restaurant-detail-page-desktop-1.png.asset.json";
 
 export const Route = createFileRoute("/work/orderuk")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/orderuk",

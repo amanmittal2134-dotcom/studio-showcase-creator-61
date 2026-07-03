@@ -68,7 +68,6 @@ import thankRentAgreement from "@/assets/propease/thankyou-rent-agreement.png.as
 // come from "@/components/case-study" — imported at the top of the file.
 
 export const Route = createFileRoute("/work/propease")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/propease",

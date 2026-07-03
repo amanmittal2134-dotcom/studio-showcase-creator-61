@@ -31,7 +31,6 @@ import calendar from "@/assets/visionhub/calendar.png.asset.json";
 import signIn from "@/assets/visionhub/sing-in.png.asset.json";
 
 export const Route = createFileRoute("/work/visionhub")({
-  ssr: false,
   head: () =>
     caseStudyHead({
       path: "/work/visionhub",
