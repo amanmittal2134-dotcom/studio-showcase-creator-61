@@ -16,17 +16,17 @@
 import { Link } from "@tanstack/react-router";
 
 const WORK_LINKS = [
-  { to: "/work", label: "All case studies", desc: "15 shipped projects across product, web and mobile." },
-  { to: "/work/propease", label: "Propease — real-estate app", desc: "70-screen MVP for buyers, renters, owners and agents." },
-  { to: "/work/orderuk", label: "OrderUK — food delivery", desc: "Last-mile ordering and courier operations at scale." },
-  { to: "/work/fastpay", label: "Fastpay — fintech", desc: "Consumer wallet + transfers with regulatory guardrails." },
+  { to: "/work", label: "All case studies", desc: "Fifteen shipped projects across product, web and mobile." },
+  { to: "/work/propease", label: "Propease — real-estate app", desc: "Seventy-screen MVP covering buyers, renters, owners and agents." },
+  { to: "/work/orderuk", label: "OrderUK — food delivery", desc: "Ordering and courier ops for a delivery service that had outgrown its old app." },
+  { to: "/work/fastpay", label: "Fastpay — fintech", desc: "A consumer wallet with the kind of guardrails a regulator would nod at." },
 ] as const;
 
 const BLOG_LINKS = [
-  { to: "/blog", label: "Design writing", desc: "Guides on portfolios, case studies and design systems." },
-  { to: "/blog/how-to-write-ui-ux-case-study", label: "How to write a UI/UX case study", desc: "A structure that actually converts recruiters." },
-  { to: "/blog/ux-case-study-template", label: "UX case study template", desc: "Steal the outline I use for every /work/* page." },
-  { to: "/blog/figma-design-system-guide", label: "Figma design system guide", desc: "Tokens, components and hand-off in one file." },
+  { to: "/blog", label: "Design writing", desc: "Short pieces on portfolios, case studies and design systems." },
+  { to: "/blog/how-to-write-ui-ux-case-study", label: "How to write a UI/UX case study", desc: "The structure I use — the one recruiters actually finish." },
+  { to: "/blog/ux-case-study-template", label: "UX case study template", desc: "The exact outline behind every /work page here. Free Figma file." },
+  { to: "/blog/figma-design-system-guide", label: "Figma design system guide", desc: "Tokens, components, handoff — one file, no drama." },
 ] as const;
 
 export function SeoIntro() {
