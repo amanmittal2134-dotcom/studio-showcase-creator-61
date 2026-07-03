@@ -41,12 +41,15 @@ export function Phone({
         className="absolute right-[-1.6%] top-[25%] h-[11%] w-[1.6%] rounded-r-md bg-neutral-800"
       />
 
-      {/* Outer bezel — padding scales with width so bezel thickness reads
-          correctly at 160px and 320px alike (real iPhone bezel ≈ 4% of width). */}
-      <div className="relative rounded-[12%/6.2%] bg-neutral-900 p-[3.8%] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
-        {/* Inner screen frame (thin metallic ring) */}
-        <div className="relative overflow-hidden rounded-[9%/4.8%] bg-black p-[0.8%]">
-          <div className="relative overflow-hidden rounded-[8.4%/4.5%] bg-white">
+      {/* Outer bezel — uniform ~3% padding on all sides matches modern
+          iPhone (15/16) "borderless" bezel proportions (~2.2% real, +margin
+          for legibility at small render sizes). */}
+      <div className="relative rounded-[13.5%/6.5%] bg-neutral-900 p-[3%] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+        {/* Inner screen frame — thin metallic ring around the display glass.
+            Keeps a 0.6% gap so the bezel/screen transition reads as two
+            surfaces, not one flat rectangle. */}
+        <div className="relative overflow-hidden rounded-[10.5%/5%] bg-black p-[0.6%] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+          <div className="relative overflow-hidden rounded-[10%/4.8%] bg-white">
             <img
               src={src}
               alt={alt}
@@ -55,12 +58,14 @@ export function Phone({
             />
 
             {/* Dynamic island — width as % of frame; aspect-ratio locks its
-                iPhone shape (≈125×37) regardless of screenshot proportions. */}
+                iPhone shape (≈125×37). top offset sits just inside the
+                screen edge (safe-area inset ≈ 0.8% of frame width) so it
+                aligns with real device geometry, not floats mid-screen. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[2.8%] z-10 flex aspect-[125/37] w-[32%] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[6%]"
+              className="pointer-events-none absolute left-1/2 top-[0.8%] z-10 flex aspect-[125/37] w-[31%] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[6%]"
             >
-              <span className="h-[45%] aspect-square rounded-full bg-neutral-700 ring-1 ring-neutral-800" />
+              <span className="h-[42%] aspect-square rounded-full bg-neutral-700 ring-1 ring-neutral-800" />
             </div>
           </div>
         </div>
