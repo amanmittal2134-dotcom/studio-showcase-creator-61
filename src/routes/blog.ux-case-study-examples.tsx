@@ -2,6 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoadGate } from "@/components/portfolio/LoadGate";
 import { PageShell } from "@/components/layout/PageShell";
 import { RelatedCaseStudies } from "@/components/blog/RelatedCaseStudies";
+import {
+  ClusterNav,
+  CASE_STUDY_EXAMPLES_CLUSTER,
+} from "@/components/blog/ClusterNav";
 import { blogArticleHead } from "@/lib/seo";
 
 const TITLE = "UX Case Study Examples: 10 Portfolio-Ready Studies to Learn From";
@@ -313,6 +317,11 @@ function ExamplesPage() {
                 industry: "Food Delivery · Web",
               },
             ]}
+          />
+
+          <ClusterNav
+            current="/blog/ux-case-study-examples"
+            nodes={CASE_STUDY_EXAMPLES_CLUSTER}
           />
         </div>
       </article>

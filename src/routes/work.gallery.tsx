@@ -24,6 +24,10 @@ import { LoadGate } from "@/components/portfolio/LoadGate";
 import { Nav } from "@/components/portfolio/Nav";
 import { Contact } from "@/components/portfolio/Contact";
 import { work, type WorkItem } from "@/components/portfolio/work-data";
+import {
+  ClusterNav,
+  CASE_STUDY_EXAMPLES_CLUSTER,
+} from "@/components/blog/ClusterNav";
 
 const gallerySearchSchema = z.object({
   q: fallback(z.string(), "").default(""),
@@ -292,6 +296,13 @@ function GalleryPage() {
               </ul>
             )}
           </div>
+        </div>
+
+        <div className="mx-auto max-w-7xl mt-16">
+          <ClusterNav
+            current="/work/gallery"
+            nodes={CASE_STUDY_EXAMPLES_CLUSTER}
+          />
         </div>
       </section>
 
