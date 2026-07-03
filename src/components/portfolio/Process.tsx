@@ -125,7 +125,8 @@ export function Process() {
         </motion.div>
 
         <p className="mt-10 text-sm text-background/75 text-center">
-          Iterative loops at every step — research never really stops.
+          I keep looping back — usability tests, dev conversations, live data — nothing ever
+          really ends at "delivered".
         </p>
       </div>
     </section>
