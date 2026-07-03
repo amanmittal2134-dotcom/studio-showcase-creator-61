@@ -54,7 +54,11 @@ type CaseStudyHeadInput = {
 export function caseStudyHead(input: CaseStudyHeadInput) {
   const url = absUrl(input.path);
   const image = absUrl(input.image);
-  const modified = input.dateModified ?? input.datePublished;
+  // Case studies always need a datePublished so the Article JSON-LD is valid
+  // for Google Rich Results. Fall back to a stable portfolio launch date
+  // when a per-case-study date isn't supplied.
+  const published = input.datePublished ?? "2026-06-30";
+  const modified = input.dateModified ?? published;
   const crumbName = input.breadcrumbName ?? input.ogTitle;
 
   const meta: Array<Record<string, string>> = [
