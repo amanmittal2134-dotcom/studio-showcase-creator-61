@@ -98,10 +98,10 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                Flavoriz is a culinary recipe platform built for the home cook with chef-level
-                ambition. The landing experience sells the feeling of cooking — appetite-led
-                photography, an honest warm-orange accent, and a scroll that reads like a
-                food magazine instead of a recipe app store.
+                Flavoriz is a culinary recipe platform I designed for the home cook with chef-level
+                ambition. My goal for the landing was to sell the feeling of cooking — appetite-led
+                photography, a warm-orange accent used with discipline, and a scroll that reads
+                like a food magazine rather than a recipe aggregator.
               </p>
             </Reveal>
           </motion.div>
@@ -143,8 +143,8 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-[1200px] grid md:grid-cols-3 gap-12">
           {[
-            { t: "Goal", d: "Reposition a recipe site away from the cluttered, ad-heavy norm — and turn first-time visitors into a community of cooks who come back weekly." },
-            { t: "Challenge", d: "Food platforms drown users in cards, filters and pop-ups. We had to honor the depth of the catalogue while preserving the editorial calm that makes food images feel appetizing." },
+            { t: "Goal", d: "My goal was to reposition a recipe site away from the cluttered, ad-heavy norm and turn first-time visitors into a community of cooks who come back weekly." },
+            { t: "Challenge", d: "Food platforms drown users in cards, filters and pop-ups. I had to honor the depth of the catalogue while preserving the editorial calm that makes food photography actually appetizing." },
             { t: "Outcome", d: "An 8-section landing page with a clear conversion narrative. Newsletter sign-ups grew 3.2× in the first month and average time-on-page doubled to 2m 41s." },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -453,10 +453,10 @@ function CaseStudy() {
                 Warm orange, soft cream, confident black.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                Flavoriz uses a single saturated orange as a pure accent — never the background.
-                Off-white surfaces stay generous so food photography reads as the loudest thing
-                on the page. Type is a high-contrast serif/sans pair with italic display for the
-                brand voice.
+                I used a single saturated orange as a pure accent — never the background. Off-white
+                surfaces stay generous so the food photography reads as the loudest element on
+                the page. Type is a high-contrast serif/sans pair; the italic display carries
+                the brand voice.
               </p>
             </Reveal>
             <div className="space-y-6">
