@@ -4,21 +4,21 @@
  */
 const quotes = [
   {
-    q: "Aman owned the design end-to-end and shipped a polished product faster than we expected. His Figma library cut our handoff time dramatically.",
+    q: "Aman took the whole design side off our plate and shipped faster than we'd planned for. The Figma library he set up basically killed our handoff back-and-forth.",
     name: "Rajat S.",
     role: "Product Lead",
     company: "UpGlocal · Propease",
     accent: "from-amber-200 to-amber-400",
   },
   {
-    q: "Calm under pressure and obsessive about consistency. Our driver app went from messy flows to something the team is genuinely proud of.",
+    q: "Calm when things got weird, and stubborn about details in the right way. Our driver app went from something engineers dreaded to something we send around as an example.",
     name: "Nikhil V.",
     role: "Engineering Manager",
     company: "Airship Send",
     accent: "from-sky-200 to-indigo-400",
   },
   {
-    q: "Strong sense of hierarchy and typography. Aman thinks about the user before the pixels — exactly what we needed.",
+    q: "He actually reads what people say and lets it change the design. Type and hierarchy are strong too — you can tell he sweats the small stuff.",
     name: "Sara K.",
     role: "Founder",
     company: "Freelance client",
