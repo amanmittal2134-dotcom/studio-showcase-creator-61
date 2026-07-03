@@ -21,6 +21,7 @@ import { ResumeUploadPanel } from "@/components/admin/ResumeUploadPanel";
 import { ResumeDownloadsPanel } from "@/components/admin/ResumeDownloadsPanel";
 import { ActivityLogPanel } from "@/components/admin/ActivityLogPanel";
 import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
+import { CaseStudyStatsPanel } from "@/components/admin/CaseStudyStatsPanel";
 
 function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
@@ -154,6 +155,7 @@ function AdminPage() {
 
         <ResumeUploadPanel onSessionExpired={handleSessionExpired} />
         <ResumeDownloadsPanel onSessionExpired={handleSessionExpired} />
+        <CaseStudyStatsPanel />
         <ActivityLogPanel onSessionExpired={handleSessionExpired} />
         <ContactMessagesPanel
           onSessionExpired={handleSessionExpired}
