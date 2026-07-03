@@ -72,7 +72,14 @@ async function main() {
   const url = `${base}${route}`;
   console.log(`[alt-audit] ${url}`);
 
-  const browser = await chromium.launch({ headless: true });
+  // Prefer a system chromium when Playwright's bundled build is missing shared libs.
+  const launchOpts = { headless: true };
+  const sysChromium = process.env.CHROMIUM_PATH || "/bin/chromium";
+  try {
+    const fs = await import("node:fs");
+    if (fs.existsSync(sysChromium)) launchOpts.executablePath = sysChromium;
+  } catch { /* fall through to bundled */ }
+  const browser = await chromium.launch(launchOpts);
   const context = await browser.newContext({ viewport: { width: 1280, height: 1800 } });
   const page = await context.newPage();
 
