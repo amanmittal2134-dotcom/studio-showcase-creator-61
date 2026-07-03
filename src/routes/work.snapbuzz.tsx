@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   SectionLabel,
   Reveal,
+  Phone,
 } from "@/components/case-study";
 import { PageShell } from "@/components/layout/PageShell";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -42,19 +43,6 @@ export const Route = createFileRoute("/work/snapbuzz")({
 
 /* ----------------- Helpers ----------------- */
 
-
-
-function Phone({ src, alt }: { src: string; alt: string }) {
-  return (
-    <motion.div
-      whileHover={{ y: -8 }}
-      transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative mx-auto w-full max-w-[280px] self-start overflow-hidden rounded-lg shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)]"
-    >
-      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
-    </motion.div>
-  );
-}
 
 /* ----------------- Page ----------------- */
 
