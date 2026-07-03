@@ -7,21 +7,28 @@
  * help search engines understand the site's structure and author.
  */
 import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
+import { FAQ_ITEMS } from "@/components/portfolio/Faq";
 // Hero LCP image is a static WebP/AVIF pair in /public/images (see HeroPortrait).
-import { About } from "@/components/portfolio/About";
-import { Process } from "@/components/portfolio/Process";
-import { Experience } from "@/components/portfolio/Experience";
-import { Work } from "@/components/portfolio/Work";
-import { Industries } from "@/components/portfolio/Industries";
-import { Testimonials } from "@/components/portfolio/Testimonials";
-import { Contact } from "@/components/portfolio/Contact";
-import { ContactForm } from "@/components/portfolio/ContactForm";
-import { Faq, FAQ_ITEMS } from "@/components/portfolio/Faq";
-import { SiteFooter } from "@/components/portfolio/SiteFooter";
+
+// Below-the-fold sections are code-split so the mobile initial bundle only
+// pays for Nav + Hero + Marquee + SeoIntro. Each chunk hydrates as the user
+// scrolls, drastically cutting mobile TBT / LCP on slow networks.
+const About = lazy(() => import("@/components/portfolio/About").then(m => ({ default: m.About })));
+const Process = lazy(() => import("@/components/portfolio/Process").then(m => ({ default: m.Process })));
+const Experience = lazy(() => import("@/components/portfolio/Experience").then(m => ({ default: m.Experience })));
+const Work = lazy(() => import("@/components/portfolio/Work").then(m => ({ default: m.Work })));
+const Industries = lazy(() => import("@/components/portfolio/Industries").then(m => ({ default: m.Industries })));
+const Testimonials = lazy(() => import("@/components/portfolio/Testimonials").then(m => ({ default: m.Testimonials })));
+const Contact = lazy(() => import("@/components/portfolio/Contact").then(m => ({ default: m.Contact })));
+const ContactForm = lazy(() => import("@/components/portfolio/ContactForm").then(m => ({ default: m.ContactForm })));
+const Faq = lazy(() => import("@/components/portfolio/Faq").then(m => ({ default: m.Faq })));
+const SiteFooter = lazy(() => import("@/components/portfolio/SiteFooter").then(m => ({ default: m.SiteFooter })));
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
