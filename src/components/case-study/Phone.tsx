@@ -3,8 +3,9 @@
  *
  * Renders a screenshot inside a realistic iPhone-style device shell with
  * a thick outer bezel, dynamic island, side buttons, and an inner screen
- * border. Used whenever a case study presents a mobile screen alongside
- * <Browser/> desktop frames.
+ * border. All chrome (bezel padding, corner radii, dynamic island, side
+ * buttons) is sized relative to the frame width so proportions stay true
+ * to a real iPhone at any rendered size — including small mobile viewports.
  */
 export function Phone({
   src,
@@ -21,29 +22,31 @@ export function Phone({
       className="relative mx-auto w-full self-start"
       style={{ maxWidth: `${maxWidth}px` }}
     >
-      {/* Side buttons — silence switch + volume (left), power (right) */}
+      {/* Side buttons — silence switch + volume (left), power (right).
+          Widths use % of frame width so they scale on small screens. */}
       <span
         aria-hidden="true"
-        className="absolute left-[-3px] top-[14%] h-[3.5%] w-[3px] rounded-l-sm bg-neutral-800"
+        className="absolute left-[-1.2%] top-[13%] h-[3.5%] w-[1.2%] rounded-l-sm bg-neutral-800"
       />
       <span
         aria-hidden="true"
-        className="absolute left-[-4px] top-[22%] h-[7%] w-[4px] rounded-l-md bg-neutral-800"
+        className="absolute left-[-1.6%] top-[21%] h-[7%] w-[1.6%] rounded-l-md bg-neutral-800"
       />
       <span
         aria-hidden="true"
-        className="absolute left-[-4px] top-[32%] h-[7%] w-[4px] rounded-l-md bg-neutral-800"
+        className="absolute left-[-1.6%] top-[31%] h-[7%] w-[1.6%] rounded-l-md bg-neutral-800"
       />
       <span
         aria-hidden="true"
-        className="absolute right-[-4px] top-[26%] h-[11%] w-[4px] rounded-r-md bg-neutral-800"
+        className="absolute right-[-1.6%] top-[25%] h-[11%] w-[1.6%] rounded-r-md bg-neutral-800"
       />
 
-      {/* Outer bezel */}
-      <div className="relative rounded-[2.6rem] bg-neutral-900 p-[10px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+      {/* Outer bezel — padding scales with width so bezel thickness reads
+          correctly at 160px and 320px alike (real iPhone bezel ≈ 4% of width). */}
+      <div className="relative rounded-[12%/6.2%] bg-neutral-900 p-[3.8%] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
         {/* Inner screen frame (thin metallic ring) */}
-        <div className="relative overflow-hidden rounded-[2.05rem] bg-black p-[2px]">
-          <div className="relative overflow-hidden rounded-[1.95rem] bg-white">
+        <div className="relative overflow-hidden rounded-[9%/4.8%] bg-black p-[0.8%]">
+          <div className="relative overflow-hidden rounded-[8.4%/4.5%] bg-white">
             <img
               src={src}
               alt={alt}
@@ -51,12 +54,12 @@ export function Phone({
               className="block h-auto w-full"
             />
 
-            {/* Dynamic island — sits on top of the screen */}
+            {/* Dynamic island — width/height as % of frame so it scales cleanly */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[10px] z-10 flex h-[22px] w-[80px] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-2"
+              className="pointer-events-none absolute left-1/2 top-[3.5%] z-10 flex h-[3.2%] w-[32%] min-h-[16px] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[6%]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-neutral-700 ring-1 ring-neutral-800" />
+              <span className="h-[35%] min-h-[5px] aspect-square rounded-full bg-neutral-700 ring-1 ring-neutral-800" />
             </div>
           </div>
         </div>
