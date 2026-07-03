@@ -54,12 +54,13 @@ export function Phone({
               className="block h-auto w-full"
             />
 
-            {/* Dynamic island — width/height as % of frame so it scales cleanly */}
+            {/* Dynamic island — width as % of frame; aspect-ratio locks its
+                iPhone shape (≈125×37) regardless of screenshot proportions. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[3.5%] z-10 flex h-[3.2%] w-[32%] min-h-[16px] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[6%]"
+              className="pointer-events-none absolute left-1/2 top-[2.8%] z-10 flex aspect-[125/37] w-[32%] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[6%]"
             >
-              <span className="h-[35%] min-h-[5px] aspect-square rounded-full bg-neutral-700 ring-1 ring-neutral-800" />
+              <span className="h-[45%] aspect-square rounded-full bg-neutral-700 ring-1 ring-neutral-800" />
             </div>
           </div>
         </div>
