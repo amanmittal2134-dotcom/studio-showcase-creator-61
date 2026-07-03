@@ -23,19 +23,25 @@ const warnings = [];
 function err(msg) { errors.push(msg); }
 function warn(msg) { warnings.push(msg); }
 
+async function fetchJsonLdBlocks(url) {
+  const res = await fetch(url, { headers: { "user-agent": "faq-schema-validator" } });
+  if (!res.ok) throw new Error(`Failed to load ${url} (status ${res.status})`);
+  const html = await res.text();
+  const blocks = [];
+  const re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) blocks.push(m[1].trim());
+  return blocks;
+}
+
 async function main() {
-  const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage();
-  const res = await page.goto(TARGET, { waitUntil: "domcontentloaded" });
-  if (!res || !res.ok()) {
-    err(`Failed to load ${TARGET} (status ${res?.status()})`);
+  let blocks = [];
+  try {
+    blocks = await fetchJsonLdBlocks(TARGET);
+  } catch (e) {
+    err(e.message);
   }
 
-  const blocks = await page.$$eval(
-    'script[type="application/ld+json"]',
-    (nodes) => nodes.map((n) => n.textContent || "")
-  );
-  await browser.close();
 
   const parsed = [];
   for (const [i, raw] of blocks.entries()) {
