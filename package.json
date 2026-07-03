@@ -13,9 +13,10 @@
     "test:a11y": "node scripts/a11y.mjs",
     "test:smoke": "node scripts/smoke.mjs",
     "test:faq-schema": "node scripts/validate-faq-schema.mjs",
+    "test:jsonld": "node scripts/validate-jsonld.mjs",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
-    "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs && node scripts/validate-faq-schema.mjs && playwright test"
+    "build:ci": "vite build && node scripts/smoke.mjs && node scripts/a11y.mjs && node scripts/validate-faq-schema.mjs && node scripts/validate-jsonld.mjs && playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -54,7 +54,11 @@ type CaseStudyHeadInput = {
 export function caseStudyHead(input: CaseStudyHeadInput) {
   const url = absUrl(input.path);
   const image = absUrl(input.image);
-  const modified = input.dateModified ?? input.datePublished;
+  // Case studies always need a datePublished so the Article JSON-LD is valid
+  // for Google Rich Results. Fall back to a stable portfolio launch date
+  // when a per-case-study date isn't supplied.
+  const published = input.datePublished ?? "2026-06-30";
+  const modified = input.dateModified ?? published;
   const crumbName = input.breadcrumbName ?? input.ogTitle;
 
   const meta: Array<Record<string, string>> = [
@@ -70,12 +74,8 @@ export function caseStudyHead(input: CaseStudyHeadInput) {
     { name: "twitter:description", content: input.ogDescription ?? input.description },
     { name: "twitter:image", content: image },
   ];
-  if (input.datePublished) {
-    meta.push({ property: "article:published_time", content: input.datePublished });
-  }
-  if (modified) {
-    meta.push({ property: "article:modified_time", content: modified });
-  }
+  meta.push({ property: "article:published_time", content: published });
+  meta.push({ property: "article:modified_time", content: modified });
   meta.push({ property: "article:author", content: "Aman Mittal" });
   meta.push({ property: "article:section", content: "Case Study" });
 
@@ -99,8 +99,8 @@ export function caseStudyHead(input: CaseStudyHeadInput) {
           creator: { "@id": PERSON_ID },
           publisher: { "@id": PERSON_ID, "@type": "Person", name: "Aman Mittal", url: SITE_URL },
           articleSection: "Case Study",
-          ...(input.datePublished ? { datePublished: input.datePublished } : {}),
-          ...(modified ? { dateModified: modified } : {}),
+          datePublished: published,
+          dateModified: modified,
         }),
       },
       {
