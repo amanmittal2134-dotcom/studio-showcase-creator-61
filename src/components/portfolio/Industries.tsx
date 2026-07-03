@@ -18,12 +18,12 @@ type Industry = {
 };
 
 const industries: Industry[] = [
-  { num: "01", title: "SaaS / HR.", desc: "Dashboards, admin tools and data-heavy people interfaces.", brand: "VisionHub", href: "/work/visionhub", icon: LayoutGrid },
-  { num: "02", title: "Fintech.", desc: "Wallets, payments and banking flows that feel trusted.", brand: "FastPay", href: "/work/fastpay", icon: Wallet },
-  { num: "03", title: "Real Estate.", desc: "Property discovery and listing platforms, end to end.", brand: "Propease", href: "/work/propease", icon: Building2 },
-  { num: "04", title: "Hospitality.", desc: "Five-star resort storefronts and booking experiences.", brand: "Luxe Haven", href: "/work/luxehaven", icon: Hotel },
-  { num: "05", title: "Logistics.", desc: "Multi-service delivery, errands and dispatch flows.", brand: "Airship Send", href: "/work/airshipsend", icon: Truck },
-  { num: "06", title: "Pro Lighting.", desc: "Hardware brand systems and product catalogues.", brand: "Advatek", href: "/work/advatek", icon: Lightbulb },
+  { num: "01", title: "SaaS / HR.", desc: "Admin panels and people tools with a lot of tables and even more edge cases.", brand: "VisionHub", href: "/work/visionhub", icon: LayoutGrid },
+  { num: "02", title: "Fintech.", desc: "Wallets, transfers and the kind of screens people don't want to think twice about.", brand: "FastPay", href: "/work/fastpay", icon: Wallet },
+  { num: "03", title: "Real Estate.", desc: "Search, listings, agent dashboards — the full loop from browse to booked viewing.", brand: "Propease", href: "/work/propease", icon: Building2 },
+  { num: "04", title: "Hospitality.", desc: "Resort storefronts and booking flows that have to earn a five-star first impression.", brand: "Luxe Haven", href: "/work/luxehaven", icon: Hotel },
+  { num: "05", title: "Logistics.", desc: "Driver apps, dispatcher dashboards, and the messy handoff between them.", brand: "Airship Send", href: "/work/airshipsend", icon: Truck },
+  { num: "06", title: "Pro Lighting.", desc: "A hardware brand's site and catalogue — spec sheets that don't look like spec sheets.", brand: "Advatek", href: "/work/advatek", icon: Lightbulb },
 ];
 
 export function Industries() {
@@ -34,12 +34,12 @@ export function Industries() {
           <div>
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Industries</div>
             <h2 className="mt-4 text-4xl md:text-6xl font-medium tracking-tight">
-              Designing across <span className="italic font-serif">six</span> verticals.
+              I've shipped in <span className="italic font-serif">six</span> different rooms.
             </h2>
           </div>
           <p className="max-w-md text-muted-foreground text-base">
-            From fintech wallets to clinical tools — patterns refined across product categories,
-            applied to your context.
+            A fintech wallet and a hospital admin tool don't look alike, but the good decisions
+            rhyme. Here are the ones I've picked up along the way.
           </p>
         </div>
 
