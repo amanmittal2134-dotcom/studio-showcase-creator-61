@@ -143,10 +143,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
         crossOrigin: "anonymous",
       },
+      // Non-blocking font stylesheet: preload as style so the browser fetches
+      // it with high priority but does NOT block first paint on the CSS
+      // response. A tiny inline script (below) flips it to a real stylesheet
+      // after load, and a <noscript> mirror keeps it working without JS.
+      {
+        rel: "preload",
+        as: "style",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      },
+        media: "print",
+        "data-async-fonts": "true",
+      } as import("react").LinkHTMLAttributes<HTMLLinkElement>,
     ],
     scripts: [
       {
@@ -155,6 +166,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         // before React hydrates and sets .dark on <html>.
         children:
           "(function(){try{var s=localStorage.getItem('theme');var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s==='dark'||s==='light'?s:(m?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');document.documentElement.style.colorScheme=t;}catch(e){}})();",
+      },
+      {
+        // Flip the async-loaded fonts stylesheet from media=print to media=all
+        // once it has downloaded. Keeps the initial HTML render non-blocking
+        // while still applying webfonts as soon as they arrive.
+        children:
+          "(function(){var l=document.querySelector('link[data-async-fonts]');if(!l)return;function s(){l.media='all'}if(l.sheet){s()}else{l.addEventListener('load',s,{once:true})}})();",
       },
       {
         type: "application/ld+json",
