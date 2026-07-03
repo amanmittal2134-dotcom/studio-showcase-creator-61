@@ -13,7 +13,7 @@
  * Respects `prefers-reduced-motion: reduce` — the compact auto-scroll and
  * the hover-lift are both suppressed and the frame renders as a static image.
  */
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 
 export function Browser({
   src,
