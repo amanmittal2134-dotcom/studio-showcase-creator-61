@@ -1,0 +1,61 @@
+name: Lighthouse CI (mobile)
+
+# Runs mobile Lighthouse against production on every push to main (which
+# mirrors Lovable publishes via the GitHub sync), on a nightly schedule, and
+# on-demand. Reports median LCP per URL, compares to lighthouse-baseline.json,
+# and fails the job if LCP regresses beyond the tolerance.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      wait_seconds:
+        description: "Seconds to wait before running Lighthouse (allow deploy to propagate)"
+        default: "90"
+        required: false
+
+concurrency:
+  group: lhci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Mobile Lighthouse vs production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli@0.14.x
+
+      - name: Wait for deploy to propagate
+        run: sleep ${{ github.event.inputs.wait_seconds || 90 }}
+
+      - name: Collect Lighthouse runs
+        run: lhci collect --config=./lighthouserc.json
+
+      - name: Assert thresholds
+        run: lhci assert --config=./lighthouserc.json
+        continue-on-error: true
+
+      - name: Upload results to temporary public storage
+        run: lhci upload --config=./lighthouserc.json
+
+      - name: LCP diff vs baseline
+        run: node scripts/lhci-report.mjs
+
+      - name: Upload Lighthouse artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: |
+            .lighthouseci/
+          retention-days: 30
