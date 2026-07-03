@@ -20,11 +20,11 @@ export function Contact() {
                 Let's build something
               </div>
               <h2 className="mt-6 text-5xl md:text-7xl font-medium tracking-tight text-balance">
-                Have a product worth <span className="text-accent">designing?</span>
+                Got something worth <span className="text-accent">designing?</span>
               </h2>
               <p className="mt-6 max-w-xl text-background/70 text-lg">
-                Open for freelance and full-time UI/UX engagements. Quick replies, clear scope,
-                design that ships.
+                I take on a small number of freelance and full-time projects at a time.
+                Quick to reply, honest about scope, and I stay in the room until it ships.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-3">
