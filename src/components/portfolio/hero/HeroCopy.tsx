@@ -13,55 +13,33 @@ const STATS = [
 export function HeroCopy() {
   return (
     <div data-testid="hero-copy" className="text-center lg:text-left">
-      <motion.h1
+      <h1
         aria-label="Aman Mittal — UI/UX & Product Designer Portfolio, Meerut, India (remote worldwide)"
         className="font-display font-light leading-[1.02] tracking-[-0.03em] text-[clamp(1.65rem,7.4vw,4.5rem)] sm:text-[clamp(1.85rem,8vw,4.5rem)]"
-        initial="hidden"
-        animate="show"
-        variants={{
-          hidden: {},
-          show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-        }}
       >
         <span className="sr-only">Aman Mittal</span>
 
-        <span aria-hidden="true" className="block overflow-hidden">
-          <motion.span
-            className="block italic font-semibold tracking-tight"
-            variants={{
-              hidden: { y: "110%", opacity: 0 },
-              show: { y: "0%", opacity: 1, transition: { duration: DURATION.slow, ease: easeOutExpo } },
-            }}
-          >
+        <span aria-hidden="true" className="block">
+          <span className="block italic font-semibold tracking-tight">
             UI/UX Product Designer
-          </motion.span>
+          </span>
         </span>
 
         {["Crafting Intuitive", "Experiences"].map((line) => (
-          <span key={line} aria-hidden="true" className="block overflow-hidden">
-            <motion.span
-              className="block"
-              variants={{
-                hidden: { y: "110%", opacity: 0 },
-                show: { y: "0%", opacity: 1, transition: { duration: DURATION.slow, ease: easeOutExpo } },
-              }}
-            >
-              {line}
-            </motion.span>
+          <span key={line} aria-hidden="true" className="block">
+            <span className="block">{line}</span>
           </span>
         ))}
-      </motion.h1>
+      </h1>
 
-      <motion.p
+      <p
         className="mx-auto lg:mx-0 mt-3 sm:mt-8 max-w-2xl text-[13px] leading-relaxed sm:text-base md:text-lg text-muted-foreground text-balance"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: DURATION.slow, ease: easeOutExpo, delay: 0.6 }}
       >
         I'm <span className="text-foreground font-medium">Aman Mittal</span> — a product
         designer out of Meerut, working with teams on real estate, logistics, fintech and
         SaaS. I like the messy middle and the details nobody notices until they're wrong.
-      </motion.p>
+      </p>
+
 
       <motion.div
         className="mx-auto mt-4 grid w-full max-w-[22rem] grid-cols-2 items-start gap-3 sm:mx-0 sm:mt-10 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-6 md:gap-10 lg:mt-14 lg:justify-start"
