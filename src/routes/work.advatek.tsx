@@ -34,10 +34,10 @@ export const Route = createFileRoute("/work/advatek")({
       path: "/work/advatek",
       title: "Advatek — Pro Lighting Hardware Brand & Web · Case Study",
       description:
-        "A 17-screen brand and web redesign for Advatek — professional pixel control hardware powering the world's most ambitious LED installations.",
+        "Advatek pixel LED controller website design — a 17-screen brand and product web redesign covering pro lighting hardware, dealer network, and install stories.",
       ogTitle: "Advatek — Pro Lighting Hardware Brand & Web Case Study",
       ogDescription:
-        "Reimagining the digital home of a global lighting hardware brand — from product discovery to showcase storytelling and global dealer network.",
+        "17-screen brand and web redesign for Advatek — pro pixel LED controllers, product discovery, and a global dealer network in one clear system.",
       image: homepage.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

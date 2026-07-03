@@ -49,10 +49,10 @@ export const Route = createFileRoute("/work/aurora")({
       path: "/work/aurora",
       title: "Aurora AI — Design Platform Case Study · Aman Mittal",
       description:
-        "How we turned a sprawling AI toolset into one focused dark-mode SaaS experience — from research to a measurable lift in activation, retention and conversion.",
+        "Aurora AI design case study — turning a sprawling AI toolset into one focused dark-mode SaaS: research, IA, pricing, and a measurable activation lift.",
       ogTitle: "Aurora AI — AI Design Platform Case Study",
       ogDescription:
-        "End-to-end product design for an AI creative platform. Research, IA, dark UI system, pricing, FAQ and a measurable conversion lift.",
+        "End-to-end AI SaaS product design — research, IA, dark UI system, pricing page, and a measurable conversion lift for an AI design platform.",
       image: landing.url,
     });
     return {

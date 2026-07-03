@@ -22,10 +22,10 @@ export const Route = createFileRoute("/work/orderuk")({
       path: "/work/orderuk",
       title: "Order.uk — A Faster Way to Feast · Case Study",
       description:
-        "End-to-end UX case study for Order.uk, a UK food delivery marketplace. Five surfaces, one editorial system, designed to cut friction from craving to checkout.",
+        "Order.uk food delivery UX case study — five surfaces of a UK marketplace, one editorial design system, cutting friction from craving to checkout.",
       ogTitle: "Order.uk — A Faster Way to Feast",
       ogDescription:
-        "How we shaped a fast, friendly ordering platform connecting hungry Londoners with their favourite restaurants in three taps.",
+        "Shaping a fast, friendly UK food delivery marketplace — hungry Londoners to their favourite restaurants in three taps.",
       image: homeDesktop.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

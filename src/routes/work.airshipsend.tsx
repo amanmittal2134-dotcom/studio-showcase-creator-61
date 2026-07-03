@@ -33,10 +33,10 @@ export const Route = createFileRoute("/work/airshipsend")({
       path: "/work/airshipsend",
       title: "AirshipSend — Multi-Service On-Demand App · Case Study",
       description:
-        "Designing a multi-service on-demand platform across customer app, admin web panel and rider app — Food, Errands, Shopping, Transport and Pickup & Delivery.",
+        "AirshipSend multi-service on-demand app case study — 175+ screens across customer, admin, and rider apps for food, errands, transport, shopping, and delivery.",
       ogTitle: "AirshipSend — Multi-Service On-Demand App Case Study",
       ogDescription:
-        "One app. Five services. Zero friction. 175+ screens, 3 platforms, 1 design system.",
+        "One on-demand app, five services — 175 screens across customer, admin, and rider apps, unified by a single design system.",
       image: home.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

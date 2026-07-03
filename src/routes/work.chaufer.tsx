@@ -18,10 +18,10 @@ export const Route = createFileRoute("/work/chaufer")({
       path: "/work/chaufer",
       title: "Chaufer Riyadh — Premium Chauffeur Service · Case Study",
       description:
-        "A confident, editorial landing experience for a Riyadh-based luxury chauffeur service — designed to convert affluent travellers and corporate fleets in a single scroll.",
+        "Chaufer Riyadh luxury chauffeur website design case study — an editorial single-scroll landing built to convert affluent travellers and corporate fleets.",
       ogTitle: "Chaufer Riyadh — Premium Chauffeur Landing Case Study",
       ogDescription:
-        "Hero to footer — designing a chauffeur landing page that turns a booking widget into a brand statement.",
+        "Designing a premium chauffeur landing page — booking widget as brand statement, editorial rhythm, quiet luxury for a Riyadh audience.",
       image: landing.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),

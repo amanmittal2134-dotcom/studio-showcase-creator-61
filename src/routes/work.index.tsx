@@ -10,13 +10,13 @@ export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
       { title: "All Case Studies — Aman Mittal" },
-      { name: "description", content: "Browse every case study and shipped product by Aman Mittal across mobile, web, fintech, real estate and more." },
+      { name: "description", content: "All UI/UX case studies by Aman Mittal — 14 shipped products across mobile, web, fintech, SaaS, real estate, ecommerce, and healthcare." },
       { property: "og:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
-      { property: "og:description", content: "A complete archive of product, web, and mobile design work." },
+      { property: "og:description", content: "The full archive of product, web, and mobile UI/UX case studies — research, IA, systems, and shipped screens." },
       { property: "og:url", content: "https://uxaman.space/work" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
-      { name: "twitter:description", content: "A complete archive of product, web, and mobile design work." },
+      { name: "twitter:description", content: "The full archive of product, web, and mobile UI/UX case studies — research, IA, systems, and shipped screens." },
     ],
     links: [{ rel: "canonical", href: "https://uxaman.space/work" }],
     scripts: [

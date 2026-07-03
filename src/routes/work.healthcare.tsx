@@ -18,10 +18,10 @@ export const Route = createFileRoute("/work/healthcare")({
       path: "/work/healthcare",
       title: "AB Healthcare — Medical Landing Case Study · Aman Mittal",
       description:
-        "Designing AB Healthcare (Diagsa) — a calm, trustworthy medical landing experience that turns clinical complexity into a clear journey for patients.",
+        "AB Healthcare (Diagsa) medical landing page case study — a calm, trustworthy healthcare website turning clinical complexity into a clear patient journey.",
       ogTitle: "AB Healthcare — Medical Landing Page Case Study",
       ogDescription:
-        "From hero to footer — a deep dive into the design of a modern medical landing page built around trust, clarity and care.",
+        "Designing a modern medical landing page around trust, clarity, and care — a hero-to-footer walkthrough for AB Healthcare (Diagsa).",
       image: landing.url,
     }),
   component: () => (<LoadGate><CaseStudy /></LoadGate>),
