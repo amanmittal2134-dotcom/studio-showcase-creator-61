@@ -5,7 +5,7 @@ import {
   Phone,
 } from "@/components/case-study";
 import { PageShell } from "@/components/layout/PageShell";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "@/lib/motion";
 import { useRef } from "react";
 import { caseStudyHead } from "@/lib/seo";
 

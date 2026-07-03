@@ -3,7 +3,7 @@
  * a rough duration, description, and deliverables. Uses the shadcn
  * Accordion primitive; the first step is expanded by default.
  */
-import { motion } from "framer-motion";
+import { motion } from "@/lib/motion";
 import {
   Accordion,
   AccordionContent,

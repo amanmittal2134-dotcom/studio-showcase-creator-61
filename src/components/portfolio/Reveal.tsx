@@ -8,7 +8,7 @@
  *   a parent + children, produce the staggered entry used by the work
  *   grid and testimonial cards.
  */
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "@/lib/motion";
 import { type ReactNode } from "react";
 import {
   DURATION,

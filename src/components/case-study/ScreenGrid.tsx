@@ -12,7 +12,7 @@
  * Respects `prefers-reduced-motion: reduce` — the per-tile fade/lift and
  * staggered delay are dropped and every tile renders in place immediately.
  */
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { Browser } from "./Browser";
 
 type Item = { url: string } | string;

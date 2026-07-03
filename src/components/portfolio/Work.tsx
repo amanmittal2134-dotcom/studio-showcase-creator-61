@@ -8,7 +8,7 @@
  * to `/work`.
  */
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "@/lib/motion";
 import { Link } from "@tanstack/react-router";
 import { Reveal, staggerContainer, staggerItem } from "./Reveal";
 import { work } from "./work-data";
