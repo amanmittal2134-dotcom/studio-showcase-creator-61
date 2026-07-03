@@ -13,6 +13,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
 import { FAQ_ITEMS } from "@/components/portfolio/Faq";
+import { InView } from "@/components/util/InView";
 // Hero LCP image is a static WebP/AVIF pair in /public/images (see HeroPortrait).
 
 // Below-the-fold sections are code-split so the mobile initial bundle only
@@ -111,16 +112,19 @@ function Index() {
       <Marquee />
       <SeoIntro />
       <Suspense fallback={<div className="min-h-[40vh]" />}>
-        <About />
-        <Process />
-        <Experience />
-        <Work />
-        <Industries />
-        <Testimonials />
-        <Contact />
-        <ContactForm />
-        <Faq />
-        <SiteFooter />
+        {/* Each below-the-fold section mounts only when it approaches the
+            viewport. Cuts initial hydration cost and long tasks on mobile
+            while leaving crawlers/reduced-motion users with the eager path. */}
+        <InView><About /></InView>
+        <InView><Process /></InView>
+        <InView><Experience /></InView>
+        <InView><Work /></InView>
+        <InView><Industries /></InView>
+        <InView><Testimonials /></InView>
+        <InView><Contact /></InView>
+        <InView><ContactForm /></InView>
+        <InView><Faq /></InView>
+        <InView minHeight="20vh"><SiteFooter /></InView>
       </Suspense>
     </main>
   );

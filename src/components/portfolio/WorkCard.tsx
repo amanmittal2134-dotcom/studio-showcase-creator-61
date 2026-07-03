@@ -69,6 +69,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
+                      decoding="async"
                       className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                     />
 
@@ -85,7 +86,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                 style={{ zIndex: 1 }}
               >
                 <div className="aspect-[16/10] overflow-hidden" style={{ containerType: "size" } as React.CSSProperties}>
-                  <img src={p.imgs[1]} alt="" aria-hidden="true" loading="lazy" className="absolute top-0 left-0 w-full h-auto" />
+                  <img src={p.imgs[1]} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute top-0 left-0 w-full h-auto" />
                 </div>
               </div>
             )}
@@ -104,6 +105,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
+                  decoding="async"
                   className="absolute top-0 left-0 w-full h-auto translate-y-0 group-hover:[transform:translateY(calc(-100%+100cqh))] transition-transform duration-[12000ms] ease-in-out"
                 />
 
@@ -155,8 +157,12 @@ export function WorkCard({ p }: { p: WorkItem }) {
     </>
   );
 
+  // `content-visibility:auto` lets the browser skip layout/paint for
+  // off-screen cards, and `contain-intrinsic-size` reserves space so
+  // scroll position and CLS stay stable. Massive win on the /work grid,
+  // which renders 14 image-heavy cards on mobile.
   const linkClass =
-    "group flex flex-col cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1.5 rounded-2xl focus-visible:outline-none";
+    "group flex flex-col cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1.5 rounded-2xl focus-visible:outline-none [content-visibility:auto] [contain-intrinsic-size:auto_520px]";
 
   return (
     <>
