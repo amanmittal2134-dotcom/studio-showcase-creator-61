@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import portrait from "@/assets/aman-portrait-cutout.png.asset.json";
 import { easeOutExpo } from "./tokens";
+
 
 export function HeroPortrait() {
   return (
@@ -59,20 +59,25 @@ export function HeroPortrait() {
           }}
         />
 
-        {/* portrait — full cutout, no frame */}
-        <motion.img
-          src={portrait.url}
-          alt="Portrait of Aman Mittal"
-          width={460}
-          height={575}
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-          className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: easeOutExpo, delay: 0.55 }}
-        />
+        {/* portrait — full cutout, no frame. Rendered as a plain <picture>
+            (no framer-motion wrapper) so the LCP element paints as soon as
+            the byte stream arrives, without waiting for hydration or the
+            entrance-transition delay. */}
+        <picture>
+          <source srcSet="/images/aman-portrait-cutout.avif" type="image/avif" />
+          <source srcSet="/images/aman-portrait-cutout.webp" type="image/webp" />
+          <img
+            src="/images/aman-portrait-cutout.webp"
+            alt="Portrait of Aman Mittal"
+            width={460}
+            height={575}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
+          />
+        </picture>
+
 
         {/* availability pill */}
         <motion.div

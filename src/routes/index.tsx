@@ -11,7 +11,7 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
-import portrait from "@/assets/aman-portrait-cutout.png.asset.json";
+// Hero LCP image is a static WebP/AVIF pair in /public/images (see HeroPortrait).
 import { About } from "@/components/portfolio/About";
 import { Process } from "@/components/portfolio/Process";
 import { Experience } from "@/components/portfolio/Experience";
@@ -38,14 +38,18 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: "https://uxaman.space/" },
       // Preload the hero LCP image so it starts downloading in parallel
-      // with the JS bundle, cutting LCP element render delay.
+      // with the JS bundle, cutting LCP element render delay. AVIF is
+      // ~17 KB vs 200 KB PNG; browsers that lack AVIF fall back via the
+      // <picture> element in HeroPortrait to the sibling WebP.
       {
         rel: "preload",
         as: "image",
-        href: portrait.url,
+        href: "/images/aman-portrait-cutout.avif",
+        type: "image/avif",
         fetchpriority: "high",
       },
     ],
+
     scripts: [
       {
         type: "application/ld+json",
