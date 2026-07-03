@@ -109,7 +109,7 @@ export function CaseStudyStats({ slug }: { slug: string }) {
         title={`${stats.views} views`}
       >
         <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-        <span tabular-nums="true">{fmt(stats.views)}</span>
+        <span className="tabular-nums">{fmt(stats.views)}</span>
       </span>
       <button
         type="button"
