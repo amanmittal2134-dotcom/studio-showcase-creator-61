@@ -112,10 +112,9 @@ function CaseStudy() {
                 className="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed"
                 style={{ color: "oklch(0.36 0.03 260)" }}
               >
-                Order.uk is a London-first food delivery marketplace connecting diners with
-                thousands of restaurants, takeaways and grocers. We rebuilt the discovery,
-                browsing and checkout flow into a single editorial system — fast, opinionated,
-                and impossible to misread on the first scroll.
+                Order.uk is a London-first food delivery marketplace. I rebuilt the discovery,
+                browsing and checkout flow from scratch — five surfaces, one editorial system,
+                designed to be fast and impossible to misread on the first scroll.
               </p>
             </Reveal>
           </motion.div>
@@ -169,15 +168,15 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Design a delivery marketplace that feels as decisive as the craving that started the order — postcode in, food on the way, no second-guessing.",
+              d: "My brief was to design a delivery marketplace that feels as decisive as the craving that started the order — postcode in, food on the way, no second-guessing.",
             },
             {
               t: "Challenge",
-              d: "The category is crowded with sameness — endless cards, generic discounts, anxious checkouts. We needed personality, clarity and a checkout that survives a one-handed scroll.",
+              d: "The category is crowded with sameness — endless cards, generic discounts, anxious checkouts. I needed to give Order.uk personality, clarity, and a checkout that survives a one-handed scroll.",
             },
             {
               t: "Outcome",
-              d: "Five end-to-end surfaces, a confident orange-and-ink brand system, sticky basket and live order timeline that lifted prototype completion rate by 38%.",
+              d: "I shipped five end-to-end surfaces with a confident orange-and-ink brand system, sticky basket and live order timeline. Prototype completion rate lifted 38%.",
             },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -228,7 +227,7 @@ function CaseStudy() {
           <SectionLabel index="00" label="Process" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              From postcode panic to plated meal — ten weeks, four phases.
+              Ten weeks, four phases — how I moved from postcode to plated meal.
             </h2>
           </Reveal>
 
@@ -285,7 +284,7 @@ function CaseStudy() {
                   className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight"
                   style={{ color: ink }}
                 >
-                  Feast your senses, fast and fresh.
+                  One field. Then everything.
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
@@ -293,10 +292,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.03 260)" }}
                 >
-                  The hero promises two things only: fast and fresh. A single postcode field
-                  gates everything below it — exclusive deals, popular categories, brand
-                  partners. Three live order notifications drift in from the right, making the
-                  service feel busy and trustworthy on first scroll.
+                  I designed the hero around a single postcode field that gates everything below — exclusive deals, popular categories, brand partners. Three live order notifications drift in from the right. That animated social proof was the cheapest way I found to make the service feel busy and trusted before anyone places an order.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -344,23 +340,21 @@ function CaseStudy() {
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <Reveal>
                 <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                  Every dish, one tap away.
+                  One tap to add. No detours.
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The restaurant page reads like a menu, not a database. Category chips pin to
-                  the top, offer cards lead with photography and discount, and every item card
-                  carries a single primary action — add. No modals, no detours.
+                  I wanted the restaurant page to read like a menu, not a database. Category chips pin to the top, offer cards lead with photography and discount, and every item card carries one primary action — add. I removed the modal entirely.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "Sticky category bar with active-state ink underline",
-                    "Photo-led offer cards with discount badges baked in",
-                    "Single add-to-basket button per item — no extra modal",
-                    "Always-visible delivery info, operational hours and map",
+                    "Sticky category bar with an active-state ink underline so you always know where you are",
+                    "Photo-led offer cards with discount badges baked into the image — not floating on top",
+                    "One add-to-basket button per item, no secondary modal",
+                    "Delivery ETA, hours and a map always visible — no hunting around",
                   ].map((p) => (
                     <li key={p} className="flex gap-3 text-sm">
                       <span
@@ -395,10 +389,7 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.88 0.02 70 / 0.75)" }}
               >
-                On the ordering surface the basket isn't a sidebar afterthought — it's a
-                committed third column. Subtotal, discounts and delivery fee update inline.
-                Delivery vs collection toggles at the bottom keep the most important decision
-                one thumb away.
+                On the ordering surface I made the basket a committed third column, not a sidebar afterthought. Subtotal, discounts and delivery fee recalculate inline. Delivery vs collection lives at the bottom of that column — the most important decision, one thumb away.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -452,10 +443,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.03 260)" }}
                 >
-                  Each restaurant gets its own moment — hero photography, brand line, rating,
-                  minimum-order and delivery ETA in a single hero band. Below it, the menu is
-                  organised by category in a familiar left rail, with the basket pinned right
-                  the entire way down.
+                  I gave each restaurant its own moment — hero photography, brand line, rating, minimum-order and ETA in a single hero band. Below that the menu is organised by category in a left rail, with the basket pinned to the right the entire way down.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -463,15 +451,15 @@ function CaseStudy() {
                   {[
                     {
                       t: "Editorial hero",
-                      d: "Hero photograph + brand line + rating + minimum order in one decisive band.",
+                      d: "Hero photo, brand line, rating and minimum order in a single band — no hunting for ETA.",
                     },
                     {
                       t: "Category rail",
-                      d: "Vertical menu nav with an active ink-fill state — feels like a real menu.",
+                      d: "Vertical menu nav with active ink-fill — I referenced physical menu design directly.",
                     },
                     {
                       t: "Inline size picker",
-                      d: "Small / Medium / Large pills with prices, no add-to-basket modal.",
+                      d: "Small / Medium / Large pills with prices inline — selecting a size adds it, no modal.",
                     },
                   ].map((b) => (
                     <div
@@ -509,7 +497,7 @@ function CaseStudy() {
           <SectionLabel index="05" label="Design System" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              One ember, one ink, one cream — and a system that scales to 4,000 menus.
+              Three tokens, one system — built to scale across every restaurant on the platform.
             </h2>
           </Reveal>
 
@@ -614,7 +602,7 @@ function CaseStudy() {
           <SectionLabel index="06" label="Impact" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              The numbers Order.uk took into investor week.
+              The numbers I took into investor review.
             </h2>
           </Reveal>
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-10">
@@ -652,7 +640,7 @@ function CaseStudy() {
               className="text-4xl md:text-6xl font-medium tracking-tight leading-tight"
               style={{ color: ink }}
             >
-              Delivery products win on confidence, not chrome.
+              The next tap should always be obvious.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -660,10 +648,7 @@ function CaseStudy() {
               className="mt-8 max-w-2xl mx-auto text-lg leading-relaxed"
               style={{ color: "oklch(0.40 0.03 260)" }}
             >
-              The fastest food-delivery flow isn't the one with the most features — it's the
-              one where the next tap is always obvious. Order.uk's redesign earned its
-              personality from typography, photography and a single ember accent, and earned
-              its conversion from never asking the user to think twice.
+              My main takeaway from this project: a delivery flow doesn't win on features. It wins when the next tap is always obvious. I gave Order.uk its personality through typography, photography and a single ember accent. I earned the conversion numbers by removing every moment that made users pause.
             </p>
           </Reveal>
           <Reveal delay={0.2}>

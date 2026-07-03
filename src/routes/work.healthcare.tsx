@@ -102,14 +102,14 @@ function CaseStudy() {
             <Reveal delay={0.08}>
               <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 A journey to better health — <br className="hidden md:block" />
-                designed with empathy.
+                designed to reduce anxiety.
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                AB Healthcare is a modern medical landing experience built to lower the anxiety of
-                booking care. Soft teal surfaces, calm photography and a single, decisive CTA turn
-                clinical complexity into a clear, human journey.
+                AB Healthcare is a medical landing page I designed to reduce the anxiety of booking
+                care. I chose soft teal surfaces, calm photography and a single decisive CTA to
+                turn clinical complexity into something a first-time patient can follow.
               </p>
             </Reveal>
           </motion.div>
@@ -153,11 +153,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Replace the cold, form-heavy hospital website with a calm marketing site that converts first-time visitors into booked consultations — without ever feeling salesy.",
+              d: "My goal was to replace a cold, form-heavy hospital site with a calm marketing page that converts first-time visitors into booked consultations — without feeling like a sales funnel.",
             },
             {
               t: "Challenge",
-              d: "Healthcare visitors arrive anxious. Every section had to balance two opposing forces — clinical credibility (specialties, accreditations, doctors) and emotional reassurance (calm color, human photography, plain language).",
+              d: "Healthcare visitors arrive anxious. I had to balance two opposing forces on every section — clinical credibility (specialties, accreditations, doctors) and emotional reassurance (calm color, human photography, plain language).",
             },
             {
               t: "Outcome",
@@ -204,10 +204,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The hero leads with the patient's outcome — "Your Journey to Better Health Begins
-                  Here" — not the clinic's services. Highlighted phrases become teal blocks that
-                  echo the brand mark, while a candid team photo replaces the usual stock-hospital
-                  imagery to instantly humanize the experience.
+                  I led the hero with the patient's outcome — "Your Journey to Better Health Begins
+                  Here" — not the clinic's service list. Highlighted phrases become teal blocks
+                  that echo the brand mark. A candid team photo replaces the stock-hospital imagery
+                  so the page feels grounded in real people from the first scroll.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -284,9 +284,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  A high-tech operating-room image, layered with floating capability icons, signals
-                  modern medicine without resorting to jargon. Stacked photo cards add depth and
-                  hint at the breadth of services — General Medicine, Consultations, more on click.
+                  I chose a high-tech operating-room image and layered floating capability icons
+                  over it to signal modern medicine without jargon. Stacked photo cards beneath
+                  add depth and hint at the breadth of services — General Medicine, Consultations,
+                  more on click.
                 </p>
               </Reveal>
             </div>
@@ -308,9 +309,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
-              A full-bleed teal banner with a paper-cut family illustration and a stethoscope acts
-              as the emotional midpoint. Two CTAs — Get Started and Contact Us — give visitors both
-              a fast lane and a safety net.
+              I placed a full-bleed teal banner — paper-cut family illustration, stethoscope —
+              as the emotional midpoint of the page. I gave visitors two CTAs: Get Started for
+              the fast lane, and Contact Us as a safety net.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -335,9 +336,9 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Preventive Health Screenings and Chronic Disease Management get their own
-                  spotlight — paired with a quiet documentary photo of a real check-up. The icons
-                  sit in soft teal squares so the eye can scan benefits without parsing copy first.
+                  I gave Preventive Health Screenings and Chronic Disease Management their own
+                  spotlight, paired with a quiet documentary photo of a real check-up. I set
+                  icons in soft teal squares so the eye scans the benefits before it reads a word.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -372,9 +373,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Three editorial cards close the marketing argument with proof of expertise —
-                  Preventive Care, Long-Term Wellness, Telemedicine. Author + comment count appear
-                  as a subtle pill so the cards stay editorial, not corporate.
+                  I closed the marketing argument with three editorial cards — Preventive Care,
+                  Long-Term Wellness, Telemedicine — to land proof of expertise in a format
+                  people actually read. Author and comment count sit in a subtle pill so the
+                  cards stay editorial rather than corporate.
                 </p>
               </Reveal>
             </div>
@@ -396,9 +398,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
-              The newsletter band uses the brand teal one last time, then hands off to a deep-navy
-              footer that resolves the palette. Contact information is laid out as labelled rows so
-              it reads like a real address card — not a sitemap.
+              I used the brand teal one last time in the newsletter band, then handed off to a
+              deep-navy footer that resolves the palette. I laid contact info out as labelled
+              rows — it reads like a real address card, not a sitemap.
             </p>
           </Reveal>
           <div className="mt-10 grid md:grid-cols-2 gap-6">
@@ -418,9 +420,9 @@ function CaseStudy() {
                 A calm, clinical system.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                A single teal accent does the entire conversion job. Whites and warm greys carry
-                the body so the brand can breathe, while a deep navy footer anchors the page and
-                signals seriousness right where trust matters most.
+                I gave a single teal accent the entire conversion job. Whites and warm greys carry
+                the body so the brand can breathe, while a deep navy footer anchors the page
+                right where trust matters most.
               </p>
             </Reveal>
             <div className="space-y-6">

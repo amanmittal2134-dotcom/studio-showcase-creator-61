@@ -127,10 +127,7 @@ function CaseStudy() {
                 className="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed"
                 style={{ color: "oklch(0.40 0.02 240)" }}
               >
-                Advatek builds the pixel-control hardware behind some of the world's most
-                spectacular LED installations — from Hard Rock Atlantic City to Meow Wolf. The
-                redesign turns a deeply technical catalogue into a confident, editorial brand
-                story without losing a single spec.
+                Advatek builds the pixel-control hardware behind LED installations from Hard Rock Atlantic City to Meow Wolf. My job was turning a deeply technical hardware catalogue into a confident, editorial brand story — without dropping a single spec along the way.
               </p>
             </Reveal>
           </motion.div>
@@ -185,15 +182,15 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Reposition Advatek from a hardware catalogue into a destination brand — one that lighting designers, integrators and creative studios actively want to visit and quote from.",
+              d: "I wanted to reposition Advatek from a hardware catalogue into a brand that lighting designers, integrators and creative studios actually want to visit — and quote from on the same session.",
             },
             {
               t: "Challenge",
-              d: "Three audiences — pros, dealers and end-clients — share one site, and every product carries dense technical specs that cannot be hidden, simplified or dumbed down.",
+              d: "Three audiences — pros, dealers and end-clients — share one site, and every product carries dense technical specs that can't be hidden or dumbed down. My challenge was making those specs feel like a feature, not a wall.",
             },
             {
               t: "Outcome",
-              d: "A 17-surface system spanning product, showcase, education and dealer network. Quote-request submissions rose 3.4×, dealer-locator engagement 2.1×, and the brand finally looks like the work it powers.",
+              d: "I shipped a 17-surface system spanning product, showcase, education and dealer network. Quote-request submissions rose 3.4×, dealer-locator engagement 2.1×, and the brand finally reflects the scale of the installations it powers.",
             },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -248,10 +245,10 @@ function CaseStudy() {
 
           <div className="mt-16 grid md:grid-cols-4 gap-6">
             {[
-              { q: "Week 1–2", t: "Discovery", d: "Stakeholder interviews with engineers, dealers and three integrator studios. Audit of every PDF, datasheet and existing page." },
-              { q: "Week 3–4", t: "Architecture", d: "New IA across Pro, Accessories and Clearance. Showcase as a first-class destination. Resources hub for manuals, firmware and education." },
-              { q: "Week 5–9", t: "Design", d: "17 surfaces. Editorial homepage, modular product templates, dealer locator, blog and case-study format. Component library built in parallel." },
-              { q: "Week 10–12", t: "Handoff", d: "Tokens, motion specs and a Figma library wired for the dev team. Cutover plan for the existing product database." },
+              { q: "Week 1–2", t: "Discovery", d: "I ran stakeholder interviews with engineers, dealers and three integrator studios, then audited every PDF, datasheet and existing page before writing a single pixel." },
+              { q: "Week 3–4", t: "Architecture", d: "I rebuilt the IA across Pro, Accessories and Clearance, promoted Showcase to a first-class destination, and planned a Resources hub for manuals, firmware and education." },
+              { q: "Week 5–9", t: "Design", d: "17 surfaces — editorial homepage, modular product templates, dealer locator, blog and case-study format. I built the component library in parallel so dev handoff wasn't a scramble." },
+              { q: "Week 10–12", t: "Handoff", d: "I delivered tokens, motion specs and a Figma library wired for the dev team, plus a cutover plan for the existing product database." },
             ].map((p, i) => (
               <Reveal key={p.t} delay={i * 0.08}>
                 <div className="relative rounded-lg border border-border p-6 h-full">
@@ -289,10 +286,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.02 240)" }}
                 >
-                  The homepage opens with two oversized product photographs framing an editorial
-                  headline — "guaranteed to light up your universe." Hard-edge product imagery,
-                  signature orange callouts and full-bleed showcase moments give the page the same
-                  drama as the installations it powers.
+                  I opened with two oversized product photographs framing an editorial headline — "guaranteed to light up your universe." Hard-edge product imagery, signature orange callouts and full-bleed showcase moments give the page the same drama as the installations it powers.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -346,19 +340,16 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Three product universes — Pro Controllers, Accessories and Clearance — share one
-                  card template. Each tile leads with the hero render, model name, universes-of-data
-                  and a one-line summary. Filters and faceted search live at the top so integrators
-                  can configure a quote in under a minute.
+                  I built three product universes — Pro Controllers, Accessories and Clearance — around one shared card template. Each tile leads with the hero render, model name, output count and a one-line summary. Faceted filters live at the top so integrators can configure a quote in under a minute.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-8 space-y-3">
                   {[
-                    "Unified product card across Pro, Accessories and Clearance",
+                    "One product card template carries Pro, Accessories and Clearance without branching",
                     "Faceted filters: universes, outputs, protocol, mounting",
-                    "Instant 'Add to quote' instead of cart-style ecommerce",
-                    "Clearance tagged inline so dealers see savings at a glance",
+                    "'Add to quote' — no cart, no checkout theatre",
+                    "Clearance tags show savings inline — dealers don't have to hunt",
                   ].map((p) => (
                     <li key={p} className="flex gap-3 text-sm">
                       <span
@@ -390,10 +381,7 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.88 0.01 240 / 0.75)" }}
               >
-                The PixLite E16-S detail page is built around a full-bleed product render with a
-                sticky right rail of universes, outputs and certifications. Below, a long-form
-                story walks through use-cases, integrations and a downloadable datasheet — so the
-                same page works for the curious visitor and the engineer cross-referencing pinouts.
+                I built the PixLite E16-S detail page around a full-bleed product render with a sticky right rail of universes, outputs and certifications. Below, a long-form story walks through use-cases, integrations and a downloadable datasheet — so the same page works for the curious visitor and the engineer cross-referencing pinouts.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -441,10 +429,7 @@ function CaseStudy() {
               className="mt-6 max-w-2xl leading-relaxed"
               style={{ color: "oklch(0.40 0.02 240)" }}
             >
-              Showcase is promoted to a first-class destination — a gallery of every install
-              Advatek has powered, from theme parks to art biennales. Each tile is shot like a
-              record sleeve; clicking one opens a full case-study page with controller stack,
-              integrator credit and a behind-the-scenes story.
+              I promoted Showcase to a first-class destination — a gallery of every install Advatek has powered, from theme parks to art biennales. Each tile is shot like a record sleeve; clicking one opens a full case-study page with controller stack, integrator credit and a behind-the-scenes story.
             </p>
           </Reveal>
 
@@ -487,10 +472,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Resources unify firmware, manuals, training videos and release notes into a
-                  single searchable hub. The blog runs in long-form editorial — full-bleed photo,
-                  drop-cap intro, generous body type — so deep tutorials read like the magazine
-                  features lighting designers already love.
+                  I unified firmware, manuals, training videos and release notes into a single searchable hub. The blog runs in long-form editorial — full-bleed photo, drop-cap intro, generous body type — so deep tutorials read like the magazine features lighting designers already love.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -548,17 +530,15 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.40 0.02 240)" }}
               >
-                The dealer locator drops the visitor onto a world map with regional drill-down,
-                contact details and direct quote actions. Every dealer card mirrors the product
-                card layout — so the same visual language carries from discovery to procurement.
+                I built the dealer locator to drop visitors onto a world map with regional drill-down, contact details and direct quote actions. Every dealer card mirrors the product card layout — the same visual language carrying from discovery to procurement.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <ul className="mt-8 space-y-3">
                 {[
-                  "World view → continental view → city list",
-                  "Direct quote and contact actions from every card",
-                  "60+ countries, refreshed from a single CMS feed",
+                  "Three zoom levels: world map → continent → city list",
+                  "Quote and contact actions on every dealer card — no dead ends",
+                  "60+ countries, all fed from one CMS entry",
                 ].map((p) => (
                   <li key={p} className="flex gap-3 text-sm">
                     <span
@@ -586,9 +566,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                Contact replaces five legacy forms with one progressive surface — pick a reason
-                (sales, support, dealer, press, careers) and the page re-routes its fields, copy
-                and team photo in place. No form-overwhelm, no Bermuda-triangle inbox.
+                I replaced five legacy forms with one progressive surface — pick a reason (sales, support, dealer, press, careers) and the page re-routes its fields, copy and team photo in place. No form-overwhelm, no dead-end inbox.
               </p>
             </Reveal>
           </div>
@@ -741,8 +719,7 @@ function CaseStudy() {
               className="mt-6 max-w-xl mx-auto"
               style={{ color: "oklch(0.88 0.01 240 / 0.75)" }}
             >
-              I take on a small number of brand-led product and hardware-marketing projects each
-              quarter. Always happy to talk lighting, manufacturing or pro AV.
+              I take on a small number of brand-led hardware and marketing projects each quarter. Always happy to talk lighting, manufacturing, or pro AV.
             </p>
           </Reveal>
           <Reveal delay={0.2}>

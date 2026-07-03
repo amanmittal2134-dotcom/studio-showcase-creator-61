@@ -206,7 +206,7 @@ function CaseStudy() {
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 Aurora is an AI-powered SaaS platform that helps creative teams ideate, adapt
-                and ship design at speed. We redesigned the entire end-to-end product — from a
+                and ship design at speed. I redesigned the entire end-to-end product — from a
                 cluttered tool grid into one focused dark-mode flow with measurable activation
                 and retention lift.
               </p>
@@ -262,7 +262,7 @@ function CaseStudy() {
               because the value proposition got buried under capability lists.
             </p>
             <p>
-              Our job: turn 60+ feature variants into <span className="text-foreground font-medium">one focused, emotionally confident
+              My job: turn 60+ feature variants into <span className="text-foreground font-medium">one focused, emotionally confident
               story</span> that a busy designer could scan in 30 seconds and trust enough to
               start a free trial.
             </p>
@@ -294,7 +294,7 @@ function CaseStudy() {
           "Ideation",
           "Adaptation",
           "Multi-format export",
-          "Seamless revisions",
+          "Painless revisions",
           "Brand-aware",
           "On-brand at scale",
         ]}
@@ -344,7 +344,7 @@ function CaseStudy() {
           <SectionLabel index="03" label="Research & Insights" />
           <Reveal>
             <h2 className="max-w-3xl text-3xl md:text-5xl font-medium tracking-tight leading-tight">
-              We talked to 14 designers. Three patterns broke the brief open.
+              I talked to 14 designers. Three patterns broke the brief open.
             </h2>
           </Reveal>
           <div className="mt-14 grid md:grid-cols-3 gap-6">
@@ -476,9 +476,7 @@ function CaseStudy() {
                 Four cards. Four outcomes. Zero jargon.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                We cut 14 feature blocks down to a 2×2 grid of the only capabilities that
-                research said mattered — instant ideation, smart adaptability, multi-format
-                export, and seamless revisions. Each card opens with a verb and ends with a benefit.
+                I cut 14 feature blocks down to a 2×2 grid of the only capabilities that research said mattered — instant ideation, smart adaptability, multi-format export, and fluid revision workflows. Each card opens with a verb and ends with a benefit.
               </p>
               <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                 {[
@@ -497,7 +495,7 @@ function CaseStudy() {
               <Slice
                 src={featuresSlice.url}
                 alt="Aurora AI feature grid"
-                caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Seamless Revisions."
+                caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Painless Revisions."
               />
             </div>
           </div>

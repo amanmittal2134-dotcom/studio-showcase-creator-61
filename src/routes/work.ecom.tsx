@@ -108,14 +108,14 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
-                A storefront that <br className="hidden md:block" /> sells itself.
+                I built a storefront <br className="hidden md:block" /> that trusts the product.
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                A complete e-commerce system — discovery, product detail, wishlist, cart, checkout,
-                content and account — held together by one calm visual language and an obsessive
-                attention to the buy moment.
+                I designed a complete e-commerce system — discovery, product detail, wishlist, cart,
+                checkout, content and account — and held it together with one calm visual language.
+                Every decision came back to the same question: does this help someone buy, or is it noise?
               </p>
             </Reveal>
           </motion.div>
@@ -174,9 +174,9 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-[1200px] grid md:grid-cols-3 gap-12">
           {[
-            { t: "Goal", d: "Build a focused, modern storefront where every screen earns its place — no fluff, no friction, no dark patterns." },
-            { t: "Challenge", d: "Fifteen surfaces that had to read as one product — from marketing pages to the checkout funnel and the account area." },
-            { t: "Outcome", d: "A cohesive 15-screen system. Cart abandonment dropped 22% in test, and time from product view to confirmed order halved." },
+            { t: "Goal", d: "My goal was a focused, modern storefront where every screen earns its keep — no fluff, no friction, no dark patterns." },
+            { t: "Challenge", d: "I had fifteen surfaces — marketing pages, checkout funnel, account area — that needed to read as one product, not a patchwork of disconnected sprints." },
+            { t: "Outcome", d: "I shipped a cohesive 15-screen system. Cart abandonment dropped 22% in test, and time from product view to confirmed order halved." },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
               <h2 className="text-3xl font-medium tracking-tight mb-4">{b.t}</h2>
@@ -211,14 +211,14 @@ function CaseStudy() {
           <SectionLabel index="01" label="Discovery & Catalog" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              The home page is a storefront, not a brochure.
+              I treated the home page as a storefront, not a brochure.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              The home leans on a hero pairing, curated collections and trust signals — surfacing
-              product within the first viewport. The catalog page mirrors the same card rhythm so
-              browsing feels continuous from landing to listing.
+              I leaned the home on a hero pairing, curated collections and trust signals — product
+              visible in the first viewport. The catalog mirrors the same card rhythm so browsing
+              stays continuous from landing to listing.
             </p>
           </Reveal>
           <div className="mt-14">
@@ -238,9 +238,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              The PDP is built around three jobs — "is it right for me?", "is it any good?", and
-              "what exactly am I getting?". Spec and review tabs share the same shell so context
-              never breaks, and the buy CTA stays anchored as the user scrolls.
+              I built the PDP around three jobs — "is it right for me?", "is it any good?",
+              "what exactly am I getting?". Spec and review tabs share the same shell so the user
+              never loses context, and the buy CTA stays anchored while they scroll.
             </p>
           </Reveal>
           <div className="mt-14 space-y-8">
@@ -271,10 +271,10 @@ function CaseStudy() {
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Wishlist sits one tap from cart — no orphan list",
-                    "Single-page checkout, no horizontal stepper",
-                    "Order summary stays visible at every step",
-                    "Confirmation doubles as receipt + next-action launchpad",
+                    "Wishlist sits one tap from cart — I didn't want it to feel like a dead end",
+                    "Single-page checkout — I dropped the horizontal stepper early",
+                    "I kept the order summary visible at every step",
+                    "Confirmation doubles as receipt and the prompt to return",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 rounded-full bg-foreground" /> {p}
@@ -301,8 +301,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-background/70 leading-relaxed">
-              A split-screen pattern keeps the brand visible while the form stays one-column simple.
-              Social options sit below the primary email path, never above.
+              I used a split-screen layout to keep the brand visible while the form stays one-column
+              simple. Social sign-in options sit below the primary email path — I never let them
+              compete for top position.
             </p>
           </Reveal>
           <div className="mt-14">
@@ -322,8 +323,8 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Blog, About and Contact extend the storefront's tone without breaking its grid — the
-              same cards, the same type ramp, the same restraint.
+              Blog, About and Contact had to extend the storefront's tone without breaking the grid.
+              I carried the same cards, the same type ramp, the same restraint across all three.
             </p>
           </Reveal>
           <div className="mt-14">
@@ -342,9 +343,9 @@ function CaseStudy() {
                 One language across the funnel.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                A warm, confident palette paired with an editorial type ramp. Spacing, radius and
-                shadow tokens stay constant from hero to receipt — the storefront feels singular
-                because it is.
+                I paired a warm, confident palette with an editorial type ramp and kept spacing, radius
+                and shadow tokens constant from hero to receipt. When the storefront feels like one
+                thing, it's because the tokens enforce it.
               </p>
             </Reveal>
             <div className="grid grid-cols-2 gap-6">
@@ -385,8 +386,8 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
-              No clever animations between cart and confirm. No upsells in the checkout. Just a
-              calm, deliberate funnel that respects the user's intent.
+              I removed the animations between cart and confirm. I removed the upsells from checkout.
+              What remained was a calm, deliberate funnel that respects where the user is trying to go.
             </p>
           </Reveal>
           <Reveal delay={0.3}>

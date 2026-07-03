@@ -112,9 +112,9 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                FastPay is a mobile finance app that consolidates wallets, cards, bills and
-                peer-to-peer payments into one calm interface. Built for people who shouldn't have
-                to think about money — only what they're spending it on.
+                FastPay is a mobile finance app I designed to consolidate wallets, cards, bills and
+                peer-to-peer payments into one calm interface. It's built for people who shouldn't
+                have to think about money — only what they're spending it on.
               </p>
             </Reveal>
           </motion.div>
@@ -175,15 +175,15 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Build a wallet that feels less like banking and more like messaging — fast, intimate, low-friction — without losing the trust signals that finance requires.",
+              d: "I wanted to build a wallet that feels less like banking and more like messaging — fast, intimate, low-friction — without losing the trust signals that finance requires.",
             },
             {
               t: "Challenge",
-              d: "32 distinct flows — sign-up, KYC, transactions, cards, bills, P2P, top-ups, statistics, security — needed to share one rhythm so the app never feels like a stack of features.",
+              d: "32 distinct flows — sign-up, KYC, transactions, cards, bills, P2P, top-ups, statistics, security — all had to share one rhythm so the app never felt like a stack of bolted-on features.",
             },
             {
               t: "Outcome",
-              d: "A 32-screen MVP with a single visual language across every flow. Send-money completion improved 41% in usability testing; first-payment-from-install dropped to under 4 minutes.",
+              d: "I shipped a 32-screen MVP with a single visual language across every flow. Send-money completion improved 41% in usability testing; first-payment-from-install dropped to under 4 minutes.",
             },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -226,10 +226,10 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Finance apps live or die in onboarding. FastPay's three-screen intro frames the
-                  why before the what, sign-up collects only what's legally required, and KYC is
-                  paced so each step ends in a small visible win — including a celebratory verified
-                  state that doubles as a CTA into the wallet.
+                  I'd been burned by bloated sign-ups before, so I built a three-screen intro that
+                  frames the why before the what. Sign-up asks for only what's legally required,
+                  and I paced the KYC so each step ends in a small visible win — including a
+                  celebratory verified screen that hands off directly into the wallet.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -293,9 +293,9 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Home is built around a single hero card — balance, primary card, quick actions —
-                  with the transaction stream taking over below. Sent and received are filterable
-                  pills, not separate tabs, so context is never lost.
+                  I built home around a single hero card — live balance, primary card, quick actions
+                  — with the transaction stream below. I made sent and received filterable pills
+                  rather than separate tabs so the user never loses their place in the feed.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -331,9 +331,9 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Cards are stacked, swipeable and rendered with the actual issuer art. Adding a new
-              card uses an OCR scanner so users almost never type a number — and the detail screen
-              surfaces controls (freeze, limits, virtual number) ahead of statements.
+              I stacked cards as swipeable tiles rendered with actual issuer art. I added OCR
+              scanning so users almost never type a number — and on the detail screen I put the
+              controls (freeze, limits, virtual number) ahead of statements, not buried after them.
             </p>
           </Reveal>
 
@@ -366,9 +366,9 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-background/70 leading-relaxed">
-                  Bills, peer-to-peer, scan-and-pay and top-ups share the same 3-step pattern:
-                  pick recipient → enter amount → confirm. Success states are full-screen, branded,
-                  and shareable — a small moment of delight that turns into word-of-mouth.
+                  I ran all four flows — bills, P2P, scan-and-pay and top-ups — through the same
+                  3-step pattern: pick recipient → enter amount → confirm. I made success states
+                  full-screen, branded and shareable — a moment of satisfaction that spreads on its own.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -409,7 +409,7 @@ function CaseStudy() {
           <SectionLabel index="05" label="Services, Insights, Profile" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              From spend insights to ATM finder — without leaving the app.
+              I put spend insights and the ATM finder in the same app — no browser redirects.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -447,9 +447,9 @@ function CaseStudy() {
                 A finance system that feels human.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                FastPay's system leans on a soft violet primary, friendly geometric type and large
-                rounded surfaces — pulling the app away from cold corporate banking without
-                sacrificing legibility on dense numerical screens.
+                I built FastPay's system around a soft violet primary, friendly geometric type and
+                large rounded surfaces. The goal was to pull the app away from cold corporate
+                banking without sacrificing legibility on dense numerical screens.
               </p>
             </Reveal>
             <div className="space-y-6">
