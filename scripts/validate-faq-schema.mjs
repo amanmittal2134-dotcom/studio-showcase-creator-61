@@ -14,7 +14,6 @@
  *  - Answer text contains no unresolved template markers ("{", "undefined")
  *  - Questions are unique (Google flags duplicates)
  */
-import { chromium as _unused } from "playwright"; // eslint-disable-line no-unused-vars
 
 const TARGET = process.env.FAQ_VALIDATE_URL || "http://localhost:8080/";
 const errors = [];
