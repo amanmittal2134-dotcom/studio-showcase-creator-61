@@ -58,9 +58,9 @@ export function HeroCopy() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: DURATION.slow, ease: easeOutExpo, delay: 0.6 }}
       >
-        I'm <span className="text-foreground font-medium">Aman Mittal</span> — a research-driven
-        designer merging strategy with craft to build products across real estate, logistics,
-        fintech and SaaS that touch hearts and minds.
+        I'm <span className="text-foreground font-medium">Aman Mittal</span> — a product
+        designer out of Meerut, working with teams on real estate, logistics, fintech and
+        SaaS. I like the messy middle and the details nobody notices until they're wrong.
       </motion.p>
 
       <motion.div
