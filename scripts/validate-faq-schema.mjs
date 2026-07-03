@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
  * Validates the homepage FAQPage JSON-LD against Google's rich-results
- * requirements. Fails the build (exit 1) if any schema errors are found.
+ * requirements. Fails the build (exit 1) if any schema errors are found on
+ * ANY of the configured endpoints.
  *
  * Docs: https://developers.google.com/search/docs/appearance/structured-data/faqpage
  *
- * Rules checked:
+ * Rules checked (per endpoint):
  *  - A single FAQPage JSON-LD block exists on `/`
  *  - Valid @context (schema.org)
  *  - mainEntity is a non-empty array of Question items
@@ -17,54 +18,89 @@
 
 /**
  * Base URL resolution (highest precedence first):
- *   1. --base-url=<url>  or  --base-url <url>  CLI flag
- *   2. First positional CLI argument (e.g. `node validate-faq-schema.mjs https://staging.example.com`)
- *   3. FAQ_VALIDATE_URL env var (kept for backwards compatibility)
- *   4. BASE_URL env var          (matches Playwright / smoke-test convention)
- *   5. Named env presets: FAQ_VALIDATE_URL_DEV / _STAGING / _PROD selected by
- *      --env=<name> or the FAQ_VALIDATE_ENV env var
- *   6. http://localhost:8080/    (default dev server)
+ *   1. --base-url=<url> / --url=<url>  (repeatable — validates each)
+ *   2. --base-urls=a,b,c               (comma-separated list)
+ *   3. All positional CLI arguments    (each treated as a base URL)
+ *   4. FAQ_VALIDATE_URLS env var       (comma-separated list, multi-endpoint)
+ *   5. FAQ_VALIDATE_URL env var        (single URL, backwards compatible)
+ *   6. BASE_URL env var                (Playwright / smoke-test convention)
+ *   7. Named env presets from --env=dev,staging,prod (or FAQ_VALIDATE_ENV)
+ *      resolved via FAQ_VALIDATE_URL_DEV / _STAGING / _PROD
+ *   8. http://localhost:8080/          (default dev server)
  *
- * The resolved URL is normalised so `example.com` becomes `https://example.com/`
- * and a trailing slash is always present — the homepage FAQ block lives at `/`.
+ * Each resolved URL gets a human-readable label (`--label=` per URL,
+ * `FAQ_VALIDATE_LABELS` env, `<label>=<url>` inline, or the URL host).
+ * Findings and the summary are printed per-endpoint.
  */
-function resolveTargetUrl(argv, env) {
+function resolveTargets(argv, env) {
   const args = argv.slice(2);
-  let cliFlag;
-  let cliEnvName;
+  const cliUrls = [];
+  const cliLabels = [];
+  const envNames = [];
   const positional = [];
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
-    if (a === "--base-url" || a === "--url") cliFlag = args[++i];
-    else if (a.startsWith("--base-url=") || a.startsWith("--url=")) cliFlag = a.split("=", 2)[1];
-    else if (a === "--env") cliEnvName = args[++i];
-    else if (a.startsWith("--env=")) cliEnvName = a.split("=", 2)[1];
+    if (a === "--base-url" || a === "--url") cliUrls.push(args[++i]);
+    else if (a.startsWith("--base-url=") || a.startsWith("--url=")) cliUrls.push(a.split("=", 2)[1]);
+    else if (a === "--base-urls") cliUrls.push(...args[++i].split(","));
+    else if (a.startsWith("--base-urls=")) cliUrls.push(...a.split("=", 2)[1].split(","));
+    else if (a === "--label") cliLabels.push(args[++i]);
+    else if (a.startsWith("--label=")) cliLabels.push(a.split("=", 2)[1]);
+    else if (a === "--env") envNames.push(...args[++i].split(","));
+    else if (a.startsWith("--env=")) envNames.push(...a.split("=", 2)[1].split(","));
     else positional.push(a);
   }
-  const envName = (cliEnvName || env.FAQ_VALIDATE_ENV || "").toUpperCase();
-  const preset = envName ? env[`FAQ_VALIDATE_URL_${envName}`] : undefined;
-  const raw =
-    cliFlag ||
-    positional[0] ||
-    env.FAQ_VALIDATE_URL ||
-    env.BASE_URL ||
-    preset ||
-    "http://localhost:8080/";
-  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-  const u = new URL(withScheme);
-  if (!u.pathname || u.pathname === "") u.pathname = "/";
-  return u.toString();
+
+  let rawList = [];
+  if (cliUrls.length) rawList = cliUrls;
+  else if (positional.length) rawList = positional;
+  else if (env.FAQ_VALIDATE_URLS) rawList = env.FAQ_VALIDATE_URLS.split(",");
+  else if (env.FAQ_VALIDATE_URL) rawList = [env.FAQ_VALIDATE_URL];
+  else if (env.BASE_URL) rawList = [env.BASE_URL];
+  else if (envNames.length || env.FAQ_VALIDATE_ENV) {
+    const names = (envNames.length ? envNames : env.FAQ_VALIDATE_ENV.split(","))
+      .map((n) => n.trim().toUpperCase())
+      .filter(Boolean);
+    for (const n of names) {
+      const v = env[`FAQ_VALIDATE_URL_${n}`];
+      if (v) rawList.push(`${n.toLowerCase()}=${v}`);
+    }
+  }
+  if (rawList.length === 0) rawList = ["http://localhost:8080/"];
+
+  const envLabels = env.FAQ_VALIDATE_LABELS ? env.FAQ_VALIDATE_LABELS.split(",") : [];
+
+  return rawList
+    .map((entry, i) => entry.trim())
+    .filter(Boolean)
+    .map((entry, i) => {
+      // Support `label=url` shorthand.
+      let label;
+      let raw = entry;
+      const eq = entry.indexOf("=");
+      if (eq > 0 && !/^https?:/i.test(entry.slice(0, eq))) {
+        label = entry.slice(0, eq).trim();
+        raw = entry.slice(eq + 1).trim();
+      }
+      const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+      const u = new URL(withScheme);
+      if (!u.pathname || u.pathname === "") u.pathname = "/";
+      const url = u.toString();
+      label = label || cliLabels[i] || envLabels[i] || u.host;
+      return { label, url };
+    });
 }
 
-const TARGET = resolveTargetUrl(process.argv, process.env);
+const TARGETS = resolveTargets(process.argv, process.env);
 
 /**
- * Structured finding — every failure carries the route, block index, JSON
- * pointer, rule id, and human message so `error:` lines are actionable at a
- * glance and machine-parseable if we ever pipe them into CI annotations.
+ * Structured finding — every failure carries the endpoint label, route, block
+ * index, JSON pointer, rule id, and human message so `error:` lines are
+ * actionable at a glance and machine-parseable if we ever pipe them into CI.
  */
-const errors = [];
-const warnings = [];
+function makeReport(label, url) {
+  return { label, url, errors: [], warnings: [], blockCount: 0, faqBlockCount: 0 };
+}
 
 function record(list, { route, block, path, rule, message }) {
   list.push({ route, block, path, rule, message });
@@ -79,7 +115,7 @@ function formatFinding(f) {
   ]
     .filter(Boolean)
     .join(" ");
-  return `${loc}\n      → ${f.message}`;
+  return `${loc}\n        → ${f.message}`;
 }
 
 async function fetchJsonLdBlocks(url) {
@@ -93,17 +129,17 @@ async function fetchJsonLdBlocks(url) {
   return blocks;
 }
 
-async function main() {
-  const route = new URL(TARGET).pathname || "/";
+async function validateEndpoint(target) {
+  const report = makeReport(target.label, target.url);
+  const { errors, warnings } = report;
+  const route = new URL(target.url).pathname || "/";
+
   let blocks = [];
   try {
-    blocks = await fetchJsonLdBlocks(TARGET);
+    blocks = await fetchJsonLdBlocks(target.url);
   } catch (e) {
-    record(errors, {
-      route,
-      rule: "fetch",
-      message: e.message,
-    });
+    record(errors, { route, rule: "fetch", message: e.message });
+    return report;
   }
 
   const parsed = [];
@@ -119,18 +155,16 @@ async function main() {
       });
     }
   }
+  report.blockCount = parsed.length;
 
   const faqBlocks = parsed.filter(
     ({ node: b }) =>
       b && (b["@type"] === "FAQPage" || (Array.isArray(b["@graph"]) && b["@graph"].some((g) => g["@type"] === "FAQPage"))),
   );
+  report.faqBlockCount = faqBlocks.length;
 
   if (faqBlocks.length === 0) {
-    record(errors, {
-      route,
-      rule: "faqpage.missing",
-      message: "No FAQPage JSON-LD block found on the page.",
-    });
+    record(errors, { route, rule: "faqpage.missing", message: "No FAQPage JSON-LD block found on the page." });
   } else if (faqBlocks.length > 1) {
     record(warnings, {
       route,
@@ -190,16 +224,44 @@ async function main() {
     });
   }
 
-  console.log(`[faq-schema] Scanned ${TARGET}`);
-  console.log(`[faq-schema] JSON-LD blocks: ${parsed.length}, FAQPage blocks: ${faqBlocks.length}`);
-  for (const w of warnings) console.log(`  warn: ${formatFinding(w)}`);
-  for (const e of errors) console.error(`  error: ${formatFinding(e)}`);
+  return report;
+}
 
-  if (errors.length > 0) {
-    console.error(`\n[faq-schema] FAILED with ${errors.length} error(s).`);
-    process.exit(1);
+async function main() {
+  console.log(`[faq-schema] Validating ${TARGETS.length} endpoint(s):`);
+  for (const t of TARGETS) console.log(`  - ${t.label}: ${t.url}`);
+  console.log("");
+
+  const reports = await Promise.all(TARGETS.map(validateEndpoint));
+
+  let totalErrors = 0;
+  let totalWarnings = 0;
+  const summaryRows = [];
+
+  for (const r of reports) {
+    console.log(`── [${r.label}] ${r.url}`);
+    console.log(`   JSON-LD blocks: ${r.blockCount}, FAQPage blocks: ${r.faqBlockCount}`);
+    for (const w of r.warnings) console.log(`   warn: ${formatFinding(w)}`);
+    for (const e of r.errors) console.error(`   error: ${formatFinding(e)}`);
+    const status = r.errors.length === 0 ? "PASS" : "FAIL";
+    console.log(`   → ${status} (${r.errors.length} error, ${r.warnings.length} warn)\n`);
+    totalErrors += r.errors.length;
+    totalWarnings += r.warnings.length;
+    summaryRows.push({ label: r.label, url: r.url, status, errors: r.errors.length, warnings: r.warnings.length });
   }
-  console.log(`[faq-schema] OK (${warnings.length} warning(s)).`);
+
+  console.log("[faq-schema] Summary");
+  const labelWidth = Math.max(8, ...summaryRows.map((s) => s.label.length));
+  for (const s of summaryRows) {
+    console.log(
+      `  ${s.status === "PASS" ? "✓" : "✗"} ${s.label.padEnd(labelWidth)}  ${s.status}  (${s.errors} error, ${s.warnings} warn)  ${s.url}`,
+    );
+  }
+  const failed = summaryRows.filter((s) => s.status === "FAIL").length;
+  const passed = summaryRows.length - failed;
+  console.log(`\n[faq-schema] ${passed}/${summaryRows.length} passed, ${failed} failed — ${totalErrors} error(s), ${totalWarnings} warning(s) total.`);
+
+  if (totalErrors > 0) process.exit(1);
 }
 
 main().catch((e) => {
