@@ -85,11 +85,8 @@ export const Route = createFileRoute("/work/gallery")({
       },
     ],
   }),
-  component: () => (
-    <LoadGate>
-      <GalleryPage />
-    </LoadGate>
-  ),
+  component: () => <GalleryPage />,
+
 });
 
 function anchorId(title: string): string {
