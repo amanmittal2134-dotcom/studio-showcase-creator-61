@@ -52,18 +52,27 @@ const FREEZE_STYLESHEET = `
 async function waitForImages(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const imgs = Array.from(document.images);
+    // Force-eager any lazy images so a full-page screenshot doesn't
+    // hang waiting on IntersectionObserver-driven loads.
+    for (const img of imgs) {
+      if (img.loading === "lazy") img.loading = "eager";
+    }
     await Promise.all(
-      imgs.map((img) =>
-        img.complete && img.naturalWidth > 0
-          ? Promise.resolve()
-          : new Promise<void>((resolve) => {
-              img.addEventListener("load", () => resolve(), { once: true });
-              img.addEventListener("error", () => resolve(), { once: true });
-            }),
+      imgs.map(
+        (img) =>
+          new Promise<void>((resolve) => {
+            if (img.complete && img.naturalWidth > 0) return resolve();
+            const done = () => resolve();
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            // Safety net: never block a screenshot on a single stuck image.
+            setTimeout(done, 5000);
+          }),
       ),
     );
   });
 }
+
 
 async function rafSettle(page: Page): Promise<void> {
   await page.evaluate(

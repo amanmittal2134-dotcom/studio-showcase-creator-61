@@ -56,9 +56,17 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        // Allow local/sandbox runs to point at a system chromium when
+        // Playwright's bundled headless-shell can't launch (missing libs).
+        ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+          ? { launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } }
+          : {}),
+      },
     },
   ],
+
   // Reuse a server if the caller already started one; otherwise Playwright
   // spawns `bun run preview` and waits for :4173 to accept connections.
   webServer: process.env.SKIP_WEB_SERVER
