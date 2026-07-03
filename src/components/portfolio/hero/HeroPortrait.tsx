@@ -147,6 +147,6 @@ export function HeroPortrait() {
           </motion.span>
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }
