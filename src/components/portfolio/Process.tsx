@@ -66,11 +66,12 @@ export function Process() {
         </div>
         <div className="mt-6 grid md:grid-cols-12 gap-10 items-end">
           <h2 className="md:col-span-7 text-4xl md:text-6xl font-medium tracking-tight text-balance">
-            From discovery to delivery.
+            How I actually get from brief to ship.
           </h2>
           <p className="md:col-span-5 text-background/60 text-base">
-            A flexible six-step framework I follow to turn ambiguous problems into focused,
-            shipped products. Tap any step to expand.
+            Six steps I keep coming back to. It's not a religion — I bend it depending on the
+            project — but this is roughly what a five-to-six-week engagement looks like.
+            Tap any step to open it.
           </p>
         </div>
 
