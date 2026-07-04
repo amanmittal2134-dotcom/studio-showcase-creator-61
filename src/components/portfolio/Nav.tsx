@@ -20,7 +20,7 @@ const links = [
   { label: "About", href: "#about", id: "about" },
   { label: "Process", href: "#process", id: "process" },
   { label: "Experience", href: "#experience", id: "experience" },
-  { label: "Work", href: "#work", id: "work" },
+  { label: "Work", href: "/work", id: "work", route: true as const },
 ];
 
 export function Nav() {
@@ -65,7 +65,8 @@ export function Nav() {
 
         <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
           {links.map((l) => {
-            const isActive = isHome && active === l.id;
+            const isRouteLink = "route" in l && l.route;
+            const isActive = !isRouteLink && isHome && active === l.id;
             const className = `relative px-4 py-2 transition-colors duration-200 hover:text-accent ${
               isActive ? "text-accent" : "text-foreground"
             }`;
@@ -78,7 +79,12 @@ export function Nav() {
             );
             return (
               <li key={l.href}>
-                {isHome ? (
+                {isRouteLink ? (
+                  <Link to={l.href} className={className}>
+                    {l.label}
+                    {underline}
+                  </Link>
+                ) : isHome ? (
                   <a
                     href={l.href}
                     aria-current={isActive ? "true" : undefined}
