@@ -112,19 +112,21 @@ function Index() {
       <Marquee />
       <SeoIntro />
       <Suspense fallback={<div className="min-h-[40vh]" />}>
-        {/* Each below-the-fold section mounts only when it approaches the
-            viewport. Cuts initial hydration cost and long tasks on mobile
-            while leaving crawlers/reduced-motion users with the eager path. */}
-        <InView><About /></InView>
-        <InView><Process /></InView>
-        <InView><Experience /></InView>
-        <InView><Work /></InView>
-        <InView><Industries /></InView>
-        <InView><Testimonials /></InView>
-        <InView><Contact /></InView>
-        <InView><ContactForm /></InView>
-        <InView><Faq /></InView>
-        <InView minHeight="20vh"><SiteFooter /></InView>
+        {/* Sections are lazy-loaded via Suspense (code-split) but rendered
+            eagerly so their real heights are known immediately. Wrapping
+            them in <InView> caused scroll jumps: reserved 40vh vs the true
+            (much taller) mounted height shifted content upward as the user
+            scrolled toward the footer. */}
+        <About />
+        <Process />
+        <Experience />
+        <Work />
+        <Industries />
+        <Testimonials />
+        <Contact />
+        <ContactForm />
+        <Faq />
+        <SiteFooter />
       </Suspense>
     </main>
   );
