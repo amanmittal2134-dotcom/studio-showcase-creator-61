@@ -1,29 +1,21 @@
 /**
  * LikeCTA, prominent end-of-case-study like block.
  *
- * Sits at the bottom of every case study so readers who enjoyed the story
- * can react without scrolling back up to the TopBar. Reuses the same
- * `case_study_stats` row + realtime subscription as `CaseStudyStats`, so
- * the heart state stays in sync with the TopBar counter.
+ * Shares state with the sticky TopBar heart via `useCaseStudyLike`, so a
+ * tap here immediately flips the top-bar heart and vice versa (no double
+ * count). Keeps its own realtime subscription so the count stays fresh
+ * even when the TopBar is out of the tree.
  */
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SPACING } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
-
-type Stats = { likes: number; views: number };
+import { useCaseStudyLike } from "@/lib/use-case-study-like";
 
 export function LikeCTA({ slug, name }: { slug: string; name: string }) {
-  const [stats, setStats] = useState<Stats>({ likes: 0, views: 0 });
-  const [liked, setLiked] = useState(false);
-  const [pending, setPending] = useState(false);
+  const { liked, stats, setStats, toggle } = useCaseStudyLike(slug);
   const [burst, setBurst] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setLiked(window.localStorage.getItem(`liked:${slug}`) === "1");
-  }, [slug]);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +39,9 @@ export function LikeCTA({ slug, name }: { slug: string; name: string }) {
           filter: `slug=eq.${slug}`,
         },
         (payload) => {
-          const row = (payload.new ?? payload.old) as Stats | null;
+          const row = (payload.new ?? payload.old) as
+            | { likes: number; views: number }
+            | null;
           if (row) setStats({ likes: row.likes, views: row.views });
         },
       )
@@ -57,28 +51,14 @@ export function LikeCTA({ slug, name }: { slug: string; name: string }) {
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, [slug]);
+  }, [slug, setStats]);
 
   const onToggleLike = async () => {
-    if (pending) return;
-    setPending(true);
-    const next = !liked;
-    setLiked(next);
-    if (next) {
+    if (!liked) {
       setBurst(true);
       window.setTimeout(() => setBurst(false), 500);
     }
-    setStats((s) => ({ ...s, likes: Math.max(0, s.likes + (next ? 1 : -1)) }));
-    if (typeof window !== "undefined") {
-      if (next) window.localStorage.setItem(`liked:${slug}`, "1");
-      else window.localStorage.removeItem(`liked:${slug}`);
-    }
-    const { data, error } = await supabase.rpc("toggle_case_study_like", {
-      _slug: slug,
-      _liked: next,
-    });
-    if (!error && data) setStats({ likes: data.likes, views: data.views });
-    setPending(false);
+    await toggle();
   };
 
   return (
