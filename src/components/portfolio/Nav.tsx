@@ -94,7 +94,7 @@ export function Nav() {
                     {underline}
                   </a>
                 ) : (
-                  <Link to="/" hash={l.id} className={className}>
+                  <Link to="/" hash={l.id} hashScrollIntoView className={className}>
                     {l.label}
                     {underline}
                   </Link>
