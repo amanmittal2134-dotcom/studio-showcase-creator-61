@@ -5,6 +5,7 @@ import { Contact } from "@/components/portfolio/Contact";
 import { WorkCard } from "@/components/portfolio/WorkCard";
 import { work } from "@/components/portfolio/work-data";
 import { InView } from "@/components/util/InView";
+import { WorkCardSkeleton } from "@/components/portfolio/WorkCardSkeleton";
 
 
 export const Route = createFileRoute("/work/")({
@@ -144,7 +145,7 @@ function WorkIndex() {
                 i < 4 ? (
                   <WorkCard key={p.title} p={p} />
                 ) : (
-                  <InView key={p.title} minHeight="720px" rootMargin="800px 0px">
+                  <InView key={p.title} minHeight="720px" rootMargin="800px 0px" fallback={<WorkCardSkeleton />}>
                     <WorkCard p={p} />
                   </InView>
                 ),
