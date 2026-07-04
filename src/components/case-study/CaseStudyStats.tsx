@@ -1,38 +1,21 @@
 /**
  * CaseStudyStats, realtime like & view counters shown in the case-study TopBar.
  *
- * On mount:
- *  - Reads the current row for `slug` from `case_study_stats`.
- *  - Increments the view counter once per browser session (guarded by
- *    sessionStorage) via `increment_case_study_view` RPC.
- *  - Subscribes to postgres_changes on the row so counts update live for
- *    every visitor without a refresh.
- *
- * On like click:
- *  - Toggles a per-browser `liked:{slug}` flag in localStorage.
- *  - Calls `toggle_case_study_like` RPC which does +1 or -1.
- *  - Optimistically updates the local count; realtime confirms.
+ * Owns the realtime subscription and the view-increment for the slug.
+ * The `liked` flag and toggle logic live in the shared `useCaseStudyLike`
+ * hook so this heart stays in sync with the end-of-page `LikeCTA`.
  */
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Eye, Heart } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
-
-type Stats = { likes: number; views: number };
+import { useCaseStudyLike } from "@/lib/use-case-study-like";
 
 const fmt = (n: number) =>
   n >= 1000 ? `${(n / 1000).toFixed(n >= 10_000 ? 0 : 1)}k` : String(n);
 
 export function CaseStudyStats({ slug }: { slug: string }) {
-  const [stats, setStats] = useState<Stats>({ likes: 0, views: 0 });
-  const [liked, setLiked] = useState(false);
-  const [pending, setPending] = useState(false);
-
-  // Hydrate liked state from localStorage
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setLiked(window.localStorage.getItem(`liked:${slug}`) === "1");
-  }, [slug]);
+  const { liked, stats, setStats, toggle } = useCaseStudyLike(slug);
 
   // Initial fetch + view increment + realtime subscription
   useEffect(() => {
@@ -46,7 +29,6 @@ export function CaseStudyStats({ slug }: { slug: string }) {
         .maybeSingle();
       if (!cancelled && data) setStats({ likes: data.likes, views: data.views });
 
-      // View: once per browser session per slug
       const key = `viewed:${slug}`;
       if (typeof window !== "undefined" && !window.sessionStorage.getItem(key)) {
         window.sessionStorage.setItem(key, "1");
@@ -71,7 +53,9 @@ export function CaseStudyStats({ slug }: { slug: string }) {
           filter: `slug=eq.${slug}`,
         },
         (payload) => {
-          const row = (payload.new ?? payload.old) as Stats | null;
+          const row = (payload.new ?? payload.old) as
+            | { likes: number; views: number }
+            | null;
           if (row) setStats({ likes: row.likes, views: row.views });
         },
       )
@@ -81,25 +65,7 @@ export function CaseStudyStats({ slug }: { slug: string }) {
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, [slug]);
-
-  const onToggleLike = async () => {
-    if (pending) return;
-    setPending(true);
-    const next = !liked;
-    setLiked(next);
-    setStats((s) => ({ ...s, likes: Math.max(0, s.likes + (next ? 1 : -1)) }));
-    if (typeof window !== "undefined") {
-      if (next) window.localStorage.setItem(`liked:${slug}`, "1");
-      else window.localStorage.removeItem(`liked:${slug}`);
-    }
-    const { data, error } = await supabase.rpc("toggle_case_study_like", {
-      _slug: slug,
-      _liked: next,
-    });
-    if (!error && data) setStats({ likes: data.likes, views: data.views });
-    setPending(false);
-  };
+  }, [slug, setStats]);
 
   return (
     <div className="flex items-center gap-2">
@@ -113,7 +79,7 @@ export function CaseStudyStats({ slug }: { slug: string }) {
       </span>
       <button
         type="button"
-        onClick={onToggleLike}
+        onClick={toggle}
         aria-pressed={liked}
         aria-label={liked ? "Unlike case study" : "Like case study"}
         className={cn(
