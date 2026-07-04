@@ -13,7 +13,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
 import { FAQ_ITEMS } from "@/components/portfolio/Faq";
-import { InView } from "@/components/util/InView";
+
 // Hero LCP image is a static WebP/AVIF pair in /public/images (see HeroPortrait).
 
 // Below-the-fold sections are code-split so the mobile initial bundle only
