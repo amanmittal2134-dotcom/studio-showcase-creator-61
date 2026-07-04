@@ -94,7 +94,7 @@ export function Nav() {
                     {underline}
                   </a>
                 ) : (
-                  <Link to="/" hash={l.id} className={className}>
+                  <Link to="/" hash={l.id} hashScrollIntoView className={className}>
                     {l.label}
                     {underline}
                   </Link>
@@ -144,6 +144,7 @@ export function Nav() {
             <Link
               to="/"
               hash="contact"
+              hashScrollIntoView
               className="hero-cta inline-flex items-center whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-semibold text-accent-foreground shadow-lg shadow-accent/30 sm:px-6 sm:py-3 sm:text-sm"
               style={{ background: "var(--gradient-cta)" }}
             >
