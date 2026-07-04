@@ -5,26 +5,26 @@ import { Check, Copy, Moon, Sun } from "lucide-react";
 export const Route = createFileRoute("/design-system")({
   head: () => ({
     meta: [
-      { title: "Design System — Midnight Indigo" },
+      { title: "Design System, Midnight Indigo" },
       {
         name: "description",
         content:
           "A complete color token & theme design system built on the Midnight Indigo palette with Space Grotesk & DM Sans.",
       },
-      { property: "og:title", content: "Design System — Midnight Indigo" },
+      { property: "og:title", content: "Design System, Midnight Indigo" },
       {
         property: "og:description",
         content:
-          "Semantic color tokens, dual themes, gradients and elevation — engineered around a deep-space indigo palette.",
+          "Semantic color tokens, dual themes, gradients and elevation, engineered around a deep-space indigo palette.",
       },
       { property: "og:url", content: "https://uxaman.space/design-system" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Design System — Midnight Indigo" },
+      { name: "twitter:title", content: "Design System, Midnight Indigo" },
       {
         name: "twitter:description",
         content:
-          "Semantic color tokens, dual themes, gradients and elevation — engineered around a deep-space indigo palette.",
+          "Semantic color tokens, dual themes, gradients and elevation, engineered around a deep-space indigo palette.",
       },
     ],
     links: [
@@ -118,7 +118,7 @@ function DesignSystemPage() {
               A design system built on <span className="ds-h1-accent">electric depth</span>.
             </h1>
             <p className="ds-lede">
-              Semantic color tokens, dual themes, gradients, and elevation — engineered around a
+              Semantic color tokens, dual themes, gradients, and elevation, engineered around a
               deep-space indigo palette with Space&nbsp;Grotesk display and DM&nbsp;Sans body.
             </p>
           </div>
@@ -299,7 +299,7 @@ function ThemePreview({ mode }: { mode: "dark" | "light" }) {
         <p className="ds-theme-eyebrow">Onboarding</p>
         <h3 className="ds-theme-title">Welcome back, Aman</h3>
         <p className="ds-theme-text">
-          Pick up where you left off — three drafts are ready for review.
+          Pick up where you left off, three drafts are ready for review.
         </p>
         <div className="ds-theme-actions">
           <button className="ds-btn ds-btn--primary">Continue</button>

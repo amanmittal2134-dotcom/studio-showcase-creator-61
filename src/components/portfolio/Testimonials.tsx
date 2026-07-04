@@ -1,5 +1,5 @@
 /**
- * "Kind words" testimonials section — three static quotes from collaborators.
+ * "Kind words" testimonials section, three static quotes from collaborators.
  * Content is intentionally hardcoded (no CMS) since it changes rarely.
  */
 const quotes = [
@@ -18,7 +18,7 @@ const quotes = [
     accent: "from-sky-200 to-indigo-400",
   },
   {
-    q: "He actually reads what people say and lets it change the design. Type and hierarchy are strong too — you can tell he sweats the small stuff.",
+    q: "He actually reads what people say and lets it change the design. Type and hierarchy are strong too, you can tell he sweats the small stuff.",
     name: "Sara K.",
     role: "Founder",
     company: "Freelance client",

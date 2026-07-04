@@ -1,14 +1,14 @@
 /**
  * Related case studies block for blog posts and the blog index.
  *
- * Blog posts convert best when they land the reader on proof — an actual
- * shipped case study — before the sign-off CTA. This component renders a
+ * Blog posts convert best when they land the reader on proof, an actual
+ * shipped case study, before the sign-off CTA. This component renders a
  * consistent, keyword-rich 2- or 3-card grid of `/work/*` links so every
  * long-read has a clear crawl path (and click path) into the case-study
  * inventory. Pass the exact slugs to feature; the component owns
  * layout, copy scaffolding, and link styling.
  *
- * Keep entries to 2-3 — more starts to compete with the primary CTA.
+ * Keep entries to 2-3, more starts to compete with the primary CTA.
  */
 import { Link } from "@tanstack/react-router";
 
@@ -25,7 +25,7 @@ export type RelatedCase = {
 
 type Props = {
   cases: RelatedCase[];
-  /** Section heading — defaults to "Related case studies". */
+  /** Section heading, defaults to "Related case studies". */
   heading?: string;
   /** Optional lead paragraph under the heading. */
   lead?: string;

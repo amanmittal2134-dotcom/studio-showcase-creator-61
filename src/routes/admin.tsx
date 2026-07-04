@@ -1,5 +1,5 @@
 /**
- * /admin route — private dashboard.
+ * /admin route, private dashboard.
  *
  * Bootstraps by calling `adminMe()` to detect an existing session cookie.
  * If unauthenticated, renders <LoginForm/>; otherwise renders the four
@@ -36,7 +36,7 @@ function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void
       >
         <h1 className="text-xl font-medium tracking-tight">Something went wrong</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          The admin page hit an unexpected error. You can try again — your session should still be
+          The admin page hit an unexpected error. You can try again, your session should still be
           valid.
         </p>
         <div className="mt-6 flex items-center justify-center gap-3">
@@ -65,7 +65,7 @@ function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — Contact Messages" },
+      { title: "Admin, Contact Messages" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -105,7 +105,7 @@ function AdminPage() {
       const { title, description } = describeError(e);
       toast.error(title, { description });
     } finally {
-      // Always drop local session state — even a failed server logout
+      // Always drop local session state, even a failed server logout
       // shouldn't leave the UI stuck in an authenticated view.
       setAuthed(false);
       setMessageCounts(null);

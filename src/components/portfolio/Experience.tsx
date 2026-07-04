@@ -1,5 +1,5 @@
 /**
- * Experience timeline — hardcoded list of roles with period, org link, and
+ * Experience timeline, hardcoded list of roles with period, org link, and
  * bullet-point accomplishments. Edit this array to update the CV section.
  */
 const roles = [
@@ -7,9 +7,9 @@ const roles = [
     title: "UI/UX Designer · Freelance",
     org: "Certigo India",
     href: "https://certigo.in/",
-    period: "Dec 2025 — Present",
+    period: "Dec 2025, Present",
     bullets: [
-      "Running freelance design work across web and brand — mostly small teams that need the first real designer in the room.",
+      "Running freelance design work across web and brand, mostly small teams that need the first real designer in the room.",
       "Turning fuzzy product briefs into flows a developer can actually build without asking me 20 questions.",
     ],
   },
@@ -17,11 +17,11 @@ const roles = [
     title: "UI/UX Designer",
     org: "UpGlocal",
     href: "#",
-    period: "Oct 2024 — Nov 2025",
+    period: "Oct 2024, Nov 2025",
     bullets: [
-      "Designed 40+ screens for Propease — listings, search, agent dashboards, the whole booking loop.",
+      "Designed 40+ screens for Propease, listings, search, agent dashboards, the whole booking loop.",
       "Built the Figma library the team still uses. Handoff got roughly a quarter faster once it existed.",
-      "Owned UX for Airship Send — driver app and dispatcher dashboard, six sprints without a rebuild.",
+      "Owned UX for Airship Send, driver app and dispatcher dashboard, six sprints without a rebuild.",
       "Contributed the type, color and spacing tokens that now cover multiple products.",
     ],
   },

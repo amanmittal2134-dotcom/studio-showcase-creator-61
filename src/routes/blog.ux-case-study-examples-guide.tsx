@@ -10,7 +10,7 @@ import { blogArticleHead } from "@/lib/seo";
 const TITLE =
   "How to Write a UX Case Study: A Section-by-Section Guide (with Examples)";
 const DESCRIPTION =
-  "A reusable structure for UX case studies — problem, role, research, decisions, outcomes — with rules pulled from ten shipped examples on this site.";
+  "A reusable structure for UX case studies, problem, role, research, decisions, outcomes, with rules pulled from ten shipped examples on this site.";
 const PUBLISHED = "2026-06-18";
 
 export const Route = createFileRoute("/blog/ux-case-study-examples-guide")({
@@ -76,7 +76,7 @@ const SECTIONS: Section[] = [
     purpose:
       "Show the one thing that made the rest of the case study inevitable.",
     rule:
-      "Pick one artefact — a journey map, a funnel, a pricing matrix — and let it do the heavy lifting. Ten artefacts feel like a dump; one feels like a decision.",
+      "Pick one artefact, a journey map, a funnel, a pricing matrix, and let it do the heavy lifting. Ten artefacts feel like a dump; one feels like a decision.",
     example: {
       to: "/work/propease",
       label: "Propease",
@@ -102,7 +102,7 @@ const SECTIONS: Section[] = [
     purpose:
       "Close the loop the first sentence opened.",
     rule:
-      "Repeat the problem statement, then answer it with numbers or before/after evidence. Traffic, activation, ticket volume, revenue — pick what the business actually cared about.",
+      "Repeat the problem statement, then answer it with numbers or before/after evidence. Traffic, activation, ticket volume, revenue, pick what the business actually cared about.",
     example: {
       to: "/work/aurora",
       label: "Aurora AI",
@@ -190,19 +190,19 @@ function GuidePage() {
                 <div className="mt-5 space-y-4 text-base md:text-lg leading-relaxed text-muted-foreground">
                   <p>
                     <strong className="text-foreground font-medium">
-                      Why it&rsquo;s there —{" "}
+                      Why it&rsquo;s there , {" "}
                     </strong>
                     {s.purpose}
                   </p>
                   <p>
                     <strong className="text-foreground font-medium">
-                      The rule —{" "}
+                      The rule , {" "}
                     </strong>
                     {s.rule}
                   </p>
                   <p className="rounded-xl border border-border/60 bg-muted/20 p-4 text-sm md:text-base">
                     <strong className="text-foreground font-medium">
-                      See it live —{" "}
+                      See it live , {" "}
                     </strong>
                     <Link
                       to={s.example.to}

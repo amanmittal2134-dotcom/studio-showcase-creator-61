@@ -6,7 +6,7 @@ import { blogArticleHead } from "@/lib/seo";
 
 const TITLE = "10 UX Portfolio Mistakes That Cost You Interviews (2026)";
 const DESCRIPTION =
-  "The most common UX portfolio mistakes hiring managers reject in under a minute — and how to fix them with stronger framing, visuals, and outcomes.";
+  "The most common UX portfolio mistakes hiring managers reject in under a minute, and how to fix them with stronger framing, visuals, and outcomes.";
 const PUBLISHED = "2026-06-10";
 
 export const Route = createFileRoute("/blog/ux-portfolio-mistakes")({
@@ -71,7 +71,7 @@ const MISTAKES: Mistake[] = [
     id: "fake-problems",
     title: "5. A problem statement reverse-engineered to fit the solution",
     cost: "Hiring managers can smell it. The problem sounds too tidy, the solution too heroic, and the case study loses credibility in a paragraph.",
-    fix: "State the real constraint. &ldquo;The CEO asked for this&rdquo; is a legitimate problem statement — the interesting part is what you did next.",
+    fix: "State the real constraint. &ldquo;The CEO asked for this&rdquo; is a legitimate problem statement, the interesting part is what you did next.",
   },
   {
     id: "no-role",
@@ -129,11 +129,11 @@ function PortfolioMistakesPage() {
           {MISTAKES.map((m) => (
             <Section key={m.id} id={m.id} title={m.title}>
               <p>
-                <strong className="text-foreground font-medium">Why it costs you — </strong>
+                <strong className="text-foreground font-medium">Why it costs you, </strong>
                 <span dangerouslySetInnerHTML={{ __html: m.cost }} />
               </p>
               <p>
-                <strong className="text-foreground font-medium">The fix — </strong>
+                <strong className="text-foreground font-medium">The fix, </strong>
                 <span dangerouslySetInnerHTML={{ __html: m.fix }} />
               </p>
             </Section>
@@ -161,11 +161,11 @@ function PortfolioMistakesPage() {
 
           <RelatedCaseStudies
             heading="Portfolios that avoid these mistakes"
-            lead="Each of these was written with the framing, visuals and outcomes the article argues for — skim any one to see the pattern in production."
+            lead="Each of these was written with the framing, visuals and outcomes the article argues for, skim any one to see the pattern in production."
             cases={[
-              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease — the whole property journey", blurb: "70-screen MVP, 5 user types, outcome numbers up front." },
+              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease, the whole property journey", blurb: "70-screen MVP, 5 user types, outcome numbers up front." },
               { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "Positioning, IA and hero copy that leads with the win." },
-              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk — a faster way to feast", blurb: "End-to-end ordering flow framed around user + business goals." },
+              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk, a faster way to feast", blurb: "End-to-end ordering flow framed around user + business goals." },
             ]}
           />
         </div>

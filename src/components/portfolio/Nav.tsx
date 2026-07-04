@@ -57,7 +57,7 @@ export function Nav() {
         <Link
           to="/"
           className="font-display font-bold tracking-tight text-[1.65rem] leading-none transition-opacity hover:opacity-80 sm:text-3xl"
-          aria-label="amanuxui — Aman Mittal, UI/UX Designer"
+          aria-label="amanuxui, Aman Mittal, UI/UX Designer"
         >
           <span className="text-foreground">aman</span>
           <span style={{ color: "oklch(0.55 0.22 265)" }}>uxui</span>

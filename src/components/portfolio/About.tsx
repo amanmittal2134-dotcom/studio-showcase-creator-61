@@ -1,5 +1,5 @@
 /**
- * About section — bio, working style, quick facts (location, education,
+ * About section, bio, working style, quick facts (location, education,
  * tools, focus). Uses an oversized "About" watermark as a visual anchor
  * when the user scrolls to the #about hash.
  */
@@ -17,7 +17,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 export function About() {
   return (
     <section id="about" className="relative px-6 py-28 scroll-mt-24 overflow-hidden">
-      {/* Oversized landmark watermark — visual anchor when scrolling to #about */}
+      {/* Oversized landmark watermark, visual anchor when scrolling to #about */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 select-none font-display font-semibold tracking-[-0.06em] text-[clamp(7rem,22vw,20rem)] leading-none text-foreground/[0.04] whitespace-nowrap"
@@ -28,13 +28,13 @@ export function About() {
       <div className="relative mx-auto max-w-6xl">
         <Reveal className="mb-16 text-center">
           <div className="flex justify-center">
-            <SectionLabel>About — Section 03</SectionLabel>
+            <SectionLabel>About, Section 03</SectionLabel>
           </div>
           <h2 className="mt-6 font-display font-medium tracking-[-0.03em] text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] text-balance">
             About<span className="text-accent">.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-            The person behind the pixels — how I ended up in design, and how I actually work.
+            The person behind the pixels, how I ended up in design, and how I actually work.
           </p>
         </Reveal>
 
@@ -49,13 +49,13 @@ export function About() {
             <p>
               I'm a UI/UX designer with a little over a year of full-time work behind me,
               plus a stack of freelance projects across real estate, logistics and SaaS. I
-              like the messy middle — the part where a founder can't quite explain what they
+              like the messy middle, the part where a founder can't quite explain what they
               want and I have to draw it before we can argue about it.
             </p>
             <p>
               I've run the whole loop: user interviews, wireframes, Figma libraries, dev
               handoff, and the "wait, why did we do it this way?" call three months later.
-              I care most about the small stuff — spacing, copy, empty states — because
+              I care most about the small stuff, spacing, copy, empty states, because
               that's usually where good products quietly fall apart.
             </p>
 

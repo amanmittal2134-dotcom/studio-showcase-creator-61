@@ -31,12 +31,12 @@ export const Route = createFileRoute("/work/airshipsend")({
   head: () =>
     caseStudyHead({
       path: "/work/airshipsend",
-      title: "AirshipSend — Multi-Service On-Demand App · Case Study",
+      title: "AirshipSend, Multi-Service On-Demand App · Case Study",
       description:
-        "AirshipSend multi-service on-demand app case study — 175+ screens across customer, admin, and rider apps for food, errands, transport, shopping, and delivery.",
-      ogTitle: "AirshipSend — Multi-Service On-Demand App Case Study",
+        "AirshipSend multi-service on-demand app case study, 175+ screens across customer, admin, and rider apps for food, errands, transport, shopping, and delivery.",
+      ogTitle: "AirshipSend, Multi-Service On-Demand App Case Study",
       ogDescription:
-        "One on-demand app, five services — 175 screens across customer, admin, and rider apps, unified by a single design system.",
+        "One on-demand app, five services, 175 screens across customer, admin, and rider apps, unified by a single design system.",
       image: home.url,
     }),
   component: () => (<CaseStudy />),
@@ -114,8 +114,8 @@ function CaseStudy() {
             One app. Five services. <span className="text-accent">Zero friction.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-            Designing a multi-service on-demand platform — from customer mobile app to admin web panel
-            and rider app — across Food Delivery, Errands, Shopping, Transport, and Pickup & Delivery.
+            Designing a multi-service on-demand platform, from customer mobile app to admin web panel
+            and rider app, across Food Delivery, Errands, Shopping, Transport, and Pickup & Delivery.
           </p>
 
           <dl className="mt-16 grid grid-cols-2 md:grid-cols-5 gap-8 border-t border-border pt-10">
@@ -163,11 +163,11 @@ function CaseStudy() {
           <SectionLabel index="00" label="Overview" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <h2 className="lg:col-span-7 text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance">
-              A platform that does it all — designed to feel effortless.
+              A platform that does it all, designed to feel effortless.
             </h2>
             <div className="lg:col-span-5 space-y-5 text-[16px] leading-relaxed text-muted-foreground lg:pt-2">
               <p>
-                I designed AirshipSend as a comprehensive on-demand platform consolidating five distinct service categories into a single, unified experience — food, transport, parcels, errands and local shopping, all from one app.
+                I designed AirshipSend as a comprehensive on-demand platform consolidating five distinct service categories into a single, unified experience, food, transport, parcels, errands and local shopping, all from one app.
               </p>
               <p>
                 Five service verticals, three distinct user types, one design system. My constraint: no single user group should feel overwhelmed. Every decision came back to reducing cognitive load while keeping the full platform accessible.
@@ -199,7 +199,7 @@ function CaseStudy() {
             <div className="rounded-lg bg-background border border-border p-8">
               <span className="text-[10px] font-bold tracking-[0.3em] text-accent uppercase">The Goal</span>
               <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">
-                My goal: design a unified experience for customers, admins, and riders — each with radically different needs — that felt native to their context and scaled across five service categories.
+                My goal: design a unified experience for customers, admins, and riders, each with radically different needs, that felt native to their context and scaled across five service categories.
               </p>
             </div>
             <div className="rounded-lg bg-background border border-border p-8">
@@ -245,7 +245,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* Module 01 — Customer App */}
+      {/* Module 01, Customer App */}
       <section className="px-6 py-24 lg:py-28 bg-foreground text-background">
         <div className="mx-auto max-w-7xl">
           <span className="text-[10px] font-bold tracking-[0.3em] text-background/60 uppercase">
@@ -255,7 +255,7 @@ function CaseStudy() {
             A home screen that knows what you need.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-background/70">
-            I designed the home screen to consolidate all five service entry points into a scannable icon row, with contextual content below — featured restaurants, nearby shops, personalised picks — without feeling chaotic.
+            I designed the home screen to consolidate all five service entry points into a scannable icon row, with contextual content below, featured restaurants, nearby shops, personalised picks, without feeling chaotic.
           </p>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
@@ -315,7 +315,7 @@ function CaseStudy() {
             From bill payments to home repairs, on demand.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            Errands was the most unique to design. It spans completely different task types — so the
+            Errands was the most unique to design. It spans completely different task types, so the
             solution was a category-first layout with a smart Bill Due section and a custom request
             flow for tasks that don't fit a preset.
           </p>
@@ -344,7 +344,7 @@ function CaseStudy() {
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
             Shopping covers groceries, pharmacies, flower shops, retail and traditional markets.
             Discovery first, with rich category browsing, product detail, and a checkout adapted
-            for physical goods — quantity, variants, and prescription uploads where needed.
+            for physical goods, quantity, variants, and prescription uploads where needed.
           </p>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
             <Phone src={shopping.url} alt="Shopping home" />
@@ -364,7 +364,7 @@ function CaseStudy() {
             Book a ride in three taps.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            The familiar ride-booking pattern — map, pins, vehicle selection — adapted into the
+            The familiar ride-booking pattern, map, pins, vehicle selection, adapted into the
             AirshipSend visual language. The “looking for driver” state gives animated feedback so
             users know the system is working.
           </p>
@@ -375,7 +375,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* Module 02 — Admin */}
+      {/* Module 02, Admin */}
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
@@ -385,7 +385,7 @@ function CaseStudy() {
             Control at a glance.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            I built the operational backbone for business owners and dispatchers — manage orders, assign riders, monitor live dispatch, configure every aspect of the service, without getting lost in complexity.
+            I built the operational backbone for business owners and dispatchers, manage orders, assign riders, monitor live dispatch, configure every aspect of the service, without getting lost in complexity.
           </p>
 
           {/* Dashboard */}
@@ -402,7 +402,7 @@ function CaseStudy() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-8 items-end">
               <div className="lg:col-span-7">
                 <h3 className="text-2xl md:text-3xl font-medium tracking-tight">
-                  Dispatch — the hardest screen to design, and the most critical.
+                  Dispatch, the hardest screen to design, and the most critical.
                 </h3>
               </div>
               <p className="lg:col-span-5 text-[15px] leading-relaxed text-muted-foreground">
@@ -438,7 +438,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* Module 03 — Rider */}
+      {/* Module 03, Rider */}
       <section
         className="px-6 py-24 lg:py-28 text-background"
         style={{ background: "oklch(0.28 0.06 260)" }}
@@ -451,7 +451,7 @@ function CaseStudy() {
             Designed for eyes on the road.
           </h2>
           <p className="mt-8 max-w-2xl text-[16px] leading-relaxed text-background/70">
-            This was the most operationally critical module. Riders use it while moving — I designed every screen for glanceability: large touch targets, high-contrast text, a ruthlessly simplified flow.
+            This was the most operationally critical module. Riders use it while moving, I designed every screen for glanceability: large touch targets, high-contrast text, a ruthlessly simplified flow.
           </p>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -462,7 +462,7 @@ function CaseStudy() {
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              ["Performance-first", "Riders see weekly stats first — motivation through visibility."],
+              ["Performance-first", "Riders see weekly stats first, motivation through visibility."],
               ["Large touch targets", "Primary actions are full-width buttons at minimum 56px height."],
               ["Proof of delivery", "Photo or OTP confirms handoff, protecting rider and customer."],
               ["Pending orders tab", "Separate view for orders awaiting acceptance lowers load on the main flow."],
@@ -484,7 +484,7 @@ function CaseStudy() {
             One system. Three surfaces.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            175+ screens across mobile, admin web and rider app — held together by a core token
+            175+ screens across mobile, admin web and rider app, held together by a core token
             set: a primary blue, a consistent spacing scale, a shared icon library, and adaptive
             typography that works at both mobile and desktop scales.
           </p>
@@ -494,7 +494,7 @@ function CaseStudy() {
               <h4 className="text-lg font-medium tracking-tight">Visual language</h4>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                 Clean and minimal with brand blue as the dominant accent. White surfaces with
-                subtle grey backgrounds create information hierarchy. Color is used sparingly —
+                subtle grey backgrounds create information hierarchy. Color is used sparingly , 
                 only for status, CTAs and navigation.
               </p>
               <div className="mt-6 flex gap-2">
@@ -517,7 +517,7 @@ function CaseStudy() {
               <h4 className="text-lg font-medium tracking-tight">Component architecture</h4>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                 Shared card components, filter chips, and bottom-sheet patterns used consistently
-                across all five verticals — reducing the learning curve when users switch between
+                across all five verticals, reducing the learning curve when users switch between
                 services.
               </p>
             </div>
@@ -533,7 +533,7 @@ function CaseStudy() {
             What was delivered.
           </h2>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            I delivered a complete, production-ready design covering every touchpoint of a multi-service on-demand platform — from first-time onboarding through complex multi-stop dispatch.
+            I delivered a complete, production-ready design covering every touchpoint of a multi-service on-demand platform, from first-time onboarding through complex multi-stop dispatch.
           </p>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-border pt-10">
             <Stat value="175+" label="Screens delivered" />
@@ -556,7 +556,7 @@ function CaseStudy() {
               [
                 "What worked well",
                 "Adaptive service patterns",
-                "Designing a service template early — a structure each vertical could inherit — meant adding a new service didn't require reinventing the wheel.",
+                "Designing a service template early, a structure each vertical could inherit, meant adding a new service didn't require reinventing the wheel.",
               ],
               [
                 "The hard part",
@@ -566,12 +566,12 @@ function CaseStudy() {
               [
                 "Key insight",
                 "The rider is the toughest user",
-                "Designing for someone moving, often outdoors, time-pressured — simplicity isn't a style preference, it's a safety requirement.",
+                "Designing for someone moving, often outdoors, time-pressured, simplicity isn't a style preference, it's a safety requirement.",
               ],
               [
                 "What I'd do differently",
                 "Earlier usability testing",
-                "More structured testing of the order flow for each vertical earlier — particularly the Errands custom request flow.",
+                "More structured testing of the order flow for each vertical earlier, particularly the Errands custom request flow.",
               ],
             ].map(([tag, title, body]) => (
               <div key={title} className="rounded-lg border border-border p-8 bg-background">

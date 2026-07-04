@@ -3,14 +3,14 @@
  *
  * Unified surface that absorbs every local variant that used to live in
  * individual /work routes:
- *  - `compact` — clip to a fixed height and slowly scroll the image (for
+ *  - `compact`, clip to a fixed height and slowly scroll the image (for
  *    hero peek-through frames).
- *  - `maxHeight` — clip long screens and fade the bottom edge.
- *  - `caption` — optional caption below the image.
- *  - `label` — optional URL-bar text in the chrome.
- *  - `hover` — enable/disable the lift-on-hover motion (default: enabled).
+ *  - `maxHeight`, clip long screens and fade the bottom edge.
+ *  - `caption`, optional caption below the image.
+ *  - `label`, optional URL-bar text in the chrome.
+ *  - `hover`, enable/disable the lift-on-hover motion (default: enabled).
  *
- * Respects `prefers-reduced-motion: reduce` — the compact auto-scroll and
+ * Respects `prefers-reduced-motion: reduce`, the compact auto-scroll and
  * the hover-lift are both suppressed and the frame renders as a static image.
  */
 import { motion, useReducedMotion } from "@/lib/motion";

@@ -14,12 +14,12 @@ export const Route = createFileRoute("/work/flavorize")({
   head: () =>
     caseStudyHead({
       path: "/work/flavorize",
-      title: "Flavoriz — Culinary Recipe Platform · Case Study",
+      title: "Flavoriz, Culinary Recipe Platform · Case Study",
       description:
-        "Flavoriz recipe website design case study — a warm editorial food platform that turns curious scrollers into a cooking community with appetite-led imagery.",
-      ogTitle: "Flavoriz — Culinary Recipe Platform Case Study",
+        "Flavoriz recipe website design case study, a warm editorial food platform that turns curious scrollers into a cooking community with appetite-led imagery.",
+      ogTitle: "Flavoriz, Culinary Recipe Platform Case Study",
       ogDescription:
-        "Designing a recipe landing experience — appetite-led imagery, a confident orange accent, and a scroll that reads like a food magazine.",
+        "Designing a recipe landing experience, appetite-led imagery, a confident orange accent, and a scroll that reads like a food magazine.",
       image: landing.url,
     }),
   component: () => (<CaseStudy />),
@@ -97,7 +97,7 @@ function CaseStudy() {
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 Flavoriz is a culinary recipe platform I designed for the home cook with chef-level
-                ambition. My goal for the landing was to sell the feeling of cooking — appetite-led
+                ambition. My goal for the landing was to sell the feeling of cooking, appetite-led
                 photography, a warm-orange accent used with discipline, and a scroll that reads
                 like a food magazine rather than a recipe aggregator.
               </p>
@@ -172,7 +172,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HERO */}
+      {/* 01, HERO */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Hero & Positioning" />
@@ -185,7 +185,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  The hero leans on a single overhead shot of fresh pasta on rustic linen — no
+                  The hero leans on a single overhead shot of fresh pasta on rustic linen, no
                   overlay washes, no badges fighting for attention. "Adventure of Delicacies" uses
                   an italic orange accent on the noun, so the brand voice lives in one word
                   instead of a tagline soup.
@@ -195,7 +195,7 @@ function CaseStudy() {
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
                     "Editorial display type with selective orange emphasis",
-                    "Two clear CTAs — Explore Recipes (primary) and Get the Mobile App",
+                    "Two clear CTAs, Explore Recipes (primary) and Get the Mobile App",
                     "Search lives top-right, never blocking the photo",
                     "Three trust pillars sit just below the fold",
                   ].map((p) => (
@@ -213,7 +213,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — PILLARS */}
+      {/* 02, PILLARS */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Trust Pillars & Featured Recipe" />
@@ -229,8 +229,8 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I placed a glass card just below the hero to carry the brand promises —
-                  User-Centered, Diverse Recipes, Fun Community — paired with a compact Featured
+                  I placed a glass card just below the hero to carry the brand promises , 
+                  User-Centered, Diverse Recipes, Fun Community, paired with a compact Featured
                   Recipe widget that plays an in-place audio preview. My version of social proof
                   that skips the usual "as seen in" logo wall.
                 </p>
@@ -252,7 +252,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — BECOME A CHEF */}
+      {/* 03, BECOME A CHEF */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Become a True Chef" />
@@ -267,7 +267,7 @@ function CaseStudy() {
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   I built the value-prop section from four tiles of unequal weight. A bold orange
                   quote card anchors the row, flanked by a real-cook testimonial, a live recipe
-                  widget and a chef-kitchen photo. I used the asymmetry intentionally — it
+                  widget and a chef-kitchen photo. I used the asymmetry intentionally, it
                   mimics a magazine spread where every tile holds its own.
                 </p>
               </Reveal>
@@ -293,21 +293,21 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — FEATURED DISH */}
+      {/* 04, FEATURED DISH */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Editorial Featured Dish" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
-              One dish, one screen — full cinematic frame.
+              One dish, one screen, full cinematic frame.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I gave Mediterranean Grilled Chicken a full-width slate frame — moody backdrop,
+              I gave Mediterranean Grilled Chicken a full-width slate frame, moody backdrop,
               herb styling, salt block. I set the copy block to the right with cook-time and
               chef byline, and placed a play button top-right for the 30-second technique clip
-              — no autoplay, ever.
+             , no autoplay, ever.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -316,7 +316,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — POPULAR RECIPES */}
+      {/* 05, POPULAR RECIPES */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Popular Recipes Today" />
@@ -332,7 +332,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I designed Popular Recipes Today as a horizontal three-up carousel — Spicy
+                  I designed Popular Recipes Today as a horizontal three-up carousel, Spicy
                   Vermicelli, Classic Maltagliati, Sour & Spicy Kimchi. Each card layers title
                   over image with view-count and difficulty pills. A paginator at top-right
                   reaches the full archive without a second grid cluttering the page.
@@ -355,18 +355,18 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — COMMUNITY CTA */}
+      {/* 06, COMMUNITY CTA */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Community Conversion" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
-              "Let's Get Into Cooking." — a portrait, a chip, a CTA.
+              "Let's Get Into Cooking.", a portrait, a chip, a CTA.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I anchored the community block to a single hero portrait — a chef in his kitchen,
+              I anchored the community block to a single hero portrait, a chef in his kitchen,
               arms folded, calm. I floated a Join Our Community chip with member avatars top-right
               and mirrored the brand orange on the CTA. It became the most human moment on the
               page and the highest-converting block in the funnel.
@@ -378,7 +378,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 07 — JOURNAL */}
+      {/* 07, JOURNAL */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Culinary Journal" />
@@ -391,7 +391,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I positioned Culinary Journal as the editorial outlet — a feature card on the
+                  I positioned Culinary Journal as the editorial outlet, a feature card on the
                   left with a lush summer-cocktails hero photo, paired with two compact story
                   cards on the right. I chose a 60/40 split to keep the spread asymmetric while
                   still giving each story a clickable area large enough for thumbs.
@@ -400,7 +400,7 @@ function CaseStudy() {
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Featured story tag — STORY or TIPS — in tracked-out caps",
+                    "Featured story tag, STORY or TIPS, in tracked-out caps",
                     "Author + date stamp keeps the journalism credible",
                     "See All Articles ghost-button sits top-right",
                     "Wishlist heart available on every card",
@@ -419,7 +419,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 08 — FOOTER */}
+      {/* 08, FOOTER */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="08" label="Footer System" />
@@ -430,7 +430,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I flipped the footer palette to deep charcoal — Company, Support and Contact
+              I flipped the footer palette to deep charcoal, Company, Support and Contact
               columns on a tight grid, with the newsletter field carrying the most contrast
               so it stays the last meaningful interaction before the user leaves.
             </p>
@@ -451,7 +451,7 @@ function CaseStudy() {
                 Warm orange, soft cream, confident black.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                I used a single saturated orange as a pure accent — never the background. Off-white
+                I used a single saturated orange as a pure accent, never the background. Off-white
                 surfaces stay generous so the food photography reads as the loudest element on
                 the page. Type is a high-contrast serif/sans pair; the italic display carries
                 the brand voice.
@@ -548,15 +548,15 @@ function CaseStudy() {
             <Reveal delay={0.1}>
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Restricting orange to a single role — accent only, never background, never on
-                images — gave the palette a discipline most food sites lack. Visitors describe the
+                Restricting orange to a single role, accent only, never background, never on
+                images, gave the palette a discipline most food sites lack. Visitors describe the
                 brand as "warm and trustworthy" before they describe a single recipe.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
-                The asymmetric bento in section 03 needs a true tablet breakpoint. On 768–1024px
+                The asymmetric bento in section 03 needs a true tablet breakpoint. On 768, 1024px
                 screens the proportions collapse into a near-uniform grid, losing the magazine
                 quality. A 2x2 with one merged tile is the next iteration.
               </p>

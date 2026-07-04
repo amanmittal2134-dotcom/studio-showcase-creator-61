@@ -1,5 +1,5 @@
 /**
- * Contact "call to action" panel — mailto CTA, resume download, and quick
+ * Contact "call to action" panel, mailto CTA, resume download, and quick
  * links to LinkedIn / Behance / Instagram / phone. The visual companion to
  * the inline `<ContactForm/>`.
  */

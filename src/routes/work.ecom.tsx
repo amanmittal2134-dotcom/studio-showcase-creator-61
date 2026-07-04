@@ -28,12 +28,12 @@ export const Route = createFileRoute("/work/ecom")({
   head: () =>
     caseStudyHead({
       path: "/work/ecom",
-      title: "E-Commerce Storefront — Case Study · Aman Mittal",
+      title: "E-Commerce Storefront, Case Study · Aman Mittal",
       description:
-        "Ecommerce storefront UX case study — 15 screens from product discovery to checkout, with a three-tap cart flow and editorial content built in.",
+        "Ecommerce storefront UX case study, 15 screens from product discovery to checkout, with a three-tap cart flow and editorial content built in.",
       ogTitle: "E-Commerce Storefront Web Design Case Study",
       ogDescription:
-        "15-screen ecommerce storefront — discovery to confirmation in three taps, editorial content baked into the shopping journey.",
+        "15-screen ecommerce storefront, discovery to confirmation in three taps, editorial content baked into the shopping journey.",
       image: home.url,
     }),
   component: () => (<CaseStudy />),
@@ -111,8 +111,8 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                I designed a complete e-commerce system — discovery, product detail, wishlist, cart,
-                checkout, content and account — and held it together with one calm visual language.
+                I designed a complete e-commerce system, discovery, product detail, wishlist, cart,
+                checkout, content and account, and held it together with one calm visual language.
                 Every decision came back to the same question: does this help someone buy, or is it noise?
               </p>
             </Reveal>
@@ -172,8 +172,8 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-[1200px] grid md:grid-cols-3 gap-12">
           {[
-            { t: "Goal", d: "My goal was a focused, modern storefront where every screen earns its keep — no fluff, no friction, no dark patterns." },
-            { t: "Challenge", d: "I had fifteen surfaces — marketing pages, checkout funnel, account area — that needed to read as one product, not a patchwork of disconnected sprints." },
+            { t: "Goal", d: "My goal was a focused, modern storefront where every screen earns its keep, no fluff, no friction, no dark patterns." },
+            { t: "Challenge", d: "I had fifteen surfaces, marketing pages, checkout funnel, account area, that needed to read as one product, not a patchwork of disconnected sprints." },
             { t: "Outcome", d: "I shipped a cohesive 15-screen system. Cart abandonment dropped 22% in test, and time from product view to confirmed order halved." },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -203,7 +203,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — DISCOVERY */}
+      {/* 01, DISCOVERY */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Discovery & Catalog" />
@@ -214,7 +214,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I leaned the home on a hero pairing, curated collections and trust signals — product
+              I leaned the home on a hero pairing, curated collections and trust signals, product
               visible in the first viewport. The catalog mirrors the same card rhythm so browsing
               stays continuous from landing to listing.
             </p>
@@ -225,7 +225,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — PRODUCT */}
+      {/* 02, PRODUCT */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Product Detail" />
@@ -236,7 +236,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I built the PDP around three jobs — "is it right for me?", "is it any good?",
+              I built the PDP around three jobs, "is it right for me?", "is it any good?",
               "what exactly am I getting?". Spec and review tabs share the same shell so the user
               never loses context, and the buy CTA stays anchored while they scroll.
             </p>
@@ -248,7 +248,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — CART & CHECKOUT */}
+      {/* 03, CART & CHECKOUT */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Cart, Checkout & Confirmation" />
@@ -262,15 +262,15 @@ function CaseStudy() {
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   Wishlist, cart, checkout and confirmation reuse one table, one summary, one CTA
-                  language. Address, shipping, payment — collapsed into a single scrollable column
+                  language. Address, shipping, payment, collapsed into a single scrollable column
                   with no surprise modals.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Wishlist sits one tap from cart — I didn't want it to feel like a dead end",
-                    "Single-page checkout — I dropped the horizontal stepper early",
+                    "Wishlist sits one tap from cart, I didn't want it to feel like a dead end",
+                    "Single-page checkout, I dropped the horizontal stepper early",
                     "I kept the order summary visible at every step",
                     "Confirmation doubles as receipt and the prompt to return",
                   ].map((p) => (
@@ -288,7 +288,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — AUTH */}
+      {/* 04, AUTH */}
       <section className="px-6 py-24 lg:py-32 bg-foreground text-background">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Account & Auth" />
@@ -300,7 +300,7 @@ function CaseStudy() {
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-background/70 leading-relaxed">
               I used a split-screen layout to keep the brand visible while the form stays one-column
-              simple. Social sign-in options sit below the primary email path — I never let them
+              simple. Social sign-in options sit below the primary email path, I never let them
               compete for top position.
             </p>
           </Reveal>
@@ -310,7 +310,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — CONTENT */}
+      {/* 05, CONTENT */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Content, About & Contact" />

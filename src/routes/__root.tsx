@@ -107,12 +107,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Aman Mittal" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Aman Mittal — UI/UX Designer" },
+      { property: "og:site_name", content: "Aman Mittal, UI/UX Designer" },
       { property: "og:locale", content: "en_US" },
       { name: "google-site-verification", content: "A4iiRlB8Ka2CgKpDgbGih_3nPR5KuGyiOAuSYUngeec" },
-      { title: "Aman Mittal — UI/UX & Product Designer Portfolio" },
-      { property: "og:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
-      { name: "twitter:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
+      { title: "Aman Mittal, UI/UX & Product Designer Portfolio" },
+      { property: "og:title", content: "Aman Mittal, UI/UX & Product Designer Portfolio" },
+      { name: "twitter:title", content: "Aman Mittal, UI/UX & Product Designer Portfolio" },
       { name: "description", content: "UI/UX & Product Designer from Meerut, India. Research-driven product design across real estate, logistics, fintech, SaaS and hospitality." },
       { property: "og:description", content: "UI/UX & Product Designer from Meerut, India. Research-driven product design across real estate, logistics, fintech, SaaS and hospitality." },
       { name: "twitter:description", content: "UI/UX & Product Designer from Meerut, India. Research-driven product design across real estate, logistics, fintech, SaaS and hospitality." },
@@ -163,7 +163,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        // Blocking pre-hydration theme script — prevents a flash of the wrong
+        // Blocking pre-hydration theme script, prevents a flash of the wrong
         // theme when the user's saved or system preference is dark. Runs
         // before React hydrates and sets .dark on <html>.
         children:
@@ -207,7 +207,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           hasOccupation: [
             {
               "@type": "Occupation",
-              name: "UI/UX Designer (Freelance) — Certigo India",
+              name: "UI/UX Designer (Freelance), Certigo India",
               occupationLocation: {
                 "@type": "City",
                 name: "Meerut, Uttar Pradesh, India",
@@ -227,7 +227,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
             {
               "@type": "Occupation",
-              name: "UI/UX Designer — UpGlocal",
+              name: "UI/UX Designer, UpGlocal",
               occupationLocation: {
                 "@type": "City",
                 name: "Meerut, Uttar Pradesh, India",
@@ -348,10 +348,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "DigitalDocument",
           "@id": "https://uxaman.space/#resume",
-          name: "Aman Mittal — Resume / CV",
+          name: "Aman Mittal, Resume / CV",
           alternateName: ["Aman Mittal CV", "Aman Mittal Resume"],
           description:
-            "Downloadable resume of Aman Mittal — UI/UX & Product Designer based in Meerut, India.",
+            "Downloadable resume of Aman Mittal, UI/UX & Product Designer based in Meerut, India.",
           url: "https://uxaman.space/#contact",
           encodingFormat: "application/pdf",
           inLanguage: "en",

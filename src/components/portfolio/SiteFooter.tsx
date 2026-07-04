@@ -1,5 +1,5 @@
 /**
- * Site-wide footer — logo/tagline, contact links, in-page navigation,
+ * Site-wide footer, logo/tagline, contact links, in-page navigation,
  * social links, and the copyright line. The year is computed at render
  * time so it stays fresh without a rebuild.
  */
@@ -15,7 +15,7 @@ export function SiteFooter() {
               aman<span className="text-accent">uxui</span>
             </div>
             <p className="mt-6 max-w-sm text-background/60 text-base leading-relaxed">
-              A one-person design studio for SaaS, fintech and mobile teams — working out of Meerut, shipping worldwide.
+              A one-person design studio for SaaS, fintech and mobile teams, working out of Meerut, shipping worldwide.
             </p>
           </div>
 
@@ -68,7 +68,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-background/10 flex flex-wrap items-center justify-between gap-4 text-sm text-background/55">
-          <div>© {year} amanuxui — Product Design Portfolio of Aman Mittal</div>
+          <div>© {year} amanuxui, Product Design Portfolio of Aman Mittal</div>
           <div>Meerut · Available worldwide</div>
         </div>
       </div>

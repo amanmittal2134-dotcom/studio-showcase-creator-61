@@ -1,5 +1,5 @@
 /**
- * Searchable case studies gallery — `/work/gallery`.
+ * Searchable case studies gallery, `/work/gallery`.
  *
  * A compact, keyboard-friendly index of every internal `/work/*` case
  * study. Complements `/work` (the story-first grid) with a denser,
@@ -8,8 +8,8 @@
  *
  * State lives entirely in URL search params so links are shareable and
  * survive refresh:
- *   - `q`   — free-text query, matched against title + tags
- *   - `tag` — single tag filter (matches WorkItem.tags)
+ *   - `q`  , free-text query, matched against title + tags
+ *   - `tag`, single tag filter (matches WorkItem.tags)
  *
  * Layout:
  *   - Sticky search + tag chips at the top
@@ -38,13 +38,13 @@ export const Route = createFileRoute("/work/gallery")({
   validateSearch: zodValidator(gallerySearchSchema),
   head: () => ({
     meta: [
-      { title: "Case Studies Gallery — Search & Browse · Aman Mittal" },
+      { title: "Case Studies Gallery, Search & Browse · Aman Mittal" },
       {
         name: "description",
         content:
-          "Searchable gallery of every UI/UX case study by Aman Mittal — filter by industry, search by name, and jump straight into any /work/* page.",
+          "Searchable gallery of every UI/UX case study by Aman Mittal, filter by industry, search by name, and jump straight into any /work/* page.",
       },
-      { property: "og:title", content: "Case Studies Gallery — UI/UX Portfolio" },
+      { property: "og:title", content: "Case Studies Gallery, UI/UX Portfolio" },
       {
         property: "og:description",
         content:
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/work/gallery")({
       },
       { property: "og:url", content: "https://uxaman.space/work/gallery" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Case Studies Gallery — UI/UX Portfolio" },
+      { name: "twitter:title", content: "Case Studies Gallery, UI/UX Portfolio" },
       {
         name: "twitter:description",
         content: "Search, filter, and jump into every /work/* case study.",
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/work/gallery")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Case Studies Gallery — Aman Mittal",
+          name: "Case Studies Gallery, Aman Mittal",
           description:
             "Searchable gallery of every /work/* case study by Aman Mittal.",
           url: "https://uxaman.space/work/gallery",

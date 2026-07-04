@@ -24,10 +24,10 @@ export type FaqItem = {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     q: "How do I build a UI/UX portfolio from scratch?",
-    a: "Start with 3–5 case studies that each tell one story: the problem, your research, the design decisions, and the measurable outcome. Publish on your own domain, keep the writing tight, and lead with visuals. My guide walks through the exact structure I use for every /work page.",
+    a: "Start with 3, 5 case studies that each tell one story: the problem, your research, the design decisions, and the measurable outcome. Publish on your own domain, keep the writing tight, and lead with visuals. My guide walks through the exact structure I use for every /work page.",
     render: () => (
       <>
-        Start with three to five case studies that each tell one story — problem, research,
+        Start with three to five case studies that each tell one story, problem, research,
         design decisions, and measurable outcome. Publish on your own domain, keep the writing
         tight, and lead with visuals. My step-by-step walkthrough is in{" "}
         <Link to="/blog/how-to-write-ui-ux-case-study" className="underline decoration-accent underline-offset-4 hover:text-foreground">
@@ -47,14 +47,14 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Do you have a free UX case study template?",
-    a: "Yes — a free Figma UX case study template built around a 7-part framework (context, problem, research, ideation, design, hand-off, outcomes). Duplicate it, drop in your work, and you have a portfolio-ready page in a weekend.",
+    a: "Yes, a free Figma UX case study template built around a 7-part framework (context, problem, research, ideation, design, hand-off, outcomes). Duplicate it, drop in your work, and you have a portfolio-ready page in a weekend.",
     render: () => (
       <>
         Yes. Grab the{" "}
         <Link to="/blog/ux-case-study-template" className="underline decoration-accent underline-offset-4 hover:text-foreground">
           free Figma UX case study template
         </Link>{" "}
-        — it's the same 7-part framework (context, problem, research, ideation, design,
+       , it's the same 7-part framework (context, problem, research, ideation, design,
         hand-off, outcomes) I use for every case study on this site. Duplicate it, drop in
         your work, and you have a portfolio-ready page in a weekend.
       </>
@@ -62,11 +62,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "How long should a UX case study be?",
-    a: "Long enough to explain your thinking, short enough that a hiring manager will finish it. Aim for 800–1,500 words plus visuals — roughly a 6–10 minute read. Cut anything that doesn't move the story from problem to outcome.",
+    a: "Long enough to explain your thinking, short enough that a hiring manager will finish it. Aim for 800, 1,500 words plus visuals, roughly a 6, 10 minute read. Cut anything that doesn't move the story from problem to outcome.",
     render: () => (
       <>
         Long enough to explain your thinking, short enough that a hiring manager will finish
-        it. Aim for 800–1,500 words plus visuals — roughly a 6–10 minute read. If you're
+        it. Aim for 800, 1,500 words plus visuals, roughly a 6, 10 minute read. If you're
         cutting, start with the tools list and process diagrams; keep the decisions and the
         outcomes. See{" "}
         <Link to="/blog/ux-portfolio-mistakes" className="underline decoration-accent underline-offset-4 hover:text-foreground">
@@ -78,11 +78,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "How do I run UX research on a budget?",
-    a: "Talk to five real users, watch what they do, and write down the exact quotes. You don't need a research ops team — a Calendly link, a Loom recording, and a shared doc will get you 80% of the insight for zero budget.",
+    a: "Talk to five real users, watch what they do, and write down the exact quotes. You don't need a research ops team, a Calendly link, a Loom recording, and a shared doc will get you 80% of the insight for zero budget.",
     render: () => (
       <>
         Talk to five real users, watch what they do, and write down the exact quotes. You
-        don't need a research ops team — a Calendly link, a Loom recording, and a shared
+        don't need a research ops team, a Calendly link, a Loom recording, and a shared
         doc get you 80% of the insight for zero budget. Full playbook:{" "}
         <Link to="/blog/ux-research-on-a-budget" className="underline decoration-accent underline-offset-4 hover:text-foreground">
           UX research on a budget
@@ -104,7 +104,7 @@ export const FAQ_ITEMS: FaqItem[] = [
         </Link>{" "}
         and the{" "}
         <Link to="/blog/designer-developer-handoff" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          designer–developer handoff checklist
+          designer, developer handoff checklist
         </Link>
         .
       </>
@@ -112,12 +112,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Are you available for freelance UI/UX projects?",
-    a: "Yes — I take on a small number of remote engagements at a time from Meerut, India, working with product teams worldwide. Real estate, delivery, fintech, SaaS, and healthcare are my strongest domains.",
+    a: "Yes, I take on a small number of remote engagements at a time from Meerut, India, working with product teams worldwide. Real estate, delivery, fintech, SaaS, and healthcare are my strongest domains.",
     render: () => (
       <>
         Yes. I take on a small number of remote engagements at a time from Meerut, India,
         working with product teams worldwide. Real estate, delivery, fintech, SaaS, and
-        healthcare are the domains I've shipped in most — see{" "}
+        healthcare are the domains I've shipped in most, see{" "}
         <Link to="/work" className="underline decoration-accent underline-offset-4 hover:text-foreground">
           the case study index
         </Link>{" "}
@@ -146,7 +146,7 @@ export function Faq() {
           id="faq-heading"
           className="mt-4 text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance"
         >
-          Portfolio, case study, and process questions — answered.
+          Portfolio, case study, and process questions, answered.
         </h2>
         <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
           Common questions I get from designers writing their first case study and from

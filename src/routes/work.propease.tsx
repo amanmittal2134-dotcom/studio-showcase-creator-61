@@ -64,18 +64,18 @@ import propSubmitThanks from "@/assets/propease/property-submit-thanks.png.asset
 import rentSubmitThanks from "@/assets/propease/rent-submit-thanks.png.asset.json";
 import thankRentAgreement from "@/assets/propease/thankyou-rent-agreement.png.asset.json";
 // Shared case-study primitives (TopBar/SectionLabel/Browser/ScreenGrid/CTAFooter/Reveal)
-// come from "@/components/case-study" — imported at the top of the file.
+// come from "@/components/case-study", imported at the top of the file.
 
 export const Route = createFileRoute("/work/propease")({
   head: () =>
     caseStudyHead({
       path: "/work/propease",
-      title: "Propease — Real Estate Mobile App Case Study · Aman Mittal",
+      title: "Propease, Real Estate Mobile App Case Study · Aman Mittal",
       description:
-        "Propease real estate mobile app case study — 70+ screens for discovering, listing, renting, calculating, and signing on a single property platform.",
-      ogTitle: "Propease — Real Estate Mobile App Case Study",
+        "Propease real estate mobile app case study, 70+ screens for discovering, listing, renting, calculating, and signing on a single property platform.",
+      ogTitle: "Propease, Real Estate Mobile App Case Study",
       ogDescription:
-        "70+ screens for a real-estate app — buy, rent, post, calculate, and sign. Propease turns a messy property journey into one intuitive flow.",
+        "70+ screens for a real-estate app, buy, rent, post, calculate, and sign. Propease turns a messy property journey into one intuitive flow.",
       image: mainPage.url,
     }),
   component: () => (<CaseStudy />),
@@ -124,7 +124,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                I designed Propease as a complete real-estate platform — home discovery, property listing, rent calculation, agreement signing, and quick services. One product that covers every step without needing a second app.
+                I designed Propease as a complete real-estate platform, home discovery, property listing, rent calculation, agreement signing, and quick services. One product that covers every step without needing a second app.
               </p>
             </Reveal>
           </motion.div>
@@ -185,11 +185,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "I set out to replace the half-dozen apps people juggle when buying, renting or listing property — building one cohesive product that takes a user from first browse to signed agreement without jumping between tools.",
+              d: "I set out to replace the half-dozen apps people juggle when buying, renting or listing property, building one cohesive product that takes a user from first browse to signed agreement without jumping between tools.",
             },
             {
               t: "Challenge",
-              d: "Five user types — buyer, renter, owner, agent, service-pro — sharing 70+ screens. My job was making each flow feel purpose-built for that person, not appended to someone else's journey.",
+              d: "Five user types, buyer, renter, owner, agent, service-pro, sharing 70+ screens. My job was making each flow feel purpose-built for that person, not appended to someone else's journey.",
             },
             {
               t: "Outcome",
@@ -223,7 +223,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — AUTH */}
+      {/* 01, AUTH */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Onboarding & Auth" />
@@ -236,7 +236,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Most property apps demand KYC before showing you anything useful. I flipped that — browse freely,
+                  Most property apps demand KYC before showing you anything useful. I flipped that, browse freely,
                   authenticate only when you act. Sign-up, OTP, password recovery and reset all share
                   one rhythmic, four-step pattern.
                 </p>
@@ -244,7 +244,7 @@ function CaseStudy() {
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Browse first — sign up only at the moment of real intent",
+                    "Browse first, sign up only at the moment of real intent",
                     "OTP verification with auto-paste and resend timer",
                     "Forget → Reset → Update password as one unified flow",
                     "Single registration popup, contextual triggers",
@@ -263,7 +263,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — DISCOVERY */}
+      {/* 02, DISCOVERY */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Discovery & Browsing" />
@@ -304,7 +304,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — PROPERTY DETAIL */}
+      {/* 03, PROPERTY DETAIL */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Property Detail" />
@@ -315,7 +315,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I structured the detail screen as a long, scannable read — hero gallery up top, then key specs, amenities, and neighbourhood context, with a sticky CTA that follows you down the page. Photos and videos open into full lightboxes. When a property has no photos yet, the empty state says why rather than leaving a blank hole.
+              I structured the detail screen as a long, scannable read, hero gallery up top, then key specs, amenities, and neighbourhood context, with a sticky CTA that follows you down the page. Photos and videos open into full lightboxes. When a property has no photos yet, the empty state says why rather than leaving a blank hole.
             </p>
           </Reveal>
 
@@ -325,7 +325,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — POST PROPERTY */}
+      {/* 04, POST PROPERTY */}
       <section className="px-6 py-24 lg:py-32 bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
@@ -337,7 +337,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-background/70 leading-relaxed">
-                I split listing into five bite-sized steps — basics, features, location, media, documents — each gated by a clear progress indicator. Drafts save automatically. An owner can publish in one sitting or return the next morning and pick up exactly where they left off.
+                I split listing into five bite-sized steps, basics, features, location, media, documents, each gated by a clear progress indicator. Drafts save automatically. An owner can publish in one sitting or return the next morning and pick up exactly where they left off.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -361,7 +361,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — TOOLS */}
+      {/* 05, TOOLS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Rent Calculator & Agreements" />
@@ -374,14 +374,14 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I built a rent calculator so tenants can plan their budget before shortlisting, and an agreement builder that generates a clean draft straight from the listing — preview it in-app, adjust the details, sign. No PDFs bouncing around over email.
+                  I built a rent calculator so tenants can plan their budget before shortlisting, and an agreement builder that generates a clean draft straight from the listing, preview it in-app, adjust the details, sign. No PDFs bouncing around over email.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
                     "Rent calculator with monthly breakdown",
-                    "One-tap agreement generation — pulls details from the listing automatically",
+                    "One-tap agreement generation, pulls details from the listing automatically",
                     "In-app preview before signing",
                     "Confirmation screen that treats the milestone as worth celebrating",
                   ].map((p) => (
@@ -399,18 +399,18 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — PROJECTS & SERVICES */}
+      {/* 06, PROJECTS & SERVICES */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Projects & Quick Services" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              Beyond a transaction — a relationship.
+              Beyond a transaction, a relationship.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              New project launches and on-demand home services sit one tab away from the main flow. I carried the same card language throughout — discover, request, confirm — so nothing in the product feels like a separate app bolted on.
+              New project launches and on-demand home services sit one tab away from the main flow. I carried the same card language throughout, discover, request, confirm, so nothing in the product feels like a separate app bolted on.
             </p>
           </Reveal>
           <div className="mt-14">
@@ -419,7 +419,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 07 — ACCOUNT */}
+      {/* 07, ACCOUNT */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Account, Profile & Support" />
@@ -432,7 +432,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Profile, professional details and address are collected progressively — surfacing at the moment they matter, never before. Messages, FAQ and Contact form a calm support
+                  Profile, professional details and address are collected progressively, surfacing at the moment they matter, never before. Messages, FAQ and Contact form a calm support
                   trio for any moment of doubt.
                 </p>
               </Reveal>
@@ -454,7 +454,7 @@ function CaseStudy() {
                 One language across 70 screens.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                I chose a teal-led palette, an 8-point spacing grid, and one type ramp to hold the app together as flows diverge. Cards, bottom sheets, filter chips and CTAs all derive from the same primitives — so adding a new screen never breaks the visual rhythm.
+                I chose a teal-led palette, an 8-point spacing grid, and one type ramp to hold the app together as flows diverge. Cards, bottom sheets, filter chips and CTAs all derive from the same primitives, so adding a new screen never breaks the visual rhythm.
               </p>
             </Reveal>
             <div className="grid grid-cols-2 gap-6">
@@ -482,7 +482,7 @@ function CaseStudy() {
 
       <CTAFooter
         heading="Real estate is anxious. The app shouldn't be."
-        body="Propease showed me that a product's complexity doesn't have to show. The win wasn't the screen count — it was five different user types reaching exactly the right place without ever feeling lost."
+        body="Propease showed me that a product's complexity doesn't have to show. The win wasn't the screen count, it was five different user types reaching exactly the right place without ever feeling lost."
       />
     </PageShell>
   );

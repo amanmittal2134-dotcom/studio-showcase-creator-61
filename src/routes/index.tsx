@@ -34,13 +34,13 @@ const SiteFooter = lazy(() => import("@/components/portfolio/SiteFooter").then(m
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "UI/UX Portfolio — Aman Mittal, Product Designer (Meerut, India)" },
-      { name: "description", content: "UI/UX portfolio of Aman Mittal — product designer in Meerut, India, working remotely with SaaS, fintech, real-estate, delivery and healthcare teams. 15 case studies + design blog." },
-      { property: "og:title", content: "UI/UX Portfolio — Aman Mittal, Product Designer (Meerut, India)" },
+      { title: "UI/UX Portfolio, Aman Mittal, Product Designer (Meerut, India)" },
+      { name: "description", content: "UI/UX portfolio of Aman Mittal, product designer in Meerut, India, working remotely with SaaS, fintech, real-estate, delivery and healthcare teams. 15 case studies + design blog." },
+      { property: "og:title", content: "UI/UX Portfolio, Aman Mittal, Product Designer (Meerut, India)" },
       { property: "og:description", content: "Product design case studies across real estate, delivery, fintech, SaaS and healthcare. Based in India, working remotely worldwide." },
       { property: "og:url", content: "https://uxaman.space/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "UI/UX Portfolio — Aman Mittal, Product Designer" },
+      { name: "twitter:title", content: "UI/UX Portfolio, Aman Mittal, Product Designer" },
       { name: "twitter:description", content: "15 case studies + a design blog from Aman Mittal, a product designer based in Meerut, India." },
     ],
     links: [
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": "https://uxaman.space/#website",
-          name: "Aman Mittal — UI/UX Designer",
+          name: "Aman Mittal, UI/UX Designer",
           alternateName: "Aman Mittal Portfolio",
           url: "https://uxaman.space",
           inLanguage: "en",

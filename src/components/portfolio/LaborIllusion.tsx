@@ -3,7 +3,7 @@
  *
  * Given a list of `{ label, ms }` steps, advances through them on a real
  * timer while `active` is true. Renders a checklist with the active row
- * pulsing and completed rows checked off — used during login, case-study
+ * pulsing and completed rows checked off, used during login, case-study
  * navigation, and page loading to give the user something concrete to
  * watch while a request is in flight.
  */

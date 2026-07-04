@@ -8,7 +8,7 @@
  * that gives crawlers a direct, keyword-rich path into `/work` (the
  * case-study index + three flagship case studies) and `/blog` (three
  * flagship posts). Every anchor uses TanStack's `<Link>` so preloading
- * + SPA nav still work — no `<a href>` interpolation.
+ * + SPA nav still work, no `<a href>` interpolation.
  *
  * Keep this block above the fold on tall viewports; search snippets
  * often pull from the first ~200 words after the H1.
@@ -17,16 +17,16 @@ import { Link } from "@tanstack/react-router";
 
 const WORK_LINKS = [
   { to: "/work", label: "All case studies", desc: "Fifteen shipped projects across product, web and mobile." },
-  { to: "/work/propease", label: "Propease — real-estate app", desc: "Seventy-screen MVP covering buyers, renters, owners and agents." },
-  { to: "/work/orderuk", label: "OrderUK — food delivery", desc: "Ordering and courier ops for a delivery service that had outgrown its old app." },
-  { to: "/work/fastpay", label: "Fastpay — fintech", desc: "A consumer wallet with the kind of guardrails a regulator would nod at." },
+  { to: "/work/propease", label: "Propease, real-estate app", desc: "Seventy-screen MVP covering buyers, renters, owners and agents." },
+  { to: "/work/orderuk", label: "OrderUK, food delivery", desc: "Ordering and courier ops for a delivery service that had outgrown its old app." },
+  { to: "/work/fastpay", label: "Fastpay, fintech", desc: "A consumer wallet with the kind of guardrails a regulator would nod at." },
 ] as const;
 
 const BLOG_LINKS = [
   { to: "/blog", label: "Design writing", desc: "Short pieces on portfolios, case studies and design systems." },
-  { to: "/blog/how-to-write-ui-ux-case-study", label: "How to write a UI/UX case study", desc: "The structure I use — the one recruiters actually finish." },
+  { to: "/blog/how-to-write-ui-ux-case-study", label: "How to write a UI/UX case study", desc: "The structure I use, the one recruiters actually finish." },
   { to: "/blog/ux-case-study-template", label: "UX case study template", desc: "The exact outline behind every /work page here. Free Figma file." },
-  { to: "/blog/figma-design-system-guide", label: "Figma design system guide", desc: "Tokens, components, handoff — one file, no drama." },
+  { to: "/blog/figma-design-system-guide", label: "Figma design system guide", desc: "Tokens, components, handoff, one file, no drama." },
 ] as const;
 
 export function SeoIntro() {
@@ -45,7 +45,7 @@ export function SeoIntro() {
             id="ux-portfolio-heading"
             className="mt-4 text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance"
           >
-            A UI/UX product designer's portfolio — case studies, process, and things I've written along the way.
+            A UI/UX product designer's portfolio, case studies, process, and things I've written along the way.
           </h2>
           <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
             I'm <strong className="text-foreground font-medium">Aman Mittal</strong>. I design
@@ -55,7 +55,7 @@ export function SeoIntro() {
               15 case studies
             </Link>{" "}
             from real estate, food delivery, fintech, SaaS, healthcare and hospitality
-            projects — plus a{" "}
+            projects, plus a{" "}
             <Link to="/blog" className="underline decoration-accent underline-offset-4 hover:text-foreground">
               small design blog
             </Link>{" "}

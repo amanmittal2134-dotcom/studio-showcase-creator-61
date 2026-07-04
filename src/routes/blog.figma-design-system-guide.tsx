@@ -72,7 +72,7 @@ function DesignSystemPage() {
           <Section id="start-small" title="Ship a system on day one, not day ninety">
             <p>
               The first version should fit on a single Figma page. Color tokens, a type
-              ramp, a spacing scale, and three components — Button, Input, Card. If a
+              ramp, a spacing scale, and three components, Button, Input, Card. If a
               working screen can&rsquo;t be built from those primitives, it isn&rsquo;t a system
               yet. It&rsquo;s a wishlist waiting for a designer to reject it.
             </p>
@@ -86,10 +86,10 @@ function DesignSystemPage() {
               debt the moment it lands.
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Color — a primitive scale (gray.50–950) plus semantic tokens (bg, fg, border, accent). Semantic is what components reference.</li>
-              <li>Spacing — a 4px base scale: 4, 8, 12, 16, 24, 32, 48, 64. Any &ldquo;in-between&rdquo; value is a smell.</li>
-              <li>Radius — three values, total. More than that is decoration pretending to be structure.</li>
-              <li>Type — a six-step ramp with one line-height function. Not one per weight.</li>
+              <li>Color, a primitive scale (gray.50, 950) plus semantic tokens (bg, fg, border, accent). Semantic is what components reference.</li>
+              <li>Spacing, a 4px base scale: 4, 8, 12, 16, 24, 32, 48, 64. Any &ldquo;in-between&rdquo; value is a smell.</li>
+              <li>Radius, three values, total. More than that is decoration pretending to be structure.</li>
+              <li>Type, a six-step ramp with one line-height function. Not one per weight.</li>
             </ul>
             <p>
               Components are then variants of one thing, not five separate things. A single
@@ -101,7 +101,7 @@ function DesignSystemPage() {
           <Section id="naming" title="Names your engineers can grep">
             <p>
               Component and token names end up in code, verbatim. Match the engineering
-              convention from day one — kebab-case tokens, PascalCase components,
+              convention from day one, kebab-case tokens, PascalCase components,
               slash-based Figma hierarchy that maps cleanly to folder paths. Rename once,
               at the start; it&rsquo;s free. Rename later and every consumer breaks.
             </p>
@@ -128,7 +128,7 @@ function DesignSystemPage() {
           <Section id="next" title="What to add second">
             <p>
               Once Button, Input, and Card are stable, the next three should be Form
-              Field, Modal, and Toast — in that order. They&rsquo;re the components every
+              Field, Modal, and Toast, in that order. They&rsquo;re the components every
               product ends up needing, and the ones most consistently reinvented in
               slightly wrong ways when a system doesn&rsquo;t own them.
             </p>
@@ -138,8 +138,8 @@ function DesignSystemPage() {
             heading="Design systems in the wild"
             lead="These case studies show the tokens, components and hand-off patterns from this guide applied on real product engagements."
             cases={[
-              { slug: "advatek", industry: "Hardware Brand · Web", title: "Advatek — pro lighting brand & web", blurb: "Component library, product-catalogue tokens and a marketing-site hand-off in one Figma file." },
-              { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "System-driven marketing site — tokens, variables and component states shared with engineering." },
+              { slug: "advatek", industry: "Hardware Brand · Web", title: "Advatek, pro lighting brand & web", blurb: "Component library, product-catalogue tokens and a marketing-site hand-off in one Figma file." },
+              { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "System-driven marketing site, tokens, variables and component states shared with engineering." },
               { slug: "visionhub", industry: "HR SaaS · Web", title: "Vision Hub HR dashboard", blurb: "Data-heavy admin UI built on a small, opinionated system of tables, filters and modals." },
             ]}
           />

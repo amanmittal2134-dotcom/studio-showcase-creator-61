@@ -30,12 +30,12 @@ export const Route = createFileRoute("/work/snapbuzz")({
   head: () =>
     caseStudyHead({
       path: "/work/snapbuzz",
-      title: "Snapbuzz — Social Mobile App Case Study · Aman Mittal",
+      title: "Snapbuzz, Social Mobile App Case Study · Aman Mittal",
       description:
-        "Snapbuzz social mobile app UX case study — 16 screens where stories, conversations, and creators come together in one effortless feed.",
-      ogTitle: "Snapbuzz — Social Mobile App Case Study",
+        "Snapbuzz social mobile app UX case study, 16 screens where stories, conversations, and creators come together in one effortless feed.",
+      ogTitle: "Snapbuzz, Social Mobile App Case Study",
       ogDescription:
-        "Onboarding to chat — designing a social mobile app that feels alive across 16 screens and one cohesive design system.",
+        "Onboarding to chat, designing a social mobile app that feels alive across 16 screens and one cohesive design system.",
       image: homeScreen.url,
     }),
   component: () => (<CaseStudy />),
@@ -79,7 +79,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-                Snapbuzz is a mobile-first social platform where stories, posts and conversations live side by side. My brief was to bring back the pleasure of scrolling — and kill the noise that makes every other feed exhausting.
+                Snapbuzz is a mobile-first social platform where stories, posts and conversations live side by side. My brief was to bring back the pleasure of scrolling, and kill the noise that makes every other feed exhausting.
               </p>
             </Reveal>
           </motion.div>
@@ -141,11 +141,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "I wanted to build a social experience centred on actual connection — stories, conversations, creator-led discovery — without the dopamine-trap patterns that make legacy platforms feel hollow.",
+              d: "I wanted to build a social experience centred on actual connection, stories, conversations, creator-led discovery, without the dopamine-trap patterns that make legacy platforms feel hollow.",
             },
             {
               t: "Challenge",
-              d: "Stories, feed, chat, search, notifications, profile — five distinct surfaces I had to weave into one coherent product. The risk was ending up with a collage of features instead.",
+              d: "Stories, feed, chat, search, notifications, profile, five distinct surfaces I had to weave into one coherent product. The risk was ending up with a collage of features instead.",
             },
             {
               t: "Outcome",
@@ -179,7 +179,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — ONBOARDING */}
+      {/* 01, ONBOARDING */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Onboarding" />
@@ -192,14 +192,14 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I designed the splash and onboarding sequence to set the tone immediately — warm gradients, confident type, no friction. Sign-up is one form, three fields, one tap. The success state I treated as a celebration, not a dead end.
+                  I designed the splash and onboarding sequence to set the tone immediately, warm gradients, confident type, no friction. Sign-up is one form, three fields, one tap. The success state I treated as a celebration, not a dead end.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Single-screen onboarding — I used progressive disclosure so it never feels long",
-                    "Social sign-in collapsed below the primary email field — present but not distracting",
+                    "Single-screen onboarding, I used progressive disclosure so it never feels long",
+                    "Social sign-in collapsed below the primary email field, present but not distracting",
                     "Success screen doubles as the CTA that launches them into the feed",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
@@ -226,7 +226,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — FEED */}
+      {/* 02, FEED */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="The Feed" />
@@ -253,7 +253,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I paired an ephemeral story strip with a content-dense post feed. Posts are tall, image-led cards — I gave them breathing room without burying the action buttons. Likes, comments and shares are one tap away.
+                  I paired an ephemeral story strip with a content-dense post feed. Posts are tall, image-led cards, I gave them breathing room without burying the action buttons. Likes, comments and shares are one tap away.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -278,7 +278,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — DISCOVERY */}
+      {/* 03, DISCOVERY */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Discovery & Posts" />
@@ -289,7 +289,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I designed Discovery as a visual-first grid — posts, people and tags share the same canvas. Search collapses into a sticky pill at the top once you scroll. No separate search tab.
+              I designed Discovery as a visual-first grid, posts, people and tags share the same canvas. Search collapses into a sticky pill at the top once you scroll. No separate search tab.
             </p>
           </Reveal>
 
@@ -309,7 +309,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — CHAT */}
+      {/* 04, CHAT */}
       <section className="px-6 py-24 lg:py-32 bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
@@ -321,7 +321,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-background/70 leading-relaxed">
-                I built the messages list and conversation views on a tight typographic system — bubble radii, timestamps and reaction affordances all derive from the same 4px grid. Read receipts, typing states and attachments enter with spring motion.
+                I built the messages list and conversation views on a tight typographic system, bubble radii, timestamps and reaction affordances all derive from the same 4px grid. Read receipts, typing states and attachments enter with spring motion.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -355,7 +355,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — PROFILE & SETTINGS */}
+      {/* 05, PROFILE & SETTINGS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Profile · Notifications · Settings" />
@@ -363,12 +363,12 @@ function CaseStudy() {
             <div className="lg:col-span-5">
               <Reveal>
                 <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                  Profile, notifications, settings — each with a clear job.
+                  Profile, notifications, settings, each with a clear job.
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I built Profile around a 3-column post grid with a sticky meta header. Settings groups by intent — Account, Privacy, Notifications — in one consistent list pattern. Notifications cluster by recency, with high-signal events surfaced first.
+                  I built Profile around a 3-column post grid with a sticky meta header. Settings groups by intent, Account, Privacy, Notifications, in one consistent list pattern. Notifications cluster by recency, with high-signal events surfaced first.
                 </p>
               </Reveal>
             </div>
@@ -399,7 +399,7 @@ function CaseStudy() {
                 One token set. Sixteen screens. No drift.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                I kept the system deliberately small and opinionated — three type sizes for body, a single accent gradient, a 4px spatial grid. Every component, from action sheets to story rings, derives from those primitives.
+                I kept the system deliberately small and opinionated, three type sizes for body, a single accent gradient, a 4px spatial grid. Every component, from action sheets to story rings, derives from those primitives.
               </p>
             </Reveal>
             <div className="space-y-6">
@@ -466,13 +466,13 @@ function CaseStudy() {
             <Reveal delay={0.1}>
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Locking the system early — type ramp, colour, spacing — meant every new screen slotted in without re-litigating fundamentals. The 4px grid kept dense surfaces like chat and notifications calm rather than crowded.
+                Locking the system early, type ramp, colour, spacing, meant every new screen slotted in without re-litigating fundamentals. The 4px grid kept dense surfaces like chat and notifications calm rather than crowded.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
-                I'd prototype motion alongside the static screens rather than after. Story-open, post-detail, chat-bubble entry — each only revealed their cadence when wired in code. A motion spec running in parallel would have cut that loop by at least a week.
+                I'd prototype motion alongside the static screens rather than after. Story-open, post-detail, chat-bubble entry, each only revealed their cadence when wired in code. A motion spec running in parallel would have cut that loop by at least a week.
               </p>
             </Reveal>
           </div>
@@ -489,7 +489,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-background/70 max-w-xl mx-auto">
-              I take on a small number of product collaborations each quarter — mobile, web, whatever the problem needs. Currently booking 2026 projects.
+              I take on a small number of product collaborations each quarter, mobile, web, whatever the problem needs. Currently booking 2026 projects.
             </p>
           </Reveal>
           <Reveal delay={0.2}>

@@ -21,7 +21,7 @@ import { ease } from "@/components/case-study/tokens";
 const auroraFaq: { q: string; a: string }[] = [
   {
     q: "What was the core problem with the original Aurora product?",
-    a: "A sprawling toolset with no clear entry point — new users couldn't tell what Aurora actually did in the first 30 seconds, so activation stalled.",
+    a: "A sprawling toolset with no clear entry point, new users couldn't tell what Aurora actually did in the first 30 seconds, so activation stalled.",
   },
   {
     q: "How long did the redesign take?",
@@ -37,7 +37,7 @@ const auroraFaq: { q: string; a: string }[] = [
   },
   {
     q: "Is the design system reusable on other products?",
-    a: "Yes — it's token-driven in Figma variables and mirrored 1:1 in code, so the same primitives can be re-skinned for adjacent products without rebuilding components.",
+    a: "Yes, it's token-driven in Figma variables and mirrored 1:1 in code, so the same primitives can be re-skinned for adjacent products without rebuilding components.",
   },
 ];
 
@@ -45,12 +45,12 @@ export const Route = createFileRoute("/work/aurora")({
   head: () => {
     const base = caseStudyHead({
       path: "/work/aurora",
-      title: "Aurora AI — Design Platform Case Study · Aman Mittal",
+      title: "Aurora AI, Design Platform Case Study · Aman Mittal",
       description:
-        "Aurora AI design case study — turning a sprawling AI toolset into one focused dark-mode SaaS: research, IA, pricing, and a measurable activation lift.",
-      ogTitle: "Aurora AI — AI Design Platform Case Study",
+        "Aurora AI design case study, turning a sprawling AI toolset into one focused dark-mode SaaS: research, IA, pricing, and a measurable activation lift.",
+      ogTitle: "Aurora AI, AI Design Platform Case Study",
       ogDescription:
-        "End-to-end AI SaaS product design — research, IA, dark UI system, pricing page, and a measurable conversion lift for an AI design platform.",
+        "End-to-end AI SaaS product design, research, IA, dark UI system, pricing page, and a measurable conversion lift for an AI design platform.",
       image: landing.url,
     });
     return {
@@ -204,7 +204,7 @@ function CaseStudy() {
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 Aurora is an AI-powered SaaS platform that helps creative teams ideate, adapt
-                and ship design at speed. I redesigned the entire end-to-end product — from a
+                and ship design at speed. I redesigned the entire end-to-end product, from a
                 cluttered tool grid into one focused dark-mode flow with measurable activation
                 and retention lift.
               </p>
@@ -217,7 +217,7 @@ function CaseStudy() {
             transition={{ duration: 1.0, delay: 0.3, ease }}
             className="mt-16"
           >
-            <Browser src={automateImg.url} alt="Aurora AI marketing site hero" caption="Aurora AI — hero & primary value prop." maxHeight={720} />
+            <Browser src={automateImg.url} alt="Aurora AI marketing site hero" caption="Aurora AI, hero & primary value prop." maxHeight={720} />
           </motion.div>
         </div>
       </section>
@@ -255,8 +255,8 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-7 space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p>
-              Aurora's original site was a wall of features — ideation, adaptation, multi-format
-              export, revisions — each presented like a separate app. Visitors weren't converting
+              Aurora's original site was a wall of features, ideation, adaptation, multi-format
+              export, revisions, each presented like a separate app. Visitors weren't converting
               because the value proposition got buried under capability lists.
             </p>
             <p>
@@ -349,7 +349,7 @@ function CaseStudy() {
             {[
               {
                 t: "Trust before features",
-                d: "Designers wouldn't read the feature list until they saw a number — clients served, projects shipped, time saved. Proof first, capability second.",
+                d: "Designers wouldn't read the feature list until they saw a number, clients served, projects shipped, time saved. Proof first, capability second.",
               },
                 {
                 t: "Outcomes, not verbs",
@@ -381,7 +381,7 @@ function CaseStudy() {
                 <span className="text-[oklch(0.65_0.20_35)]">"</span>
               </p>
               <footer className="mt-6 text-sm text-muted-foreground">
-                — Senior designer, agency, 8 yrs experience
+               , Senior designer, agency, 8 yrs experience
               </footer>
             </blockquote>
           </Reveal>
@@ -438,7 +438,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* DESIGN — HERO */}
+      {/* DESIGN, HERO */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Above the Fold" />
@@ -450,7 +450,7 @@ function CaseStudy() {
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
               The hero earns the next scroll. A two-line confident statement, a 60-character
-              proof line, and a single primary action — flanked by a social-proof pill that
+              proof line, and a single primary action, flanked by a social-proof pill that
               quietly validates the brand.
             </p>
           </Reveal>
@@ -458,13 +458,13 @@ function CaseStudy() {
             <Slice
               src={heroSlice.url}
               alt="Aurora AI hero section"
-              caption="Hero — 'Automate Intelligence. Accelerate Growth.' with a single primary CTA."
+              caption="Hero, 'Automate Intelligence. Accelerate Growth.' with a single primary CTA."
             />
           </div>
         </div>
       </section>
 
-      {/* DESIGN — FEATURE GRID */}
+      {/* DESIGN, FEATURE GRID */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Designed for Designers" />
@@ -474,13 +474,13 @@ function CaseStudy() {
                 Four cards. Four outcomes. Zero jargon.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                I cut 14 feature blocks down to a 2×2 grid of the only capabilities that research said mattered — instant ideation, smart adaptability, multi-format export, and fluid revision workflows. Each card opens with a verb and ends with a benefit.
+                I cut 14 feature blocks down to a 2×2 grid of the only capabilities that research said mattered, instant ideation, smart adaptability, multi-format export, and fluid revision workflows. Each card opens with a verb and ends with a benefit.
               </p>
               <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                 {[
                   "Card titles use outcome language, not feature labels",
                   "Icon-led affordance; every card is clickable to its detail page",
-                  "Equal visual weight — no false hierarchy between capabilities",
+                  "Equal visual weight, no false hierarchy between capabilities",
                   "Body copy capped at 14 words to force clarity",
                 ].map((p) => (
                   <li key={p} className="flex gap-3">
@@ -493,14 +493,14 @@ function CaseStudy() {
               <Slice
                 src={featuresSlice.url}
                 alt="Aurora AI feature grid"
-                caption="Feature grid — Instant Ideation · Smart Adaptability · Multi-Format Export · Painless Revisions."
+                caption="Feature grid, Instant Ideation · Smart Adaptability · Multi-Format Export · Painless Revisions."
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* DESIGN — PROOF / NUMBERS */}
+      {/* DESIGN, PROOF / NUMBERS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Proof" />
@@ -512,7 +512,7 @@ function CaseStudy() {
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
               An animated counter band sits between the feature grid and the pricing
-              decision — establishing scale (2014 · 304 · 189 · 12) before asking for a
+              decision, establishing scale (2014 · 304 · 189 · 12) before asking for a
               card. Avatar clusters add the human texture that pure numbers can't.
             </p>
           </Reveal>
@@ -520,13 +520,13 @@ function CaseStudy() {
             <Slice
               src={proofSlice.url}
               alt="Aurora AI proof and stats section"
-              caption="Proof band — establishment year, projects launched, satisfied clients, projects in flight."
+              caption="Proof band, establishment year, projects launched, satisfied clients, projects in flight."
             />
           </div>
         </div>
       </section>
 
-      {/* DESIGN — PRICING */}
+      {/* DESIGN, PRICING */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="08" label="Pricing" />
@@ -536,7 +536,7 @@ function CaseStudy() {
                 Three plans. One obvious choice.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                The Pro card is intentionally lifted, glowing, slightly oversized — a
+                The Pro card is intentionally lifted, glowing, slightly oversized, a
                 gentle directorial nudge without dark-pattern coercion. Free and Team
                 still feel respected, not punished.
               </p>
@@ -557,14 +557,14 @@ function CaseStudy() {
               <Slice
                 src={pricingSlice.url}
                 alt="Aurora AI pricing table"
-                caption="Pricing — Free · Pro (highlighted) · Team, with monthly/yearly toggle."
+                caption="Pricing, Free · Pro (highlighted) · Team, with monthly/yearly toggle."
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* DESIGN — FAQ + FINAL CTA */}
+      {/* DESIGN, FAQ + FINAL CTA */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="09" label="Objection Handling & Close" />
@@ -577,19 +577,19 @@ function CaseStudy() {
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
               The FAQ section absorbs the five most-asked support questions from the
               previous site. The final CTA band restates the value in seven words and
-              repeats the primary action — last chance, low friction.
+              repeats the primary action, last chance, low friction.
             </p>
           </Reveal>
           <div className="mt-14 grid md:grid-cols-2 gap-8">
             <Slice
               src={faqSlice.url}
               alt="Aurora AI frequently asked questions"
-              caption="FAQ — five accordion items, answers under 30 words each."
+              caption="FAQ, five accordion items, answers under 30 words each."
             />
             <Slice
               src={finalSlice.url}
               alt="Aurora AI final call to action"
-              caption="Final CTA — 'Ready to Design Smarter?' with a single Get Started button."
+              caption="Final CTA, 'Ready to Design Smarter?' with a single Get Started button."
             />
           </div>
 
@@ -625,7 +625,7 @@ function CaseStudy() {
               <p className="mt-6 text-background/70 leading-relaxed">
                 A token-driven system built in Figma variables, mirrored 1:1 in code. Two
                 semantic surfaces, one accent, three elevation tiers. Motion uses a single
-                spring (220/22) and one fade-up curve — discipline that lets the brand feel
+                spring (220/22) and one fade-up curve, discipline that lets the brand feel
                 like one product across every screen.
               </p>
             </Reveal>
@@ -705,10 +705,10 @@ function CaseStudy() {
             <blockquote className="mt-20 mx-auto max-w-3xl text-center">
               <p className="text-2xl md:text-3xl font-medium tracking-tight leading-snug text-balance">
                 "We finally have one site we can point at without apologising. The product
-                hadn't changed — the story did."
+                hadn't changed, the story did."
               </p>
               <footer className="mt-6 text-sm text-muted-foreground">
-                — Head of Product, Aurora AI
+               , Head of Product, Aurora AI
               </footer>
             </blockquote>
           </Reveal>
@@ -731,7 +731,7 @@ function CaseStudy() {
           <Reveal delay={0.2}>
             <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
               The category screams for attention. Aurora's lift came from doing less, in a
-              quieter voice — one headline, one promise, four outcomes, three plans,
+              quieter voice, one headline, one promise, four outcomes, three plans,
               one button. Discipline is the new differentiation.
             </p>
           </Reveal>

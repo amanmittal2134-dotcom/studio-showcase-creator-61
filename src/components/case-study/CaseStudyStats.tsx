@@ -1,5 +1,5 @@
 /**
- * CaseStudyStats — realtime like & view counters shown in the case-study TopBar.
+ * CaseStudyStats, realtime like & view counters shown in the case-study TopBar.
  *
  * On mount:
  *  - Reads the current row for `slug` from `case_study_stats`.

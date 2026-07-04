@@ -14,12 +14,12 @@ export const Route = createFileRoute("/work/chaufer")({
   head: () =>
     caseStudyHead({
       path: "/work/chaufer",
-      title: "Chaufer Riyadh — Premium Chauffeur Service · Case Study",
+      title: "Chaufer Riyadh, Premium Chauffeur Service · Case Study",
       description:
-        "Chaufer Riyadh luxury chauffeur website design case study — an editorial single-scroll landing built to convert affluent travellers and corporate fleets.",
-      ogTitle: "Chaufer Riyadh — Premium Chauffeur Landing Case Study",
+        "Chaufer Riyadh luxury chauffeur website design case study, an editorial single-scroll landing built to convert affluent travellers and corporate fleets.",
+      ogTitle: "Chaufer Riyadh, Premium Chauffeur Landing Case Study",
       ogDescription:
-        "Designing a premium chauffeur landing page — booking widget as brand statement, editorial rhythm, quiet luxury for a Riyadh audience.",
+        "Designing a premium chauffeur landing page, booking widget as brand statement, editorial rhythm, quiet luxury for a Riyadh audience.",
       image: landing.url,
     }),
   component: () => (<CaseStudy />),
@@ -98,7 +98,7 @@ function CaseStudy() {
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 Chaufer is a premium chauffeur service operating across Riyadh and the wider
-                Kingdom. I reframed private hire as a hospitality brand —
+                Kingdom. I reframed private hire as a hospitality brand , 
                 quiet luxury, vetted drivers, and a booking widget that gets out of the way the
                 moment a guest knows where they're going.
               </p>
@@ -144,7 +144,7 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "Position Chaufer above the rideshare crowd as a true hospitality brand — earning premium pricing without ever looking like an airport black-car page from 2009.",
+              d: "Position Chaufer above the rideshare crowd as a true hospitality brand, earning premium pricing without ever looking like an airport black-car page from 2009.",
             },
             {
               t: "Challenge",
@@ -182,7 +182,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HERO */}
+      {/* 01, HERO */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Hero & Booking Widget" />
@@ -196,7 +196,7 @@ function CaseStudy() {
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   I paired a single dusk shot of a black sedan against the Riyadh skyline with a four-field booking widget overlaid bottom-left. No "starting from"
-                  pricing, no rotating offers — just pickup, drop-off, date, time, and a confident
+                  pricing, no rotating offers, just pickup, drop-off, date, time, and a confident
                   Book Now CTA in warm gold.
                 </p>
               </Reveal>
@@ -204,7 +204,7 @@ function CaseStudy() {
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
                     "Editorial display type with restrained gold accent",
-                    "Sticky four-field booking widget — pickup, drop-off, date, time",
+                    "Sticky four-field booking widget, pickup, drop-off, date, time",
                     "Trust line under the CTA: vetted chauffeurs, fixed fares",
                     "Bilingual toggle (EN / AR) lives top-right, never the photo",
                   ].map((p) => (
@@ -222,7 +222,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — SERVICES */}
+      {/* 02, SERVICES */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Service Pillars" />
@@ -238,7 +238,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I placed a four-up service row just below the hero — Airport Transfer, Hourly Hire, Corporate Fleet, and City-to-City. Each card carries a quiet line icon, a one-sentence value, and a chevron to its full detail page. No upsells, no starting-from prices.
+                  I placed a four-up service row just below the hero, Airport Transfer, Hourly Hire, Corporate Fleet, and City-to-City. Each card carries a quiet line icon, a one-sentence value, and a chevron to its full detail page. No upsells, no starting-from prices.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -258,7 +258,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — FLEET */}
+      {/* 03, FLEET */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="The Fleet" />
@@ -271,7 +271,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  Business, Executive, and First — Mercedes E-Class, S-Class, and a Maybach
+                  Business, Executive, and First, Mercedes E-Class, S-Class, and a Maybach
                   alternative. Each tile shows a real interior photograph, capacity, luggage, and
                   the chauffeur dress code. Guests choose by occasion, not by spec sheet.
                 </p>
@@ -279,7 +279,7 @@ function CaseStudy() {
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Interior photography — guest perspective, not catalogue",
+                    "Interior photography, guest perspective, not catalogue",
                     "Capacity + luggage shown in pictographs, not paragraphs",
                     "Dress-code line builds trust before a single review is read",
                     "Tier names avoid Bronze/Silver/Gold cliché",
@@ -298,7 +298,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — HOW IT WORKS */}
+      {/* 04, HOW IT WORKS */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="How It Works" />
@@ -309,7 +309,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Reserve · Meet · Arrive. I replaced the usual feature-comparison grid with a numbered triptych. Each step gets a one-line summary and a quiet illustration — not a stock photo, not a marketing icon — so the page reads as service, not software.
+              Reserve · Meet · Arrive. I replaced the usual feature-comparison grid with a numbered triptych. Each step gets a one-line summary and a quiet illustration, not a stock photo, not a marketing icon, so the page reads as service, not software.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -318,7 +318,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — RIYADH DESTINATIONS */}
+      {/* 05, RIYADH DESTINATIONS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Riyadh & Beyond" />
@@ -336,7 +336,7 @@ function CaseStudy() {
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   KKIA → DQ, Riyadh → Diriyah, Riyadh → AlUla, KAFD → KAEC and two corporate
                   loops. Each route card carries a long-exposure desert or skyline shot, an
-                  honest duration window, and a fixed fare — no surge, no estimate.
+                  honest duration window, and a fixed fare, no surge, no estimate.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -356,18 +356,18 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — TESTIMONIALS */}
+      {/* 06, TESTIMONIALS */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Guest Voices" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
-              Two pull-quotes, one carousel — never a wall of stars.
+              Two pull-quotes, one carousel, never a wall of stars.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I placed two full-sentence quotes from a corporate executive and a leisure guest side-by-side, with a soft auto-advancing carousel beneath for additional voices. No five-star aggregate score — the brand chose trust by specificity over trust by volume.
+              I placed two full-sentence quotes from a corporate executive and a leisure guest side-by-side, with a soft auto-advancing carousel beneath for additional voices. No five-star aggregate score, the brand chose trust by specificity over trust by volume.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -376,7 +376,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 07 — CORPORATE */}
+      {/* 07, CORPORATE */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Corporate Accounts" />
@@ -389,7 +389,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I wrote a dark editorial block to introduce the corporate-fleet programme — monthly invoicing, dedicated account manager, vetted drivers cleared for executive travel. The CTA is "Talk to our team" not "Sign up" — language matters when
+                  I wrote a dark editorial block to introduce the corporate-fleet programme, monthly invoicing, dedicated account manager, vetted drivers cleared for executive travel. The CTA is "Talk to our team" not "Sign up", language matters when
                   the buyer is a CFO, not a tourist.
                 </p>
               </Reveal>
@@ -397,7 +397,7 @@ function CaseStudy() {
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
                     "Monthly invoicing & VAT-compliant statements",
-                    "Dedicated account manager — one human, one number",
+                    "Dedicated account manager, one human, one number",
                     "Executive-cleared chauffeurs with NDA on file",
                     "Real-time trip dashboard for travel managers",
                   ].map((p) => (
@@ -415,7 +415,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 08 — APP */}
+      {/* 08, APP */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="08" label="Mobile App Cross-Sell" />
@@ -426,7 +426,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I introduced the companion iOS and Android app in a two-column block — saved addresses, recurring trips, live driver ETA — without pushing it. Guests can book the whole experience from web; the app is there for frequent flyers and corporate accounts.
+              I introduced the companion iOS and Android app in a two-column block, saved addresses, recurring trips, live driver ETA, without pushing it. Guests can book the whole experience from web; the app is there for frequent flyers and corporate accounts.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -435,18 +435,18 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 09 — FOOTER */}
+      {/* 09, FOOTER */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="09" label="Footer System" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
-              A dark, quiet close — number first.
+              A dark, quiet close, number first.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I flipped the footer to deep midnight. The 24/7 dispatch number sits on the left in large display type — the single most-clicked element on the entire page. Service, Company, and Legal columns sit on a tight grid, and a final EN/AR toggle anchors bottom-right.
+              I flipped the footer to deep midnight. The 24/7 dispatch number sits on the left in large display type, the single most-clicked element on the entire page. Service, Company, and Legal columns sit on a tight grid, and a final EN/AR toggle anchors bottom-right.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -559,8 +559,8 @@ function CaseStudy() {
             <Reveal delay={0.1}>
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Leading with a sticky four-field booking widget — rather than a "Get a Quote"
-                button — collapsed three pages into one. The first booking on the live site
+                Leading with a sticky four-field booking widget, rather than a "Get a Quote"
+                button, collapsed three pages into one. The first booking on the live site
                 came through 19 minutes after launch, from a guest who never scrolled past the
                 hero.
               </p>
@@ -568,7 +568,7 @@ function CaseStudy() {
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
-                The corporate-fleet block deserves its own page — squeezing the value
+                The corporate-fleet block deserves its own page, squeezing the value
                 proposition for travel managers into a single landing section under-served the
                 largest revenue line. Next iteration breaks it out with a custom enquiry flow.
               </p>

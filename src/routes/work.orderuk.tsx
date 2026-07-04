@@ -18,12 +18,12 @@ export const Route = createFileRoute("/work/orderuk")({
   head: () =>
     caseStudyHead({
       path: "/work/orderuk",
-      title: "Order.uk — A Faster Way to Feast · Case Study",
+      title: "Order.uk, A Faster Way to Feast · Case Study",
       description:
-        "Order.uk food delivery UX case study — five surfaces of a UK marketplace, one editorial design system, cutting friction from craving to checkout.",
-      ogTitle: "Order.uk — A Faster Way to Feast",
+        "Order.uk food delivery UX case study, five surfaces of a UK marketplace, one editorial design system, cutting friction from craving to checkout.",
+      ogTitle: "Order.uk, A Faster Way to Feast",
       ogDescription:
-        "Shaping a fast, friendly UK food delivery marketplace — hungry Londoners to their favourite restaurants in three taps.",
+        "Shaping a fast, friendly UK food delivery marketplace, hungry Londoners to their favourite restaurants in three taps.",
       image: homeDesktop.url,
     }),
   component: () => (<CaseStudy />),
@@ -111,7 +111,7 @@ function CaseStudy() {
                 style={{ color: "oklch(0.36 0.03 260)" }}
               >
                 Order.uk is a London-first food delivery marketplace. I rebuilt the discovery,
-                browsing and checkout flow from scratch — five surfaces, one editorial system,
+                browsing and checkout flow from scratch, five surfaces, one editorial system,
                 designed to be fast and impossible to misread on the first scroll.
               </p>
             </Reveal>
@@ -166,11 +166,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "My brief was to design a delivery marketplace that feels as decisive as the craving that started the order — postcode in, food on the way, no second-guessing.",
+              d: "My brief was to design a delivery marketplace that feels as decisive as the craving that started the order, postcode in, food on the way, no second-guessing.",
             },
             {
               t: "Challenge",
-              d: "The category is crowded with sameness — endless cards, generic discounts, anxious checkouts. I needed to give Order.uk personality, clarity, and a checkout that survives a one-handed scroll.",
+              d: "The category is crowded with sameness, endless cards, generic discounts, anxious checkouts. I needed to give Order.uk personality, clarity, and a checkout that survives a one-handed scroll.",
             },
             {
               t: "Outcome",
@@ -225,29 +225,29 @@ function CaseStudy() {
           <SectionLabel index="00" label="Process" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              Ten weeks, four phases — how I moved from postcode to plated meal.
+              Ten weeks, four phases, how I moved from postcode to plated meal.
             </h2>
           </Reveal>
 
           <div className="mt-16 grid md:grid-cols-4 gap-6">
             {[
               {
-                q: "Week 1–2",
+                q: "Week 1, 2",
                 t: "Discovery",
                 d: "Stakeholder interviews, competitor teardown of Deliveroo, Just Eat and Uber Eats. Order-flow audit on 30+ real UK orders.",
               },
               {
-                q: "Week 3–4",
+                q: "Week 3, 4",
                 t: "Strategy",
                 d: "Personas, jobs-to-be-done, IA. Defined the single source of truth: postcode → restaurants → basket → track.",
               },
               {
-                q: "Week 5–8",
+                q: "Week 5, 8",
                 t: "Design",
-                d: "Five surfaces in editorial detail — homepage, browse, restaurant, basket and tracking — plus a 40-component library.",
+                d: "Five surfaces in editorial detail, homepage, browse, restaurant, basket and tracking, plus a 40-component library.",
               },
               {
-                q: "Week 9–10",
+                q: "Week 9, 10",
                 t: "Handoff",
                 d: "Tokens, motion specs, accessibility annotations and a clickable prototype validated with 12 Londoners.",
               },
@@ -271,7 +271,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HOMEPAGE */}
+      {/* 01, HOMEPAGE */}
       <section className="px-6 py-24 lg:py-32" style={{ background: cream }}>
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="01" label="The Homepage" />
@@ -290,7 +290,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.03 260)" }}
                 >
-                  I designed the hero around a single postcode field that gates everything below — exclusive deals, popular categories, brand partners. Three live order notifications drift in from the right. That animated social proof was the cheapest way I found to make the service feel busy and trusted before anyone places an order.
+                  I designed the hero around a single postcode field that gates everything below, exclusive deals, popular categories, brand partners. Three live order notifications drift in from the right. That animated social proof was the cheapest way I found to make the service feel busy and trusted before anyone places an order.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -320,14 +320,14 @@ function CaseStudy() {
               <Frame src={homeDesktop.url} alt="Order.uk homepage" />
               <Frame
                 src={homeLight.url}
-                alt="Order.uk homepage — light editorial variant"
+                alt="Order.uk homepage, light editorial variant"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 02 — RESTAURANT BROWSE */}
+      {/* 02, RESTAURANT BROWSE */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="02" label="Restaurant Browse" />
@@ -343,16 +343,16 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I wanted the restaurant page to read like a menu, not a database. Category chips pin to the top, offer cards lead with photography and discount, and every item card carries one primary action — add. I removed the modal entirely.
+                  I wanted the restaurant page to read like a menu, not a database. Category chips pin to the top, offer cards lead with photography and discount, and every item card carries one primary action, add. I removed the modal entirely.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-8 space-y-3">
                   {[
                     "Sticky category bar with an active-state ink underline so you always know where you are",
-                    "Photo-led offer cards with discount badges baked into the image — not floating on top",
+                    "Photo-led offer cards with discount badges baked into the image, not floating on top",
                     "One add-to-basket button per item, no secondary modal",
-                    "Delivery ETA, hours and a map always visible — no hunting around",
+                    "Delivery ETA, hours and a map always visible, no hunting around",
                   ].map((p) => (
                     <li key={p} className="flex gap-3 text-sm">
                       <span
@@ -369,7 +369,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — ORDER FLOW (dark) */}
+      {/* 03, ORDER FLOW (dark) */}
       <section
         className="px-6 py-24 lg:py-32"
         style={{ background: ink, color: cream }}
@@ -387,7 +387,7 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.88 0.02 70 / 0.75)" }}
               >
-                On the ordering surface I made the basket a committed third column, not a sidebar afterthought. Subtotal, discounts and delivery fee recalculate inline. Delivery vs collection lives at the bottom of that column — the most important decision, one thumb away.
+                On the ordering surface I made the basket a committed third column, not a sidebar afterthought. Subtotal, discounts and delivery fee recalculate inline. Delivery vs collection lives at the bottom of that column, the most important decision, one thumb away.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -422,7 +422,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — RESTAURANT DETAIL ALT */}
+      {/* 04, RESTAURANT DETAIL ALT */}
       <section className="px-6 py-24 lg:py-32" style={{ background: cream }}>
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="04" label="Restaurant Detail" />
@@ -441,7 +441,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.03 260)" }}
                 >
-                  I gave each restaurant its own moment — hero photography, brand line, rating, minimum-order and ETA in a single hero band. Below that the menu is organised by category in a left rail, with the basket pinned to the right the entire way down.
+                  I gave each restaurant its own moment, hero photography, brand line, rating, minimum-order and ETA in a single hero band. Below that the menu is organised by category in a left rail, with the basket pinned to the right the entire way down.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -449,15 +449,15 @@ function CaseStudy() {
                   {[
                     {
                       t: "Editorial hero",
-                      d: "Hero photo, brand line, rating and minimum order in a single band — no hunting for ETA.",
+                      d: "Hero photo, brand line, rating and minimum order in a single band, no hunting for ETA.",
                     },
                     {
                       t: "Category rail",
-                      d: "Vertical menu nav with active ink-fill — I referenced physical menu design directly.",
+                      d: "Vertical menu nav with active ink-fill, I referenced physical menu design directly.",
                     },
                     {
                       t: "Inline size picker",
-                      d: "Small / Medium / Large pills with prices inline — selecting a size adds it, no modal.",
+                      d: "Small / Medium / Large pills with prices inline, selecting a size adds it, no modal.",
                     },
                   ].map((b) => (
                     <div
@@ -483,19 +483,19 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7 space-y-6">
-              <Frame src={restaurantA.url} alt="Order.uk restaurant detail — Tandoori Pizza" />
+              <Frame src={restaurantA.url} alt="Order.uk restaurant detail, Tandoori Pizza" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 05 — DESIGN SYSTEM */}
+      {/* 05, DESIGN SYSTEM */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="05" label="Design System" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              Three tokens, one system — built to scale across every restaurant on the platform.
+              Three tokens, one system, built to scale across every restaurant on the platform.
             </h2>
           </Reveal>
 
@@ -591,7 +591,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — IMPACT */}
+      {/* 06, IMPACT */}
       <section
         className="px-6 py-24 lg:py-32"
         style={{ background: ink, color: cream }}

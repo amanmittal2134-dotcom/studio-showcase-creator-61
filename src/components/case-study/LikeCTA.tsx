@@ -1,5 +1,5 @@
 /**
- * LikeCTA — prominent end-of-case-study like block.
+ * LikeCTA, prominent end-of-case-study like block.
  *
  * Sits at the bottom of every case study so readers who enjoyed the story
  * can react without scrolling back up to the TopBar. Reuses the same

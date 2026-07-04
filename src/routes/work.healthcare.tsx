@@ -14,12 +14,12 @@ export const Route = createFileRoute("/work/healthcare")({
   head: () =>
     caseStudyHead({
       path: "/work/healthcare",
-      title: "AB Healthcare — Medical Landing Case Study · Aman Mittal",
+      title: "AB Healthcare, Medical Landing Case Study · Aman Mittal",
       description:
-        "AB Healthcare (Diagsa) medical landing page case study — a calm, trustworthy healthcare website turning clinical complexity into a clear patient journey.",
-      ogTitle: "AB Healthcare — Medical Landing Page Case Study",
+        "AB Healthcare (Diagsa) medical landing page case study, a calm, trustworthy healthcare website turning clinical complexity into a clear patient journey.",
+      ogTitle: "AB Healthcare, Medical Landing Page Case Study",
       ogDescription:
-        "Designing a modern medical landing page around trust, clarity, and care — a hero-to-footer walkthrough for AB Healthcare (Diagsa).",
+        "Designing a modern medical landing page around trust, clarity, and care, a hero-to-footer walkthrough for AB Healthcare (Diagsa).",
       image: landing.url,
     }),
   component: () => (<CaseStudy />),
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/work/healthcare")({
 
 /**
  * Shows a vertical slice of the full landing image.
- * `top`/`bottom` are percentages (0–100) of the source image height.
+ * `top`/`bottom` are percentages (0, 100) of the source image height.
  */
 function Slice({
   top,
@@ -99,7 +99,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
-                A journey to better health — <br className="hidden md:block" />
+                A journey to better health, <br className="hidden md:block" />
                 designed to reduce anxiety.
               </h1>
             </Reveal>
@@ -151,11 +151,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "My goal was to replace a cold, form-heavy hospital site with a calm marketing page that converts first-time visitors into booked consultations — without feeling like a sales funnel.",
+              d: "My goal was to replace a cold, form-heavy hospital site with a calm marketing page that converts first-time visitors into booked consultations, without feeling like a sales funnel.",
             },
             {
               t: "Challenge",
-              d: "Healthcare visitors arrive anxious. I had to balance two opposing forces on every section — clinical credibility (specialties, accreditations, doctors) and emotional reassurance (calm color, human photography, plain language).",
+              d: "Healthcare visitors arrive anxious. I had to balance two opposing forces on every section, clinical credibility (specialties, accreditations, doctors) and emotional reassurance (calm color, human photography, plain language).",
             },
             {
               t: "Outcome",
@@ -189,7 +189,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HERO & POSITIONING */}
+      {/* 01, HERO & POSITIONING */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Hero & Positioning" />
@@ -202,8 +202,8 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I led the hero with the patient's outcome — "Your Journey to Better Health Begins
-                  Here" — not the clinic's service list. Highlighted phrases become teal blocks
+                  I led the hero with the patient's outcome, "Your Journey to Better Health Begins
+                  Here", not the clinic's service list. Highlighted phrases become teal blocks
                   that echo the brand mark. A candid team photo replaces the stock-hospital imagery
                   so the page feels grounded in real people from the first scroll.
                 </p>
@@ -213,7 +213,7 @@ function CaseStudy() {
                   {[
                     "Outcome-led headline with highlight blocks",
                     "Team photo grounds the brand in real people",
-                    "Single primary CTA — Sign Up Free",
+                    "Single primary CTA, Sign Up Free",
                     "578+ active patient proof above the fold",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
@@ -230,7 +230,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — SERVICES */}
+      {/* 02, SERVICES */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Services" />
@@ -247,7 +247,7 @@ function CaseStudy() {
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   Specialized Care, Diagnostic Imaging and Wellness Programs sit side-by-side as
-                  equally-weighted cards. The middle card is filled in brand teal — a subtle visual
+                  equally-weighted cards. The middle card is filled in brand teal, a subtle visual
                   anchor that guides the eye to the most-booked category without forcing a hierarchy
                   on the user.
                 </p>
@@ -269,7 +269,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — TRUSTED SOURCE */}
+      {/* 03, TRUSTED SOURCE */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Credibility" />
@@ -284,7 +284,7 @@ function CaseStudy() {
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   I chose a high-tech operating-room image and layered floating capability icons
                   over it to signal modern medicine without jargon. Stacked photo cards beneath
-                  add depth and hint at the breadth of services — General Medicine, Consultations,
+                  add depth and hint at the breadth of services, General Medicine, Consultations,
                   more on click.
                 </p>
               </Reveal>
@@ -296,18 +296,18 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — CTA BANNER */}
+      {/* 04, CTA BANNER */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Conversion Moment" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
-              The page's heartbeat — a soft, unmissable invitation.
+              The page's heartbeat, a soft, unmissable invitation.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
-              I placed a full-bleed teal banner — paper-cut family illustration, stethoscope —
+              I placed a full-bleed teal banner, paper-cut family illustration, stethoscope , 
               as the emotional midpoint of the page. I gave visitors two CTAs: Get Started for
               the fast lane, and Contact Us as a safety net.
             </p>
@@ -318,7 +318,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — INNOVATIVE SOLUTIONS */}
+      {/* 05, INNOVATIVE SOLUTIONS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Programs" />
@@ -358,7 +358,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — BLOG */}
+      {/* 06, BLOG */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Editorial" />
@@ -371,8 +371,8 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I closed the marketing argument with three editorial cards — Preventive Care,
-                  Long-Term Wellness, Telemedicine — to land proof of expertise in a format
+                  I closed the marketing argument with three editorial cards, Preventive Care,
+                  Long-Term Wellness, Telemedicine, to land proof of expertise in a format
                   people actually read. Author and comment count sit in a subtle pill so the
                   cards stay editorial rather than corporate.
                 </p>
@@ -385,7 +385,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 07 — NEWSLETTER & FOOTER */}
+      {/* 07, NEWSLETTER & FOOTER */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Footer System" />
@@ -398,7 +398,7 @@ function CaseStudy() {
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl">
               I used the brand teal one last time in the newsletter band, then handed off to a
               deep-navy footer that resolves the palette. I laid contact info out as labelled
-              rows — it reads like a real address card, not a sitemap.
+              rows, it reads like a real address card, not a sitemap.
             </p>
           </Reveal>
           <div className="mt-10 grid md:grid-cols-2 gap-6">
@@ -515,7 +515,7 @@ function CaseStudy() {
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
                 Choosing one accent color and trusting it carried the entire page. Every CTA, badge
-                and icon container shares the same teal — so the eye is trained instantly and the
+                and icon container shares the same teal, so the eye is trained instantly and the
                 site never feels noisy, even with nine sections.
               </p>
             </Reveal>
@@ -523,7 +523,7 @@ function CaseStudy() {
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
                 I'd invest earlier in real photography instead of mood-board stock. The team and
-                check-up photos that landed last shipped the biggest trust gains — they should have
+                check-up photos that landed last shipped the biggest trust gains, they should have
                 been brief day one, not week five.
               </p>
             </Reveal>

@@ -1,5 +1,5 @@
 /**
- * CaseStudyStatsPanel — admin view of realtime likes/views per case study.
+ * CaseStudyStatsPanel, admin view of realtime likes/views per case study.
  *
  * Reads directly from `case_study_stats` (public SELECT policy) and
  * subscribes to postgres_changes so the table updates live as visitors
