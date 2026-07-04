@@ -7,34 +7,10 @@
  * finishes, providing perceived-progress feedback. External projects open
  * in a new tab. Modifier-clicks and middle-clicks bypass the intercept.
  */
-import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { LaborIllusion, type LaborStep } from "./LaborIllusion";
+import { Link } from "@tanstack/react-router";
 import type { WorkItem } from "./work-data";
 
-const OPEN_STEPS: LaborStep[] = [
-  { label: "Opening case study", ms: 450 },
-  { label: "Loading visuals", ms: 600 },
-  { label: "Preparing the story", ms: 550 },
-];
-
 export function WorkCard({ p }: { p: WorkItem }) {
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
-
-  const handleInternalClick = (e: React.MouseEvent) => {
-    if (!p.internal || !p.href) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e as React.MouseEvent).button === 1) return;
-    e.preventDefault();
-    if (loading) return;
-    setLoading(true);
-    const total = OPEN_STEPS.reduce((a, s) => a + s.ms, 0);
-    timer.current = setTimeout(() => {
-      navigate({ to: p.href! });
-    }, total + 200);
-  };
   const cardInner = (
     <>
       <div
@@ -167,7 +143,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
   return (
     <>
       {p.internal && p.href ? (
-        <Link to={p.href} aria-label={`${p.title} — ${p.tags.join(", ")} case study (${p.year})`} className={linkClass} onClick={handleInternalClick}>
+        <Link to={p.href} aria-label={`${p.title} — ${p.tags.join(", ")} case study (${p.year})`} className={linkClass}>
           {cardInner}
         </Link>
       ) : (
@@ -180,14 +156,6 @@ export function WorkCard({ p }: { p: WorkItem }) {
         >
           {cardInner}
         </a>
-      )}
-      {loading && (
-        <div className="fixed inset-0 z-[100] bg-background/70 backdrop-blur-sm grid place-items-center px-6">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl">
-            <div className="text-sm font-medium text-foreground mb-1">{p.title}</div>
-            <LaborIllusion steps={OPEN_STEPS} active title="Opening case study" compact />
-          </div>
-        </div>
       )}
     </>
   );
