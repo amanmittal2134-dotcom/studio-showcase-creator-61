@@ -5,7 +5,7 @@ import { work } from "@/components/portfolio/work-data";
 export const Route = createFileRoute("/qa/hero-parallax")({
   head: () => ({
     meta: [
-      { title: "QA — Hero Parallax Checklist" },
+      { title: "QA, Hero Parallax Checklist" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

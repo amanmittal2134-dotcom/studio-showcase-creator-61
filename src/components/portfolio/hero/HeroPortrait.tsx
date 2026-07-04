@@ -58,7 +58,7 @@ export function HeroPortrait() {
           }}
         />
 
-        {/* portrait — full cutout, no frame. Rendered as a plain <picture>
+        {/* portrait, full cutout, no frame. Rendered as a plain <picture>
             (no framer-motion wrapper) so the LCP element paints as soon as
             the byte stream arrives, without waiting for hydration or the
             entrance-transition delay. */}

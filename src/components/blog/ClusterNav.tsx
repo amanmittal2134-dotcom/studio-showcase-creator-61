@@ -1,5 +1,5 @@
 /**
- * ClusterNav — contextual "topic cluster" navigation.
+ * ClusterNav, contextual "topic cluster" navigation.
  *
  * Renders a small 3-card block linking the pages inside a single content
  * cluster. The card matching `current` renders as a non-clickable "you are
@@ -30,7 +30,7 @@ type ClusterNavProps = {
 
 export function ClusterNav({
   heading = "Explore the cluster",
-  lead = "Three related pages on this topic — jump to the one that matches what you need next.",
+  lead = "Three related pages on this topic, jump to the one that matches what you need next.",
   current,
   nodes,
   className,
@@ -147,19 +147,19 @@ export const CASE_STUDY_EXAMPLES_CLUSTER: ClusterNode[] = [
     eyebrow: "Examples",
     title: "10 UX case study examples worth studying",
     blurb:
-      "Annotated tour of ten shipped case studies — the problem each one solved and the storytelling move to steal.",
+      "Annotated tour of ten shipped case studies, the problem each one solved and the storytelling move to steal.",
   },
   {
     to: "/blog/ux-case-study-examples-guide",
     eyebrow: "How-to guide",
     title: "How to write a UX case study, section by section",
     blurb:
-      "A reusable structure — from the one-line problem statement to the metrics slide — with rules pulled from the examples.",
+      "A reusable structure, from the one-line problem statement to the metrics slide, with rules pulled from the examples.",
   },
   {
     to: "/work/gallery",
     eyebrow: "Searchable index",
-    title: "Case studies gallery — filter every /work/* page",
+    title: "Case studies gallery, filter every /work/* page",
     blurb:
       "Search by name, industry, or tag and jump straight into any shipped case study on this site.",
   },

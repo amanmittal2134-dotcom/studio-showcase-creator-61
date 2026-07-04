@@ -5,7 +5,7 @@ import { blogArticleHead } from "@/lib/seo";
 
 const TITLE = "How to Write a UI/UX Case Study (2026 Guide)";
 const DESCRIPTION =
-  "Step-by-step guide to writing UI/UX case studies hiring managers actually read — structure, storytelling, visuals, and examples.";
+  "Step-by-step guide to writing UI/UX case studies hiring managers actually read, structure, storytelling, visuals, and examples.";
 const PUBLISHED = "2026-06-09";
 
 export const Route = createFileRoute("/blog/how-to-write-ui-ux-case-study")({
@@ -54,7 +54,7 @@ function GuidePage() {
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
             Every case study on this site is written for the first minute of attention.
-            What follows is the framework that first minute rests on — the structure,
+            What follows is the framework that first minute rests on, the structure,
             the storytelling choices, and the small edits that decide whether the
             second minute happens at all.
           </p>
@@ -93,7 +93,7 @@ function GuidePage() {
               <li><strong className="text-foreground">Hero and outcome.</strong> One line on the problem, one on the result. Big enough to read from across the room.</li>
               <li><strong className="text-foreground">Context.</strong> The company, the user, the constraint. Two short paragraphs, no more.</li>
               <li><strong className="text-foreground">Problem framing.</strong> What did research surface that wasn&rsquo;t obvious going in?</li>
-              <li><strong className="text-foreground">Approach.</strong> The three or four decisions that shaped the design. Not every artefact — the ones that mattered.</li>
+              <li><strong className="text-foreground">Approach.</strong> The three or four decisions that shaped the design. Not every artefact, the ones that mattered.</li>
               <li><strong className="text-foreground">Solution.</strong> Annotated final screens, grouped by user journey or feature.</li>
               <li><strong className="text-foreground">Outcomes.</strong> Numbers, quotes, or the fact that it shipped.</li>
               <li><strong className="text-foreground">Reflection.</strong> What you&rsquo;d do differently. This is what a hiring manager reads to decide if you&rsquo;re senior.</li>
@@ -117,7 +117,7 @@ function GuidePage() {
           <Section id="visuals" title="4. Visuals that carry weight, not filler">
             <ul className="list-disc pl-6 space-y-3">
               <li>Show final screens at full fidelity, in device mockups, with real content. Placeholder text quietly signals unfinished work.</li>
-              <li>Annotate what a non-designer would miss — the hierarchy, the affordance, the state that only appears once a day.</li>
+              <li>Annotate what a non-designer would miss, the hierarchy, the affordance, the state that only appears once a day.</li>
               <li>Include the messy middle. One rejected direction, one sketch, one before/after. Perfection reads as defensiveness.</li>
               <li>Skip stock UI kits. Every hiring manager has seen the same three Behance mockups this month, and none of them are yours.</li>
             </ul>
@@ -131,7 +131,7 @@ function GuidePage() {
               the real world.
             </p>
             <p>
-              When there are no numbers to share — NDA, early stage, internal tools —
+              When there are no numbers to share, NDA, early stage, internal tools , 
               describe the decision in trade-off terms. What was chosen, what was given
               up, and how you&rsquo;d measure it if you owned the roadmap. Framing a
               trade-off honestly is a signal of seniority all on its own.
@@ -148,21 +148,21 @@ function GuidePage() {
                 <Link to="/work/advatek" className="text-foreground underline-offset-4 hover:underline">
                   Advatek
                 </Link>{" "}
-                — a full brand-and-web rebuild. A useful example of holding a wide,
+               , a full brand-and-web rebuild. A useful example of holding a wide,
                 multi-template project together.
               </li>
               <li>
                 <Link to="/work/chaufer" className="text-foreground underline-offset-4 hover:underline">
                   Chaufer
                 </Link>{" "}
-                — a focused product redesign. Shows how tight a single-flow write-up
+               , a focused product redesign. Shows how tight a single-flow write-up
                 can be.
               </li>
               <li>
                 <Link to="/work/aurora" className="text-foreground underline-offset-4 hover:underline">
                   Aurora AI
                 </Link>{" "}
-                — a marketing-site case study framed around positioning, IA, and
+               , a marketing-site case study framed around positioning, IA, and
                 conversion rather than screens.
               </li>
             </ul>
@@ -184,7 +184,7 @@ function GuidePage() {
               Want a portfolio review?
             </h3>
             <p className="mt-3 text-base text-muted-foreground leading-relaxed">
-              I take on a few portfolio reviews each month — honest, specific, no
+              I take on a few portfolio reviews each month, honest, specific, no
               boilerplate.
             </p>
             <a

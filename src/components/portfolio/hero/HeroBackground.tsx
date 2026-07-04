@@ -1,5 +1,5 @@
 /**
- * Animated line-art background with orbiting comets. Purely decorative —
+ * Animated line-art background with orbiting comets. Purely decorative , 
  * marked aria-hidden and pointer-events:none so it never intercepts input.
  */
 export function HeroBackground() {

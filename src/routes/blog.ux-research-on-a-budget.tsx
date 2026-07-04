@@ -6,7 +6,7 @@ import { blogArticleHead } from "@/lib/seo";
 
 const TITLE = "UX Research on a Budget: 7 Methods That Actually Work";
 const DESCRIPTION =
-  "Lean UX research methods for startups and solo designers — practical techniques that produce real insight without a research team or six-figure budget.";
+  "Lean UX research methods for startups and solo designers, practical techniques that produce real insight without a research team or six-figure budget.";
 const PUBLISHED = "2026-06-10";
 
 export const Route = createFileRoute("/blog/ux-research-on-a-budget")({
@@ -107,7 +107,7 @@ function ResearchPage() {
           <Section id="diary" title="6. One-week diary study">
             <p>
               Hand five users a shared note doc and ask them to log every time they
-              touch the product in a real context — commute, lunch break, end of day.
+              touch the product in a real context, commute, lunch break, end of day.
               A week of ambient notes surfaces qualitative texture that no moderated
               session can fake, and it costs a small thank-you gift per participant.
             </p>
@@ -124,7 +124,7 @@ function ResearchPage() {
 
           <Section id="next" title="What this stack won&rsquo;t do">
             <p>
-              Strategic research — pricing, segmentation, willingness to pay —
+              Strategic research, pricing, segmentation, willingness to pay , 
               rewards a professional moderator and a proper sample. But for the
               product and IA decisions that fill most sprints, these seven methods
               cover the ground at a fraction of the cost. Start with the support
@@ -136,9 +136,9 @@ function ResearchPage() {
             heading="Research-driven case studies"
             lead="Concrete examples of these lean research methods informing product decisions."
             cases={[
-              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease — five user types, one product", blurb: "Buyer, renter, owner, agent, service-pro segmented from interviews and diary studies." },
+              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease, five user types, one product", blurb: "Buyer, renter, owner, agent, service-pro segmented from interviews and diary studies." },
               { slug: "visionhub", industry: "HR SaaS · Web", title: "Vision Hub HR dashboard", blurb: "Contextual interviews with HR ops shaped the information architecture and default views." },
-              { slug: "airshipsend", industry: "Logistics · Mobile", title: "Airship Send — multi-service app", blurb: "Field observation + task analysis to unify errands, food and dispatch under one flow." },
+              { slug: "airshipsend", industry: "Logistics · Mobile", title: "Airship Send, multi-service app", blurb: "Field observation + task analysis to unify errands, food and dispatch under one flow." },
             ]}
           />
         </div>

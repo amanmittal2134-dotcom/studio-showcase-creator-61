@@ -46,7 +46,7 @@ export function ContactForm() {
       const parsed = contactSchema.parse(form);
       const { error } = await supabase.from("contact_messages").insert(parsed);
       if (error) throw error;
-      toast.success("Got it — message received", {
+      toast.success("Got it, message received", {
         description: "I'll get back to you within a day or two.",
       });
       setForm({ name: "", email: "", description: "" });

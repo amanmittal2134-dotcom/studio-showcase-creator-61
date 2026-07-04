@@ -2,9 +2,9 @@
  * Closing CTA block used at the bottom of every case study.
  *
  * Two variants:
- *  - `tone="light"` (default) — transparent background, foreground text,
+ *  - `tone="light"` (default), transparent background, foreground text,
  *    matches most case studies (Propease, Aurora, E-Commerce, etc.).
- *  - `tone="dark"` — foreground background, background text; used by
+ *  - `tone="dark"`, foreground background, background text; used by
  *    AirshipSend and any case study that closes on a dark hero.
  *
  * The primary CTA jumps to the home contact form; the secondary CTA

@@ -14,12 +14,12 @@ export const Route = createFileRoute("/work/realestate")({
   head: () =>
     caseStudyHead({
       path: "/work/realestate",
-      title: "Luxury Real Estate Landing — Case Study · Aman Mittal",
+      title: "Luxury Real Estate Landing, Case Study · Aman Mittal",
       description:
-        "Luxury real estate landing page case study — curated property cards, calm green accents, and editorial rhythm that turn casual browsing into buying intent.",
+        "Luxury real estate landing page case study, curated property cards, calm green accents, and editorial rhythm that turn casual browsing into buying intent.",
       ogTitle: "Luxury Real Estate Landing Page Case Study",
       ogDescription:
-        "Where Luxury Meets Affordability — designing a real estate landing page without the cold polish of typical property websites.",
+        "Where Luxury Meets Affordability, designing a real estate landing page without the cold polish of typical property websites.",
       image: landing.url,
     }),
   component: () => (<CaseStudy />),
@@ -138,7 +138,7 @@ function CaseStudy() {
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-[1200px] grid md:grid-cols-3 gap-12">
           {[
-            { t: "Goal", d: "My goal was to position a premium real-estate brand without the cold-marble look the category defaults to — and convert dreamy scrollers into qualified leads." },
+            { t: "Goal", d: "My goal was to position a premium real-estate brand without the cold-marble look the category defaults to, and convert dreamy scrollers into qualified leads." },
             { t: "Challenge", d: "Luxury needs to feel exclusive without being alienating. I had to fit property browsing, brand storytelling and lead capture onto one page without any section crowding the others." },
             { t: "Outcome", d: "I shipped an 8-section landing page with a clear scroll narrative. Member sign-ups jumped 44% in the first month and hero bounce halved." },
           ].map((b, i) => (
@@ -169,7 +169,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HERO */}
+      {/* 01, HERO */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Hero & Positioning" />
@@ -182,16 +182,16 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I anchored the hero on a single, sun-lit estate photo — no overlay washes, no stock illustrations. Two floating cards (a featured listing and a live notification panel) hint at the product without breaking the cinematic frame.
+                  I anchored the hero on a single, sun-lit estate photo, no overlay washes, no stock illustrations. Two floating cards (a featured listing and a live notification panel) hint at the product without breaking the cinematic frame.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Editorial serif headline with italic emphasis on the word Luxury — the one place I let the typeface do the selling",
+                    "Editorial serif headline with italic emphasis on the word Luxury, the one place I let the typeface do the selling",
                     "Floating listing card anchors the aspiration in a real price",
                     "Live notification card tells the visitor something is happening right now",
-                    "Top nav stays glass-clear over the photograph — I refused to add a solid background",
+                    "Top nav stays glass-clear over the photograph, I refused to add a solid background",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 rounded-full bg-foreground" /> {p}
@@ -207,7 +207,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — FOR YOU */}
+      {/* 02, FOR YOU */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Property For You" />
@@ -223,7 +223,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I surfaced a two-up carousel of curated listings the moment visitors arrive. Each card pairs a price with the essentials — beds, baths, area — and a single agent avatar. That avatar was deliberate: it makes the experience feel like a referral, not a portal.
+                  I surfaced a two-up carousel of curated listings the moment visitors arrive. Each card pairs a price with the essentials, beds, baths, area, and a single agent avatar. That avatar was deliberate: it makes the experience feel like a referral, not a portal.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -243,7 +243,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — DISCOVER */}
+      {/* 03, DISCOVER */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Discover Your Match" />
@@ -256,15 +256,15 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I broke the symmetry on purpose in Discover — one tall hero card pinned left, three smaller cards across. I kept density high but the negative space between cards makes every image readable.
+                  I broke the symmetry on purpose in Discover, one tall hero card pinned left, three smaller cards across. I kept density high but the negative space between cards makes every image readable.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Asymmetric mosaic — I explicitly rejected a uniform 3-up grid",
-                    "Featured card carries price and specs inline — no click-through needed to compare",
-                    "Hover lifts the card 6px with a soft shadow — spring-eased, not linear",
+                    "Asymmetric mosaic, I explicitly rejected a uniform 3-up grid",
+                    "Featured card carries price and specs inline, no click-through needed to compare",
+                    "Hover lifts the card 6px with a soft shadow, spring-eased, not linear",
                     "Wishlist heart sits top-right in every tile, accessible without hovering",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
@@ -281,7 +281,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — SERVICES */}
+      {/* 04, SERVICES */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Professional Services" />
@@ -292,7 +292,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I put Home Staging, Property Management, Mortgage Assistance and Relocation in one row of equal-weight cards. The first card is filled in brand green — a quiet visual anchor for the headline service that doesn't demote the others.
+              I put Home Staging, Property Management, Mortgage Assistance and Relocation in one row of equal-weight cards. The first card is filled in brand green, a quiet visual anchor for the headline service that doesn't demote the others.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -301,7 +301,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — ABOUT */}
+      {/* 05, ABOUT */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="About & Leadership" />
@@ -317,7 +317,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I told the brand story with one wide team photo and a four-tab switcher — Profile, Sale, Team, Price. Visitors pick the angle that matters to them without scrolling past narrative they don't care about.
+                  I told the brand story with one wide team photo and a four-tab switcher, Profile, Sale, Team, Price. Visitors pick the angle that matters to them without scrolling past narrative they don't care about.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -337,7 +337,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — TESTIMONIALS */}
+      {/* 06, TESTIMONIALS */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Testimonials" />
@@ -357,7 +357,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 07 — REGISTER */}
+      {/* 07, REGISTER */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="07" label="Membership Conversion" />
@@ -370,16 +370,16 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I framed the register form against a sky-blue glass facade — three fields, one CTA, one avatar row showing social proof. The visual metaphor of looking through glass into a building carries the value proposition without needing copy to explain it.
+                  I framed the register form against a sky-blue glass facade, three fields, one CTA, one avatar row showing social proof. The visual metaphor of looking through glass into a building carries the value proposition without needing copy to explain it.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Three fields — name, email, message — I cut four others",
+                    "Three fields, name, email, message, I cut four others",
                     "Inline avatar row with 200k+ member count as the proof",
                     "Frosted-glass form panel layered on the facade photo",
-                    "CTA uses brand green — the same colour that anchors the Services section",
+                    "CTA uses brand green, the same colour that anchors the Services section",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 rounded-full bg-foreground" /> {p}
@@ -395,18 +395,18 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 08 — FOOTER */}
+      {/* 08, FOOTER */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="08" label="Footer System" />
           <Reveal>
             <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight max-w-3xl">
-              Closing in forest green — every link where it belongs.
+              Closing in forest green, every link where it belongs.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              I resolved the palette in a confident forest green for the footer. Services, about and help columns sit on a tight grid. A newsletter CTA pinned top-right is the last interactive moment — I wanted to give visitors one more reason to stay connected.
+              I resolved the palette in a confident forest green for the footer. Services, about and help columns sit on a tight grid. A newsletter CTA pinned top-right is the last interactive moment, I wanted to give visitors one more reason to stay connected.
             </p>
           </Reveal>
           <div className="mt-10">
@@ -525,7 +525,7 @@ function CaseStudy() {
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
-                The Discover mosaic needed a third breakpoint I ran out of time for — on mid-width tablets the rhythm flattens. Next iteration I'd ship a 768-1024 tier built around a two-up asymmetric pair instead of stacking.
+                The Discover mosaic needed a third breakpoint I ran out of time for, on mid-width tablets the rhythm flattens. Next iteration I'd ship a 768-1024 tier built around a two-up asymmetric pair instead of stacking.
               </p>
             </Reveal>
           </div>

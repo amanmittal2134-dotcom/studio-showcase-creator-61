@@ -46,12 +46,12 @@ export const Route = createFileRoute("/work/fastpay")({
   head: () =>
     caseStudyHead({
       path: "/work/fastpay",
-      title: "FastPay — Mobile Finance App Case Study · Aman Mittal",
+      title: "FastPay, Mobile Finance App Case Study · Aman Mittal",
       description:
-        "FastPay mobile finance app case study — 32 screens covering scan-to-pay, transfers, cards, and bill splitting in one calm fintech interface.",
-      ogTitle: "FastPay — Mobile Finance App Case Study",
+        "FastPay mobile finance app case study, 32 screens covering scan-to-pay, transfers, cards, and bill splitting in one calm fintech interface.",
+      ogTitle: "FastPay, Mobile Finance App Case Study",
       ogDescription:
-        "32 screens of mobile fintech design — one wallet for scan-to-pay, transfers, cards, and bill splitting, all built around one calm interface.",
+        "32 screens of mobile fintech design, one wallet for scan-to-pay, transfers, cards, and bill splitting, all built around one calm interface.",
       image: home.url,
     }),
   component: () => (<CaseStudy />),
@@ -93,14 +93,14 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
-                Pay, send, split — <br className="hidden md:block" />in one tap, not ten.
+                Pay, send, split, <br className="hidden md:block" />in one tap, not ten.
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 FastPay is a mobile finance app I designed to consolidate wallets, cards, bills and
                 peer-to-peer payments into one calm interface. It's built for people who shouldn't
-                have to think about money — only what they're spending it on.
+                have to think about money, only what they're spending it on.
               </p>
             </Reveal>
           </motion.div>
@@ -161,11 +161,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "I wanted to build a wallet that feels less like banking and more like messaging — fast, intimate, low-friction — without losing the trust signals that finance requires.",
+              d: "I wanted to build a wallet that feels less like banking and more like messaging, fast, intimate, low-friction, without losing the trust signals that finance requires.",
             },
             {
               t: "Challenge",
-              d: "32 distinct flows — sign-up, KYC, transactions, cards, bills, P2P, top-ups, statistics, security — all had to share one rhythm so the app never felt like a stack of bolted-on features.",
+              d: "32 distinct flows, sign-up, KYC, transactions, cards, bills, P2P, top-ups, statistics, security, all had to share one rhythm so the app never felt like a stack of bolted-on features.",
             },
             {
               t: "Outcome",
@@ -199,7 +199,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — ONBOARDING & AUTH */}
+      {/* 01, ONBOARDING & AUTH */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="Onboarding & Identity" />
@@ -214,7 +214,7 @@ function CaseStudy() {
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   I'd been burned by bloated sign-ups before, so I built a three-screen intro that
                   frames the why before the what. Sign-up asks for only what's legally required,
-                  and I paced the KYC so each step ends in a small visible win — including a
+                  and I paced the KYC so each step ends in a small visible win, including a
                   celebratory verified screen that hands off directly into the wallet.
                 </p>
               </Reveal>
@@ -252,7 +252,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — WALLET HOME */}
+      {/* 02, WALLET HOME */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="The Wallet" />
@@ -279,8 +279,8 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I built home around a single hero card — live balance, primary card, quick actions
-                  — with the transaction stream below. I made sent and received filterable pills
+                  I built home around a single hero card, live balance, primary card, quick actions
+                 , with the transaction stream below. I made sent and received filterable pills
                   rather than separate tabs so the user never loses their place in the feed.
                 </p>
               </Reveal>
@@ -306,7 +306,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — CARDS */}
+      {/* 03, CARDS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Cards" />
@@ -318,7 +318,7 @@ function CaseStudy() {
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
               I stacked cards as swipeable tiles rendered with actual issuer art. I added OCR
-              scanning so users almost never type a number — and on the detail screen I put the
+              scanning so users almost never type a number, and on the detail screen I put the
               controls (freeze, limits, virtual number) ahead of statements, not buried after them.
             </p>
           </Reveal>
@@ -339,7 +339,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — PAY & SEND */}
+      {/* 04, PAY & SEND */}
       <section className="px-6 py-24 lg:py-32 bg-foreground text-background">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Pay, Send, Scan" />
@@ -352,9 +352,9 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-background/70 leading-relaxed">
-                  I ran all four flows — bills, P2P, scan-and-pay and top-ups — through the same
+                  I ran all four flows, bills, P2P, scan-and-pay and top-ups, through the same
                   3-step pattern: pick recipient → enter amount → confirm. I made success states
-                  full-screen, branded and shareable — a moment of satisfaction that spreads on its own.
+                  full-screen, branded and shareable, a moment of satisfaction that spreads on its own.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -389,13 +389,13 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — SERVICES / STATS / PROFILE */}
+      {/* 05, SERVICES / STATS / PROFILE */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Services, Insights, Profile" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              I put spend insights and the ATM finder in the same app — no browser redirects.
+              I put spend insights and the ATM finder in the same app, no browser redirects.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -504,15 +504,15 @@ function CaseStudy() {
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
                 Standardizing the 3-step "pick → amount → confirm" pattern across every payment
-                flow meant users learned the system once. Every new flow we added — vouchers,
-                top-ups, peer-send — slotted in without re-training.
+                flow meant users learned the system once. Every new flow we added, vouchers,
+                top-ups, peer-send, slotted in without re-training.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
                 I'd push harder on the empty and error states. Happy paths got most of the
-                iteration; the real world — failed payments, expired cards, declined OTPs — needed
+                iteration; the real world, failed payments, expired cards, declined OTPs, needed
                 its own design pass that I scoped too thin.
               </p>
             </Reveal>

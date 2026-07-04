@@ -54,7 +54,7 @@ export function ScrollReveal() {
       nodes.forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
-          // Already in view on mount — reveal immediately, no jump.
+          // Already in view on mount, reveal immediately, no jump.
           el.classList.add("sr-in");
         } else {
           io.observe(el);

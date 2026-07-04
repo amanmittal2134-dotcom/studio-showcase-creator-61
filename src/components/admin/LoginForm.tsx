@@ -1,7 +1,7 @@
 /**
  * Admin sign-in form.
  *
- * Purely presentational — the parent (`AdminPage`) owns the auth flow and
+ * Purely presentational, the parent (`AdminPage`) owns the auth flow and
  * passes a submit handler via `onLogin`. Errors thrown from the handler are
  * caught here, sanitized through `describeError`, and shown inline; the
  * LaborIllusion checklist plays while `busy` is true.

@@ -93,7 +93,7 @@ export function ResumeUploadPanel({
         <div className="mt-4 text-xs text-muted-foreground">
           {resumeInfo === null && "Loading current version…"}
           {resumeInfo && !resumeInfo.hasUpload && (
-            <>No custom upload yet — the site is serving the bundled default CV.</>
+            <>No custom upload yet, the site is serving the bundled default CV.</>
           )}
           {resumeInfo?.hasUpload && (
             <>

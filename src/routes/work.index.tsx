@@ -11,14 +11,14 @@ import { WorkCardSkeleton } from "@/components/portfolio/WorkCardSkeleton";
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: "All Case Studies — Aman Mittal" },
-      { name: "description", content: "All UI/UX case studies by Aman Mittal — 14 shipped products across mobile, web, fintech, SaaS, real estate, ecommerce, and healthcare." },
-      { property: "og:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
-      { property: "og:description", content: "The full archive of product, web, and mobile UI/UX case studies — research, IA, systems, and shipped screens." },
+      { title: "All Case Studies, Aman Mittal" },
+      { name: "description", content: "All UI/UX case studies by Aman Mittal, 14 shipped products across mobile, web, fintech, SaaS, real estate, ecommerce, and healthcare." },
+      { property: "og:title", content: "All Case Studies, UI/UX Portfolio by Aman Mittal" },
+      { property: "og:description", content: "The full archive of product, web, and mobile UI/UX case studies, research, IA, systems, and shipped screens." },
       { property: "og:url", content: "https://uxaman.space/work" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "All Case Studies — UI/UX Portfolio by Aman Mittal" },
-      { name: "twitter:description", content: "The full archive of product, web, and mobile UI/UX case studies — research, IA, systems, and shipped screens." },
+      { name: "twitter:title", content: "All Case Studies, UI/UX Portfolio by Aman Mittal" },
+      { name: "twitter:description", content: "The full archive of product, web, and mobile UI/UX case studies, research, IA, systems, and shipped screens." },
     ],
     links: [{ rel: "canonical", href: "https://uxaman.space/work" }],
     scripts: [
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/work/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "All Case Studies — Aman Mittal",
+          name: "All Case Studies, Aman Mittal",
           description: "Complete archive of UI/UX case studies and shipped products by Aman Mittal.",
           url: "https://uxaman.space/work",
           author: { "@type": "Person", name: "Aman Mittal" },
@@ -81,7 +81,7 @@ function WorkIndex() {
             </h1>
             <div className="lg:col-span-5 lg:ml-auto lg:pb-2 max-w-md space-y-3">
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                {work.length} projects across product, web, and mobile — from research to delivery.
+                {work.length} projects across product, web, and mobile, from research to delivery.
               </p>
               <Link
                 to="/work/gallery"

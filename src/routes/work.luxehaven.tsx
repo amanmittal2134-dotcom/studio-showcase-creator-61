@@ -24,12 +24,12 @@ export const Route = createFileRoute("/work/luxehaven")({
   head: () =>
     caseStudyHead({
       path: "/work/luxehaven",
-      title: "Luxe Haven — Five-Star Hotel Platform · Case Study",
+      title: "Luxe Haven, Five-Star Hotel Platform · Case Study",
       description:
-        "Luxe Haven hotel website design case study — an 11-screen five-star hospitality platform spanning discovery, rooms, retail, and checkout.",
-      ogTitle: "Luxe Haven — Five-Star Hospitality Platform Case Study",
+        "Luxe Haven hotel website design case study, an 11-screen five-star hospitality platform spanning discovery, rooms, retail, and checkout.",
+      ogTitle: "Luxe Haven, Five-Star Hospitality Platform Case Study",
       ogDescription:
-        "Designing a five-star hotel booking experience that sells the brand as well as the room — 11 screens, one unified hospitality system.",
+        "Designing a five-star hotel booking experience that sells the brand as well as the room, 11 screens, one unified hospitality system.",
       image: home1.url,
     }),
   component: () => (<CaseStudy />),
@@ -119,7 +119,7 @@ function CaseStudy() {
                 style={{ color: "oklch(0.40 0.03 200)" }}
               >
                 Luxe Haven is a luxury resort platform I designed from the moment a guest discovers
-                the property to the night they check in. Eleven surfaces, one editorial language —
+                the property to the night they check in. Eleven surfaces, one editorial language , 
                 I wanted it to feel like the lobby, not a booking engine.
               </p>
             </Reveal>
@@ -175,7 +175,7 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "I was asked to design an end-to-end digital experience for a five-star resort — bookings, retail and brand storytelling — that matched the property's offline elegance.",
+              d: "I was asked to design an end-to-end digital experience for a five-star resort, bookings, retail and brand storytelling, that matched the property's offline elegance.",
             },
             {
               t: "Challenge",
@@ -183,7 +183,7 @@ function CaseStudy() {
             },
             {
               t: "Outcome",
-              d: "An 11-screen editorial system. Booking flow collapses to 3 steps, store checkout to 1 page, and brand voice carries across both — increasing prototype conversion 42%.",
+              d: "An 11-screen editorial system. Booking flow collapses to 3 steps, store checkout to 1 page, and brand voice carries across both, increasing prototype conversion 42%.",
             },
           ].map((b, i) => (
             <Reveal key={b.t} delay={i * 0.1}>
@@ -229,16 +229,16 @@ function CaseStudy() {
           <SectionLabel index="00" label="Process" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              From mood board to merchandised checkout — eight weeks, four phases.
+              From mood board to merchandised checkout, eight weeks, four phases.
             </h2>
           </Reveal>
 
           <div className="mt-16 grid md:grid-cols-4 gap-6">
             {[
-              { q: "Week 1–2", t: "Discovery", d: "Brand audit, competitive teardown of Aman, Six Senses and Soho House digital." },
+              { q: "Week 1, 2", t: "Discovery", d: "Brand audit, competitive teardown of Aman, Six Senses and Soho House digital." },
               { q: "Week 3", t: "Concept", d: "Editorial direction, type pairing, photographic art direction and grid." },
-              { q: "Week 4–6", t: "Design", d: "11 surfaces across hospitality, retail and account, plus component library." },
-              { q: "Week 7–8", t: "Handoff", d: "Tokens, motion specs, and a Figma library wired for dev pickup." },
+              { q: "Week 4, 6", t: "Design", d: "11 surfaces across hospitality, retail and account, plus component library." },
+              { q: "Week 7, 8", t: "Handoff", d: "Tokens, motion specs, and a Figma library wired for dev pickup." },
             ].map((p, i) => (
               <Reveal key={p.t} delay={i * 0.08}>
                 <div className="relative rounded-lg border border-border p-6 h-full">
@@ -257,7 +257,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HOMEPAGE */}
+      {/* 01, HOMEPAGE */}
       <section className="px-6 py-24 lg:py-32" style={{ background: cream }}>
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="01" label="The Homepage" />
@@ -270,7 +270,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
-                  I built the hero around a single editorial frame — a serif headline, a five-star
+                  I built the hero around a single editorial frame, a serif headline, a five-star
                   kicker, a unified date-and-guest picker. Amenities sit in soft pill cards below,
                   and a rounded gallery scroll teases the rooms without overwhelming the fold.
                 </p>
@@ -297,14 +297,14 @@ function CaseStudy() {
               </Reveal>
             </div>
             <div className="lg:col-span-7 space-y-6">
-              <Frame src={home1.url} alt="Luxe Haven home — hero" />
-              <Frame src={home2.url} alt="Luxe Haven home — amenities & rooms" />
+              <Frame src={home1.url} alt="Luxe Haven home, hero" />
+              <Frame src={home2.url} alt="Luxe Haven home, amenities & rooms" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 02 — ROOMS */}
+      {/* 02, ROOMS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="02" label="Rooms & Suites" />
@@ -312,8 +312,8 @@ function CaseStudy() {
             <div className="lg:col-span-7 space-y-6">
               <Frame src={roomList.url} alt="Luxe Haven room list" />
               <div className="grid md:grid-cols-2 gap-6">
-                <Frame src={roomDetails1.url} alt="Room details — gallery" />
-                <Frame src={roomDetails2.url} alt="Room details — amenities" />
+                <Frame src={roomDetails1.url} alt="Room details, gallery" />
+                <Frame src={roomDetails2.url} alt="Room details, amenities" />
               </div>
             </div>
             <div className="lg:col-span-5 lg:sticky lg:top-24">
@@ -326,7 +326,7 @@ function CaseStudy() {
                 <p className="mt-6 text-muted-foreground leading-relaxed">
                   I designed room cards to lead with a hero photograph, price-per-night and a tight
                   feature line. The detail page is built around a full-bleed gallery with a sticky
-                  booking panel — date, guest count and total all update inline as the guest
+                  booking panel, date, guest count and total all update inline as the guest
                   composes their stay.
                 </p>
               </Reveal>
@@ -353,7 +353,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — ABOUT / BRAND */}
+      {/* 03, ABOUT / BRAND */}
       <section className="px-6 py-24 lg:py-32" style={{ background: ink, color: cream }}>
         <div className="mx-auto max-w-[1300px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
@@ -365,7 +365,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.88 0.02 85 / 0.7)" }}>
-                I told Luxe Haven's story the way a hotel sells itself in print — large captioned
+                I told Luxe Haven's story the way a hotel sells itself in print, large captioned
                 photographs, restrained body copy, quiet ornamental flourishes. That same
                 editorial grid carries through every secondary page on the site.
               </p>
@@ -390,19 +390,19 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — RETAIL */}
+      {/* 04, RETAIL */}
       <section className="px-6 py-24 lg:py-32" style={{ background: cream }}>
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="04" label="The Boutique" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight" style={{ color: ink }}>
-              A boutique that lives inside the lobby — and the app.
+              A boutique that lives inside the lobby, and the app.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
               I designed the store so guests never feel they've left the brand world. It shares
-              the hotel type ramp, color and photography — a product grid, a hero-driven PDP and
+              the hotel type ramp, color and photography, a product grid, a hero-driven PDP and
               an uncluttered cart, all in the same voice as the room booking flow.
             </p>
           </Reveal>
@@ -429,7 +429,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — CHECKOUT */}
+      {/* 05, CHECKOUT */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="05" label="Cart & Checkout" />
@@ -442,7 +442,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I kept cart as a quiet summary — line items, soft dividers, a single CTA. No
+                  I kept cart as a quiet summary, line items, soft dividers, a single CTA. No
                   cross-sells. Checkout collapses to a single page with progressive validation,
                   a sticky order summary and a guest-checkout default that removes the account barrier.
                 </p>
@@ -476,7 +476,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — ACCOUNT */}
+      {/* 06, ACCOUNT */}
       <section className="px-6 py-24 lg:py-32" style={{ background: cream }}>
         <div className="mx-auto max-w-[1300px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
@@ -491,7 +491,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
-                I made login image-led and quiet — a single full-bleed photograph, a tight form,
+                I made login image-led and quiet, a single full-bleed photograph, a tight form,
                 and a "continue as guest" door that respects the user's time. Social sign-in
                 sits below the fold so it never competes with the primary path.
               </p>
@@ -510,8 +510,8 @@ function CaseStudy() {
                 A token set built for hospitality.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                Three brand colors, two type families, one 8px grid. I derived every component —
-                date picker, room card, product PDP — from the same primitives. That's why the
+                Three brand colors, two type families, one 8px grid. I derived every component , 
+                date picker, room card, product PDP, from the same primitives. That's why the
                 site, store and booking flow feel like one product.
               </p>
             </Reveal>
@@ -607,7 +607,7 @@ function CaseStudy() {
               <h3 className="text-xl font-medium mb-3" style={{ color: ink }}>What I'd change</h3>
               <p className="leading-relaxed" style={{ color: "oklch(0.40 0.03 200)" }}>
                 I'd invest earlier in motion. Quiet hospitality brands live and die by their
-                cadence — the way a panel slides, the way a gallery cross-fades. Prototyping those
+                cadence, the way a panel slides, the way a gallery cross-fades. Prototyping those
                 in code by week three would have sharpened the static comps faster than another
                 round of Figma refinements.
               </p>

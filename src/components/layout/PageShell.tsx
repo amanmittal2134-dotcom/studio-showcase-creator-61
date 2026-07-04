@@ -1,13 +1,13 @@
 /**
- * PageShell — shared page layout for `/work/*` case-studies and `/blog/*` articles.
+ * PageShell, shared page layout for `/work/*` case-studies and `/blog/*` articles.
  *
  * Standardises the `<main>` wrapper (background, text color, x-clip), the chrome
  * (case-study `TopBar` OR portfolio `Nav` + `SiteFooter`), and vertical spacing
  * so leaf routes only need to render their content.
  *
  * Variants:
- *   - "case-study" — sticky TopBar with a "Case Study · {name}" label, no footer.
- *   - "blog"       — portfolio Nav across the top, SiteFooter at the bottom.
+ *   - "case-study", sticky TopBar with a "Case Study · {name}" label, no footer.
+ *   - "blog"      , portfolio Nav across the top, SiteFooter at the bottom.
  */
 import type { ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";

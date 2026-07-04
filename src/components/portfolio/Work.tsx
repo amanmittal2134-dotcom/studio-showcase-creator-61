@@ -44,7 +44,7 @@ export function Work() {
               A few things I've shipped <br className="hidden md:block" />lately.
             </h2>
             <p className="lg:col-span-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-md lg:pb-2 lg:ml-auto">
-              Product, web and mobile work from the last couple of years — fintech, real
+              Product, web and mobile work from the last couple of years, fintech, real
               estate, healthcare, delivery. Filter it if you're only here for one kind.
             </p>
           </div>

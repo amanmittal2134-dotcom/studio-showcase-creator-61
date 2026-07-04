@@ -271,7 +271,7 @@ export function ResumeDownloadsPanel({
             </button>
             <div className="text-right">
               <div className="text-3xl font-semibold tabular-nums">
-                {downloads ? downloadsTotal : "—"}
+                {downloads ? downloadsTotal : ", "}
               </div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">
                 Total
@@ -362,7 +362,7 @@ export function ResumeDownloadsPanel({
           return (
             <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground flex-wrap">
               <span>
-                Showing {from}–{to} of {downloadsTotal}
+                Showing {from}, {to} of {downloadsTotal}
               </span>
               <div className="flex items-center gap-2">
                 <button

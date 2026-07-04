@@ -5,7 +5,7 @@ import { LoadGate } from "@/components/portfolio/LoadGate";
 import { RelatedCaseStudies } from "@/components/blog/RelatedCaseStudies";
 
 const URL = "https://uxaman.space/blog";
-const TITLE = "Blog — UX Writing, Case Studies & Design Resources | Aman Mittal";
+const TITLE = "Blog, UX Writing, Case Studies & Design Resources | Aman Mittal";
 const DESCRIPTION =
   "Practical guides, free Figma templates, and writing frameworks for UI/UX designers building portfolio-ready case studies.";
 
@@ -23,7 +23,7 @@ const POSTS: Post[] = [
     slug: "ux-case-study-examples",
     title: "UX Case Study Examples: 10 Portfolio-Ready Studies to Learn From",
     description:
-      "Ten real UX case study examples across SaaS, fintech, real estate, food delivery, and hospitality — with the structural lessons you can copy into your own portfolio.",
+      "Ten real UX case study examples across SaaS, fintech, real estate, food delivery, and hospitality, with the structural lessons you can copy into your own portfolio.",
     date: "2026-06-11",
     readingTime: "11 min read",
     tag: "Portfolio",
@@ -32,14 +32,14 @@ const POSTS: Post[] = [
     slug: "how-to-write-ui-ux-case-study",
     title: "How to Write a UI/UX Case Study (2026 Guide)",
     description:
-      "Step-by-step guide to writing UI/UX case studies hiring managers actually read — structure, storytelling, visuals, and examples.",
+      "Step-by-step guide to writing UI/UX case studies hiring managers actually read, structure, storytelling, visuals, and examples.",
     date: "2026-06-09",
     readingTime: "12 min read",
     tag: "Guide",
   },
   {
     slug: "ux-case-study-template",
-    title: "UX Case Study Template — Free Figma File (7-Part Framework)",
+    title: "UX Case Study Template, Free Figma File (7-Part Framework)",
     description:
       "A free Figma UX case study template built around a 7-part framework. Includes layouts, sample sections, and a structured Figma UX design sample for portfolios.",
     date: "2026-06-09",
@@ -50,7 +50,7 @@ const POSTS: Post[] = [
     slug: "ux-portfolio-mistakes",
     title: "10 UX Portfolio Mistakes That Cost You Interviews (2026)",
     description:
-      "The most common UX portfolio mistakes hiring managers reject in under a minute — and how to fix them with stronger framing, visuals, and outcomes.",
+      "The most common UX portfolio mistakes hiring managers reject in under a minute, and how to fix them with stronger framing, visuals, and outcomes.",
     date: "2026-06-10",
     readingTime: "8 min read",
     tag: "Portfolio",
@@ -68,14 +68,14 @@ const POSTS: Post[] = [
     slug: "ux-research-on-a-budget",
     title: "UX Research on a Budget: 7 Methods That Actually Work",
     description:
-      "Lean UX research methods for startups and solo designers — practical techniques that produce real insight without a research team or six-figure budget.",
+      "Lean UX research methods for startups and solo designers, practical techniques that produce real insight without a research team or six-figure budget.",
     date: "2026-06-10",
     readingTime: "10 min read",
     tag: "Research",
   },
   {
     slug: "designer-developer-handoff",
-    title: "Designer–Developer Handoff: A Checklist That Prevents Rework",
+    title: "Designer, Developer Handoff: A Checklist That Prevents Rework",
     description:
       "A field-tested designer to developer handoff checklist that reduces rework, ships pixel-accurate UI, and keeps engineering trust intact.",
     date: "2026-06-10",
@@ -112,7 +112,7 @@ export const Route = createFileRoute("/blog/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "Aman Mittal — Blog",
+          name: "Aman Mittal, Blog",
           description: DESCRIPTION,
           url: URL,
           author: {
@@ -217,8 +217,8 @@ function BlogIndexPage() {
             heading="Featured case studies"
             lead="Every article here draws on live product work. Skim a case study to see the ideas applied end-to-end."
             cases={[
-              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease — the whole property journey", blurb: "70 screens, 5 user types, one calm real-estate product." },
-              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk — a faster way to feast", blurb: "Last-mile ordering and courier operations at scale." },
+              { slug: "propease", industry: "Real Estate · Mobile", title: "Propease, the whole property journey", blurb: "70 screens, 5 user types, one calm real-estate product." },
+              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk, a faster way to feast", blurb: "Last-mile ordering and courier operations at scale." },
               { slug: "aurora", industry: "AI · SaaS · Web", title: "Aurora AI marketing site", blurb: "Positioning, IA and hero copy that leads with the win." },
             ]}
           />

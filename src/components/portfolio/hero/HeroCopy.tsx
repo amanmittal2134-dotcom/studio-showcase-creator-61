@@ -14,7 +14,7 @@ export function HeroCopy() {
   return (
     <div data-testid="hero-copy" className="text-center lg:text-left">
       <h1
-        aria-label="Aman Mittal — UI/UX & Product Designer Portfolio, Meerut, India (remote worldwide)"
+        aria-label="Aman Mittal, UI/UX & Product Designer Portfolio, Meerut, India (remote worldwide)"
         className="font-display font-light leading-[1.02] tracking-[-0.03em] text-[clamp(1.65rem,7.4vw,4.5rem)] sm:text-[clamp(1.85rem,8vw,4.5rem)]"
       >
         <span className="sr-only">Aman Mittal</span>
@@ -35,7 +35,7 @@ export function HeroCopy() {
       <p
         className="mx-auto lg:mx-0 mt-3 sm:mt-8 max-w-2xl text-[13px] leading-relaxed sm:text-base md:text-lg text-muted-foreground text-balance"
       >
-        I'm <span className="text-foreground font-medium">Aman Mittal</span> — a product
+        I'm <span className="text-foreground font-medium">Aman Mittal</span>, a product
         designer out of Meerut, working with teams on real estate, logistics, fintech and
         SaaS. I like the messy middle and the details nobody notices until they're wrong.
       </p>

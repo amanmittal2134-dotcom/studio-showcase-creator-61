@@ -30,12 +30,12 @@ export const Route = createFileRoute("/work/advatek")({
   head: () =>
     caseStudyHead({
       path: "/work/advatek",
-      title: "Advatek — Pro Lighting Hardware Brand & Web · Case Study",
+      title: "Advatek, Pro Lighting Hardware Brand & Web · Case Study",
       description:
-        "Advatek pixel LED controller website design — a 17-screen brand and product web redesign covering pro lighting hardware, dealer network, and install stories.",
-      ogTitle: "Advatek — Pro Lighting Hardware Brand & Web Case Study",
+        "Advatek pixel LED controller website design, a 17-screen brand and product web redesign covering pro lighting hardware, dealer network, and install stories.",
+      ogTitle: "Advatek, Pro Lighting Hardware Brand & Web Case Study",
       ogDescription:
-        "17-screen brand and web redesign for Advatek — pro pixel LED controllers, product discovery, and a global dealer network in one clear system.",
+        "17-screen brand and web redesign for Advatek, pro pixel LED controllers, product discovery, and a global dealer network in one clear system.",
       image: homepage.url,
     }),
   component: () => (<CaseStudy />),
@@ -125,7 +125,7 @@ function CaseStudy() {
                 className="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed"
                 style={{ color: "oklch(0.40 0.02 240)" }}
               >
-                Advatek builds the pixel-control hardware behind LED installations from Hard Rock Atlantic City to Meow Wolf. My job was turning a deeply technical hardware catalogue into a confident, editorial brand story — without dropping a single spec along the way.
+                Advatek builds the pixel-control hardware behind LED installations from Hard Rock Atlantic City to Meow Wolf. My job was turning a deeply technical hardware catalogue into a confident, editorial brand story, without dropping a single spec along the way.
               </p>
             </Reveal>
           </motion.div>
@@ -180,11 +180,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "I wanted to reposition Advatek from a hardware catalogue into a brand that lighting designers, integrators and creative studios actually want to visit — and quote from on the same session.",
+              d: "I wanted to reposition Advatek from a hardware catalogue into a brand that lighting designers, integrators and creative studios actually want to visit, and quote from on the same session.",
             },
             {
               t: "Challenge",
-              d: "Three audiences — pros, dealers and end-clients — share one site, and every product carries dense technical specs that can't be hidden or dumbed down. My challenge was making those specs feel like a feature, not a wall.",
+              d: "Three audiences, pros, dealers and end-clients, share one site, and every product carries dense technical specs that can't be hidden or dumbed down. My challenge was making those specs feel like a feature, not a wall.",
             },
             {
               t: "Outcome",
@@ -237,16 +237,16 @@ function CaseStudy() {
           <SectionLabel index="00" label="Process" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              From spec sheets to showcase — twelve weeks, four phases.
+              From spec sheets to showcase, twelve weeks, four phases.
             </h2>
           </Reveal>
 
           <div className="mt-16 grid md:grid-cols-4 gap-6">
             {[
-              { q: "Week 1–2", t: "Discovery", d: "I ran stakeholder interviews with engineers, dealers and three integrator studios, then audited every PDF, datasheet and existing page before writing a single pixel." },
-              { q: "Week 3–4", t: "Architecture", d: "I rebuilt the IA across Pro, Accessories and Clearance, promoted Showcase to a first-class destination, and planned a Resources hub for manuals, firmware and education." },
-              { q: "Week 5–9", t: "Design", d: "17 surfaces — editorial homepage, modular product templates, dealer locator, blog and case-study format. I built the component library in parallel so dev handoff wasn't a scramble." },
-              { q: "Week 10–12", t: "Handoff", d: "I delivered tokens, motion specs and a Figma library wired for the dev team, plus a cutover plan for the existing product database." },
+              { q: "Week 1, 2", t: "Discovery", d: "I ran stakeholder interviews with engineers, dealers and three integrator studios, then audited every PDF, datasheet and existing page before writing a single pixel." },
+              { q: "Week 3, 4", t: "Architecture", d: "I rebuilt the IA across Pro, Accessories and Clearance, promoted Showcase to a first-class destination, and planned a Resources hub for manuals, firmware and education." },
+              { q: "Week 5, 9", t: "Design", d: "17 surfaces, editorial homepage, modular product templates, dealer locator, blog and case-study format. I built the component library in parallel so dev handoff wasn't a scramble." },
+              { q: "Week 10, 12", t: "Handoff", d: "I delivered tokens, motion specs and a Figma library wired for the dev team, plus a cutover plan for the existing product database." },
             ].map((p, i) => (
               <Reveal key={p.t} delay={i * 0.08}>
                 <div className="relative rounded-lg border border-border p-6 h-full">
@@ -265,7 +265,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — HOMEPAGE */}
+      {/* 01, HOMEPAGE */}
       <section className="px-6 py-24 lg:py-32" style={{ background: paper }}>
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="01" label="The Homepage" />
@@ -284,7 +284,7 @@ function CaseStudy() {
                   className="mt-6 leading-relaxed"
                   style={{ color: "oklch(0.40 0.02 240)" }}
                 >
-                  I opened with two oversized product photographs framing an editorial headline — "guaranteed to light up your universe." Hard-edge product imagery, signature orange callouts and full-bleed showcase moments give the page the same drama as the installations it powers.
+                  I opened with two oversized product photographs framing an editorial headline, "guaranteed to light up your universe." Hard-edge product imagery, signature orange callouts and full-bleed showcase moments give the page the same drama as the installations it powers.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -317,7 +317,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — PRODUCTS */}
+      {/* 02, PRODUCTS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="02" label="Product System" />
@@ -338,7 +338,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I built three product universes — Pro Controllers, Accessories and Clearance — around one shared card template. Each tile leads with the hero render, model name, output count and a one-line summary. Faceted filters live at the top so integrators can configure a quote in under a minute.
+                  I built three product universes, Pro Controllers, Accessories and Clearance, around one shared card template. Each tile leads with the hero render, model name, output count and a one-line summary. Faceted filters live at the top so integrators can configure a quote in under a minute.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -346,8 +346,8 @@ function CaseStudy() {
                   {[
                     "One product card template carries Pro, Accessories and Clearance without branching",
                     "Faceted filters: universes, outputs, protocol, mounting",
-                    "'Add to quote' — no cart, no checkout theatre",
-                    "Clearance tags show savings inline — dealers don't have to hunt",
+                    "'Add to quote', no cart, no checkout theatre",
+                    "Clearance tags show savings inline, dealers don't have to hunt",
                   ].map((p) => (
                     <li key={p} className="flex gap-3 text-sm">
                       <span
@@ -364,7 +364,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — PRODUCT DETAIL */}
+      {/* 03, PRODUCT DETAIL */}
       <section className="px-6 py-24 lg:py-32" style={{ background: ink, color: paper }}>
         <div className="mx-auto max-w-[1300px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
@@ -379,7 +379,7 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.88 0.01 240 / 0.75)" }}
               >
-                I built the PixLite E16-S detail page around a full-bleed product render with a sticky right rail of universes, outputs and certifications. Below, a long-form story walks through use-cases, integrations and a downloadable datasheet — so the same page works for the curious visitor and the engineer cross-referencing pinouts.
+                I built the PixLite E16-S detail page around a full-bleed product render with a sticky right rail of universes, outputs and certifications. Below, a long-form story walks through use-cases, integrations and a downloadable datasheet, so the same page works for the curious visitor and the engineer cross-referencing pinouts.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -410,7 +410,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — SHOWCASE */}
+      {/* 04, SHOWCASE */}
       <section className="px-6 py-24 lg:py-32" style={{ background: paper }}>
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="04" label="Showcase" />
@@ -427,7 +427,7 @@ function CaseStudy() {
               className="mt-6 max-w-2xl leading-relaxed"
               style={{ color: "oklch(0.40 0.02 240)" }}
             >
-              I promoted Showcase to a first-class destination — a gallery of every install Advatek has powered, from theme parks to art biennales. Each tile is shot like a record sleeve; clicking one opens a full case-study page with controller stack, integrator credit and a behind-the-scenes story.
+              I promoted Showcase to a first-class destination, a gallery of every install Advatek has powered, from theme parks to art biennales. Each tile is shot like a record sleeve; clicking one opens a full case-study page with controller stack, integrator credit and a behind-the-scenes story.
             </p>
           </Reveal>
 
@@ -457,7 +457,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — EDUCATION */}
+      {/* 05, EDUCATION */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px]">
           <SectionLabel index="05" label="Resources & Blog" />
@@ -470,7 +470,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I unified firmware, manuals, training videos and release notes into a single searchable hub. The blog runs in long-form editorial — full-bleed photo, drop-cap intro, generous body type — so deep tutorials read like the magazine features lighting designers already love.
+                  I unified firmware, manuals, training videos and release notes into a single searchable hub. The blog runs in long-form editorial, full-bleed photo, drop-cap intro, generous body type, so deep tutorials read like the magazine features lighting designers already love.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -504,13 +504,13 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — DEALER NETWORK */}
+      {/* 06, DEALER NETWORK */}
       <section className="px-6 py-24 lg:py-32" style={{ background: paper }}>
         <div className="mx-auto max-w-[1300px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <Frame src={dealer.url} alt="Find a dealer — world" />
+            <Frame src={dealer.url} alt="Find a dealer, world" />
             <div className="mt-6">
-              <Frame src={dealerEurope.url} alt="Find a dealer — Europe" />
+              <Frame src={dealerEurope.url} alt="Find a dealer, Europe" />
             </div>
           </div>
           <div className="lg:col-span-6">
@@ -528,14 +528,14 @@ function CaseStudy() {
                 className="mt-6 leading-relaxed"
                 style={{ color: "oklch(0.40 0.02 240)" }}
               >
-                I built the dealer locator to drop visitors onto a world map with regional drill-down, contact details and direct quote actions. Every dealer card mirrors the product card layout — the same visual language carrying from discovery to procurement.
+                I built the dealer locator to drop visitors onto a world map with regional drill-down, contact details and direct quote actions. Every dealer card mirrors the product card layout, the same visual language carrying from discovery to procurement.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <ul className="mt-8 space-y-3">
                 {[
                   "Three zoom levels: world map → continent → city list",
-                  "Quote and contact actions on every dealer card — no dead ends",
+                  "Quote and contact actions on every dealer card, no dead ends",
                   "60+ countries, all fed from one CMS entry",
                 ].map((p) => (
                   <li key={p} className="flex gap-3 text-sm">
@@ -552,7 +552,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 07 — CONTACT */}
+      {/* 07, CONTACT */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1300px] grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
@@ -564,7 +564,7 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                I replaced five legacy forms with one progressive surface — pick a reason (sales, support, dealer, press, careers) and the page re-routes its fields, copy and team photo in place. No form-overwhelm, no dead-end inbox.
+                I replaced five legacy forms with one progressive surface, pick a reason (sales, support, dealer, press, careers) and the page re-routes its fields, copy and team photo in place. No form-overwhelm, no dead-end inbox.
               </p>
             </Reveal>
           </div>
@@ -587,8 +587,8 @@ function CaseStudy() {
                 Built for engineers, dressed for designers.
               </h2>
               <p className="mt-6 leading-relaxed" style={{ color: "oklch(0.40 0.02 240)" }}>
-                Four brand colors, two type families, one 8px grid. Every component — from the
-                product card to the dealer pin to the blog drop cap — derives from the same
+                Four brand colors, two type families, one 8px grid. Every component, from the
+                product card to the dealer pin to the blog drop cap, derives from the same
                 primitives. The system makes Advatek feel like one product across 17 surfaces.
               </p>
             </Reveal>
@@ -646,7 +646,7 @@ function CaseStudy() {
                       className="text-sm text-muted-foreground"
                       style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
                     >
-                      Mono · 13 / 18 — used for specs &amp; codes
+                      Mono · 13 / 18, used for specs &amp; codes
                     </div>
                   </div>
                 </div>
@@ -683,7 +683,7 @@ function CaseStudy() {
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="leading-relaxed text-muted-foreground">
                 Promoting showcase to a first-class destination. Lighting buyers don't shortlist
-                by spec sheet — they shortlist by the installations they've seen. Letting the work
+                by spec sheet, they shortlist by the installations they've seen. Letting the work
                 lead converted casual visitors into qualified leads faster than any feature page
                 ever did.
               </p>
@@ -691,8 +691,8 @@ function CaseStudy() {
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I&apos;d change</h3>
               <p className="leading-relaxed text-muted-foreground">
-                I&apos;d invest earlier in a configurator. Engineers want to assemble a stack —
-                controller + accessories + power — and walk out with a quote. Building that
+                I&apos;d invest earlier in a configurator. Engineers want to assemble a stack , 
+                controller + accessories + power, and walk out with a quote. Building that
                 interaction in week three instead of post-launch would have collapsed the lead
                 cycle dramatically.
               </p>

@@ -1,5 +1,5 @@
 /**
- * "Industries" grid — six vertical cards linking to a flagship case study
+ * "Industries" grid, six vertical cards linking to a flagship case study
  * per vertical (SaaS, Fintech, Real Estate, Hospitality, Logistics,
  * Lighting). Border classes conditionally paint dividers so the grid reads
  * as one connected block at every breakpoint.
@@ -20,10 +20,10 @@ type Industry = {
 const industries: Industry[] = [
   { num: "01", title: "SaaS / HR.", desc: "Admin panels and people tools with a lot of tables and even more edge cases.", brand: "VisionHub", href: "/work/visionhub", icon: LayoutGrid },
   { num: "02", title: "Fintech.", desc: "Wallets, transfers and the kind of screens people don't want to think twice about.", brand: "FastPay", href: "/work/fastpay", icon: Wallet },
-  { num: "03", title: "Real Estate.", desc: "Search, listings, agent dashboards — the full loop from browse to booked viewing.", brand: "Propease", href: "/work/propease", icon: Building2 },
+  { num: "03", title: "Real Estate.", desc: "Search, listings, agent dashboards, the full loop from browse to booked viewing.", brand: "Propease", href: "/work/propease", icon: Building2 },
   { num: "04", title: "Hospitality.", desc: "Resort storefronts and booking flows that have to earn a five-star first impression.", brand: "Luxe Haven", href: "/work/luxehaven", icon: Hotel },
   { num: "05", title: "Logistics.", desc: "Driver apps, dispatcher dashboards, and the messy handoff between them.", brand: "Airship Send", href: "/work/airshipsend", icon: Truck },
-  { num: "06", title: "Pro Lighting.", desc: "A hardware brand's site and catalogue — spec sheets that don't look like spec sheets.", brand: "Advatek", href: "/work/advatek", icon: Lightbulb },
+  { num: "06", title: "Pro Lighting.", desc: "A hardware brand's site and catalogue, spec sheets that don't look like spec sheets.", brand: "Advatek", href: "/work/advatek", icon: Lightbulb },
 ];
 
 export function Industries() {

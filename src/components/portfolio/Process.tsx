@@ -1,5 +1,5 @@
 /**
- * Design-process accordion — six steps from Discover to Deliver, each with
+ * Design-process accordion, six steps from Discover to Deliver, each with
  * a rough duration, description, and deliverables. Uses the shadcn
  * Accordion primitive; the first step is expanded by default.
  */
@@ -16,12 +16,12 @@ const steps = [
     n: "01",
     w: "Week 1",
     t: "Discover",
-    d: "I start by talking to the people who actually use the thing — plus a hard look at whoever's already solving this. The goal is to name the real problem before anyone opens Figma.",
+    d: "I start by talking to the people who actually use the thing, plus a hard look at whoever's already solving this. The goal is to name the real problem before anyone opens Figma.",
     items: ["Research notes", "Competitive audit", "Stakeholder map"],
   },
   {
     n: "02",
-    w: "Week 1–2",
+    w: "Week 1, 2",
     t: "Define",
     d: "Pile of notes turns into a one-line problem statement, a rough journey, and one or two personas we all agree on. If we can't say it in a sentence, we're not done here.",
     items: ["User journeys", "Personas", "Problem brief"],
@@ -35,9 +35,9 @@ const steps = [
   },
   {
     n: "04",
-    w: "Week 3–4",
+    w: "Week 3, 4",
     t: "Design",
-    d: "Hi-fi screens in Figma sitting on top of tokens and components, so the tenth screen doesn't drift from the first. Accessibility isn't a pass at the end — it's baked in.",
+    d: "Hi-fi screens in Figma sitting on top of tokens and components, so the tenth screen doesn't drift from the first. Accessibility isn't a pass at the end, it's baked in.",
     items: ["Hi-fi UI", "Design tokens", "Component library"],
   },
   {
@@ -69,8 +69,8 @@ export function Process() {
             How I actually get from brief to ship.
           </h2>
           <p className="md:col-span-5 text-background/60 text-base">
-            Six steps I keep coming back to. It's not a religion — I bend it depending on the
-            project — but this is roughly what a five-to-six-week engagement looks like.
+            Six steps I keep coming back to. It's not a religion, I bend it depending on the
+            project, but this is roughly what a five-to-six-week engagement looks like.
             Tap any step to open it.
           </p>
         </div>
@@ -125,7 +125,7 @@ export function Process() {
         </motion.div>
 
         <p className="mt-10 text-sm text-background/75 text-center">
-          I keep looping back — usability tests, dev conversations, live data — nothing ever
+          I keep looping back, usability tests, dev conversations, live data, nothing ever
           really ends at "delivered".
         </p>
       </div>

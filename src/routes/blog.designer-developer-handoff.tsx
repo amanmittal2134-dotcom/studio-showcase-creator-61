@@ -4,7 +4,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { RelatedCaseStudies } from "@/components/blog/RelatedCaseStudies";
 import { blogArticleHead } from "@/lib/seo";
 
-const TITLE = "Designer–Developer Handoff: A Checklist That Prevents Rework";
+const TITLE = "Designer, Developer Handoff: A Checklist That Prevents Rework";
 const DESCRIPTION =
   "A field-tested designer to developer handoff checklist that reduces rework, ships pixel-accurate UI, and keeps engineering trust intact.";
 const PUBLISHED = "2026-06-10";
@@ -76,7 +76,7 @@ function HandoffPage() {
               is already half-implemented, because the names match what&rsquo;s in the codebase.
             </p>
             <p>
-              If the token doesn&rsquo;t exist in code yet, that&rsquo;s the conversation to have —
+              If the token doesn&rsquo;t exist in code yet, that&rsquo;s the conversation to have , 
               not the paint chip.
             </p>
           </Section>
@@ -134,8 +134,8 @@ function HandoffPage() {
           <Section id="next" title="Start with the one thing engineering complains about">
             <p>
               Don&rsquo;t roll this out as a process document. Nobody reads process documents.
-              Ask engineering which of these gaps hurts the most — it&rsquo;s almost always
-              states or motion — and fix that one on the next feature. Trust compounds.
+              Ask engineering which of these gaps hurts the most, it&rsquo;s almost always
+              states or motion, and fix that one on the next feature. Trust compounds.
               Checklists don&rsquo;t.
             </p>
           </Section>
@@ -144,7 +144,7 @@ function HandoffPage() {
             heading="Case studies with clean hand-offs"
             lead="Each of these shipped with the states, tokens and motion notes the checklist argues for."
             cases={[
-              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk — a faster way to feast", blurb: "Documented states, motion specs and edge cases in Figma before engineering touched the file." },
+              { slug: "orderuk", industry: "Food Delivery · Web", title: "Order.uk, a faster way to feast", blurb: "Documented states, motion specs and edge cases in Figma before engineering touched the file." },
               { slug: "ecom", industry: "E-commerce · Web", title: "E-commerce storefront", blurb: "Component-level hand-off with tokens, redlines and responsive breakpoints in one place." },
               { slug: "visionhub", industry: "HR SaaS · Web", title: "Vision Hub HR dashboard", blurb: "Data-density and empty-state variants specified up-front to avoid mid-sprint rework." },
             ]}

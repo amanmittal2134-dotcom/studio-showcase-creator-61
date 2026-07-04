@@ -3,7 +3,7 @@ import { LoadGate } from "@/components/portfolio/LoadGate";
 import { PageShell } from "@/components/layout/PageShell";
 import { blogArticleHead } from "@/lib/seo";
 
-const TITLE = "UX Case Study Template — Free Figma File (7-Part Framework)";
+const TITLE = "UX Case Study Template, Free Figma File (7-Part Framework)";
 const DESCRIPTION =
   "A free Figma UX case study template built around a 7-part framework. Includes layouts, sample sections, and a structured Figma UX design sample for portfolios.";
 const PUBLISHED = "2026-06-09";
@@ -86,17 +86,17 @@ function TemplatePage() {
           <Section id="what-you-get" title="Seven pages, one per section a reviewer looks for">
             <p>
               This isn&rsquo;t a mood board with a cover slide. It&rsquo;s a working structure
-              — one page per section, sized for portfolio site or PDF, wired with the
+             , one page per section, sized for portfolio site or PDF, wired with the
               variables you&rsquo;ll want to customise once and then leave alone.
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Cover and TL;DR — role, timeline, outcome, one hero visual.</li>
-              <li>Context — the business, the user, the constraint.</li>
-              <li>Problem — the specific friction, framed as a question.</li>
-              <li>Research — what you did, what surprised you, what you cut.</li>
-              <li>Decisions — two or three trade-offs with the reasoning.</li>
-              <li>Solution — annotated screens, not a screenshot dump.</li>
-              <li>Impact — numbers when you have them, qualitative when you don&rsquo;t.</li>
+              <li>Cover and TL;DR, role, timeline, outcome, one hero visual.</li>
+              <li>Context, the business, the user, the constraint.</li>
+              <li>Problem, the specific friction, framed as a question.</li>
+              <li>Research, what you did, what surprised you, what you cut.</li>
+              <li>Decisions, two or three trade-offs with the reasoning.</li>
+              <li>Solution, annotated screens, not a screenshot dump.</li>
+              <li>Impact, numbers when you have them, qualitative when you don&rsquo;t.</li>
             </ul>
           </Section>
 
@@ -114,7 +114,7 @@ function TemplatePage() {
               <li>Duplicate the file into your drafts. Rename it after the project.</li>
               <li>
                 Write the TL;DR first. If the outcome doesn&rsquo;t compress into three
-                lines, the rest won&rsquo;t hold together — and it&rsquo;s better to find
+                lines, the rest won&rsquo;t hold together, and it&rsquo;s better to find
                 that out on page one.
               </li>
               <li>Swap the placeholder screens for the real ones, at full fidelity, with real content.</li>
@@ -132,12 +132,12 @@ function TemplatePage() {
             <ul className="list-disc pl-6 space-y-2">
               <li>
                 <Link to="/work/advatek" className="underline hover:text-foreground">
-                  Advatek — fintech onboarding redesign
+                  Advatek, fintech onboarding redesign
                 </Link>
               </li>
               <li>
                 <Link to="/work/chaufer" className="underline hover:text-foreground">
-                  Chaufer — driver app information architecture
+                  Chaufer, driver app information architecture
                 </Link>
               </li>
             </ul>
@@ -145,9 +145,9 @@ function TemplatePage() {
 
           <Section id="next" title="The template covers structure. The words are on you">
             <p>
-              A structure is only half of a case study. The other half — how to
+              A structure is only half of a case study. The other half, how to
               frame the problem, what to leave out, which metrics land with a
-              recruiter — is in the{" "}
+              recruiter, is in the{" "}
               <Link
                 to="/blog/how-to-write-ui-ux-case-study"
                 className="underline hover:text-foreground"

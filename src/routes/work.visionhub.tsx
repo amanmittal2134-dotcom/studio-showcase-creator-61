@@ -33,12 +33,12 @@ export const Route = createFileRoute("/work/visionhub")({
   head: () =>
     caseStudyHead({
       path: "/work/visionhub",
-      title: "Vision Hub — HR Dashboard Case Study · Aman Mittal",
+      title: "Vision Hub, HR Dashboard Case Study · Aman Mittal",
       description:
-        "Vision Hub HR dashboard case study — a 20-screen SaaS design unifying hiring, employees, payroll, and leave in one data-rich, calm interface.",
-      ogTitle: "Vision Hub — HR Dashboard SaaS Case Study",
+        "Vision Hub HR dashboard case study, a 20-screen SaaS design unifying hiring, employees, payroll, and leave in one data-rich, calm interface.",
+      ogTitle: "Vision Hub, HR Dashboard SaaS Case Study",
       ogDescription:
-        "20 screens of HR SaaS design — hiring funnel, employees, payroll runs, and leave, unified into one calm operating system.",
+        "20 screens of HR SaaS design, hiring funnel, employees, payroll runs, and leave, unified into one calm operating system.",
       image: dashboard1.url,
     }),
   component: () => (<CaseStudy />),
@@ -162,11 +162,11 @@ function CaseStudy() {
           {[
             {
               t: "Goal",
-              d: "My goal was to replace the patchwork of HR tools — ATS, HRIS, payroll, leave tracker — with one product where an HR manager can run their entire week without switching contexts.",
+              d: "My goal was to replace the patchwork of HR tools, ATS, HRIS, payroll, leave tracker, with one product where an HR manager can run their entire week without switching contexts.",
             },
             {
               t: "Challenge",
-              d: "Five distinct workflows — hiring, people, leave, payroll, calendar — and three personas — HR lead, recruiter, finance — all had to share one navigation, one type system and one density model without anyone feeling like the product wasn't built for them.",
+              d: "Five distinct workflows, hiring, people, leave, payroll, calendar, and three personas, HR lead, recruiter, finance, all had to share one navigation, one type system and one density model without anyone feeling like the product wasn't built for them.",
             },
             {
               t: "Outcome",
@@ -200,7 +200,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 01 — DASHBOARD */}
+      {/* 01, DASHBOARD */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="01" label="The Dashboard" />
@@ -219,10 +219,10 @@ function CaseStudy() {
               <Reveal delay={0.2}>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   {[
-                    "Headcount and attrition with a 12-month trend chart — I made it the first widget",
+                    "Headcount and attrition with a 12-month trend chart, I made it the first widget",
                     "Live hiring funnel grouped by stage so open roles don't hide in a list",
                     "Pending leave approvals surfaced directly to whoever needs to act on them",
-                    "Payroll countdown with anomaly flags — anything unusual surfaces before the run",
+                    "Payroll countdown with anomaly flags, anything unusual surfaces before the run",
                   ].map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 rounded-full bg-foreground" /> {p}
@@ -248,7 +248,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 02 — HIRING */}
+      {/* 02, HIRING */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="02" label="Hiring & Vacancies" />
@@ -300,7 +300,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 03 — APPLICANTS */}
+      {/* 03, APPLICANTS */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="03" label="Applicants & Pipeline" />
@@ -339,7 +339,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-muted-foreground leading-relaxed">
-                  I built the candidate surface around the action — advance, reject, schedule. CV, notes, scorecard and history sit in a side rail so the decision context is always a glance away. Bulk actions live at the list level for recruiters managing a messy funnel.
+                  I built the candidate surface around the action, advance, reject, schedule. CV, notes, scorecard and history sit in a side rail so the decision context is always a glance away. Bulk actions live at the list level for recruiters managing a messy funnel.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -364,7 +364,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 04 — EMPLOYEES */}
+      {/* 04, EMPLOYEES */}
       <section className="px-6 py-24 lg:py-32 bg-foreground text-background">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="04" label="Employees" />
@@ -377,7 +377,7 @@ function CaseStudy() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-background/70 leading-relaxed">
-                  I built two views on the same data — a dense list for ops queries and a humanised grid for org-wide browsing. Employee profiles deepen into experience, documents and a history timeline. Adding a new joiner is a 3-step form I designed to never ask for the same field twice.
+                  I built two views on the same data, a dense list for ops queries and a humanised grid for org-wide browsing. Employee profiles deepen into experience, documents and a history timeline. Adding a new joiner is a 3-step form I designed to never ask for the same field twice.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
@@ -412,13 +412,13 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 05 — LEAVE & PAYROLL */}
+      {/* 05, LEAVE & PAYROLL */}
       <section className="px-6 py-24 lg:py-32">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="05" label="Leave & Payroll" />
           <Reveal>
             <h2 className="max-w-3xl text-[1.75rem] sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              The two flows everyone dreads — I made them routine.
+              The two flows everyone dreads, I made them routine.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -447,7 +447,7 @@ function CaseStudy() {
         </div>
       </section>
 
-      {/* 06 — CALENDAR & AUTH */}
+      {/* 06, CALENDAR & AUTH */}
       <section className="px-6 py-24 lg:py-32 bg-secondary/40">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel index="06" label="Calendar & Access" />
@@ -471,7 +471,7 @@ function CaseStudy() {
           </div>
           <Reveal delay={0.2}>
             <p className="mt-10 max-w-2xl text-muted-foreground leading-relaxed">
-              I overlaid leave, holidays, interviews and onboarding events on a single month grid in the team calendar — so HR spots coverage gaps the same way they read the day. Sign-in I kept to a quiet split-screen with one primary action.
+              I overlaid leave, holidays, interviews and onboarding events on a single month grid in the team calendar, so HR spots coverage gaps the same way they read the day. Sign-in I kept to a quiet split-screen with one primary action.
             </p>
           </Reveal>
         </div>
@@ -487,7 +487,7 @@ function CaseStudy() {
                 One token set. Twenty screens. I didn't let them drift.
               </h2>
               <p className="mt-6 text-muted-foreground leading-relaxed">
-                I built Vision Hub on a deliberately small system — 4 text sizes, an 8px spatial grid, a single brand blue with a green accent for positive deltas. Every table, chart, card and dialog routes through the same primitives. That's what keeps the dashboard calm when data volume grows.
+                I built Vision Hub on a deliberately small system, 4 text sizes, an 8px spatial grid, a single brand blue with a green accent for positive deltas. Every table, chart, card and dialog routes through the same primitives. That's what keeps the dashboard calm when data volume grows.
               </p>
             </Reveal>
             <div className="space-y-6">
@@ -555,13 +555,13 @@ function CaseStudy() {
             <Reveal delay={0.1}>
               <h3 className="text-xl font-medium mb-3">What worked</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Treating the dashboard as a morning ritual — not a kitchen sink — kept it genuinely useful. I locked the table component early so every list (vacancies, applicants, employees, payroll) inherited the same sorting, density and empty-state behaviour automatically.
+                Treating the dashboard as a morning ritual, not a kitchen sink, kept it genuinely useful. I locked the table component early so every list (vacancies, applicants, employees, payroll) inherited the same sorting, density and empty-state behaviour automatically.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <h3 className="text-xl font-medium mb-3">What I'd do differently</h3>
               <p className="text-muted-foreground leading-relaxed">
-                I'd test the payroll flow with finance stakeholders earlier. Their mental model for approval is very different from recruiting — the first iteration borrowed too much from the hiring views and I had to rebuild it around the approval ladder.
+                I'd test the payroll flow with finance stakeholders earlier. Their mental model for approval is very different from recruiting, the first iteration borrowed too much from the hiring views and I had to rebuild it around the approval ladder.
               </p>
             </Reveal>
           </div>
@@ -578,7 +578,7 @@ function CaseStudy() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-background/70 max-w-xl mx-auto">
-              I take on a small number of product design projects each quarter. Bring me messy spreadsheets and tribal knowledge — I'll give you a product people use by choice.
+              I take on a small number of product design projects each quarter. Bring me messy spreadsheets and tribal knowledge, I'll give you a product people use by choice.
             </p>
           </Reveal>
           <Reveal delay={0.2}>

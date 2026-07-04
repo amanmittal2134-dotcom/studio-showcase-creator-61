@@ -6,10 +6,10 @@
  * a small delay so the grid populates in sequence.
  *
  * `compactUrls` marks a subset of URLs to render with the compact
- * (auto-scrolling, fixed-height) Browser variant — matches the pattern
+ * (auto-scrolling, fixed-height) Browser variant, matches the pattern
  * used by the propease case study for hero-peek tiles.
  *
- * Respects `prefers-reduced-motion: reduce` — the per-tile fade/lift and
+ * Respects `prefers-reduced-motion: reduce`, the per-tile fade/lift and
  * staggered delay are dropped and every tile renders in place immediately.
  */
 import { motion, useReducedMotion } from "@/lib/motion";
@@ -34,7 +34,7 @@ export function ScreenGrid({
   alt?: string;
   /** Render every tile compact (auto-scrolling, fixed height). */
   compact?: boolean;
-  /** Render only the listed URLs compact — takes precedence over `compact`. */
+  /** Render only the listed URLs compact, takes precedence over `compact`. */
   compactUrls?: string[];
 }) {
   const reduce = useReducedMotion();
