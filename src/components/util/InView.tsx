@@ -16,10 +16,13 @@ export function InView({
   children,
   minHeight = "40vh",
   rootMargin = "600px 0px",
+  fallback,
 }: {
   children: ReactNode;
   minHeight?: string;
   rootMargin?: string;
+  /** Optional placeholder (e.g. skeleton) rendered while off-screen. */
+  fallback?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -46,7 +49,7 @@ export function InView({
 
   return (
     <div ref={ref} style={visible ? undefined : { minHeight }}>
-      {visible ? children : null}
+      {visible ? children : (fallback ?? null)}
     </div>
   );
 }
