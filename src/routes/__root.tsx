@@ -118,8 +118,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "UI/UX & Product Designer from Meerut, India. Research-driven product design across real estate, logistics, fintech, SaaS and hospitality." },
       { name: "twitter:creator", content: "@amanuxui" },
       { name: "twitter:site", content: "@amanuxui" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
