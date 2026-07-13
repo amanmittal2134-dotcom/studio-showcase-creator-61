@@ -5,7 +5,7 @@ import { LoadGate } from "@/components/portfolio/LoadGate";
 import { RelatedCaseStudies } from "@/components/blog/RelatedCaseStudies";
 
 const URL = "https://uxaman.space/blog";
-const TITLE = "Blog, UX Writing, Case Studies & Design Resources | Aman Mittal";
+const TITLE = "UX Blog · Case Studies, Guides & Resources | Aman Mittal";
 const DESCRIPTION =
   "Practical guides, free Figma templates, and writing frameworks for UI/UX designers building portfolio-ready case studies.";
 

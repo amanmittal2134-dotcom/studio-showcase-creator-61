@@ -34,16 +34,15 @@ const SiteFooter = lazy(() => import("@/components/portfolio/SiteFooter").then(m
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "UI/UX Portfolio, Aman Mittal, Product Designer (Meerut, India)" },
-      { name: "description", content: "UI/UX portfolio of Aman Mittal, product designer in Meerut, India, working remotely with SaaS, fintech, real-estate, delivery and healthcare teams. 15 case studies + design blog." },
-      { property: "og:title", content: "UI/UX Portfolio, Aman Mittal, Product Designer (Meerut, India)" },
-      { property: "og:description", content: "Product design case studies across real estate, delivery, fintech, SaaS and healthcare. Based in India, working remotely worldwide." },
+      { title: "UI/UX Portfolio · Aman Mittal, Product Designer" },
+      { name: "description", content: "Product designer in Meerut, India — 15 UI/UX case studies across SaaS, fintech, real estate, delivery and healthcare. Remote work worldwide." },
+      { property: "og:title", content: "UI/UX Portfolio · Aman Mittal, Product Designer" },
+      { property: "og:description", content: "15 product design case studies across SaaS, fintech, real estate, delivery and healthcare. Based in India, working remotely." },
       { property: "og:url", content: "https://uxaman.space/" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
-      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
-      { name: "twitter:title", content: "UI/UX Portfolio, Aman Mittal, Product Designer" },
-      { name: "twitter:description", content: "15 case studies + a design blog from Aman Mittal, a product designer based in Meerut, India." },
+      { name: "twitter:title", content: "UI/UX Portfolio · Aman Mittal, Product Designer" },
+      { name: "twitter:description", content: "15 case studies + a design blog from Aman Mittal, product designer in Meerut, India." },
     ],
     links: [
       { rel: "canonical", href: "https://uxaman.space/" },
