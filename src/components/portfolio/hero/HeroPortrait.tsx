@@ -1,5 +1,12 @@
 import { motion } from "@/lib/motion";
 import { easeOutExpo } from "./tokens";
+import {
+  PORTRAIT_AVIF_SRCSET,
+  PORTRAIT_WEBP,
+  PORTRAIT_WEBP_SRCSET,
+  PORTRAIT_SIZES,
+} from "@/assets/hero/portrait";
+
 
 
 export function HeroPortrait() {
