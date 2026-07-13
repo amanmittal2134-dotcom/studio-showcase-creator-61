@@ -595,6 +595,6 @@ function CaseStudy() {
           </div>
         </div>
       </section>
-    </main>
+    </PageShell>
   );
 }
