@@ -116,11 +116,10 @@ export function HeroPortrait() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.2 }}
         >
-          <motion.svg
+          <svg
             viewBox="0 0 100 100"
-            className="absolute inset-0 h-full w-full"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 h-full w-full hero-badge-spin"
+            aria-hidden
           >
             <defs>
               {/* Path starts at top-center and goes clockwise so text reads naturally */}
@@ -143,7 +142,7 @@ export function HeroPortrait() {
                 Product Designer • Aman Mittal •
               </textPath>
             </text>
-          </motion.svg>
+          </svg>
           <span className="font-display text-xl sm:text-2xl">A.</span>
         </motion.div>
 
@@ -154,14 +153,9 @@ export function HeroPortrait() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: easeOutExpo, delay: 1.35 }}
         >
-          <motion.span
-            className="text-accent text-xl"
-            animate={{ rotate: [0, 20, -10, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            ★
-          </motion.span>
+          <span className="text-accent text-xl hero-star-wiggle">★</span>
         </motion.div>
+
       </div>
     </div>
   );
