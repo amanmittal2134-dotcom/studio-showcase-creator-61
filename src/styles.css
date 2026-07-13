@@ -398,6 +398,33 @@ main article:hover {
 
 }
 
+/* Compositor-driven hero badge animations. Replaces framer-motion's
+   Infinity RAF loops (rotating signature ring + star wiggle) so the
+   main thread stays free on mobile — big TBT/INP win. */
+@keyframes hero-badge-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hero-star-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  60% { transform: rotate(-10deg); }
+}
+.hero-badge-spin {
+  animation: hero-badge-spin 18s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.hero-star-wiggle {
+  display: inline-block;
+  animation: hero-star-wiggle 4s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge-spin, .hero-star-wiggle { animation: none !important; }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   main figure,
   main img,
