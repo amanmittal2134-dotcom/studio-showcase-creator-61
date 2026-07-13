@@ -15,9 +15,13 @@ export {
   m as motion,
   AnimatePresence,
   LazyMotion,
-  domAnimation,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
 export type { Variants } from "framer-motion";
+// NOTE: `domAnimation` is intentionally NOT re-exported here. The
+// only caller (`__root.tsx`) imports it via `import("framer-motion")`
+// so the ~15 KiB feature bundle stays in its own chunk instead of
+// being pulled into the critical entry through this barrel.
+
