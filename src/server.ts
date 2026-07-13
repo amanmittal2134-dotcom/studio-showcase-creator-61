@@ -46,9 +46,11 @@ const IMMUTABLE_ASSET_RE = /\.(avif|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp
 function withAssetCacheHeaders(request: Request, response: Response): Response {
   if (request.method !== "GET" && request.method !== "HEAD") return response;
   if (response.status !== 200 && response.status !== 304) return response;
-  if (response.headers.has("cache-control")) return response;
   const path = new URL(request.url).pathname;
   if (!IMMUTABLE_ASSET_RE.test(path)) return response;
+  // Overwrite any upstream cache-control. PSI reported "None" on
+  // /images/*.avif even after this middleware landed, because upstream
+  // was setting a weak header we were previously respecting.
   const headers = new Headers(response.headers);
   headers.set("cache-control", "public, max-age=31536000, immutable");
   return new Response(response.body, {
