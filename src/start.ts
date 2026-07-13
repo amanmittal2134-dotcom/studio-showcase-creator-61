@@ -1,7 +1,10 @@
 import { createStart, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+// Local replacement for the generated auth-attacher that lazy-imports the
+// Supabase client so the ~500 KiB @supabase/* payload no longer lands in
+// the initial client bundle for every route (see attach-supabase-auth.ts).
+import { attachSupabaseAuth } from "@/lib/attach-supabase-auth";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
