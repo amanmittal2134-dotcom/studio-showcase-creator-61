@@ -3,7 +3,9 @@ import {
   SectionLabel,
   Phone,
 } from "@/components/case-study";
+import { PageShell } from "@/components/layout/PageShell";
 import { caseStudyHead } from "@/lib/seo";
+
 
 import home from "@/assets/airship/home.jpg.asset.json";
 import onboarding1 from "@/assets/airship/onboarding1.png.asset.json";
@@ -84,22 +86,9 @@ function Feature({ title, body }: { title: string; body: string }) {
 
 function CaseStudy() {
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
-      {/* Top nav */}
-      <header className="px-6 pt-8">
-        <div className="mx-auto max-w-7xl flex items-center justify-between">
-          <Link to="/" className="text-sm font-medium tracking-tight hover:text-accent transition-colors">
-            ← Aman Mittal
-          </Link>
-          <Link
-            to="/"
-            hash="contact"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Get in touch
-          </Link>
-        </div>
-      </header>
+    <PageShell variant="case-study" name="AirshipSend">
+
+
 
       {/* Hero */}
       <section className="px-6 pt-20 pb-24 lg:pt-28 lg:pb-32">
@@ -606,6 +595,6 @@ function CaseStudy() {
           </div>
         </div>
       </section>
-    </main>
+    </PageShell>
   );
 }
