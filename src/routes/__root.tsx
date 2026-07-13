@@ -134,22 +134,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
 
-      // Preload the two woff2 files we actually use above the fold so
-      // they arrive in parallel with the fonts CSS, cutting FCP/LCP.
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
-        crossOrigin: "anonymous",
-      },
+      // Font woff2 preloads intentionally omitted: the LCP element is
+      // the hero portrait image, and preloading fonts here competed with
+      // the image for the mobile connection (LCP resource-load-delay
+      // 670ms on Moto G Power / Slow 4G). Fonts use display=swap so text
+      // paints in the fallback family and swaps in when the async
+      // stylesheet + woff2 arrive — no LCP impact.
+
       // Non-blocking font stylesheet: preload as style so the browser fetches
       // it with high priority but does NOT block first paint on the CSS
       // response. A tiny inline script (below) flips it to a real stylesheet
