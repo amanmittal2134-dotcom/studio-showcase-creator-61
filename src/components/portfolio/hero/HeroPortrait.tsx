@@ -65,16 +65,16 @@ export function HeroPortrait() {
         <picture>
           <source
             type="image/avif"
-            srcSet="/images/aman-portrait-cutout-400.avif 400w, /images/aman-portrait-cutout-640.avif 640w, /images/aman-portrait-cutout.avif 800w"
-            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 260px"
+            srcSet="/images/aman-portrait-cutout-400.avif 400w, /images/aman-portrait-cutout-480.avif 480w, /images/aman-portrait-cutout-640.avif 640w, /images/aman-portrait-cutout.avif 800w"
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 240px"
           />
           <source
             type="image/webp"
-            srcSet="/images/aman-portrait-cutout-400.webp 400w, /images/aman-portrait-cutout-640.webp 640w, /images/aman-portrait-cutout.webp 800w"
-            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 260px"
+            srcSet="/images/aman-portrait-cutout-400.webp 400w, /images/aman-portrait-cutout-480.webp 480w, /images/aman-portrait-cutout-640.webp 640w, /images/aman-portrait-cutout.webp 800w"
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 240px"
           />
           <img
-            src="/images/aman-portrait-cutout-640.webp"
+            src="/images/aman-portrait-cutout-480.webp"
             alt="Portrait of Aman Mittal"
             width={460}
             height={575}
