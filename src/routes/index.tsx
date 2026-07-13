@@ -59,10 +59,9 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: "/images/aman-portrait-cutout-480.avif",
-        imagesrcset:
-          "/images/aman-portrait-cutout-400.avif 400w, /images/aman-portrait-cutout-480.avif 480w, /images/aman-portrait-cutout-640.avif 640w, /images/aman-portrait-cutout.avif 800w",
-        imagesizes: "(min-width: 1024px) 460px, (min-width: 640px) 360px, 240px",
+        href: PORTRAIT_AVIF.w480,
+        imagesrcset: PORTRAIT_AVIF_SRCSET,
+        imagesizes: PORTRAIT_SIZES,
         type: "image/avif",
         fetchpriority: "high",
       },
