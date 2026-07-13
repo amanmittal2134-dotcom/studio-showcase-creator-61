@@ -3,7 +3,9 @@ import {
   SectionLabel,
   Phone,
 } from "@/components/case-study";
+import { PageShell } from "@/components/layout/PageShell";
 import { caseStudyHead } from "@/lib/seo";
+
 
 import home from "@/assets/airship/home.jpg.asset.json";
 import onboarding1 from "@/assets/airship/onboarding1.png.asset.json";
