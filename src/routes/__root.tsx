@@ -396,7 +396,9 @@ function RootComponent() {
       <LazyMotion features={loadDomAnimation} strict>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
-        <Toaster />
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
       </LazyMotion>
     </QueryClientProvider>
   );
