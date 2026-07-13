@@ -63,10 +63,18 @@ export function HeroPortrait() {
             the byte stream arrives, without waiting for hydration or the
             entrance-transition delay. */}
         <picture>
-          <source srcSet="/images/aman-portrait-cutout.avif" type="image/avif" />
-          <source srcSet="/images/aman-portrait-cutout.webp" type="image/webp" />
+          <source
+            type="image/avif"
+            srcSet="/images/aman-portrait-cutout-400.avif 400w, /images/aman-portrait-cutout-640.avif 640w, /images/aman-portrait-cutout.avif 800w"
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 260px"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/aman-portrait-cutout-400.webp 400w, /images/aman-portrait-cutout-640.webp 640w, /images/aman-portrait-cutout.webp 800w"
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 260px"
+          />
           <img
-            src="/images/aman-portrait-cutout.webp"
+            src="/images/aman-portrait-cutout-640.webp"
             alt="Portrait of Aman Mittal"
             width={460}
             height={575}
