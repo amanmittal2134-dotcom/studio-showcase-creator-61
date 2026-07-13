@@ -13,6 +13,12 @@ import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
 import { FAQ_ITEMS } from "@/components/portfolio/Faq";
+import {
+  PORTRAIT_AVIF,
+  PORTRAIT_AVIF_SRCSET,
+  PORTRAIT_SIZES,
+} from "@/assets/hero/portrait";
+
 
 // Hero LCP image is a static WebP/AVIF pair in /public/images (see HeroPortrait).
 

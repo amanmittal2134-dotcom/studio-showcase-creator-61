@@ -72,16 +72,16 @@ export function HeroPortrait() {
         <picture>
           <source
             type="image/avif"
-            srcSet="/images/aman-portrait-cutout-400.avif 400w, /images/aman-portrait-cutout-480.avif 480w, /images/aman-portrait-cutout-640.avif 640w, /images/aman-portrait-cutout.avif 800w"
-            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 240px"
+            srcSet={PORTRAIT_AVIF_SRCSET}
+            sizes={PORTRAIT_SIZES}
           />
           <source
             type="image/webp"
-            srcSet="/images/aman-portrait-cutout-400.webp 400w, /images/aman-portrait-cutout-480.webp 480w, /images/aman-portrait-cutout-640.webp 640w, /images/aman-portrait-cutout.webp 800w"
-            sizes="(min-width: 1024px) 460px, (min-width: 640px) 360px, 240px"
+            srcSet={PORTRAIT_WEBP_SRCSET}
+            sizes={PORTRAIT_SIZES}
           />
           <img
-            src="/images/aman-portrait-cutout-480.webp"
+            src={PORTRAIT_WEBP.w480}
             alt="Portrait of Aman Mittal"
             width={460}
             height={575}
@@ -91,6 +91,7 @@ export function HeroPortrait() {
             className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
           />
         </picture>
+
 
 
         {/* availability pill */}
