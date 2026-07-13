@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { LazyMotion } from "@/lib/motion";
 
 // Load framer-motion's `domAnimation` feature set asynchronously so the
@@ -19,7 +19,13 @@ const loadDomAnimation = () =>
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Toaster } from "@/components/ui/sonner";
+
+// Toaster (sonner) is ~56 KiB gzipped and never renders anything until a
+// toast fires. Split it out of the critical bundle so mobile TBT / LCP
+// don't pay for it on first paint.
+const Toaster = lazy(() =>
+  import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })),
+);
 
 
 
