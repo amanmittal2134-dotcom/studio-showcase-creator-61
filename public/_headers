@@ -1,0 +1,20 @@
+# Cloudflare Pages/Workers headers for static assets in /public.
+# The Worker middleware in src/server.ts only runs when the Worker
+# handles a request — static files under /public are served directly
+# by Cloudflare's asset layer and bypass the Worker, so PSI reports
+# them as "no cache lifetime". These rules apply headers at the edge.
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.avif
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
