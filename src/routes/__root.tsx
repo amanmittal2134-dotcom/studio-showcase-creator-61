@@ -141,15 +141,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // paints in the fallback family and swaps in when the async
       // stylesheet + woff2 arrive — no LCP impact.
 
-      // Non-blocking font stylesheet: preload as style so the browser fetches
-      // it with high priority but does NOT block first paint on the CSS
-      // response. A tiny inline script (below) flips it to a real stylesheet
-      // after load, and a <noscript> mirror keeps it working without JS.
-      {
-        rel: "preload",
-        as: "style",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      },
+      // Font stylesheet loads with the browser's default low priority
+      // via media=print (below) so it doesn't steal high-priority
+      // bandwidth from the LCP hero image on mobile. The `preload as
+      // style` variant was removed intentionally — it forced high prio
+      // and added ~90ms to LCP resource-load-delay on Slow 4G.
+
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
