@@ -47,7 +47,7 @@ export function Experience() {
                 <h3 className="mt-3 text-2xl font-medium tracking-tight">{r.title}</h3>
                 <a
                   href={r.href}
-                  className="inline-block mt-3 rounded-full bg-accent/80 px-3 py-1 text-[13px] font-medium text-accent-foreground transition-all duration-200 hover:bg-accent hover:-translate-y-0.5"
+                  className="inline-block mt-3 rounded-full bg-accent px-3 py-1 text-[13px] font-medium text-accent-foreground transition-all duration-200 hover:bg-accent/90 hover:-translate-y-0.5"
                 >
                   {r.org} ↗
                 </a>

@@ -66,7 +66,7 @@ export function Testimonials() {
               <figcaption className="mt-auto pt-6 border-t border-border flex items-center gap-3">
                 <span className="flex flex-col">
                   <span className="text-[13px] font-medium leading-tight">{t.role}</span>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70 mt-1">
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
                     {t.company}
                   </span>
                 </span>
