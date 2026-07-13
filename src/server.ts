@@ -37,12 +37,34 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+// Long-lived cache for immutable static assets served from /public.
+// PageSpeed flags /images/*.avif etc. as "no cache TTL"; the underlying
+// files never change (they'd be re-uploaded under a new name), so a 1-year
+// immutable cache is safe and eliminates the audit finding.
+const IMMUTABLE_ASSET_RE = /\.(avif|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp4|webm|pdf)$/i;
+
+function withAssetCacheHeaders(request: Request, response: Response): Response {
+  if (request.method !== "GET" && request.method !== "HEAD") return response;
+  if (response.status !== 200 && response.status !== 304) return response;
+  if (response.headers.has("cache-control")) return response;
+  const path = new URL(request.url).pathname;
+  if (!IMMUTABLE_ASSET_RE.test(path)) return response;
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", "public, max-age=31536000, immutable");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return withAssetCacheHeaders(request, normalized);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
