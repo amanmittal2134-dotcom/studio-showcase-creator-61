@@ -1,7 +1,6 @@
 // Lightweight, provider-agnostic tracker for resume downloads.
 // Fires events to any analytics tools present on the page without
 // requiring a hard dependency on any of them.
-import { toast } from "sonner";
 import { describeError, devLog } from "@/lib/error-messages";
 
 type UnknownWindow = Window & {
@@ -15,7 +14,11 @@ function reportTrackingFailure(scope: string, err: unknown) {
   devLog(`[track] ${scope} failed`, err);
   const { title, description } = describeError(err);
   // Tracking must never break the download — surface a friendly toast only.
-  toast.error(title, { description });
+  // Sonner is lazy-loaded so it stays out of the critical bundle; a failed
+  // download report doesn't need to block on the toast library.
+  void import("sonner").then(({ toast }) => {
+    toast.error(title, { description });
+  });
 }
 
 export function trackResumeDownload(location: "nav" | "contact" | string = "unknown") {
