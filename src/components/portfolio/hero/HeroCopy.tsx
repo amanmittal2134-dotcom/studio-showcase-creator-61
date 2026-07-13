@@ -17,9 +17,8 @@ export function HeroCopy() {
         aria-label="Aman Mittal — UI/UX & Product Designer Portfolio, Meerut, India (remote worldwide)"
         className="font-display font-light leading-[1.02] tracking-[-0.03em] text-[clamp(1.65rem,7.4vw,4.5rem)] sm:text-[clamp(1.85rem,8vw,4.5rem)]"
       >
-        <span aria-hidden="true" className="block font-semibold tracking-tight">
-          Aman Mittal
-        </span>
+        {/* Visually hidden but present in the H1 for SEO / screen readers. */}
+        <span className="sr-only">Aman Mittal — </span>
 
         <span aria-hidden="true" className="block">
           <span className="block italic font-semibold tracking-tight">
