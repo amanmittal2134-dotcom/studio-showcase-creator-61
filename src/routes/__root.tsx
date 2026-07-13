@@ -8,7 +8,14 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { LazyMotion, domAnimation } from "@/lib/motion";
+import { LazyMotion } from "@/lib/motion";
+
+// Load framer-motion's `domAnimation` feature set asynchronously so the
+// ~15 KiB of DOM animation code isn't in the critical bundle. The `m`
+// primitives used across the app work without features until the chunk
+// resolves, at which point declarative animations activate.
+const loadDomAnimation = () =>
+  import("framer-motion").then((mod) => mod.domAnimation);
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -380,7 +387,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LazyMotion features={domAnimation} strict>
+      <LazyMotion features={loadDomAnimation} strict>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <Toaster />

@@ -16,7 +16,19 @@ export const Route = createFileRoute("/api/public/resume")({
           .from(BUCKET)
           .download(OBJECT_KEY);
         if (error || !data) {
-          return new Response("Resume not found", { status: 404 });
+          // Fall back to the bundled resume asset shipped with the site
+          // so the public download link never 404s when the admin has
+          // not uploaded a custom copy.
+          const bundled = (
+            await import("@/assets/Aman Resume.pdf.asset.json")
+          ).default;
+          return new Response(null, {
+            status: 302,
+            headers: {
+              location: `${bundled.url}?v=${bundled.asset_id}`,
+              "cache-control": "public, max-age=300",
+            },
+          });
         }
         const buffer = await data.arrayBuffer();
         return new Response(buffer, {
