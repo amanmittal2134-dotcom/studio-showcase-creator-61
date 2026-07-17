@@ -37,7 +37,10 @@ import { Route as BlogUxPortfolioMistakesRouteImport } from './routes/blog.ux-po
 import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
 import { Route as BlogUxCaseStudyExamplesGuideRouteImport } from './routes/blog.ux-case-study-examples-guide'
 import { Route as BlogUxCaseStudyExamplesRouteImport } from './routes/blog.ux-case-study-examples'
+import { Route as BlogUxAuditChecklistRouteImport } from './routes/blog.ux-audit-checklist'
+import { Route as BlogProductDesignerVsUxDesignerRouteImport } from './routes/blog.product-designer-vs-ux-designer'
 import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
+import { Route as BlogFigmaToReactRouteImport } from './routes/blog.figma-to-react'
 import { Route as BlogFigmaDesignSystemGuideRouteImport } from './routes/blog.figma-design-system-guide'
 import { Route as BlogDesignerDeveloperHandoffRouteImport } from './routes/blog.designer-developer-handoff'
 import { Route as ApiPublicResumeRouteImport } from './routes/api/public/resume'
@@ -183,12 +186,28 @@ const BlogUxCaseStudyExamplesRoute = BlogUxCaseStudyExamplesRouteImport.update({
   path: '/blog/ux-case-study-examples',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogUxAuditChecklistRoute = BlogUxAuditChecklistRouteImport.update({
+  id: '/blog/ux-audit-checklist',
+  path: '/blog/ux-audit-checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogProductDesignerVsUxDesignerRoute =
+  BlogProductDesignerVsUxDesignerRouteImport.update({
+    id: '/blog/product-designer-vs-ux-designer',
+    path: '/blog/product-designer-vs-ux-designer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogHowToWriteUiUxCaseStudyRoute =
   BlogHowToWriteUiUxCaseStudyRouteImport.update({
     id: '/blog/how-to-write-ui-ux-case-study',
     path: '/blog/how-to-write-ui-ux-case-study',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogFigmaToReactRoute = BlogFigmaToReactRouteImport.update({
+  id: '/blog/figma-to-react',
+  path: '/blog/figma-to-react',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogFigmaDesignSystemGuideRoute =
   BlogFigmaDesignSystemGuideRouteImport.update({
     id: '/blog/figma-design-system-guide',
@@ -215,7 +234,10 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
+  '/blog/figma-to-react': typeof BlogFigmaToReactRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/product-designer-vs-ux-designer': typeof BlogProductDesignerVsUxDesignerRoute
+  '/blog/ux-audit-checklist': typeof BlogUxAuditChecklistRoute
   '/blog/ux-case-study-examples': typeof BlogUxCaseStudyExamplesRoute
   '/blog/ux-case-study-examples-guide': typeof BlogUxCaseStudyExamplesGuideRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
@@ -249,7 +271,10 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
+  '/blog/figma-to-react': typeof BlogFigmaToReactRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/product-designer-vs-ux-designer': typeof BlogProductDesignerVsUxDesignerRoute
+  '/blog/ux-audit-checklist': typeof BlogUxAuditChecklistRoute
   '/blog/ux-case-study-examples': typeof BlogUxCaseStudyExamplesRoute
   '/blog/ux-case-study-examples-guide': typeof BlogUxCaseStudyExamplesGuideRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
@@ -284,7 +309,10 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/designer-developer-handoff': typeof BlogDesignerDeveloperHandoffRoute
   '/blog/figma-design-system-guide': typeof BlogFigmaDesignSystemGuideRoute
+  '/blog/figma-to-react': typeof BlogFigmaToReactRoute
   '/blog/how-to-write-ui-ux-case-study': typeof BlogHowToWriteUiUxCaseStudyRoute
+  '/blog/product-designer-vs-ux-designer': typeof BlogProductDesignerVsUxDesignerRoute
+  '/blog/ux-audit-checklist': typeof BlogUxAuditChecklistRoute
   '/blog/ux-case-study-examples': typeof BlogUxCaseStudyExamplesRoute
   '/blog/ux-case-study-examples-guide': typeof BlogUxCaseStudyExamplesGuideRoute
   '/blog/ux-case-study-template': typeof BlogUxCaseStudyTemplateRoute
@@ -320,7 +348,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
+    | '/blog/figma-to-react'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/product-designer-vs-ux-designer'
+    | '/blog/ux-audit-checklist'
     | '/blog/ux-case-study-examples'
     | '/blog/ux-case-study-examples-guide'
     | '/blog/ux-case-study-template'
@@ -354,7 +385,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
+    | '/blog/figma-to-react'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/product-designer-vs-ux-designer'
+    | '/blog/ux-audit-checklist'
     | '/blog/ux-case-study-examples'
     | '/blog/ux-case-study-examples-guide'
     | '/blog/ux-case-study-template'
@@ -388,7 +422,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blog/designer-developer-handoff'
     | '/blog/figma-design-system-guide'
+    | '/blog/figma-to-react'
     | '/blog/how-to-write-ui-ux-case-study'
+    | '/blog/product-designer-vs-ux-designer'
+    | '/blog/ux-audit-checklist'
     | '/blog/ux-case-study-examples'
     | '/blog/ux-case-study-examples-guide'
     | '/blog/ux-case-study-template'
@@ -423,7 +460,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogDesignerDeveloperHandoffRoute: typeof BlogDesignerDeveloperHandoffRoute
   BlogFigmaDesignSystemGuideRoute: typeof BlogFigmaDesignSystemGuideRoute
+  BlogFigmaToReactRoute: typeof BlogFigmaToReactRoute
   BlogHowToWriteUiUxCaseStudyRoute: typeof BlogHowToWriteUiUxCaseStudyRoute
+  BlogProductDesignerVsUxDesignerRoute: typeof BlogProductDesignerVsUxDesignerRoute
+  BlogUxAuditChecklistRoute: typeof BlogUxAuditChecklistRoute
   BlogUxCaseStudyExamplesRoute: typeof BlogUxCaseStudyExamplesRoute
   BlogUxCaseStudyExamplesGuideRoute: typeof BlogUxCaseStudyExamplesGuideRoute
   BlogUxCaseStudyTemplateRoute: typeof BlogUxCaseStudyTemplateRoute
@@ -648,11 +688,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogUxCaseStudyExamplesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/ux-audit-checklist': {
+      id: '/blog/ux-audit-checklist'
+      path: '/blog/ux-audit-checklist'
+      fullPath: '/blog/ux-audit-checklist'
+      preLoaderRoute: typeof BlogUxAuditChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/product-designer-vs-ux-designer': {
+      id: '/blog/product-designer-vs-ux-designer'
+      path: '/blog/product-designer-vs-ux-designer'
+      fullPath: '/blog/product-designer-vs-ux-designer'
+      preLoaderRoute: typeof BlogProductDesignerVsUxDesignerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-to-write-ui-ux-case-study': {
       id: '/blog/how-to-write-ui-ux-case-study'
       path: '/blog/how-to-write-ui-ux-case-study'
       fullPath: '/blog/how-to-write-ui-ux-case-study'
       preLoaderRoute: typeof BlogHowToWriteUiUxCaseStudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/figma-to-react': {
+      id: '/blog/figma-to-react'
+      path: '/blog/figma-to-react'
+      fullPath: '/blog/figma-to-react'
+      preLoaderRoute: typeof BlogFigmaToReactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/figma-design-system-guide': {
@@ -687,7 +748,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogDesignerDeveloperHandoffRoute: BlogDesignerDeveloperHandoffRoute,
   BlogFigmaDesignSystemGuideRoute: BlogFigmaDesignSystemGuideRoute,
+  BlogFigmaToReactRoute: BlogFigmaToReactRoute,
   BlogHowToWriteUiUxCaseStudyRoute: BlogHowToWriteUiUxCaseStudyRoute,
+  BlogProductDesignerVsUxDesignerRoute: BlogProductDesignerVsUxDesignerRoute,
+  BlogUxAuditChecklistRoute: BlogUxAuditChecklistRoute,
   BlogUxCaseStudyExamplesRoute: BlogUxCaseStudyExamplesRoute,
   BlogUxCaseStudyExamplesGuideRoute: BlogUxCaseStudyExamplesGuideRoute,
   BlogUxCaseStudyTemplateRoute: BlogUxCaseStudyTemplateRoute,
@@ -716,13 +780,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

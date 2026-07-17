@@ -44,6 +44,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/designer-developer-handoff", lastmod: "2026-06-10", changefreq: "monthly", priority: "0.7" },
           { path: "/blog/ux-case-study-examples", lastmod: "2026-06-11", changefreq: "monthly", priority: "0.7" },
           { path: "/blog/ux-case-study-examples-guide", lastmod: "2026-06-11", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/ux-audit-checklist", lastmod: "2026-07-15", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/figma-to-react", lastmod: "2026-07-15", changefreq: "monthly", priority: "0.7" },
+          { path: "/blog/product-designer-vs-ux-designer", lastmod: "2026-07-15", changefreq: "monthly", priority: "0.7" },
           { path: "/design-system", lastmod: "2026-07-02", changefreq: "monthly", priority: "0.5" },
         ];
 
