@@ -118,12 +118,13 @@ function PortfolioMistakesPage() {
             Portfolio · 8 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            The ten mistakes that quietly cost interviews.
+            Ten mistakes that quietly cost interviews.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            After enough portfolio reviews, the same ten problems show up in every
-            other file. Each one is the reason a strong designer got skipped for a
-            weaker one with a cleaner write-up. Each one is fixable in an evening.
+            After enough portfolio reviews, the same ten problems keep turning up in
+            every other file. Any one of them is the reason a strong designer gets
+            skipped for a weaker one with a cleaner write-up. All ten are fixable in an
+            evening.
           </p>
 
           {MISTAKES.map((m) => (

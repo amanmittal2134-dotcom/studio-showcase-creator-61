@@ -53,13 +53,13 @@ function TemplatePage() {
             Free Resource · Figma Template
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            The Figma file that saves you a weekend on layout.
+            A Figma file that saves you a weekend on layout.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Every page in this file exists because a hiring manager expects to find
-            it inside the first ninety seconds. Duplicate it, replace the placeholder
-            content with your own, and you have a portfolio-ready case study by
-            Sunday night.
+            Every page in this file earns its place because a hiring manager expects to
+            find it inside the first ninety seconds. Duplicate it, swap the placeholder
+            content for your own, and you have a portfolio-ready case study by Sunday
+            night.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
