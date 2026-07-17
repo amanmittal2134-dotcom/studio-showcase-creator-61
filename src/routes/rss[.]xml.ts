@@ -17,6 +17,27 @@ type Post = {
 // Keep in sync with src/routes/blog.index.tsx
 const POSTS: Post[] = [
   {
+    slug: "ux-audit-checklist",
+    title: "UX Audit Checklist: 12 Things to Review Before You Redesign",
+    description:
+      "A pragmatic UX audit checklist covering IA, flows, accessibility, content and metrics, so your redesign fixes the right problems, not the loudest ones.",
+    date: "2026-07-15",
+  },
+  {
+    slug: "figma-to-react",
+    title: "Figma to React: A Handoff Workflow That Actually Ships",
+    description:
+      "How to turn Figma files into production React components without the copy-paste pixel drift — tokens, variants, Storybook, and the review loop that keeps design and code in sync.",
+    date: "2026-07-15",
+  },
+  {
+    slug: "product-designer-vs-ux-designer",
+    title: "Product Designer vs UX Designer: What's Actually Different in 2026",
+    description:
+      "The real differences between product designer and UX designer roles in 2026 — scope, ownership, metrics, portfolio expectations, and which title to apply for.",
+    date: "2026-07-15",
+  },
+  {
     slug: "how-to-write-ui-ux-case-study",
     title: "How to Write a UI/UX Case Study (2026 Guide)",
     description:
