@@ -50,13 +50,13 @@ function GuidePage() {
             Guide · Portfolio
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            Write the case study a hiring manager can read in ninety seconds.
+            A hiring manager reads your case study in ninety seconds. Write for that.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Every case study on this site is written for the first minute of attention.
-            What follows is the framework that first minute rests on, the structure,
-            the storytelling choices, and the small edits that decide whether the
-            second minute happens at all.
+            Every case study on this site is edited for the first minute of attention.
+            The framework below is what that first minute stands on, the structure,
+            the small storytelling choices, and the edits that decide whether a second
+            minute happens at all.
           </p>
 
           <div className="mt-10 rounded-2xl border border-border bg-secondary/40 p-6">

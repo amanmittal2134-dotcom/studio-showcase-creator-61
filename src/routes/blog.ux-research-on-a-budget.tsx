@@ -51,10 +51,9 @@ function ResearchPage() {
             Research without a panel, a recruiter, or a research team.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
-            Seven methods that a designer can run alone, this week, on the budget of a
-            takeaway lunch. Ordered from &ldquo;free and immediate&rdquo; upward. None require
-            a vendor contract, and most produce insight that a formal study would take
-            six weeks to match.
+            Seven methods a single designer can run alone, this week, on the budget of a
+            takeaway lunch. Ordered cheapest first. None need a vendor contract, and most
+            produce insight a formal study would take six weeks to match.
           </p>
 
           <Section id="support-mining" title="1. Mine the support inbox">

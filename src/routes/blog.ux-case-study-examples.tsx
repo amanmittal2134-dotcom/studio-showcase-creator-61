@@ -174,11 +174,11 @@ function ExamplesPage() {
             Portfolio · 11 min read
           </p>
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-balance">
-            Ten case studies, ten decisions worth stealing.
+            Ten shipped case studies, ten structural moves worth stealing.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
             Most &ldquo;UX case study examples&rdquo; round-ups link to the same handful of
-            Behance mockups. This one doesn&rsquo;t. Every example is a full case study
+            Behance mockups. This one doesn&rsquo;t. Every study below is a full write-up
             from{" "}
             <Link
               to="/work"
@@ -186,8 +186,8 @@ function ExamplesPage() {
             >
               this portfolio
             </Link>
-            , across ten industries and three platforms, with the specific
-            structural lesson you can lift into your own write-up.
+            , across ten industries and three platforms, with the specific structural
+            lesson you can lift into your own.
           </p>
 
           <div className="mt-10 rounded-2xl border border-border/60 bg-secondary/30 p-6">
