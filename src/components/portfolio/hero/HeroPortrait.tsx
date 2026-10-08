@@ -18,7 +18,6 @@ export function HeroPortrait() {
     // (backdrop, halo, badges) keep their own entrance animations.
     <div className="flex justify-center lg:justify-end order-first lg:order-last">
       <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto pt-4 sm:pt-8">
-        <HeroBackground />
         {/* tall arch backdrop */}
         <motion.div
           aria-hidden
@@ -71,6 +70,8 @@ export function HeroPortrait() {
             (no framer-motion wrapper) so the LCP element paints as soon as
             the byte stream arrives, without waiting for hydration or the
             entrance-transition delay. */}
+        <div className="relative">
+        <HeroBackground />
         <picture>
           <source
             type="image/avif"
@@ -93,6 +94,7 @@ export function HeroPortrait() {
             className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
           />
         </picture>
+        </div>
 
 
 
