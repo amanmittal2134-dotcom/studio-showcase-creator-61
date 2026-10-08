@@ -1,13 +1,13 @@
 /**
  * CaseStudyStatsPanel, admin view of realtime likes/views per case study.
  *
- * Reads directly from `case_study_stats` (public SELECT policy) and
- * subscribes to postgres_changes so the table updates live as visitors
- * like or open case studies.
+ * Reads via the admin-only `getCaseStudyStats` server function and
+ * refreshes every 15 seconds.
  */
 import { useEffect, useMemo, useState } from "react";
 import { Eye, Heart } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { getCaseStudyStats } from "@/lib/admin.functions";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 
 type Row = {
@@ -24,43 +24,24 @@ function CaseStudyStatsPanelInner() {
   const [error, setError] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("views");
 
+  const fetchStats = useServerFn(getCaseStudyStats);
   useEffect(() => {
     let cancelled = false;
-
-    (async () => {
-      const { data, error } = await supabase
-        .from("case_study_stats")
-        .select("slug, likes, views, updated_at")
-        .order("views", { ascending: false });
-      if (cancelled) return;
-      if (error) setError(error.message);
-      else setRows((data ?? []) as Row[]);
-    })();
-
-    const channel = supabase
-      .channel("admin:case_study_stats")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "case_study_stats" },
-        (payload) => {
-          const next = (payload.new ?? payload.old) as Row | null;
-          if (!next) return;
-          setRows((prev) => {
-            const list = prev ? [...prev] : [];
-            const idx = list.findIndex((r) => r.slug === next.slug);
-            if (idx === -1) list.push(next);
-            else list[idx] = { ...list[idx], ...next };
-            return list;
-          });
-        },
-      )
-      .subscribe();
-
+    const load = () =>
+      fetchStats()
+        .then((res) => {
+          if (cancelled) return;
+          if (!res.authenticated) setError("Session expired");
+          else setRows(res.data.rows as Row[]);
+        })
+        .catch(() => !cancelled && setError("Could not load stats"));
+    load();
+    const id = window.setInterval(load, 15000);
     return () => {
       cancelled = true;
-      supabase.removeChannel(channel);
+      window.clearInterval(id);
     };
-  }, []);
+  }, [fetchStats]);
 
   const sorted = useMemo(() => {
     if (!rows) return null;
