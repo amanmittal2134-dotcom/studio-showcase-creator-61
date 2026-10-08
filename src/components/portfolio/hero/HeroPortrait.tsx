@@ -1,6 +1,5 @@
 import { motion } from "@/lib/motion";
 import { easeOutExpo } from "./tokens";
-import { HeroBackground } from "./HeroBackground";
 import {
   PORTRAIT_AVIF_SRCSET,
   PORTRAIT_WEBP,
@@ -70,8 +69,6 @@ export function HeroPortrait() {
             (no framer-motion wrapper) so the LCP element paints as soon as
             the byte stream arrives, without waiting for hydration or the
             entrance-transition delay. */}
-        <div className="relative">
-        <HeroBackground />
         <picture>
           <source
             type="image/avif"
@@ -86,8 +83,6 @@ export function HeroPortrait() {
           <img
             src={PORTRAIT_WEBP.w480}
             alt="Portrait of Aman Mittal"
-            data-no-parallax
-            data-no-hover
             width={460}
             height={575}
             fetchPriority="high"
@@ -96,7 +91,6 @@ export function HeroPortrait() {
             className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
           />
         </picture>
-        </div>
 
 
 

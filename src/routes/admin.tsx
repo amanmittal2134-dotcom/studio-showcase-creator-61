@@ -9,7 +9,7 @@
  * to the login form. `robots: noindex,nofollow` keeps the page out of search.
  */
 import { useCallback, useEffect, useState } from "react";
-import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
@@ -23,7 +23,7 @@ import { ActivityLogPanel } from "@/components/admin/ActivityLogPanel";
 import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
 import { CaseStudyStatsPanel } from "@/components/admin/CaseStudyStatsPanel";
 
-function AdminErrorComponent({ error, reset }: ErrorComponentProps) {
+function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   useEffect(() => {
     devLog("Admin route error", error);
