@@ -3,13 +3,15 @@
  *
  * Bootstraps by calling `adminMe()` to detect an existing session cookie.
  * If unauthenticated, renders <LoginForm/>; otherwise renders the four
- * dashboard panels (resume upload, resume downloads, activity log, contact
- * messages). Each panel receives an `onSessionExpired` callback that drops
+ * dashboard as a sidebar with sections (messages, Search Console, case
+ * studies, resume, activity) selected via the `?tab=` search param. Each panel receives an `onSessionExpired` callback that drops
  * the local auth state so a mid-session token expiry bounces the user back
  * to the login form. `robots: noindex,nofollow` keeps the page out of search.
  */
 import { useCallback, useEffect, useState } from "react";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { z } from "zod";
+import { Inbox, Search, BarChart3, FileText, History, LogOut, type LucideIcon } from "lucide-react";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
@@ -64,13 +66,25 @@ function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").
   );
 }
 
+const TAB_IDS = ["messages", "search", "case-studies", "resume", "activity"] as const;
+type TabId = (typeof TAB_IDS)[number];
+const TABS: Array<{ id: TabId; label: string; icon: LucideIcon; blurb: string }> = [
+  { id: "messages", label: "Messages", icon: Inbox, blurb: "Enquiries from your contact form." },
+  { id: "search", label: "Search Console", icon: Search, blurb: "Google search performance, indexing and sitemap." },
+  { id: "case-studies", label: "Case studies", icon: BarChart3, blurb: "Views and likes per case study." },
+  { id: "resume", label: "Resume", icon: FileText, blurb: "Upload your resume and see who downloaded it." },
+  { id: "activity", label: "Activity", icon: History, blurb: "Sign-ins and admin actions." },
+];
+
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin, Contact Messages" },
+      { title: "Admin dashboard, Aman Mittal" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>) =>
+    z.object({ tab: z.enum(TAB_IDS).catch("messages").default("messages") }).parse(s),
   component: AdminPage,
   errorComponent: AdminErrorComponent,
   notFoundComponent: () => (
@@ -85,6 +99,9 @@ function AdminPage() {
   const logout = useServerFn(adminLogout);
   const me = useServerFn(adminMe);
 
+  const { tab } = Route.useSearch();
+  const navigate = useNavigate({ from: "/admin" });
+  const active = TABS.find((t) => t.id === tab) ?? TABS[0];
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [messageCounts, setMessageCounts] = useState<{ total: number; unread: number } | null>(
     null,
@@ -133,38 +150,84 @@ function AdminPage() {
     );
   }
 
+  const show = (id: TabId) => (tab === id ? "" : "hidden");
+
   return (
-    <main className="min-h-screen bg-background text-foreground px-6 py-12">
-      <div className="mx-auto max-w-5xl">
-        <header className="flex items-center justify-between mb-10">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-medium tracking-tight">
-              Contact messages
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {messageCounts
-                ? `${messageCounts.total} total · ${messageCounts.unread} unread`
-                : "Loading…"}
-            </p>
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-7xl md:grid md:grid-cols-[220px_1fr] md:gap-10 px-4 md:px-8 py-6 md:py-10">
+        <aside className="md:sticky md:top-10 md:self-start mb-6 md:mb-0">
+          <div className="flex items-center justify-between md:block mb-4 md:mb-8">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">Admin</p>
+              <p className="text-lg font-medium tracking-tight">uxaman.space</p>
+            </div>
+            <button
+              onClick={handleLogout}
+              className="md:hidden inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-sm"
+            >
+              <LogOut className="w-3.5 h-3.5" aria-hidden="true" /> Sign out
+            </button>
           </div>
+          <nav aria-label="Dashboard sections" className="flex md:flex-col gap-1 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+            {TABS.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={tab === id ? "page" : undefined}
+                onClick={() => navigate({ search: { tab: id } })}
+                className={`shrink-0 inline-flex items-center gap-2.5 rounded-full md:rounded-xl px-3.5 h-9 md:h-10 text-sm transition-colors ${
+                  tab === id
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                }`}
+              >
+                <Icon className="w-4 h-4" aria-hidden="true" />
+                <span>{label}</span>
+                {id === "messages" && messageCounts && messageCounts.unread > 0 && (
+                  <span className="ml-auto rounded-full bg-accent text-accent-foreground px-1.5 text-xs tabular-nums">
+                    {messageCounts.unread}
+                  </span>
+                )}
+              </button>
+            ))}
+          </nav>
           <button
             onClick={handleLogout}
-            className="rounded-full border border-border px-4 py-2 text-sm hover:border-foreground/40 transition-colors"
+            className="hidden md:inline-flex mt-8 items-center gap-2 px-3.5 text-sm text-muted-foreground hover:text-foreground"
           >
-            Sign out
+            <LogOut className="w-4 h-4" aria-hidden="true" /> Sign out
           </button>
-        </header>
+        </aside>
 
-        <ResumeUploadPanel onSessionExpired={handleSessionExpired} />
-        <ResumeDownloadsPanel onSessionExpired={handleSessionExpired} />
-        <CaseStudyStatsPanel />
-        <SearchConsolePanel />
-        <SearchConsoleTools />
-        <ActivityLogPanel onSessionExpired={handleSessionExpired} />
-        <ContactMessagesPanel
-          onSessionExpired={handleSessionExpired}
-          onCountsChange={setMessageCounts}
-        />
+        <div className="min-w-0">
+          <header className="mb-8">
+            <h1 className="text-3xl md:text-4xl font-medium tracking-tight">{active.label}</h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              {tab === "messages" && messageCounts
+                ? `${messageCounts.total} total · ${messageCounts.unread} unread`
+                : active.blurb}
+            </p>
+          </header>
+
+          {/* Panels stay mounted so their state and live counts survive tab switches. */}
+          <div className={show("messages")}>
+            <ContactMessagesPanel onSessionExpired={handleSessionExpired} onCountsChange={setMessageCounts} />
+          </div>
+          <div className={show("search")}>
+            <SearchConsolePanel />
+            <SearchConsoleTools />
+          </div>
+          <div className={show("case-studies")}>
+            <CaseStudyStatsPanel />
+          </div>
+          <div className={show("resume")}>
+            <ResumeUploadPanel onSessionExpired={handleSessionExpired} />
+            <ResumeDownloadsPanel onSessionExpired={handleSessionExpired} />
+          </div>
+          <div className={show("activity")}>
+            <ActivityLogPanel onSessionExpired={handleSessionExpired} />
+          </div>
+        </div>
       </div>
     </main>
   );
