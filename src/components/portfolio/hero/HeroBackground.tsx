@@ -1,10 +1,11 @@
 /**
  * Animated line-art background with orbiting comets. Purely decorative , 
  * marked aria-hidden and pointer-events:none so it never intercepts input.
+ * Anchored inside the portrait so its bottom edge clips the lines and comets.
  */
 export function HeroBackground() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <div aria-hidden className="pointer-events-none absolute right-0 top-0 bottom-0 w-[1100px] z-0 overflow-hidden">
       <svg
         className="hero-line-art absolute right-0 top-0 h-[120%] w-[1100px] max-w-none"
         viewBox="0 0 1100 900"
