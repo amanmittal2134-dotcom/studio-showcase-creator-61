@@ -10,9 +10,10 @@ interface SitemapEntry {
   priority?: string;
 }
 
-const WORK_LASTMOD = "2026-06-30";
-const BLOG_LASTMOD = "2026-06-10";
-const HOME_LASTMOD = "2026-07-02";
+// Bump these when page content changes so Google knows to recrawl.
+const WORK_LASTMOD = "2026-10-08";
+const BLOG_LASTMOD = "2026-10-08";
+const HOME_LASTMOD = "2026-10-08";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
