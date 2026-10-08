@@ -94,35 +94,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      increment_case_study_view: {
-        Args: { _slug: string }
-        Returns: {
-          likes: number
-          slug: string
-          updated_at: string
-          views: number
-        }
-        SetofOptions: {
-          from: "*"
-          to: "case_study_stats"
-          isOneToOne: true
-          isSetofReturn: false
-        }
-      }
+      increment_case_study_view: { Args: { _slug: string }; Returns: undefined }
       toggle_case_study_like: {
         Args: { _liked: boolean; _slug: string }
-        Returns: {
-          likes: number
-          slug: string
-          updated_at: string
-          views: number
-        }
-        SetofOptions: {
-          from: "*"
-          to: "case_study_stats"
-          isOneToOne: true
-          isSetofReturn: false
-        }
+        Returns: undefined
       }
     }
     Enums: {

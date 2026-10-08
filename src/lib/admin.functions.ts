@@ -514,3 +514,26 @@ export const uploadResume = createServerFn({ method: "POST" })
     });
     return { ok: true, size: data.file.size, updatedAt: new Date().toISOString() };
   });
+
+export const getCaseStudyStats = createServerFn({ method: "POST" }).handler(
+  async (): Promise<
+    AdminReadResult<{
+      rows: { slug: string; likes: number; views: number; updated_at: string }[];
+    }>
+  > => {
+    const { withAdminRead } = await import("./admin-read.server");
+    return withAdminRead(
+      { rows: [] as { slug: string; likes: number; views: number; updated_at: string }[] },
+      "getCaseStudyStats",
+      async () => {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data, error } = await supabaseAdmin
+          .from("case_study_stats")
+          .select("slug, likes, views, updated_at")
+          .order("views", { ascending: false });
+        if (error) throw new Error(error.message);
+        return { rows: data ?? [] };
+      },
+    );
+  },
+);
