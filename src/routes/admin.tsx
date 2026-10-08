@@ -157,6 +157,7 @@ function AdminPage() {
         <ResumeUploadPanel onSessionExpired={handleSessionExpired} />
         <ResumeDownloadsPanel onSessionExpired={handleSessionExpired} />
         <CaseStudyStatsPanel />
+        <SearchConsolePanel />
         <ActivityLogPanel onSessionExpired={handleSessionExpired} />
         <ContactMessagesPanel
           onSessionExpired={handleSessionExpired}
