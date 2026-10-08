@@ -45,6 +45,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
       { property: "og:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer. 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Based in India, working remotely." },
       { property: "og:url", content: "https://uxaman.space/" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
       { name: "twitter:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },

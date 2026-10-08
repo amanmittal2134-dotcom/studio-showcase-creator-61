@@ -1,5 +1,6 @@
 import { motion } from "@/lib/motion";
 import { easeOutExpo } from "./tokens";
+import { HeroBackground } from "./HeroBackground";
 import {
   PORTRAIT_AVIF_SRCSET,
   PORTRAIT_WEBP,
@@ -17,6 +18,7 @@ export function HeroPortrait() {
     // (backdrop, halo, badges) keep their own entrance animations.
     <div className="flex justify-center lg:justify-end order-first lg:order-last">
       <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto pt-4 sm:pt-8">
+        <HeroBackground />
         {/* tall arch backdrop */}
         <motion.div
           aria-hidden
