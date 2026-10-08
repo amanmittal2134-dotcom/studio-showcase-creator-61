@@ -3,14 +3,14 @@
  *
  * Reads via the admin-only `getSearchConsoleStats` server function, which
  * queries the Search Console API through the connector gateway. Shows the
- * last 28 complete days: totals, a daily trend, top queries, and top pages.
+ * chosen range (7/28/90 days, device, country): totals, a daily trend, top queries, and top pages.
  * Data lags ~2 days on Google's side, so "no data yet" is normal for a
  * freshly verified site.
  */
 import { useEffect, useState } from "react";
 import { MousePointerClick, Eye, Percent, Trophy } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
-import { getSearchConsoleStats, type SearchConsoleData } from "@/lib/admin.functions";
+import { getSearchConsoleStats, type SearchConsoleData } from "@/lib/gsc.functions";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 
 function fmtPct(v: number): string {
@@ -37,15 +37,24 @@ function SearchConsolePanelInner() {
   const [data, setData] = useState<SearchConsoleData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<"queries" | "pages">("queries");
+  const [days, setDays] = useState<7 | 28 | 90>(28);
+  const [device, setDevice] = useState<"all" | "DESKTOP" | "MOBILE" | "TABLET">("all");
+  const [country, setCountry] = useState("all");
+  const [countries, setCountries] = useState<string[]>([]);
 
   const fetchStats = useServerFn(getSearchConsoleStats);
   useEffect(() => {
     let cancelled = false;
-    fetchStats()
+    setData(null);
+    setError(null);
+    fetchStats({ data: { days, device, country } })
       .then((res) => {
         if (cancelled) return;
         if (!res.authenticated) setError("Session expired");
-        else setData(res.data);
+        else {
+          setData(res.data);
+          if (res.data.countries.length) setCountries(res.data.countries);
+        }
       })
       .catch((e: unknown) => {
         if (!cancelled) setError(e instanceof Error ? e.message : "Could not load Search Console data");
@@ -53,7 +62,7 @@ function SearchConsolePanelInner() {
     return () => {
       cancelled = true;
     };
-  }, [fetchStats]);
+  }, [fetchStats, days, device, country]);
 
   const rows = tab === "queries" ? data?.topQueries : data?.topPages;
   const hasData = data && (data.totals.clicks > 0 || data.totals.impressions > 0);
@@ -68,8 +77,27 @@ function SearchConsolePanelInner() {
           <p className="text-sm text-muted-foreground mt-1">
             {data
               ? `${data.startDate} → ${data.endDate} · ${data.siteUrl}`
-              : "Last 28 days of search performance."}
+              : `Last ${days} days of search performance.`}
           </p>
+        </div>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <select aria-label="Date range" value={days} onChange={(e) => setDays(Number(e.target.value) as 7 | 28 | 90)} className="h-8 rounded-full border border-border bg-background px-3">
+            <option value={7}>Last 7 days</option>
+            <option value={28}>Last 28 days</option>
+            <option value={90}>Last 90 days</option>
+          </select>
+          <select aria-label="Device" value={device} onChange={(e) => setDevice(e.target.value as typeof device)} className="h-8 rounded-full border border-border bg-background px-3">
+            <option value="all">All devices</option>
+            <option value="MOBILE">Mobile</option>
+            <option value="DESKTOP">Desktop</option>
+            <option value="TABLET">Tablet</option>
+          </select>
+          <select aria-label="Country" value={country} onChange={(e) => setCountry(e.target.value)} className="h-8 rounded-full border border-border bg-background px-3">
+            <option value="all">All countries</option>
+            {countries.map((c) => (
+              <option key={c} value={c}>{c.toUpperCase()}</option>
+            ))}
+          </select>
         </div>
       </header>
 
