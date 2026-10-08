@@ -55,16 +55,6 @@ export function HeroPortrait() {
           />
         </motion.svg>
 
-        {/* soft glow */}
-        <div
-          aria-hidden
-          className="absolute inset-0 blur-3xl opacity-40 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 60%, oklch(0.85 0.16 80), transparent 65%)",
-          }}
-        />
-
         {/* portrait, full cutout, no frame. Rendered as a plain <picture>
             (no framer-motion wrapper) so the LCP element paints as soon as
             the byte stream arrives, without waiting for hydration or the
