@@ -26,9 +26,9 @@ export function HeroPortrait() {
               "linear-gradient(180deg, oklch(0.78 0.16 70) 0%, oklch(0.86 0.13 75) 60%, oklch(0.92 0.08 80) 100%)",
             borderRadius: "100% 100% 0 0 / 60% 60% 0 0",
             maskImage:
-              "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
+              "linear-gradient(180deg, #000 0%, #000 97%, transparent 100%)",
             WebkitMaskImage:
-              "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
+              "linear-gradient(180deg, #000 0%, #000 97%, transparent 100%)",
           }}
           initial={{ scaleY: 0.6, opacity: 0 }}
           animate={{ scaleY: 1, opacity: 1 }}
