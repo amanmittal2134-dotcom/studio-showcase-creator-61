@@ -4,25 +4,26 @@
  */
 const roles = [
   {
-    title: "UI/UX Designer · Freelance",
-    org: "Certigo India",
-    href: "https://certigo.in/",
-    period: "Dec 2025, Present",
+     title: "User Experience Designer · Full-time",
+     org: "TraWe",
+     href: "https://trawe.in/",
+     period: "Aug 2026 to Present",
     bullets: [
-      "Running freelance design work across web and brand, mostly small teams that need the first real designer in the room.",
-      "Turning fuzzy product briefs into flows a developer can actually build without asking me 20 questions.",
+       "I design the user experience for trawe.in, helping visitors understand the travel CRM, explore its features, and move through the website with ease.",
+       "Based in Noida, Uttar Pradesh, working on-site.",
     ],
   },
   {
-    title: "UI/UX Designer",
+     title: "User Experience Designer",
     org: "UpGlocal",
     href: "#",
-    period: "Oct 2024, Nov 2025",
+     period: "Jul 2025 to Jul 2026 · Full-time",
     bullets: [
-      "Designed 40+ screens for Propease, listings, search, agent dashboards, the whole booking loop.",
-      "Built the Figma library the team still uses. Handoff got roughly a quarter faster once it existed.",
-      "Owned UX for Airship Send, driver app and dispatcher dashboard, six sprints without a rebuild.",
-      "Contributed the type, color and spacing tokens that now cover multiple products.",
+       "I joined as an intern from January to June 2025, contributing wireframes, interfaces, and Figma prototypes for Propease and Airship Send before continuing full-time. I worked remotely with the team in Gurugram, Haryana.",
+       "For Propease, I designed 40+ responsive screens for listings, search, agent dashboards, and bookings. User conversations and journey mapping helped me reduce core task steps by 30%.",
+       "I built reusable Figma components with shared design tokens, reducing handoff time by 25%, and checked contrast, spacing, and hierarchy against WCAG 2.1.",
+       "For Airship Send, I reworked navigation across 30+ screens and designed the driver app and dispatcher dashboard with one-thumb access and high contrast.",
+       "I worked with developers and product managers through six weeks of Agile sprints without design rework. Our shared Figma design system made later iterations 40% faster.",
     ],
   },
 ];
