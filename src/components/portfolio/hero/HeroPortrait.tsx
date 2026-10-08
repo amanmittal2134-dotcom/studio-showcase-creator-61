@@ -74,7 +74,7 @@ export function HeroPortrait() {
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
+            className="h-full w-full object-contain object-bottom drop-shadow-2xl"
           />
         </picture>
 
