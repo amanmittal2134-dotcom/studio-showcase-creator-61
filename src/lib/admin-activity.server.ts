@@ -1,11 +1,12 @@
 /**
- * In-memory admin activity log (per Worker isolate, best-effort).
+ * Durable admin activity log.
  *
  * Records login/logout/forbidden events and session state changes so the
  * admin dashboard can render a "recent activity" feed for tracing
- * Unauthorized errors and brute-force attempts. Not durable — restarts /
- * isolate churn will drop entries. For durable auditing, forward
- * `console.log` output to your logging backend.
+ * Unauthorized errors and brute-force attempts. Entries are persisted to
+ * the `admin_activity_log` table via the service role (the table is
+ * RLS-locked for everyone else), so history survives restarts and isolate
+ * churn. Falls back to an in-memory buffer if the database write fails.
  */
 
 export type AdminActivityEvent =
@@ -28,12 +29,12 @@ export interface AdminActivityEntry {
 }
 
 const MAX_ENTRIES = 200;
-const log: AdminActivityEntry[] = [];
+const fallbackLog: AdminActivityEntry[] = [];
 
 export function recordAdminActivity(entry: Omit<AdminActivityEntry, "timestamp">) {
   const full: AdminActivityEntry = { timestamp: new Date().toISOString(), ...entry };
-  log.push(full);
-  if (log.length > MAX_ENTRIES) log.splice(0, log.length - MAX_ENTRIES);
+  fallbackLog.push(full);
+  if (fallbackLog.length > MAX_ENTRIES) fallbackLog.splice(0, fallbackLog.length - MAX_ENTRIES);
   // Also surface in server logs for external tracing.
   // eslint-disable-next-line no-console
   console.log(
@@ -42,8 +43,46 @@ export function recordAdminActivity(entry: Omit<AdminActivityEntry, "timestamp">
       (full.email ? ` email=${full.email}` : "") +
       (full.detail ? ` detail=${full.detail}` : ""),
   );
+  // Persist fire-and-forget; never let logging break the request path.
+  void persistEntry(full).catch((e: unknown) => {
+    // eslint-disable-next-line no-console
+    console.error("[admin-activity] persist failed", e);
+  });
 }
 
-export function readAdminActivity(limit = MAX_ENTRIES): AdminActivityEntry[] {
-  return log.slice(-limit).reverse();
+async function persistEntry(entry: AdminActivityEntry) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { error } = await supabaseAdmin.from("admin_activity_log").insert({
+    created_at: entry.timestamp,
+    event: entry.event,
+    ip: entry.ip,
+    path: entry.path ?? null,
+    email: entry.email ?? null,
+    detail: entry.detail ?? null,
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function readAdminActivity(limit = MAX_ENTRIES): Promise<AdminActivityEntry[]> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("admin_activity_log")
+      .select("created_at, event, ip, path, email, detail")
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((row) => ({
+      timestamp: row.created_at,
+      event: row.event as AdminActivityEvent,
+      ip: row.ip,
+      path: row.path,
+      email: row.email,
+      detail: row.detail,
+    }));
+  } catch (e: unknown) {
+    // eslint-disable-next-line no-console
+    console.error("[admin-activity] read failed, using in-memory fallback", e);
+    return fallbackLog.slice(-limit).reverse();
+  }
 }
