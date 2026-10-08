@@ -48,7 +48,7 @@ export function ActivityLogPanel({
           <div>
             <h2 className="text-lg font-medium tracking-tight">Admin activity</h2>
             <p className="text-xs text-muted-foreground mt-1">
-              Login, logout, and forbidden access attempts (in-memory, most recent first).
+              Login, logout, and forbidden access attempts (saved permanently, most recent first).
             </p>
           </div>
           <button

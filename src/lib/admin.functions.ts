@@ -342,7 +342,7 @@ export const getAdminActivityLog = createServerFn({ method: "POST" }).handler(
     const { withAdminRead } = await import("./admin-read.server");
     return withAdminRead(EMPTY_ADMIN_ACTIVITY, "getAdminActivityLog", async () => {
       const { readAdminActivity } = await import("./admin-activity.server");
-      return { entries: readAdminActivity() };
+      return { entries: await readAdminActivity() };
     });
   },
 );
