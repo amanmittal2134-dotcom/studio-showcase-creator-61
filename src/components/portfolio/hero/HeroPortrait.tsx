@@ -16,7 +16,7 @@ export function HeroPortrait() {
     // hydration + entrance transition finish (~1.1s). Decorative children
     // (backdrop, halo, badges) keep their own entrance animations.
     <div className="flex justify-center lg:justify-end order-first lg:order-last">
-      <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto pt-4 sm:pt-8">
+      <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto mt-4 sm:mt-8">
         {/* tall arch backdrop */}
         <motion.div
           aria-hidden
@@ -25,10 +25,6 @@ export function HeroPortrait() {
             background:
               "linear-gradient(180deg, oklch(0.78 0.16 70) 0%, oklch(0.86 0.13 75) 60%, oklch(0.92 0.08 80) 100%)",
             borderRadius: "100% 100% 0 0 / 60% 60% 0 0",
-            maskImage:
-              "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
           }}
           initial={{ scaleY: 0.6, opacity: 0 }}
           animate={{ scaleY: 1, opacity: 1 }}
@@ -55,21 +51,11 @@ export function HeroPortrait() {
           />
         </motion.svg>
 
-        {/* soft glow */}
-        <div
-          aria-hidden
-          className="absolute inset-0 blur-3xl opacity-40 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 60%, oklch(0.85 0.16 80), transparent 65%)",
-          }}
-        />
-
         {/* portrait, full cutout, no frame. Rendered as a plain <picture>
             (no framer-motion wrapper) so the LCP element paints as soon as
             the byte stream arrives, without waiting for hydration or the
             entrance-transition delay. */}
-        <picture>
+        <picture className="absolute inset-0 z-10">
           <source
             type="image/avif"
             srcSet={PORTRAIT_AVIF_SRCSET}
@@ -83,12 +69,14 @@ export function HeroPortrait() {
           <img
             src={PORTRAIT_WEBP.w480}
             alt="Portrait of Aman Mittal"
+            data-no-parallax
+            data-no-hover
             width={460}
             height={575}
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-2xl"
+            className="h-full w-full object-contain object-bottom drop-shadow-2xl"
           />
         </picture>
 
