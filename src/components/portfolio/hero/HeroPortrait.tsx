@@ -55,7 +55,7 @@ export function HeroPortrait() {
             (no framer-motion wrapper) so the LCP element paints as soon as
             the byte stream arrives, without waiting for hydration or the
             entrance-transition delay. */}
-        <picture>
+        <picture className="absolute inset-0 z-10">
           <source
             type="image/avif"
             srcSet={PORTRAIT_AVIF_SRCSET}
