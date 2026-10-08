@@ -23,7 +23,7 @@ import { ActivityLogPanel } from "@/components/admin/ActivityLogPanel";
 import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
 import { CaseStudyStatsPanel } from "@/components/admin/CaseStudyStatsPanel";
 
-function AdminErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").ErrorComponentProps) {
   const router = useRouter();
   useEffect(() => {
     devLog("Admin route error", error);
