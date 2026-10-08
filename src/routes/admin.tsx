@@ -22,6 +22,7 @@ import { ResumeDownloadsPanel } from "@/components/admin/ResumeDownloadsPanel";
 import { ActivityLogPanel } from "@/components/admin/ActivityLogPanel";
 import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
 import { CaseStudyStatsPanel } from "@/components/admin/CaseStudyStatsPanel";
+import { SearchConsolePanel } from "@/components/admin/SearchConsolePanel";
 
 function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").ErrorComponentProps) {
   const router = useRouter();
