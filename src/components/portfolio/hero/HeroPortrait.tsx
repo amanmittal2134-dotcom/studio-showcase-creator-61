@@ -69,6 +69,8 @@ export function HeroPortrait() {
           <img
             src={PORTRAIT_WEBP.w480}
             alt="Portrait of Aman Mittal"
+            data-no-parallax
+            data-no-hover
             width={460}
             height={575}
             fetchPriority="high"
