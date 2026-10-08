@@ -380,7 +380,7 @@ main article:hover {
    in any case-study <main>. Uses modern CSS scroll-timeline; gracefully
    no-ops in browsers that don't support it. */
 @supports (animation-timeline: view()) {
-  main section:first-of-type img:first-of-type,
+   main section:first-of-type img:first-of-type:not([data-no-parallax]),
   main > section:first-of-type figure:first-of-type img {
     animation: hero-parallax linear both;
     animation-timeline: view();
