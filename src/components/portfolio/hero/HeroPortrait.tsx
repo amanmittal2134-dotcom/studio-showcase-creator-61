@@ -20,7 +20,7 @@ export function HeroPortrait() {
         {/* tall arch backdrop */}
         <motion.div
           aria-hidden
-          className="absolute left-1/2 -bottom-12 -translate-x-1/2 w-[88%] h-[92%]"
+          className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[88%] h-[92%]"
           style={{
             background:
               "linear-gradient(180deg, oklch(0.78 0.16 70) 0%, oklch(0.86 0.13 75) 60%, oklch(0.92 0.08 80) 100%)",
