@@ -8,7 +8,7 @@ const roles = [
     org: "Folk Experience",
     employment: "Full-time",
     period: "Aug 2026, Present",
-    location: "Noida, Uttar Pradesh · On-site",
+    location: "Noida, Uttar Pradesh · Remote",
     bullets: [
       "I design the user experience for Folk Experience, helping visitors explore its features and navigate the website.",
     ],
