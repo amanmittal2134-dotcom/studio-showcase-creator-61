@@ -52,7 +52,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="relative mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-background/10">
+          <div className="relative mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-10 border-t border-background/10">
             {[
               { l: "LinkedIn", v: "aman-mittal", h: "https://www.linkedin.com/in/aman-mittal-30867a360/" },
               { l: "Instagram", v: "@amanuxui", h: "https://www.instagram.com/amanuxui" },

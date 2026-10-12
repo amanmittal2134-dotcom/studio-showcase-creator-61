@@ -1,7 +1,6 @@
 import { motion } from "@/lib/motion";
 import { easeOutExpo } from "./tokens";
 import { DURATION } from "@/lib/motion-tokens";
-import { TYPO } from "@/lib/design-tokens";
 
 
 
