@@ -178,7 +178,7 @@ function ExamplesPage() {
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
             Most &ldquo;UX case study examples&rdquo; round-ups link to the same handful of
-            Behance mockups. This one doesn&rsquo;t. Every study below is a full write-up
+            pretty mockups with no thinking behind them. This one doesn&rsquo;t. Every study below is a full write-up
             from{" "}
             <Link
               to="/work"

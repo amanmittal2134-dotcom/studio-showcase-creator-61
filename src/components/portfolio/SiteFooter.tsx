@@ -54,11 +54,6 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="https://www.behance.net/amanmittal17" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
-                  Behance
-                </a>
-              </li>
-              <li>
                 <a href="https://www.instagram.com/amanuxui" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
                   Instagram
                 </a>

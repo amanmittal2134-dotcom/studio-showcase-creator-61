@@ -119,7 +119,7 @@ function GuidePage() {
               <li>Show final screens at full fidelity, in device mockups, with real content. Placeholder text quietly signals unfinished work.</li>
               <li>Annotate what a non-designer would miss, the hierarchy, the affordance, the state that only appears once a day.</li>
               <li>Include the messy middle. One rejected direction, one sketch, one before/after. Perfection reads as defensiveness.</li>
-              <li>Skip stock UI kits. Every hiring manager has seen the same three Behance mockups this month, and none of them are yours.</li>
+              <li>Skip stock UI kits. Every hiring manager has seen the same three trendy mockups this month, and none of them are yours.</li>
             </ul>
           </Section>
 

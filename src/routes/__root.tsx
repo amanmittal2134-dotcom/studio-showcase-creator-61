@@ -325,7 +325,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           knowsLanguage: ["English", "Hindi"],
           sameAs: [
             "https://www.linkedin.com/in/aman-mittal-30867a360/",
-            "https://www.behance.net/amanmittal17",
             "https://www.instagram.com/amanuxui",
           ],
           subjectOf: {
