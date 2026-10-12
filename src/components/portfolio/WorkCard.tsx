@@ -148,7 +148,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
         </Link>
       ) : (
         <a
-          href={p.href ?? "https://www.behance.net/amanmittal17"}
+          href={p.href ?? "https://www.linkedin.com/in/aman-mittal-30867a360/"}
           target="_blank"
           rel="noreferrer"
           aria-label={`${p.title}, ${p.tags.join(", ")} case study (${p.year})`}
