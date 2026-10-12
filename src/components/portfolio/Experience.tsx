@@ -1,28 +1,36 @@
 /**
- * Experience timeline, hardcoded list of roles with period, org link, and
+ * Experience timeline, hardcoded list of roles with period, location, and
  * bullet-point accomplishments. Edit this array to update the CV section.
  */
 const roles = [
   {
-    title: "UI/UX Designer · Freelance",
-    org: "Certigo India",
-    href: "https://certigo.in/",
-    period: "Dec 2025, Present",
+    title: "User Experience Designer",
+    org: "Folk Experience",
+    employment: "Full-time",
+    period: "Aug 2026, Present",
+    location: "Noida, Uttar Pradesh · On-site",
     bullets: [
-      "Running freelance design work across web and brand, mostly small teams that need the first real designer in the room.",
-      "Turning fuzzy product briefs into flows a developer can actually build without asking me 20 questions.",
+      "I design the user experience for Folk Experience, helping visitors explore its features and navigate the website.",
     ],
   },
   {
-    title: "UI/UX Designer",
+    title: "User Experience Designer",
     org: "UpGlocal",
-    href: "#",
-    period: "Oct 2024, Nov 2025",
+    employment: "Full-time",
+    period: "Jul 2025, Jul 2026",
+    location: "Gurugram, Haryana · Remote",
     bullets: [
-      "Designed 40+ screens for Propease, listings, search, agent dashboards, the whole booking loop.",
-      "Built the Figma library the team still uses. Handoff got roughly a quarter faster once it existed.",
-      "Owned UX for Airship Send, driver app and dispatcher dashboard, six sprints without a rebuild.",
-      "Contributed the type, color and spacing tokens that now cover multiple products.",
+      "I continued as a full-time UX designer after completing my internship.",
+    ],
+  },
+  {
+    title: "User Experience Design Intern",
+    org: "UpGlocal",
+    employment: "Internship",
+    period: "Jan 2025, Jun 2025",
+    location: "Gurugram, Haryana · Remote",
+    bullets: [
+      "I contributed to Propease and Airship Send, creating wireframes, interfaces, and Figma prototypes.",
     ],
   },
 ];
@@ -45,12 +53,12 @@ export function Experience() {
                   {r.period}
                 </div>
                 <h3 className="mt-3 text-2xl font-medium tracking-tight">{r.title}</h3>
-                <a
-                  href={r.href}
-                  className="inline-block mt-3 rounded-full bg-accent px-3 py-1 text-[13px] font-medium text-accent-foreground transition-all duration-200 hover:bg-accent/90 hover:-translate-y-0.5"
+                <span
+                  className="inline-block mt-3 rounded-full bg-accent px-3 py-1 text-[13px] font-medium text-accent-foreground"
                 >
-                  {r.org} ↗
-                </a>
+                  {r.org} · {r.employment}
+                </span>
+                <p className="mt-3 text-sm text-muted-foreground">{r.location}</p>
               </div>
               <ul className="md:col-span-8 space-y-3 text-base leading-relaxed text-muted-foreground">
                 {r.bullets.map((b) => (
