@@ -9,55 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
-import { Route as DesignSystemRouteImport } from './routes/design-system'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as WorkVisionhubRouteImport } from './routes/work.visionhub'
-import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
-import { Route as WorkRealestateRouteImport } from './routes/work.realestate'
-import { Route as WorkPropeaseRouteImport } from './routes/work.propease'
-import { Route as WorkOrderukRouteImport } from './routes/work.orderuk'
-import { Route as WorkLuxehavenRouteImport } from './routes/work.luxehaven'
-import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
-import { Route as WorkGalleryRouteImport } from './routes/work.gallery'
-import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
-import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
-import { Route as WorkEcomRouteImport } from './routes/work.ecom'
-import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
-import { Route as WorkAuroraRouteImport } from './routes/work.aurora'
-import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
-import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
-import { Route as QaHeroParallaxRouteImport } from './routes/qa.hero-parallax'
-import { Route as BlogUxResearchOnABudgetRouteImport } from './routes/blog.ux-research-on-a-budget'
-import { Route as BlogUxPortfolioMistakesRouteImport } from './routes/blog.ux-portfolio-mistakes'
-import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
-import { Route as BlogUxCaseStudyExamplesGuideRouteImport } from './routes/blog.ux-case-study-examples-guide'
-import { Route as BlogUxCaseStudyExamplesRouteImport } from './routes/blog.ux-case-study-examples'
-import { Route as BlogUxAuditChecklistRouteImport } from './routes/blog.ux-audit-checklist'
-import { Route as BlogProductDesignerVsUxDesignerRouteImport } from './routes/blog.product-designer-vs-ux-designer'
-import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
-import { Route as BlogFigmaToReactRouteImport } from './routes/blog.figma-to-react'
-import { Route as BlogFigmaDesignSystemGuideRouteImport } from './routes/blog.figma-design-system-guide'
 import { Route as BlogDesignerDeveloperHandoffRouteImport } from './routes/blog.designer-developer-handoff'
+import { Route as BlogFigmaDesignSystemGuideRouteImport } from './routes/blog.figma-design-system-guide'
+import { Route as BlogFigmaToReactRouteImport } from './routes/blog.figma-to-react'
+import { Route as BlogHowToWriteUiUxCaseStudyRouteImport } from './routes/blog.how-to-write-ui-ux-case-study'
+import { Route as BlogProductDesignerVsUxDesignerRouteImport } from './routes/blog.product-designer-vs-ux-designer'
+import { Route as BlogUxAuditChecklistRouteImport } from './routes/blog.ux-audit-checklist'
+import { Route as BlogUxCaseStudyExamplesRouteImport } from './routes/blog.ux-case-study-examples'
+import { Route as BlogUxCaseStudyExamplesGuideRouteImport } from './routes/blog.ux-case-study-examples-guide'
+import { Route as BlogUxCaseStudyTemplateRouteImport } from './routes/blog.ux-case-study-template'
+import { Route as BlogUxPortfolioMistakesRouteImport } from './routes/blog.ux-portfolio-mistakes'
+import { Route as BlogUxResearchOnABudgetRouteImport } from './routes/blog.ux-research-on-a-budget'
+import { Route as QaHeroParallaxRouteImport } from './routes/qa.hero-parallax'
+import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as WorkAdvatekRouteImport } from './routes/work.advatek'
+import { Route as WorkAirshipsendRouteImport } from './routes/work.airshipsend'
+import { Route as WorkAuroraRouteImport } from './routes/work.aurora'
+import { Route as WorkChauferRouteImport } from './routes/work.chaufer'
+import { Route as WorkEcomRouteImport } from './routes/work.ecom'
+import { Route as WorkFastpayRouteImport } from './routes/work.fastpay'
+import { Route as WorkFlavorizeRouteImport } from './routes/work.flavorize'
+import { Route as WorkGalleryRouteImport } from './routes/work.gallery'
+import { Route as WorkHealthcareRouteImport } from './routes/work.healthcare'
+import { Route as WorkLuxehavenRouteImport } from './routes/work.luxehaven'
+import { Route as WorkOrderukRouteImport } from './routes/work.orderuk'
+import { Route as WorkPropeaseRouteImport } from './routes/work.propease'
+import { Route as WorkRealestateRouteImport } from './routes/work.realestate'
+import { Route as WorkSnapbuzzRouteImport } from './routes/work.snapbuzz'
+import { Route as WorkVisionhubRouteImport } from './routes/work.visionhub'
 import { Route as ApiPublicResumeRouteImport } from './routes/api/public/resume'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RssDotxmlRoute = RssDotxmlRouteImport.update({
-  id: '/rss.xml',
-  path: '/rss.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesignSystemRoute = DesignSystemRouteImport.update({
-  id: '/design-system',
-  path: '/design-system',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -65,14 +55,19 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkIndexRoute = WorkIndexRouteImport.update({
-  id: '/work/',
-  path: '/work/',
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -80,99 +75,43 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkVisionhubRoute = WorkVisionhubRouteImport.update({
-  id: '/work/visionhub',
-  path: '/work/visionhub',
+const BlogDesignerDeveloperHandoffRoute =
+  BlogDesignerDeveloperHandoffRouteImport.update({
+    id: '/blog/designer-developer-handoff',
+    path: '/blog/designer-developer-handoff',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogFigmaDesignSystemGuideRoute =
+  BlogFigmaDesignSystemGuideRouteImport.update({
+    id: '/blog/figma-design-system-guide',
+    path: '/blog/figma-design-system-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogFigmaToReactRoute = BlogFigmaToReactRouteImport.update({
+  id: '/blog/figma-to-react',
+  path: '/blog/figma-to-react',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkSnapbuzzRoute = WorkSnapbuzzRouteImport.update({
-  id: '/work/snapbuzz',
-  path: '/work/snapbuzz',
+const BlogHowToWriteUiUxCaseStudyRoute =
+  BlogHowToWriteUiUxCaseStudyRouteImport.update({
+    id: '/blog/how-to-write-ui-ux-case-study',
+    path: '/blog/how-to-write-ui-ux-case-study',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogProductDesignerVsUxDesignerRoute =
+  BlogProductDesignerVsUxDesignerRouteImport.update({
+    id: '/blog/product-designer-vs-ux-designer',
+    path: '/blog/product-designer-vs-ux-designer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogUxAuditChecklistRoute = BlogUxAuditChecklistRouteImport.update({
+  id: '/blog/ux-audit-checklist',
+  path: '/blog/ux-audit-checklist',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkRealestateRoute = WorkRealestateRouteImport.update({
-  id: '/work/realestate',
-  path: '/work/realestate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkPropeaseRoute = WorkPropeaseRouteImport.update({
-  id: '/work/propease',
-  path: '/work/propease',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkOrderukRoute = WorkOrderukRouteImport.update({
-  id: '/work/orderuk',
-  path: '/work/orderuk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkLuxehavenRoute = WorkLuxehavenRouteImport.update({
-  id: '/work/luxehaven',
-  path: '/work/luxehaven',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkHealthcareRoute = WorkHealthcareRouteImport.update({
-  id: '/work/healthcare',
-  path: '/work/healthcare',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkGalleryRoute = WorkGalleryRouteImport.update({
-  id: '/work/gallery',
-  path: '/work/gallery',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkFlavorizeRoute = WorkFlavorizeRouteImport.update({
-  id: '/work/flavorize',
-  path: '/work/flavorize',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkFastpayRoute = WorkFastpayRouteImport.update({
-  id: '/work/fastpay',
-  path: '/work/fastpay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkEcomRoute = WorkEcomRouteImport.update({
-  id: '/work/ecom',
-  path: '/work/ecom',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkChauferRoute = WorkChauferRouteImport.update({
-  id: '/work/chaufer',
-  path: '/work/chaufer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkAuroraRoute = WorkAuroraRouteImport.update({
-  id: '/work/aurora',
-  path: '/work/aurora',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
-  id: '/work/airshipsend',
-  path: '/work/airshipsend',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkAdvatekRoute = WorkAdvatekRouteImport.update({
-  id: '/work/advatek',
-  path: '/work/advatek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QaHeroParallaxRoute = QaHeroParallaxRouteImport.update({
-  id: '/qa/hero-parallax',
-  path: '/qa/hero-parallax',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogUxResearchOnABudgetRoute = BlogUxResearchOnABudgetRouteImport.update({
-  id: '/blog/ux-research-on-a-budget',
-  path: '/blog/ux-research-on-a-budget',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogUxPortfolioMistakesRoute = BlogUxPortfolioMistakesRouteImport.update({
-  id: '/blog/ux-portfolio-mistakes',
-  path: '/blog/ux-portfolio-mistakes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogUxCaseStudyTemplateRoute = BlogUxCaseStudyTemplateRouteImport.update({
-  id: '/blog/ux-case-study-template',
-  path: '/blog/ux-case-study-template',
+const BlogUxCaseStudyExamplesRoute = BlogUxCaseStudyExamplesRouteImport.update({
+  id: '/blog/ux-case-study-examples',
+  path: '/blog/ux-case-study-examples',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogUxCaseStudyExamplesGuideRoute =
@@ -181,45 +120,106 @@ const BlogUxCaseStudyExamplesGuideRoute =
     path: '/blog/ux-case-study-examples-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogUxCaseStudyExamplesRoute = BlogUxCaseStudyExamplesRouteImport.update({
-  id: '/blog/ux-case-study-examples',
-  path: '/blog/ux-case-study-examples',
+const BlogUxCaseStudyTemplateRoute = BlogUxCaseStudyTemplateRouteImport.update({
+  id: '/blog/ux-case-study-template',
+  path: '/blog/ux-case-study-template',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogUxAuditChecklistRoute = BlogUxAuditChecklistRouteImport.update({
-  id: '/blog/ux-audit-checklist',
-  path: '/blog/ux-audit-checklist',
+const BlogUxPortfolioMistakesRoute = BlogUxPortfolioMistakesRouteImport.update({
+  id: '/blog/ux-portfolio-mistakes',
+  path: '/blog/ux-portfolio-mistakes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogProductDesignerVsUxDesignerRoute =
-  BlogProductDesignerVsUxDesignerRouteImport.update({
-    id: '/blog/product-designer-vs-ux-designer',
-    path: '/blog/product-designer-vs-ux-designer',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogHowToWriteUiUxCaseStudyRoute =
-  BlogHowToWriteUiUxCaseStudyRouteImport.update({
-    id: '/blog/how-to-write-ui-ux-case-study',
-    path: '/blog/how-to-write-ui-ux-case-study',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogFigmaToReactRoute = BlogFigmaToReactRouteImport.update({
-  id: '/blog/figma-to-react',
-  path: '/blog/figma-to-react',
+const BlogUxResearchOnABudgetRoute = BlogUxResearchOnABudgetRouteImport.update({
+  id: '/blog/ux-research-on-a-budget',
+  path: '/blog/ux-research-on-a-budget',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogFigmaDesignSystemGuideRoute =
-  BlogFigmaDesignSystemGuideRouteImport.update({
-    id: '/blog/figma-design-system-guide',
-    path: '/blog/figma-design-system-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogDesignerDeveloperHandoffRoute =
-  BlogDesignerDeveloperHandoffRouteImport.update({
-    id: '/blog/designer-developer-handoff',
-    path: '/blog/designer-developer-handoff',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const QaHeroParallaxRoute = QaHeroParallaxRouteImport.update({
+  id: '/qa/hero-parallax',
+  path: '/qa/hero-parallax',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkAdvatekRoute = WorkAdvatekRouteImport.update({
+  id: '/work/advatek',
+  path: '/work/advatek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkAirshipsendRoute = WorkAirshipsendRouteImport.update({
+  id: '/work/airshipsend',
+  path: '/work/airshipsend',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkAuroraRoute = WorkAuroraRouteImport.update({
+  id: '/work/aurora',
+  path: '/work/aurora',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkChauferRoute = WorkChauferRouteImport.update({
+  id: '/work/chaufer',
+  path: '/work/chaufer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkEcomRoute = WorkEcomRouteImport.update({
+  id: '/work/ecom',
+  path: '/work/ecom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkFastpayRoute = WorkFastpayRouteImport.update({
+  id: '/work/fastpay',
+  path: '/work/fastpay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkFlavorizeRoute = WorkFlavorizeRouteImport.update({
+  id: '/work/flavorize',
+  path: '/work/flavorize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkGalleryRoute = WorkGalleryRouteImport.update({
+  id: '/work/gallery',
+  path: '/work/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkHealthcareRoute = WorkHealthcareRouteImport.update({
+  id: '/work/healthcare',
+  path: '/work/healthcare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLuxehavenRoute = WorkLuxehavenRouteImport.update({
+  id: '/work/luxehaven',
+  path: '/work/luxehaven',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkOrderukRoute = WorkOrderukRouteImport.update({
+  id: '/work/orderuk',
+  path: '/work/orderuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkPropeaseRoute = WorkPropeaseRouteImport.update({
+  id: '/work/propease',
+  path: '/work/propease',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkRealestateRoute = WorkRealestateRouteImport.update({
+  id: '/work/realestate',
+  path: '/work/realestate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSnapbuzzRoute = WorkSnapbuzzRouteImport.update({
+  id: '/work/snapbuzz',
+  path: '/work/snapbuzz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkVisionhubRoute = WorkVisionhubRouteImport.update({
+  id: '/work/visionhub',
+  path: '/work/visionhub',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicResumeRoute = ApiPublicResumeRouteImport.update({
   id: '/api/public/resume',
   path: '/api/public/resume',
@@ -492,25 +492,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rss.xml': {
-      id: '/rss.xml'
-      path: '/rss.xml'
-      fullPath: '/rss.xml'
-      preLoaderRoute: typeof RssDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design-system': {
-      id: '/design-system'
-      path: '/design-system'
-      fullPath: '/design-system'
-      preLoaderRoute: typeof DesignSystemRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -520,18 +506,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work/': {
-      id: '/work/'
-      path: '/work'
-      fullPath: '/work/'
-      preLoaderRoute: typeof WorkIndexRouteImport
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -541,179 +534,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work/visionhub': {
-      id: '/work/visionhub'
-      path: '/work/visionhub'
-      fullPath: '/work/visionhub'
-      preLoaderRoute: typeof WorkVisionhubRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/snapbuzz': {
-      id: '/work/snapbuzz'
-      path: '/work/snapbuzz'
-      fullPath: '/work/snapbuzz'
-      preLoaderRoute: typeof WorkSnapbuzzRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/realestate': {
-      id: '/work/realestate'
-      path: '/work/realestate'
-      fullPath: '/work/realestate'
-      preLoaderRoute: typeof WorkRealestateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/propease': {
-      id: '/work/propease'
-      path: '/work/propease'
-      fullPath: '/work/propease'
-      preLoaderRoute: typeof WorkPropeaseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/orderuk': {
-      id: '/work/orderuk'
-      path: '/work/orderuk'
-      fullPath: '/work/orderuk'
-      preLoaderRoute: typeof WorkOrderukRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/luxehaven': {
-      id: '/work/luxehaven'
-      path: '/work/luxehaven'
-      fullPath: '/work/luxehaven'
-      preLoaderRoute: typeof WorkLuxehavenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/healthcare': {
-      id: '/work/healthcare'
-      path: '/work/healthcare'
-      fullPath: '/work/healthcare'
-      preLoaderRoute: typeof WorkHealthcareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/gallery': {
-      id: '/work/gallery'
-      path: '/work/gallery'
-      fullPath: '/work/gallery'
-      preLoaderRoute: typeof WorkGalleryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/flavorize': {
-      id: '/work/flavorize'
-      path: '/work/flavorize'
-      fullPath: '/work/flavorize'
-      preLoaderRoute: typeof WorkFlavorizeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/fastpay': {
-      id: '/work/fastpay'
-      path: '/work/fastpay'
-      fullPath: '/work/fastpay'
-      preLoaderRoute: typeof WorkFastpayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/ecom': {
-      id: '/work/ecom'
-      path: '/work/ecom'
-      fullPath: '/work/ecom'
-      preLoaderRoute: typeof WorkEcomRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/chaufer': {
-      id: '/work/chaufer'
-      path: '/work/chaufer'
-      fullPath: '/work/chaufer'
-      preLoaderRoute: typeof WorkChauferRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/aurora': {
-      id: '/work/aurora'
-      path: '/work/aurora'
-      fullPath: '/work/aurora'
-      preLoaderRoute: typeof WorkAuroraRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/airshipsend': {
-      id: '/work/airshipsend'
-      path: '/work/airshipsend'
-      fullPath: '/work/airshipsend'
-      preLoaderRoute: typeof WorkAirshipsendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/advatek': {
-      id: '/work/advatek'
-      path: '/work/advatek'
-      fullPath: '/work/advatek'
-      preLoaderRoute: typeof WorkAdvatekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/qa/hero-parallax': {
-      id: '/qa/hero-parallax'
-      path: '/qa/hero-parallax'
-      fullPath: '/qa/hero-parallax'
-      preLoaderRoute: typeof QaHeroParallaxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/ux-research-on-a-budget': {
-      id: '/blog/ux-research-on-a-budget'
-      path: '/blog/ux-research-on-a-budget'
-      fullPath: '/blog/ux-research-on-a-budget'
-      preLoaderRoute: typeof BlogUxResearchOnABudgetRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/ux-portfolio-mistakes': {
-      id: '/blog/ux-portfolio-mistakes'
-      path: '/blog/ux-portfolio-mistakes'
-      fullPath: '/blog/ux-portfolio-mistakes'
-      preLoaderRoute: typeof BlogUxPortfolioMistakesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/ux-case-study-template': {
-      id: '/blog/ux-case-study-template'
-      path: '/blog/ux-case-study-template'
-      fullPath: '/blog/ux-case-study-template'
-      preLoaderRoute: typeof BlogUxCaseStudyTemplateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/ux-case-study-examples-guide': {
-      id: '/blog/ux-case-study-examples-guide'
-      path: '/blog/ux-case-study-examples-guide'
-      fullPath: '/blog/ux-case-study-examples-guide'
-      preLoaderRoute: typeof BlogUxCaseStudyExamplesGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/ux-case-study-examples': {
-      id: '/blog/ux-case-study-examples'
-      path: '/blog/ux-case-study-examples'
-      fullPath: '/blog/ux-case-study-examples'
-      preLoaderRoute: typeof BlogUxCaseStudyExamplesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/ux-audit-checklist': {
-      id: '/blog/ux-audit-checklist'
-      path: '/blog/ux-audit-checklist'
-      fullPath: '/blog/ux-audit-checklist'
-      preLoaderRoute: typeof BlogUxAuditChecklistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/product-designer-vs-ux-designer': {
-      id: '/blog/product-designer-vs-ux-designer'
-      path: '/blog/product-designer-vs-ux-designer'
-      fullPath: '/blog/product-designer-vs-ux-designer'
-      preLoaderRoute: typeof BlogProductDesignerVsUxDesignerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/how-to-write-ui-ux-case-study': {
-      id: '/blog/how-to-write-ui-ux-case-study'
-      path: '/blog/how-to-write-ui-ux-case-study'
-      fullPath: '/blog/how-to-write-ui-ux-case-study'
-      preLoaderRoute: typeof BlogHowToWriteUiUxCaseStudyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/figma-to-react': {
-      id: '/blog/figma-to-react'
-      path: '/blog/figma-to-react'
-      fullPath: '/blog/figma-to-react'
-      preLoaderRoute: typeof BlogFigmaToReactRouteImport
+    '/blog/designer-developer-handoff': {
+      id: '/blog/designer-developer-handoff'
+      path: '/blog/designer-developer-handoff'
+      fullPath: '/blog/designer-developer-handoff'
+      preLoaderRoute: typeof BlogDesignerDeveloperHandoffRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/figma-design-system-guide': {
@@ -723,11 +548,186 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogFigmaDesignSystemGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/designer-developer-handoff': {
-      id: '/blog/designer-developer-handoff'
-      path: '/blog/designer-developer-handoff'
-      fullPath: '/blog/designer-developer-handoff'
-      preLoaderRoute: typeof BlogDesignerDeveloperHandoffRouteImport
+    '/blog/figma-to-react': {
+      id: '/blog/figma-to-react'
+      path: '/blog/figma-to-react'
+      fullPath: '/blog/figma-to-react'
+      preLoaderRoute: typeof BlogFigmaToReactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/how-to-write-ui-ux-case-study': {
+      id: '/blog/how-to-write-ui-ux-case-study'
+      path: '/blog/how-to-write-ui-ux-case-study'
+      fullPath: '/blog/how-to-write-ui-ux-case-study'
+      preLoaderRoute: typeof BlogHowToWriteUiUxCaseStudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/product-designer-vs-ux-designer': {
+      id: '/blog/product-designer-vs-ux-designer'
+      path: '/blog/product-designer-vs-ux-designer'
+      fullPath: '/blog/product-designer-vs-ux-designer'
+      preLoaderRoute: typeof BlogProductDesignerVsUxDesignerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-audit-checklist': {
+      id: '/blog/ux-audit-checklist'
+      path: '/blog/ux-audit-checklist'
+      fullPath: '/blog/ux-audit-checklist'
+      preLoaderRoute: typeof BlogUxAuditChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-case-study-examples': {
+      id: '/blog/ux-case-study-examples'
+      path: '/blog/ux-case-study-examples'
+      fullPath: '/blog/ux-case-study-examples'
+      preLoaderRoute: typeof BlogUxCaseStudyExamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-case-study-examples-guide': {
+      id: '/blog/ux-case-study-examples-guide'
+      path: '/blog/ux-case-study-examples-guide'
+      fullPath: '/blog/ux-case-study-examples-guide'
+      preLoaderRoute: typeof BlogUxCaseStudyExamplesGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-case-study-template': {
+      id: '/blog/ux-case-study-template'
+      path: '/blog/ux-case-study-template'
+      fullPath: '/blog/ux-case-study-template'
+      preLoaderRoute: typeof BlogUxCaseStudyTemplateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-portfolio-mistakes': {
+      id: '/blog/ux-portfolio-mistakes'
+      path: '/blog/ux-portfolio-mistakes'
+      fullPath: '/blog/ux-portfolio-mistakes'
+      preLoaderRoute: typeof BlogUxPortfolioMistakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ux-research-on-a-budget': {
+      id: '/blog/ux-research-on-a-budget'
+      path: '/blog/ux-research-on-a-budget'
+      fullPath: '/blog/ux-research-on-a-budget'
+      preLoaderRoute: typeof BlogUxResearchOnABudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qa/hero-parallax': {
+      id: '/qa/hero-parallax'
+      path: '/qa/hero-parallax'
+      fullPath: '/qa/hero-parallax'
+      preLoaderRoute: typeof QaHeroParallaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/advatek': {
+      id: '/work/advatek'
+      path: '/work/advatek'
+      fullPath: '/work/advatek'
+      preLoaderRoute: typeof WorkAdvatekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/airshipsend': {
+      id: '/work/airshipsend'
+      path: '/work/airshipsend'
+      fullPath: '/work/airshipsend'
+      preLoaderRoute: typeof WorkAirshipsendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/aurora': {
+      id: '/work/aurora'
+      path: '/work/aurora'
+      fullPath: '/work/aurora'
+      preLoaderRoute: typeof WorkAuroraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/chaufer': {
+      id: '/work/chaufer'
+      path: '/work/chaufer'
+      fullPath: '/work/chaufer'
+      preLoaderRoute: typeof WorkChauferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/ecom': {
+      id: '/work/ecom'
+      path: '/work/ecom'
+      fullPath: '/work/ecom'
+      preLoaderRoute: typeof WorkEcomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/fastpay': {
+      id: '/work/fastpay'
+      path: '/work/fastpay'
+      fullPath: '/work/fastpay'
+      preLoaderRoute: typeof WorkFastpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/flavorize': {
+      id: '/work/flavorize'
+      path: '/work/flavorize'
+      fullPath: '/work/flavorize'
+      preLoaderRoute: typeof WorkFlavorizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/gallery': {
+      id: '/work/gallery'
+      path: '/work/gallery'
+      fullPath: '/work/gallery'
+      preLoaderRoute: typeof WorkGalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/healthcare': {
+      id: '/work/healthcare'
+      path: '/work/healthcare'
+      fullPath: '/work/healthcare'
+      preLoaderRoute: typeof WorkHealthcareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/luxehaven': {
+      id: '/work/luxehaven'
+      path: '/work/luxehaven'
+      fullPath: '/work/luxehaven'
+      preLoaderRoute: typeof WorkLuxehavenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/orderuk': {
+      id: '/work/orderuk'
+      path: '/work/orderuk'
+      fullPath: '/work/orderuk'
+      preLoaderRoute: typeof WorkOrderukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/propease': {
+      id: '/work/propease'
+      path: '/work/propease'
+      fullPath: '/work/propease'
+      preLoaderRoute: typeof WorkPropeaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/realestate': {
+      id: '/work/realestate'
+      path: '/work/realestate'
+      fullPath: '/work/realestate'
+      preLoaderRoute: typeof WorkRealestateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/snapbuzz': {
+      id: '/work/snapbuzz'
+      path: '/work/snapbuzz'
+      fullPath: '/work/snapbuzz'
+      preLoaderRoute: typeof WorkSnapbuzzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/visionhub': {
+      id: '/work/visionhub'
+      path: '/work/visionhub'
+      fullPath: '/work/visionhub'
+      preLoaderRoute: typeof WorkVisionhubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/resume': {
