@@ -87,10 +87,9 @@ test.describe("tools strip contract", () => {
   test("Adobe XD, Canva and Photoshop are gone from the homepage", async ({ page }) => {
     await stabilize(page, "/");
     const body = await page.locator("body").innerText();
-    for (const removed of ["Adobe XD", "Canva", "Photoshop"]) {
-      expect(body.toLowerCase(), `${removed} should not appear`).not.toContain(
-        removed.toLowerCase(),
-      );
+    // Word boundaries so "canvas" never trips the Canva check.
+    for (const removed of [/Adobe\s+XD/i, /\bCanva\b/i, /Photoshop/i]) {
+      expect(body, `${removed} should not appear`).not.toMatch(removed);
     }
   });
 });
