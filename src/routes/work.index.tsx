@@ -111,7 +111,7 @@ function WorkIndex() {
                   key={f}
                   onClick={() => setActive(f)}
                   className={
-                    "inline-flex items-center rounded-full border px-4 py-2 text-sm transition-colors " +
+                    "tap-44 inline-flex items-center rounded-full border px-4 py-2 text-sm transition-colors " +
                     (isActive
                       ? "bg-foreground text-background border-foreground"
                       : "bg-background text-foreground border-border hover:border-foreground/40")

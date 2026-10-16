@@ -73,7 +73,7 @@ export function Work() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(f)}
-                className={`group inline-flex items-center gap-2 h-9 px-4 rounded-full border text-[13px] font-medium tracking-[0.01em] transition-all duration-200 ease-out ${
+                className={`tap-44 group inline-flex items-center gap-2 h-9 px-4 rounded-full border text-[13px] font-medium tracking-[0.01em] transition-all duration-200 ease-out ${
                   active
                     ? "bg-foreground text-background border-foreground shadow-sm"
                     : "bg-background text-foreground/70 border-border hover:border-foreground/40 hover:text-foreground hover:-translate-y-0.5"
