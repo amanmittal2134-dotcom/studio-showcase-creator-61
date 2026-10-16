@@ -140,7 +140,7 @@ function GalleryPage() {
   };
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
+    <main id="content" tabIndex={-1} className="bg-background text-foreground overflow-x-clip focus:outline-none">
       <Nav />
 
       <section className="px-6 pt-28 pb-8 lg:pt-36">

@@ -43,7 +43,7 @@ export function PageShell(props: PageShellProps) {
   }
 
   return (
-    <main className={mainClass}>
+    <main id="content" tabIndex={-1} className={cn(mainClass, "focus:outline-none")}>
       <Nav />
       {props.children}
       <SiteFooter />
@@ -66,7 +66,7 @@ function CaseStudyShell({
   // flow needs matching top padding and the sticky TopBar sticks just below
   // the nav instead of the viewport edge.
   return (
-    <main className={cn(mainClass, "pt-[53px] sm:pt-[61px]")}>
+    <main id="content" tabIndex={-1} className={cn(mainClass, "pt-[53px] sm:pt-[61px] focus:outline-none")}>
       <Nav />
       <TopBar name={name} />
       {children}

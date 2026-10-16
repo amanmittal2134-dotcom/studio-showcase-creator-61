@@ -68,7 +68,7 @@ function WorkIndex() {
   }, [active]);
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
+    <main id="content" tabIndex={-1} className="bg-background text-foreground overflow-x-clip focus:outline-none">
       <Nav />
       <section data-testid="work-hero" className="px-6 pt-28 pb-12 lg:pt-36">
         <div className="mx-auto max-w-7xl">

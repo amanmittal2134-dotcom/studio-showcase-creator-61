@@ -115,7 +115,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="content" tabIndex={-1} className="bg-background text-foreground focus:outline-none">
       <Nav />
       <Hero />
       <SkillsStrip />

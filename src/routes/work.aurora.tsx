@@ -158,7 +158,7 @@ function MarqueeRow({ words }: { words: string[] }) {
         {doubled.map((w, i) => (
           <span
             key={i}
-            className="text-3xl md:text-5xl font-medium tracking-tight text-foreground/40 flex items-center gap-12"
+            className="text-3xl md:text-5xl font-medium tracking-tight text-foreground/60 flex items-center gap-12"
           >
             {w}
             <span className="h-2 w-2 rounded-full bg-accent" />

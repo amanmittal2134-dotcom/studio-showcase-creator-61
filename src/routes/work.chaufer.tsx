@@ -92,7 +92,7 @@ function CaseStudy() {
             <Reveal delay={0.08}>
               <h1 className="mt-6 text-[2.25rem] sm:text-5xl md:text-7xl lg:text-[88px] font-medium tracking-tight leading-[0.95] text-balance">
                 Arrive on your <br className="hidden md:block" />
-                <em className="not-italic text-[oklch(0.72_0.14_70)]">own terms.</em>
+                <em className="not-italic text-[oklch(0.55_0.13_65)]">own terms.</em>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
