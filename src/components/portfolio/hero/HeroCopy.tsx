@@ -14,7 +14,7 @@ export function HeroCopy() {
         Open to freelance projects
       </span>
 
-      <p className="mt-5 text-xs sm:text-sm uppercase tracking-widest text-muted-foreground">
+      <p className="mt-5 text-base sm:text-lg font-medium uppercase tracking-[0.12em] text-muted-foreground">
         Aman Mittal · Product designer · Meerut, India
       </p>
 
