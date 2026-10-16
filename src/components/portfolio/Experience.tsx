@@ -19,6 +19,8 @@ type Role = {
 type Company = {
   org: string;
   location: string;
+  /** Span shown in the left column, e.g. "Jan 2025 – Jul 2026". */
+  range: string;
   /** Renders a "Current" pill and an active marker on the timeline rail. */
   current?: boolean;
   roles: Role[];
@@ -28,6 +30,7 @@ const companies: Company[] = [
   {
     org: "Folk Experience",
     location: "Jammu, Jammu & Kashmir · Remote",
+    range: "Aug 2026 – Present",
     current: true,
     roles: [
       {
@@ -44,6 +47,7 @@ const companies: Company[] = [
   {
     org: "UpGlocal",
     location: "Gurugram, Haryana · Remote",
+    range: "Jan 2025 – Jul 2026",
     roles: [
       {
         title: "User Experience Designer",
