@@ -26,9 +26,6 @@ export function HeroPortrait() {
               "linear-gradient(180deg, oklch(0.78 0.16 70) 0%, oklch(0.86 0.13 75) 60%, oklch(0.92 0.08 80) 100%)",
             borderRadius: "100% 100% 0 0 / 60% 60% 0 0",
           }}
-          initial={{ scaleY: 0.6, opacity: 0 }}
-          animate={{ scaleY: 1, opacity: 1 }}
-          transition={{ duration: 1.1, ease: easeOutExpo, delay: 0.4 }}
         />
 
         {/* dotted halo ring */}
@@ -36,9 +33,7 @@ export function HeroPortrait() {
           aria-hidden
           viewBox="0 0 400 400"
           className="absolute left-1/2 top-[8%] -translate-x-1/2 w-[78%] aspect-square"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.7 }}
-          transition={{ duration: 1, delay: 0.7 }}
+          style={{ opacity: 0.7 }}
         >
           <circle
             cx="200"
