@@ -26,7 +26,8 @@ export function SocialLinksPanel({ onSessionExpired }: { onSessionExpired: () =>
     catch (e) {
       if (e instanceof Error && /unauthor/i.test(e.message)) onSessionExpired();
       const { title, description } = describeError(e);
-      toast.error(title, { description });
+      const msg = e instanceof Error ? e.message : "";
+      toast.error(title, { description: msg && !/^\[|HTTPError/.test(msg) ? msg : description });
       return false;
     }
   };
@@ -52,7 +53,7 @@ export function SocialLinksPanel({ onSessionExpired }: { onSessionExpired: () =>
         <datalist id="social-presets">{PRESETS.map((p) => <option key={p} value={p} />)}</datalist>
         <input className={input} placeholder="Handle (optional)" value={draft.handle}
           onChange={(e) => setDraft({ ...draft, handle: e.target.value })} />
-        <input className={input} placeholder="https://…" value={draft.url}
+        <input className={input} placeholder="instagram.com/yourname" value={draft.url}
           onChange={(e) => setDraft({ ...draft, url: e.target.value })} required />
         <button className="h-10 inline-flex items-center justify-center gap-1.5 rounded-full bg-foreground text-background px-4 text-sm font-medium">
           <Plus className="w-4 h-4" /> Add
