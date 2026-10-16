@@ -45,7 +45,7 @@ export function HeroCopy() {
           href={url}
           download={filename}
           onClick={() => trackResumeDownload("hero")}
-          className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-foreground/30 px-7 text-sm font-bold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/60 hover:bg-secondary active:translate-y-0 active:scale-[0.98] ${focusRing}`}
+          className={`hero-btn group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-foreground/30 px-7 text-sm font-bold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/60 hover:bg-secondary active:translate-y-0 active:scale-[0.98] ${focusRing}`}
         >
           Download CV
           <span
