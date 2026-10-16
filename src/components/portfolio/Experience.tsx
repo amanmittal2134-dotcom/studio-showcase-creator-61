@@ -82,15 +82,14 @@ export function Experience() {
         <h2 className="mt-6 text-4xl md:text-6xl font-medium tracking-tight">Where I've actually done the work.</h2>
 
         <div className="mt-14">
-          {companies.map((c, ci) => (
+          {companies.map((c) => (
             <article
               key={c.org}
               className="grid md:grid-cols-12 gap-6 md:gap-10 pb-14 last:pb-0"
             >
               <div className="md:col-span-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">
-                  {c.roles[c.roles.length - 1].period.split(", ")[0]} ,{" "}
-                  {c.roles[0].period.split(", ")[1]}
+                  {c.range}
                 </div>
                 <p className="mt-3 text-sm text-muted-foreground">{c.location}</p>
                 {c.current && (
@@ -107,9 +106,6 @@ export function Experience() {
                     c.current
                       ? "bg-accent border-accent-foreground"
                       : "bg-background border-foreground/40",
-                    ci === companies.length - 1
-                      ? "bottom-0 border-b-0"
-                      : "",
                   ].join(" ")}
                 />
                 <h3 className="text-2xl md:text-3xl font-medium tracking-tight">{c.org}</h3>
