@@ -61,8 +61,12 @@ function CaseStudyShell({
 }) {
   const { pathname } = useLocation();
   const slug = pathname.split("/").filter(Boolean).pop() ?? name.toLowerCase();
+  // Nav is fixed to the top (53px tall on mobile, 61px on sm+), so the main
+  // flow needs matching top padding and the sticky TopBar sticks just below
+  // the nav instead of the viewport edge.
   return (
-    <main className={mainClass}>
+    <main className={cn(mainClass, "pt-[53px] sm:pt-[61px]")}>
+      <Nav />
       <TopBar name={name} />
       {children}
       <LikeCTA slug={slug} name={name} />

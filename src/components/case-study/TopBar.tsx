@@ -14,7 +14,8 @@ export function TopBar({ name }: { name: string }) {
     pathname.split("/").filter(Boolean).pop() ?? name.toLowerCase();
 
   return (
-    <div className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/60">
+    {/* Sticks just below the fixed Nav (53px mobile / 61px sm+). */}
+    <div className="sticky top-[53px] sm:top-[61px] z-40 bg-background/85 backdrop-blur-md border-b border-border/60">
       <div className={`${SPACING.containerWide} flex items-center justify-between gap-4 ${SPACING.gutterX} py-4`}>
         <Link
           to="/"
