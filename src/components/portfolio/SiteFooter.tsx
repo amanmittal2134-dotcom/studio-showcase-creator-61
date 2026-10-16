@@ -3,8 +3,10 @@
  * social links, and the copyright line. The year is computed at render
  * time so it stays fresh without a rebuild.
  */
+import { useSocialLinks } from "@/lib/use-social-links";
 import { Link } from "@tanstack/react-router";
 export function SiteFooter() {
+  const socialLinks = useSocialLinks();
   const year = new Date().getFullYear();
   return (
     <footer className="px-6 pb-10">
@@ -48,16 +50,13 @@ export function SiteFooter() {
           <div className="md:col-span-2">
             <div className="text-xs uppercase tracking-[0.2em] text-background/75">Elsewhere</div>
             <ul className="mt-6 space-y-4 text-base">
-              <li>
-                <a href="https://www.linkedin.com/in/aman-mittal-30867a360/" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/amanuxui" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
-                  Instagram
-                </a>
-              </li>
+              {socialLinks.map((s) => (
+                <li key={s.id}>
+                  <a href={s.url} target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

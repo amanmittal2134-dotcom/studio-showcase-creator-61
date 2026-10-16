@@ -10,7 +10,7 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
-import { Inbox, Search, BarChart3, FileText, History, LogOut, type LucideIcon } from "lucide-react";
+import { Inbox, Search, BarChart3, FileText, History, LogOut, Link2, type LucideIcon } from "lucide-react";
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -26,6 +26,7 @@ import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
 import { CaseStudyStatsPanel } from "@/components/admin/CaseStudyStatsPanel";
 import { SearchConsolePanel } from "@/components/admin/SearchConsolePanel";
 import { SearchConsoleTools } from "@/components/admin/SearchConsoleTools";
+import { SocialLinksPanel } from "@/components/admin/SocialLinksPanel";
 
 function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").ErrorComponentProps) {
   const router = useRouter();
@@ -66,13 +67,14 @@ function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").
   );
 }
 
-const TAB_IDS = ["messages", "search", "case-studies", "resume", "activity"] as const;
+const TAB_IDS = ["messages", "search", "case-studies", "resume", "links", "activity"] as const;
 type TabId = (typeof TAB_IDS)[number];
 const TABS: Array<{ id: TabId; label: string; icon: LucideIcon; blurb: string }> = [
   { id: "messages", label: "Messages", icon: Inbox, blurb: "Enquiries from your contact form." },
   { id: "search", label: "Search Console", icon: Search, blurb: "Google search performance, indexing and sitemap." },
   { id: "case-studies", label: "Case studies", icon: BarChart3, blurb: "Views and likes per case study." },
   { id: "resume", label: "Resume", icon: FileText, blurb: "Upload your resume and see who downloaded it." },
+  { id: "links", label: "Social links", icon: Link2, blurb: "Add or edit the social links shown on your site." },
   { id: "activity", label: "Activity", icon: History, blurb: "Sign-ins and admin actions." },
 ];
 
@@ -223,6 +225,9 @@ function AdminPage() {
           <div className={show("resume")}>
             <ResumeUploadPanel onSessionExpired={handleSessionExpired} />
             <ResumeDownloadsPanel onSessionExpired={handleSessionExpired} />
+          </div>
+          <div className={show("links")}>
+            <SocialLinksPanel onSessionExpired={handleSessionExpired} />
           </div>
           <div className={show("activity")}>
             <ActivityLogPanel onSessionExpired={handleSessionExpired} />
