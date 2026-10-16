@@ -537,3 +537,61 @@ export const getCaseStudyStats = createServerFn({ method: "POST" }).handler(
     );
   },
 );
+
+const socialLinkInput = z.object({
+  label: z.string().trim().min(1).max(40),
+  handle: z.string().trim().max(80).optional().default(""),
+  url: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((u) => /^(https?:\/\/|mailto:|tel:)/i.test(u), "URL must start with https://, mailto: or tel:"),
+});
+
+export const addSocialLink = createServerFn({ method: "POST" })
+  .inputValidator(socialLinkInput)
+  .handler(async ({ data }) => {
+    await requireSession("addSocialLink");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: last } = await supabaseAdmin
+      .from("social_links").select("sort_order").order("sort_order", { ascending: false }).limit(1);
+    const { error } = await supabaseAdmin.from("social_links").insert({
+      label: data.label, handle: data.handle || null, url: data.url,
+      sort_order: (last?.[0]?.sort_order ?? -1) + 1,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const updateSocialLink = createServerFn({ method: "POST" })
+  .inputValidator(socialLinkInput.extend({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await requireSession("updateSocialLink");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("social_links")
+      .update({ label: data.label, handle: data.handle || null, url: data.url }).eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteSocialLink = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await requireSession("deleteSocialLink");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("social_links").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const moveSocialLink = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ ids: z.array(z.string().uuid()).max(50) }))
+  .handler(async ({ data }) => {
+    await requireSession("moveSocialLink");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    for (let i = 0; i < data.ids.length; i++) {
+      const { error } = await supabaseAdmin.from("social_links").update({ sort_order: i }).eq("id", data.ids[i]);
+      if (error) throw new Error(error.message);
+    }
+    return { ok: true };
+  });
