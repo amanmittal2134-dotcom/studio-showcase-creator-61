@@ -77,7 +77,7 @@ function Feature({ title, body }: { title: string; body: string }) {
   return (
     <div className="border-t border-border pt-5">
       <h3 className="text-lg font-medium tracking-tight">{title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-background/70">{body}</p>
+      <p className="mt-2 text-[15px] leading-relaxed opacity-75">{body}</p>
     </div>
   );
 }
