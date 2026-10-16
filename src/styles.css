@@ -291,6 +291,16 @@
   }
 }
 
+/* Hero CTA buttons: the hover lift and arrow nudge are decorative, so the
+   movement is dropped under reduced-motion while the colour/opacity
+   feedback stays. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .hero-btn span[aria-hidden] {
+    translate: none !important;
+  }
+}
+
 
 
 

@@ -30,7 +30,7 @@ export function HeroCopy() {
       <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
         <Link
           to="/work"
-          className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-bold text-accent-foreground transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98] ${focusRing}`}
+          className={`hero-btn group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-bold text-accent-foreground transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98] ${focusRing}`}
           style={{ background: "var(--gradient-cta)" }}
         >
           View case studies
