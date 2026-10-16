@@ -544,8 +544,9 @@ const socialLinkInput = z.object({
   url: z
     .string()
     .trim()
+    .min(1)
     .max(500)
-    .refine((u) => /^(https?:\/\/|mailto:|tel:)/i.test(u), "URL must start with https://, mailto: or tel:"),
+    .transform((u) => (/^(https?:\/\/|mailto:|tel:)/i.test(u) ? u : u.includes("@") && !u.includes("/") ? `mailto:${u}` : `https://${u}`)),
 });
 
 export const addSocialLink = createServerFn({ method: "POST" })
