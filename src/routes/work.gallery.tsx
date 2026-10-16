@@ -140,7 +140,7 @@ function GalleryPage() {
   };
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
+    <main id="content" tabIndex={-1} className="tap-44 bg-background text-foreground overflow-x-clip focus:outline-none">
       <Nav />
 
       <section className="px-6 pt-28 pb-8 lg:pt-36">
@@ -189,7 +189,7 @@ function GalleryPage() {
               {(q || tag) && (
                 <button
                   onClick={clearAll}
-                  className="rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 hover:text-foreground transition-colors"
+                  className="tap-44 rounded-full border border-border px-3 py-1.5 text-xs hover:border-foreground/40 hover:text-foreground transition-colors"
                 >
                   Clear
                 </button>
@@ -205,7 +205,7 @@ function GalleryPage() {
             <button
               onClick={() => setTag("")}
               className={
-                "inline-flex items-center rounded-full border px-3 py-1.5 text-xs transition-colors " +
+                "tap-44 inline-flex items-center rounded-full border px-3 py-1.5 text-xs transition-colors " +
                 (tag === ""
                   ? "bg-foreground text-background border-foreground"
                   : "bg-background text-foreground border-border hover:border-foreground/40")
@@ -220,7 +220,7 @@ function GalleryPage() {
                   key={t}
                   onClick={() => setTag(isActive ? "" : t)}
                   className={
-                    "inline-flex items-center rounded-full border px-3 py-1.5 text-xs transition-colors " +
+                    "tap-44 inline-flex items-center rounded-full border px-3 py-1.5 text-xs transition-colors " +
                     (isActive
                       ? "bg-foreground text-background border-foreground"
                       : "bg-background text-foreground border-border hover:border-foreground/40")

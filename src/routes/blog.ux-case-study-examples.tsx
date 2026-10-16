@@ -161,7 +161,7 @@ const EXAMPLES: Example[] = [
 function ExamplesPage() {
   return (
     <PageShell variant="blog">
-      <article className="px-6 pt-28 pb-20 lg:pt-36">
+      <article className="tap-44 px-6 pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link
             to="/blog"
@@ -229,7 +229,7 @@ function ExamplesPage() {
             {EXAMPLES.map((ex) => (
               <li key={ex.slug} id={`example-${ex.n}`} className="scroll-mt-28">
                 <div className="flex items-baseline gap-4">
-                  <span className="text-4xl md:text-5xl font-medium tracking-tight text-muted-foreground/50 tabular-nums">
+                  <span className="text-4xl md:text-5xl font-medium tracking-tight text-muted-foreground tabular-nums">
                     {String(ex.n).padStart(2, "0")}
                   </span>
                   <div>

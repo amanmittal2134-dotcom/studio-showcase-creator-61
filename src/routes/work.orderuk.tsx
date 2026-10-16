@@ -102,7 +102,7 @@ function CaseStudy() {
               >
                 Cutting the friction <br className="hidden md:block" />
                 between hungry and{" "}
-                <span style={{ color: ember }}>fed.</span>
+                <span style={{ color: "oklch(0.62 0.19 45)" }}>fed.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>

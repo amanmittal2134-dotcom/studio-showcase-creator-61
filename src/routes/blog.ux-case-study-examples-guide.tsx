@@ -127,7 +127,7 @@ const SECTIONS: Section[] = [
 function GuidePage() {
   return (
     <PageShell variant="blog">
-      <article className="px-6 pt-28 pb-24 lg:pt-36">
+      <article className="tap-44 px-6 pt-28 pb-24 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link
             to="/blog"
@@ -179,7 +179,7 @@ function GuidePage() {
             {SECTIONS.map((s) => (
               <li key={s.n} id={`section-${s.n}`} className="scroll-mt-28">
                 <div className="flex items-baseline gap-4">
-                  <span className="text-4xl md:text-5xl font-medium tracking-tight text-muted-foreground/50 tabular-nums">
+                  <span className="text-4xl md:text-5xl font-medium tracking-tight text-muted-foreground tabular-nums">
                     {String(s.n).padStart(2, "0")}
                   </span>
                   <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">

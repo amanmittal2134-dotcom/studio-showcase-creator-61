@@ -43,12 +43,12 @@ export const Route = createFileRoute("/")({
       { title: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
       { name: "description", content: "uxaman: portfolio of Aman Mittal, UI/UX & product designer in Meerut, India. SaaS, fintech and logistics case studies, plus real estate and delivery. Remote worldwide." },
       { property: "og:title", content: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
-      { property: "og:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer. 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Based in India, working remotely." },
+      { property: "og:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer. 14 case studies across SaaS, fintech, real estate, delivery and healthcare. Based in India, working remotely." },
       { property: "og:url", content: "https://uxaman.space/" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
       { name: "twitter:title", content: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
-      { name: "twitter:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer portfolio. 15 case studies + a design blog." },
+      { name: "twitter:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer portfolio. 14 case studies + a design blog." },
     ],
     links: [
       { rel: "canonical", href: "https://uxaman.space/" },
@@ -115,7 +115,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="bg-background text-foreground">
+    <main id="content" tabIndex={-1} className="bg-background text-foreground focus:outline-none">
       <Nav />
       <Hero />
       <SkillsStrip />

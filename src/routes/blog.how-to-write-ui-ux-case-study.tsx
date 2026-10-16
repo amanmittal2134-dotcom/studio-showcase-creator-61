@@ -37,7 +37,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function GuidePage() {
   return (
     <PageShell variant="blog">
-      <article className="px-6 pt-28 pb-20 lg:pt-36">
+      <article className="tap-44 px-6 pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link
             to="/"
@@ -145,21 +145,21 @@ function GuidePage() {
             </p>
             <ul className="list-disc pl-6 space-y-3">
               <li>
-                <Link to="/work/advatek" className="text-foreground underline-offset-4 hover:underline">
+                <Link to="/work/advatek" className="text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground">
                   Advatek
                 </Link>{" "}
                , a full brand-and-web rebuild. A useful example of holding a wide,
                 multi-template project together.
               </li>
               <li>
-                <Link to="/work/chaufer" className="text-foreground underline-offset-4 hover:underline">
+                <Link to="/work/chaufer" className="text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground">
                   Chaufer
                 </Link>{" "}
                , a focused product redesign. Shows how tight a single-flow write-up
                 can be.
               </li>
               <li>
-                <Link to="/work/aurora" className="text-foreground underline-offset-4 hover:underline">
+                <Link to="/work/aurora" className="text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground">
                   Aurora AI
                 </Link>{" "}
                , a marketing-site case study framed around positioning, IA, and

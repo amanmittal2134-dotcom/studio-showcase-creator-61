@@ -438,3 +438,17 @@ main article:hover {
 }
 
 
+
+/* Expands the touch area to at least 44x44px without changing how the element looks. */
+@utility tap-44 {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

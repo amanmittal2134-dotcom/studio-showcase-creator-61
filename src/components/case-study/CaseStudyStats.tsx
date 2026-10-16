@@ -28,7 +28,7 @@ export function CaseStudyStats({ slug }: { slug: string }) {
         aria-pressed={liked}
         aria-label={liked ? "Unlike case study" : "Like case study"}
         className={cn(
-          "inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-medium transition-colors",
+          "tap-44 inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-medium transition-colors",
           liked
             ? "bg-accent/15 border-accent/40 text-accent"
             : "bg-muted/60 border-transparent text-muted-foreground hover:text-foreground",

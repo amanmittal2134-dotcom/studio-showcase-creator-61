@@ -383,7 +383,7 @@ const DS_CSS = `
   font-size: 0.72rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ds-electric);
+  color: #a5b4fc;
   margin: 0 0 1rem;
 }
 .ds-h1 {
@@ -430,7 +430,7 @@ const DS_CSS = `
 .ds-section-num {
   font-family: var(--ds-mono);
   font-size: 0.72rem;
-  color: var(--ds-electric);
+  color: #a5b4fc;
   padding-top: 0.35rem;
   letter-spacing: 0.1em;
 }
@@ -558,7 +558,7 @@ const DS_CSS = `
 .ds-theme-eyebrow {
   font-family: var(--ds-mono);
   font-size: 0.7rem; letter-spacing: 0.18em;
-  text-transform: uppercase; color: #4f46e5;
+  text-transform: uppercase; color: #a5b4fc;
   margin: 0 0 0.75rem;
 }
 .ds-theme-title {
@@ -715,7 +715,7 @@ const DS_CSS = `
 .ds-type-mono {
   font-family: var(--ds-mono);
   font-size: 0.9rem;
-  color: var(--ds-electric);
+  color: #a5b4fc;
 }
 
 /* Footer */

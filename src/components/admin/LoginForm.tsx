@@ -50,11 +50,13 @@ export function LoginForm({
           <p className="text-sm text-muted-foreground mt-1">Restricted area.</p>
         </div>
         <div>
-          <label className="text-xs uppercase tracking-widest text-muted-foreground">
+          <label htmlFor="admin-email" className="text-xs uppercase tracking-widest text-muted-foreground">
             Email
           </label>
           <input
+            id="admin-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -62,11 +64,13 @@ export function LoginForm({
           />
         </div>
         <div>
-          <label className="text-xs uppercase tracking-widest text-muted-foreground">
+          <label htmlFor="admin-password" className="text-xs uppercase tracking-widest text-muted-foreground">
             Password
           </label>
           <input
+            id="admin-password"
             type="password"
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}

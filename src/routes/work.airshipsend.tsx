@@ -76,8 +76,8 @@ function Stat({ value, label }: { value: string; label: string }) {
 function Feature({ title, body }: { title: string; body: string }) {
   return (
     <div className="border-t border-border pt-5">
-      <h4 className="text-lg font-medium tracking-tight">{title}</h4>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
+      <h3 className="text-lg font-medium tracking-tight">{title}</h3>
+      <p className="mt-2 text-[15px] leading-relaxed opacity-75">{body}</p>
     </div>
   );
 }
@@ -457,7 +457,7 @@ function CaseStudy() {
               ["Pending orders tab", "Separate view for orders awaiting acceptance lowers load on the main flow."],
             ].map(([t, b]) => (
               <div key={t} className="border-t border-background/15 pt-5">
-                <h4 className="text-lg font-medium tracking-tight">{t}</h4>
+                <h3 className="text-lg font-medium tracking-tight">{t}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-background/70">{b}</p>
               </div>
             ))}
@@ -480,7 +480,7 @@ function CaseStudy() {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-lg border border-border p-8 bg-background">
-              <h4 className="text-lg font-medium tracking-tight">Visual language</h4>
+              <h3 className="text-lg font-medium tracking-tight">Visual language</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                 Clean and minimal with brand blue as the dominant accent. White surfaces with
                 subtle grey backgrounds create information hierarchy. Color is used sparingly , 
@@ -503,7 +503,7 @@ function CaseStudy() {
               </div>
             </div>
             <div className="rounded-lg border border-border p-8 bg-background">
-              <h4 className="text-lg font-medium tracking-tight">Component architecture</h4>
+              <h3 className="text-lg font-medium tracking-tight">Component architecture</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                 Shared card components, filter chips, and bottom-sheet patterns used consistently
                 across all five verticals, reducing the learning curve when users switch between

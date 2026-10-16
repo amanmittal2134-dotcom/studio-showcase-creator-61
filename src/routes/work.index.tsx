@@ -68,7 +68,7 @@ function WorkIndex() {
   }, [active]);
 
   return (
-    <main className="bg-background text-foreground overflow-x-clip">
+    <main id="content" tabIndex={-1} className="tap-44 bg-background text-foreground overflow-x-clip focus:outline-none">
       <Nav />
       <section data-testid="work-hero" className="px-6 pt-28 pb-12 lg:pt-36">
         <div className="mx-auto max-w-7xl">
@@ -111,7 +111,7 @@ function WorkIndex() {
                   key={f}
                   onClick={() => setActive(f)}
                   className={
-                    "inline-flex items-center rounded-full border px-4 py-2 text-sm transition-colors " +
+                    "tap-44 inline-flex items-center rounded-full border px-4 py-2 text-sm transition-colors " +
                     (isActive
                       ? "bg-foreground text-background border-foreground"
                       : "bg-background text-foreground border-border hover:border-foreground/40")

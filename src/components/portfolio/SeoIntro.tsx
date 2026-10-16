@@ -16,7 +16,7 @@
 import { Link } from "@tanstack/react-router";
 
 const WORK_LINKS = [
-  { to: "/work", label: "All case studies", desc: "Fifteen shipped projects across product, web and mobile." },
+  { to: "/work", label: "All case studies", desc: "Fourteen shipped projects across product, web and mobile." },
   { to: "/work/propease", label: "Propease, real-estate app", desc: "Seventy-screen MVP covering buyers, renters, owners and agents." },
   { to: "/work/orderuk", label: "OrderUK, food delivery", desc: "Ordering and courier ops for a delivery service that had outgrown its old app." },
   { to: "/work/fastpay", label: "Fastpay, fintech", desc: "A consumer wallet with the kind of guardrails a regulator would nod at." },
@@ -52,7 +52,7 @@ export function SeoIntro() {
             products out of Meerut, India for teams pretty much anywhere. On this site
             you'll find{" "}
             <Link to="/work" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-              15 case studies
+              14 case studies
             </Link>{" "}
             from real estate, food delivery, fintech, SaaS, healthcare and hospitality
             projects, plus a{" "}

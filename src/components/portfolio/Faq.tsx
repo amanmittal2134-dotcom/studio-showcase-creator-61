@@ -24,7 +24,7 @@ export type FaqItem = {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     q: "How do I build a UI/UX portfolio from scratch?",
-    a: "Start with 3, 5 case studies that each tell one story: the problem, your research, the design decisions, and the measurable outcome. Publish on your own domain, keep the writing tight, and lead with visuals. My guide walks through the exact structure I use for every /work page.",
+    a: "Start with 3 to 5 case studies that each tell one story: the problem, your research, the design decisions, and the measurable outcome. Publish on your own domain, keep the writing tight, and lead with visuals. My guide walks through the exact structure I use for every /work page.",
     render: () => (
       <>
         Start with three to five case studies that each tell one story, problem, research,
