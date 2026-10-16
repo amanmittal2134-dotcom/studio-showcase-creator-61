@@ -87,6 +87,42 @@ export function HeroPortrait() {
           <span className="text-accent text-xl hero-star-wiggle">★</span>
         </motion.div>
 
+        {/* rotating signature badge: the ring text spins, the center letter stays still */}
+        <motion.div
+          aria-hidden
+          className="absolute z-30 top-[12%] -left-4 h-20 w-20 sm:h-24 sm:w-24"
+          initial={{ opacity: 0, scale: 0 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: easeOutExpo, delay: 1.55 }}
+        >
+          <div className="relative h-full w-full rounded-full bg-foreground shadow-xl">
+            <svg
+              viewBox="0 0 100 100"
+              className="hero-badge-spin absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <path
+                  id="hero-badge-ring"
+                  d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"
+                  fill="none"
+                />
+              </defs>
+              <text
+                fill="var(--background)"
+                fontSize="8.5"
+                fontWeight="600"
+                letterSpacing="1.6"
+              >
+                <textPath href="#hero-badge-ring" startOffset="0">
+                  • AMAN MITTAL • PRODUCT DESIGNER
+                </textPath>
+              </text>
+            </svg>
+            <span className="absolute inset-0 grid place-items-center font-display text-lg font-semibold text-background sm:text-xl">
+              A.
+            </span>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
