@@ -10,7 +10,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
-import { Marquee } from "@/components/portfolio/Marquee";
+import { SkillsStrip } from "@/components/portfolio/SkillsStrip";
 import { SeoIntro } from "@/components/portfolio/SeoIntro";
 import { FAQ_ITEMS } from "@/components/portfolio/Faq";
 import {
@@ -23,7 +23,7 @@ import {
 // Hero LCP image is a static WebP/AVIF pair in /public/images (see HeroPortrait).
 
 // Below-the-fold sections are code-split so the mobile initial bundle only
-// pays for Nav + Hero + Marquee + SeoIntro. Each chunk hydrates as the user
+// pays for Nav + Hero + SkillsStrip + SeoIntro. Each chunk hydrates as the user
 // scrolls, drastically cutting mobile TBT / LCP on slow networks.
 const About = lazy(() => import("@/components/portfolio/About").then(m => ({ default: m.About })));
 const Process = lazy(() => import("@/components/portfolio/Process").then(m => ({ default: m.Process })));
@@ -118,7 +118,7 @@ function Index() {
     <main className="bg-background text-foreground">
       <Nav />
       <Hero />
-      <Marquee />
+      <SkillsStrip />
       <SeoIntro />
       <Suspense fallback={<div className="min-h-[40vh]" />}>
         {/* Sections are lazy-loaded via Suspense (code-split) but rendered
