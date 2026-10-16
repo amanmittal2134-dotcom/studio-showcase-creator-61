@@ -28,6 +28,13 @@ export function Nav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
   const { url: resumeUrl, filename: resumeFilename } = useResumeUrl();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
 
 
   useEffect(() => {
@@ -125,7 +132,7 @@ export function Nav() {
             aria-label="Download CV"
             data-analytics="resume-download"
             data-analytics-location="nav"
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 lg:h-auto lg:px-4 lg:py-2"
+            className="hidden sm:inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 lg:h-auto lg:px-4 lg:py-2"
           >
             <span className="hidden lg:inline">Download CV</span>
             <span aria-hidden>↓</span>
@@ -153,8 +160,99 @@ export function Nav() {
             </Link>
           )}
 
+          {/* Hamburger menu toggle — visible below lg (phones and tablets). */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-foreground/50 lg:hidden"
+          >
+            <span className="relative block h-3.5 w-4" aria-hidden>
+              <span
+                className={`absolute left-0 top-0 h-px w-full bg-foreground transition-transform duration-200 ${
+                  menuOpen ? "translate-y-[6.5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-foreground transition-opacity duration-200 ${
+                  menuOpen ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-px w-full bg-foreground transition-transform duration-200 ${
+                  menuOpen ? "-translate-y-[6.5px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+
         </div>
       </nav>
+
+      {/* Mobile / tablet dropdown menu */}
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-md"
+        >
+          <ul className="mx-auto max-w-[1400px] px-4 pb-3 pt-1 sm:px-6">
+            {links.map((l) => {
+              const isRouteLink = "route" in l && l.route;
+              const itemClass =
+                "block border-b border-border/40 px-2 py-3 text-base font-medium text-foreground transition-colors last:border-0 hover:text-accent";
+              return (
+                <li key={l.href}>
+                  {isRouteLink ? (
+                    <Link to={l.href} className={itemClass} onClick={() => setMenuOpen(false)}>
+                      {l.label}
+                    </Link>
+                  ) : isHome ? (
+                    <a href={l.href} className={itemClass} onClick={() => setMenuOpen(false)}>
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to="/"
+                      hash={l.id}
+                      hashScrollIntoView
+                      className={itemClass}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+            <li>
+              <Link
+                to="/blog"
+                className="block border-b border-border/40 px-2 py-3 text-base font-medium text-foreground transition-colors hover:text-accent"
+                onClick={() => setMenuOpen(false)}
+              >
+                Blog
+              </Link>
+            </li>
+            <li>
+              <a
+                href={resumeUrl}
+                download={resumeFilename}
+                onClick={() => {
+                  trackResumeDownload("nav-mobile");
+                  setMenuOpen(false);
+                }}
+                data-analytics="resume-download"
+                data-analytics-location="nav-mobile"
+                className="block px-2 py-3 text-base font-medium text-foreground transition-colors hover:text-accent sm:hidden"
+              >
+                Download CV ↓
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
