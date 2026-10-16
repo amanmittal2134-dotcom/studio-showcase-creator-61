@@ -63,16 +63,16 @@ export function Nav() {
           <span style={{ color: "oklch(0.55 0.22 265)" }}>uxui</span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
+        <ul className="hidden lg:flex items-center gap-0.5 whitespace-nowrap text-sm font-medium">
           {links.map((l) => {
             const isRouteLink = "route" in l && l.route;
             const isActive = !isRouteLink && isHome && active === l.id;
-            const className = `relative px-4 py-2 transition-colors duration-200 hover:text-accent ${
+            const className = `relative whitespace-nowrap px-3 py-2 xl:px-4 transition-colors duration-200 hover:text-accent ${
               isActive ? "text-accent" : "text-foreground"
             }`;
             const underline = (
               <span
-                className={`pointer-events-none absolute left-4 right-4 -bottom-0.5 h-px bg-accent origin-left transition-transform duration-300 ease-out ${
+                className={`pointer-events-none absolute left-3 right-3 xl:left-4 xl:right-4 -bottom-0.5 h-px bg-accent origin-left transition-transform duration-300 ease-out ${
                   isActive ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -106,7 +106,7 @@ export function Nav() {
           <li>
             <Link
               to="/blog"
-              className="relative px-4 py-2 transition-colors duration-200 hover:text-accent text-foreground"
+              className="relative whitespace-nowrap px-3 py-2 xl:px-4 transition-colors duration-200 hover:text-accent text-foreground"
             >
               Blog
             </Link>
@@ -125,9 +125,9 @@ export function Nav() {
             aria-label="Download CV"
             data-analytics="resume-download"
             data-analytics-location="nav"
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 sm:h-auto sm:px-4 sm:py-2"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 lg:h-auto lg:px-4 lg:py-2"
           >
-            <span className="hidden sm:inline">Download CV</span>
+            <span className="hidden lg:inline">Download CV</span>
             <span aria-hidden>↓</span>
           </a>
 
