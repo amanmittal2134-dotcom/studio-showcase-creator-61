@@ -5,7 +5,7 @@ import { DURATION } from "@/lib/motion-tokens";
 
 
 const STATS = [
-  { n: "1.5+", l: "Years of\nExperience", icon: "★" },
+  { n: "2+", l: "Years of\nExperience", icon: "★" },
   { n: "11+", l: "Case\nStudies", icon: "◆" },
 ] as const;
 
