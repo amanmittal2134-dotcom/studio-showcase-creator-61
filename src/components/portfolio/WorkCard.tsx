@@ -2,7 +2,7 @@
  * Card for a single project inside the Work grid.
  *
  * Renders either a mobile-mockup fan or a laptop-window preview depending
- * on `p.kind`, plus tags, likes, and views. For internal case studies, the
+ * on `p.kind`, plus industry and platform tags and a one-line outcome. For internal case studies, the
  * click handler defers navigation until a short LaborIllusion sequence
  * finishes, providing perceived-progress feedback. External projects open
  * in a new tab. Modifier-clicks and middle-clicks bypass the intercept.
@@ -99,7 +99,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
         )}
       </div>
       <div className="pt-4">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
+        <div data-testid="card-tags" className="flex flex-wrap items-center gap-2 mb-3">
           {p.tags.map((t) => (
             <span
               key={t}
@@ -112,22 +112,9 @@ export function WorkCard({ p }: { p: WorkItem }) {
         <h3 className="text-[22px] leading-snug font-medium tracking-tight text-foreground transition-colors duration-200 group-hover:text-accent">
           {p.title}
         </h3>
-        <div className="mt-3 pt-3 border-t border-border flex items-center gap-5 text-[13px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5" aria-label={`${p.likes} likes`}>
-            <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-            <span className="font-medium text-foreground/80">{p.likes}</span>
-            <span>Likes</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5" aria-label={`${p.views} views`}>
-            <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z" />
-            </svg>
-            <span className="font-medium text-foreground/80">{p.views}</span>
-            <span>Views</span>
-          </span>
-        </div>
+        <p data-testid="card-outcome" className="mt-3 pt-3 border-t border-border text-[13px] leading-relaxed text-muted-foreground">
+          {p.outcome}
+        </p>
 
       </div>
     </>
@@ -138,7 +125,7 @@ export function WorkCard({ p }: { p: WorkItem }) {
   // scroll position and CLS stay stable. Massive win on the /work grid,
   // which renders 14 image-heavy cards on mobile.
   const linkClass =
-    "group flex flex-col cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1.5 rounded-2xl focus-visible:outline-none [content-visibility:auto] [contain-intrinsic-size:auto_520px]";
+    "group flex flex-col cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [content-visibility:auto] [contain-intrinsic-size:auto_520px]";
 
   return (
     <>
