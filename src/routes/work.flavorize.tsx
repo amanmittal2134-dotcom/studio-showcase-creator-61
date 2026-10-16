@@ -14,7 +14,7 @@ export const Route = createFileRoute("/work/flavorize")({
   head: () =>
     caseStudyHead({
       path: "/work/flavorize",
-      title: "Flavoriz, Culinary Recipe Platform · Case Study",
+      title: "Flavoriz, Culinary Recipe Platform UX Case Study | uxaman",
       description:
         "Flavoriz recipe website design case study, a warm editorial food platform that turns curious scrollers into a cooking community with appetite-led imagery.",
       ogTitle: "Flavoriz, Culinary Recipe Platform Case Study",

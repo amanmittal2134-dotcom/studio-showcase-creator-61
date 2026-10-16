@@ -33,7 +33,7 @@ export const Route = createFileRoute("/work/visionhub")({
   head: () =>
     caseStudyHead({
       path: "/work/visionhub",
-      title: "Vision Hub, HR Dashboard Case Study · Aman Mittal",
+      title: "Vision Hub, HR Dashboard UX Case Study | uxaman",
       description:
         "Vision Hub HR dashboard case study, a 20-screen SaaS design unifying hiring, employees, payroll, and leave in one data-rich, calm interface.",
       ogTitle: "Vision Hub, HR Dashboard SaaS Case Study",

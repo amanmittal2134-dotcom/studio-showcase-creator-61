@@ -18,7 +18,7 @@ export const Route = createFileRoute("/work/orderuk")({
   head: () =>
     caseStudyHead({
       path: "/work/orderuk",
-      title: "Order.uk, A Faster Way to Feast · Case Study",
+      title: "Order.uk, A Faster Way to Feast UX Case Study | uxaman",
       description:
         "Order.uk food delivery UX case study, five surfaces of a UK marketplace, one editorial design system, cutting friction from craving to checkout.",
       ogTitle: "Order.uk, A Faster Way to Feast",

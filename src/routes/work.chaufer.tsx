@@ -14,7 +14,7 @@ export const Route = createFileRoute("/work/chaufer")({
   head: () =>
     caseStudyHead({
       path: "/work/chaufer",
-      title: "Chaufer Riyadh, Premium Chauffeur Service · Case Study",
+      title: "Chaufer Riyadh, Premium Chauffeur Service UX Case Study | uxaman",
       description:
         "Chaufer Riyadh luxury chauffeur website design case study, an editorial single-scroll landing built to convert affluent travellers and corporate fleets.",
       ogTitle: "Chaufer Riyadh, Premium Chauffeur Landing Case Study",

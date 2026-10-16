@@ -70,7 +70,7 @@ export const Route = createFileRoute("/work/propease")({
   head: () =>
     caseStudyHead({
       path: "/work/propease",
-      title: "Propease, Real Estate Mobile App Case Study · Aman Mittal",
+      title: "Propease, Real Estate Mobile App UX Case Study | uxaman",
       description:
         "Propease real estate mobile app case study, 70+ screens for discovering, listing, renting, calculating, and signing on a single property platform.",
       ogTitle: "Propease, Real Estate Mobile App Case Study",
