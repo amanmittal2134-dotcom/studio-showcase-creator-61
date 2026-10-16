@@ -52,13 +52,19 @@ test.describe("case study card contract", () => {
     expect(text).not.toContain("views");
   });
 
-  test("the duplicated 'Case study' tag label is gone from the tag rows", async ({ page }) => {
+  test("no card shows a 'Case study' label and tags are industry + platform only", async ({
+    page,
+  }) => {
     await stabilize(page, "/work");
-    const rows = page.getByTestId("card-tags");
-    const count = await rows.count();
+    const cards = page.locator(CARD);
+    const count = await cards.count();
     expect(count).toBeGreaterThan(0);
+
+    // DOM-scoped so cards the browser skipped rendering can't hide a label.
+    await expect(cards.getByText("Case study", { exact: true })).toHaveCount(0);
+
     for (let i = 0; i < count; i++) {
-      await expect(rows.nth(i)).not.toContainText("Case study");
+      await expect(cards.nth(i).getByTestId("card-tags").locator("span")).toHaveCount(2);
     }
   });
 
