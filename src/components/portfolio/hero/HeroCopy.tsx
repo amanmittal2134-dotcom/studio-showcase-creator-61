@@ -18,7 +18,7 @@ export function HeroCopy() {
         Aman Mittal · Product designer · Meerut, India
       </p>
 
-      <h1 className="mt-4 font-display font-semibold leading-[1.08] tracking-[-0.02em] text-[clamp(1.75rem,3.4vw,2.6rem)] text-balance lg:text-wrap lg:text-[min(2.6vw,2.75rem)]">
+      <h1 className="mt-4 font-display font-semibold leading-[1.08] tracking-[-0.02em] text-[clamp(1.75rem,3.4vw,2.6rem)] text-balance lg:text-wrap lg:text-[min(2.6vw,2.5rem)]">
         I design SaaS, fintech and logistics products people finish using.
       </h1>
 
