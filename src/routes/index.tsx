@@ -40,14 +40,14 @@ const SiteFooter = lazy(() => import("@/components/portfolio/SiteFooter").then(m
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aman Mittal — UI/UX & Product Designer Portfolio" },
-      { name: "description", content: "Aman Mittal is a UI/UX & product designer (amanuxui) based in India — 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Available remotely worldwide." },
-      { property: "og:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
+      { title: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
+      { name: "description", content: "uxaman is the portfolio of Aman Mittal, a UI/UX & product designer in India. 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Available remotely worldwide." },
+      { property: "og:title", content: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
       { property: "og:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer. 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Based in India, working remotely." },
       { property: "og:url", content: "https://uxaman.space/" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/lEjISHa8Mpbeij8dX9uOpXfwOt82/social-images/social-1780989932113-amanuxui-social.webp" },
-      { name: "twitter:title", content: "Aman Mittal — UI/UX & Product Designer Portfolio" },
+      { name: "twitter:title", content: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
       { name: "twitter:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer portfolio. 15 case studies + a design blog." },
     ],
     links: [
@@ -75,7 +75,7 @@ export const Route = createFileRoute("/")({
           "@type": "WebSite",
           "@id": "https://uxaman.space/#website",
           name: "Aman Mittal, UI/UX Designer",
-          alternateName: "Aman Mittal Portfolio",
+          alternateName: ["uxaman", "UX Aman", "uxaman.space", "Aman Mittal Portfolio"],
           url: "https://uxaman.space",
           inLanguage: "en",
           author: { "@id": "https://uxaman.space/#person" },

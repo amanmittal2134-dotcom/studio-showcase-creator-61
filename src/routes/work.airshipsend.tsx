@@ -33,7 +33,7 @@ export const Route = createFileRoute("/work/airshipsend")({
   head: () =>
     caseStudyHead({
       path: "/work/airshipsend",
-      title: "AirshipSend, Multi-Service On-Demand App · Case Study",
+      title: "AirshipSend, Multi-Service On-Demand App UX Case Study | uxaman",
       description:
         "AirshipSend multi-service on-demand app case study, 175+ screens across customer, admin, and rider apps for food, errands, transport, shopping, and delivery.",
       ogTitle: "AirshipSend, Multi-Service On-Demand App Case Study",

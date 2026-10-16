@@ -30,7 +30,7 @@ export const Route = createFileRoute("/work/snapbuzz")({
   head: () =>
     caseStudyHead({
       path: "/work/snapbuzz",
-      title: "Snapbuzz, Social Mobile App Case Study · Aman Mittal",
+      title: "Snapbuzz, Social Mobile App UX Case Study | uxaman",
       description:
         "Snapbuzz social mobile app UX case study, 16 screens where stories, conversations, and creators come together in one effortless feed.",
       ogTitle: "Snapbuzz, Social Mobile App Case Study",

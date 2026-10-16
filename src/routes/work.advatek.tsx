@@ -30,7 +30,7 @@ export const Route = createFileRoute("/work/advatek")({
   head: () =>
     caseStudyHead({
       path: "/work/advatek",
-      title: "Advatek, Pro Lighting Hardware Brand & Web · Case Study",
+      title: "Advatek, Pro Lighting Hardware Brand & Web UX Case Study | uxaman",
       description:
         "Advatek pixel LED controller website design, a 17-screen brand and product web redesign covering pro lighting hardware, dealer network, and install stories.",
       ogTitle: "Advatek, Pro Lighting Hardware Brand & Web Case Study",

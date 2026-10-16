@@ -14,7 +14,7 @@ export const Route = createFileRoute("/work/realestate")({
   head: () =>
     caseStudyHead({
       path: "/work/realestate",
-      title: "Luxury Real Estate Landing, Case Study · Aman Mittal",
+      title: "Luxury Real Estate Landing UX Case Study | uxaman",
       description:
         "Luxury real estate landing page case study, curated property cards, calm green accents, and editorial rhythm that turn casual browsing into buying intent.",
       ogTitle: "Luxury Real Estate Landing Page Case Study",

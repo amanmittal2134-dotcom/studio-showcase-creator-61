@@ -28,7 +28,7 @@ export const Route = createFileRoute("/work/ecom")({
   head: () =>
     caseStudyHead({
       path: "/work/ecom",
-      title: "E-Commerce Storefront, Case Study · Aman Mittal",
+      title: "E-Commerce Storefront UX Case Study | uxaman",
       description:
         "Ecommerce storefront UX case study, 15 screens from product discovery to checkout, with a three-tap cart flow and editorial content built in.",
       ogTitle: "E-Commerce Storefront Web Design Case Study",
