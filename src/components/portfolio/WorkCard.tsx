@@ -92,11 +92,6 @@ export function WorkCard({ p }: { p: WorkItem }) {
         <span className="absolute bottom-3 left-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-background/95 backdrop-blur text-[12px] font-medium text-foreground/80 z-10">
           {p.year}
         </span>
-        {p.internal && (
-          <span className="absolute top-3 right-3 h-7 px-2.5 inline-flex items-center rounded-lg bg-accent text-accent-foreground text-[11px] font-semibold tracking-wide uppercase z-10">
-            Case study
-          </span>
-        )}
       </div>
       <div className="pt-4">
         <div data-testid="card-tags" className="flex flex-wrap items-center gap-2 mb-3">
