@@ -68,7 +68,7 @@ export function HeroPortrait() {
           />
           <img
             src={PORTRAIT_WEBP.w480}
-            alt="Aman Mittal, product designer, smiling in a casual shirt against a warm golden arch"
+            alt="Aman Mittal, product designer, smiling in a dark suit and blue tie against a warm golden arch"
             data-no-parallax
             data-no-hover
             width={460}
