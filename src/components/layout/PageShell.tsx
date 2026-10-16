@@ -6,7 +6,8 @@
  * so leaf routes only need to render their content.
  *
  * Variants:
- *   - "case-study", sticky TopBar with a "Case Study · {name}" label, no footer.
+ *   - "case-study", fixed portfolio Nav on top + sticky TopBar (case-study
+ *     `Case Study · {name}` label and realtime stats), no footer.
  *   - "blog"      , portfolio Nav across the top, SiteFooter at the bottom.
  */
 import type { ReactNode } from "react";
@@ -61,8 +62,12 @@ function CaseStudyShell({
 }) {
   const { pathname } = useLocation();
   const slug = pathname.split("/").filter(Boolean).pop() ?? name.toLowerCase();
+  // Nav is fixed to the top (53px tall on mobile, 61px on sm+), so the main
+  // flow needs matching top padding and the sticky TopBar sticks just below
+  // the nav instead of the viewport edge.
   return (
-    <main className={mainClass}>
+    <main className={cn(mainClass, "pt-[53px] sm:pt-[61px]")}>
+      <Nav />
       <TopBar name={name} />
       {children}
       <LikeCTA slug={slug} name={name} />
