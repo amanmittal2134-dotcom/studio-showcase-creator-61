@@ -1,7 +1,11 @@
 /**
  * About section, bio, working style, quick facts (location, education,
- * tools, focus). Uses an oversized "About" watermark as a visual anchor
- * when the user scrolls to the #about hash.
+ * tools, focus, certification). Uses an oversized "About" watermark as a
+ * visual anchor when the user scrolls to the #about hash.
+ *
+ * The bio is three short first-person paragraphs, 90 words max: who I help,
+ * how I work, what I care about. The experience figure ("2+ years") is the
+ * same one the rest of the site uses.
  */
 import { Reveal } from "./Reveal";
 
@@ -13,6 +17,14 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
+const FACTS: [string, string][] = [
+  ["Based in", "Meerut, India"],
+  ["Education", "B.Tech CS · 2025"],
+  ["Tools", "Figma · Adobe"],
+  ["Focus", "UI / UX / Systems"],
+  ["Certification", "Google UX Design"],
+];
 
 export function About() {
   return (
@@ -32,7 +44,6 @@ export function About() {
         About
       </div>
 
-
       <div className="relative mx-auto max-w-6xl">
         <Reveal className="mb-16 text-center">
           <div className="flex justify-center">
@@ -42,7 +53,7 @@ export function About() {
             About<span className="text-accent">.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-            The person behind the pixels, how I ended up in design, and how I actually work.
+            The person behind the pixels, how I got here, and how I actually work.
           </p>
         </Reveal>
 
@@ -55,26 +66,31 @@ export function About() {
 
           <Reveal delay={0.15} className="md:col-span-6 md:col-start-7 space-y-5 text-base text-muted-foreground leading-relaxed">
             <p>
-              I'm a UI/UX designer with a little over a year of full-time work behind me,
-              plus a stack of freelance projects across real estate, logistics and SaaS. I
-              like the messy middle, the part where a founder can't quite explain what they
-              want and I have to draw it before we can argue about it.
+              I work with founders and small product teams who need a designer to think,
+              not just draw. Mostly SaaS, fintech and logistics, usually remote, often
+              from a half-formed idea.
             </p>
             <p>
-              I've run the whole loop: user interviews, wireframes, Figma libraries, dev
-              handoff, and the "wait, why did we do it this way?" call three months later.
-              I care most about the small stuff, spacing, copy, empty states, because
-              that's usually where good products quietly fall apart.
+              I start in the messy middle: interviews, flows, wireframes, then Figma
+              systems a developer can build from without guessing. I ship it, then keep
+              tuning after launch.
+            </p>
+            <p>
+              I care about the parts people feel, empty states, error messages, the
+              spacing that makes a screen calm. 2+ years in, that's still where I spend
+              most of my attention.
             </p>
 
             <dl className="grid grid-cols-2 gap-x-8 gap-y-5 pt-8 border-t border-border">
-              {[
-                ["Based in", "Meerut, India"],
-                ["Education", "B.Tech CS · 2025"],
-                ["Tools", "Figma · Adobe"],
-                ["Focus", "UI / UX / Systems"],
-              ].map(([k, v]) => (
-                <div key={k}>
+              {FACTS.map(([k, v], i) => (
+                <div
+                  key={k}
+                  className={
+                    i === FACTS.length - 1 && FACTS.length % 2 === 1
+                      ? "col-span-2"
+                      : undefined
+                  }
+                >
                   <dt className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80 font-medium">
                     {k}
                   </dt>
