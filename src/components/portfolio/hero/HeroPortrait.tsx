@@ -15,7 +15,7 @@ export function HeroPortrait() {
     // and any opacity/transform on the ancestor delays the LCP paint until
     // hydration + entrance transition finish (~1.1s). Decorative children
     // (backdrop, halo, badges) keep their own entrance animations.
-    <div className="flex justify-center lg:justify-end order-first lg:order-last">
+    <div className="flex justify-center lg:justify-end order-last">
       <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[460px] aspect-[4/5] mx-auto mt-4 sm:mt-8">
         {/* tall arch backdrop */}
         <motion.div
@@ -68,7 +68,7 @@ export function HeroPortrait() {
           />
           <img
             src={PORTRAIT_WEBP.w480}
-            alt="Portrait of Aman Mittal"
+            alt="Aman Mittal, product designer, smiling in a dark suit and blue tie against a warm golden arch"
             data-no-parallax
             data-no-hover
             width={460}
@@ -81,58 +81,6 @@ export function HeroPortrait() {
         </picture>
 
 
-
-        {/* availability pill */}
-        <motion.div
-          className="absolute z-20 top-[10%] right-0 flex items-center gap-1.5 rounded-full bg-background/90 backdrop-blur px-2 py-1 text-[9px] font-medium shadow-lg sm:right-0 sm:px-3.5 sm:py-2 sm:text-[11px] sm:gap-2"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.1 }}
-        >
-          <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-            <span className="relative inline-flex h-full w-full rounded-full bg-emerald-500" />
-          </span>
-          Available
-          <span className="hidden sm:inline">for work</span>
-        </motion.div>
-
-        {/* rotating signature chip */}
-        <motion.div
-          className="absolute z-20 -bottom-1 -left-2 grid h-[4.5rem] w-[4.5rem] sm:h-28 sm:w-28 place-items-center rounded-full bg-foreground text-background shadow-xl"
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: easeOutExpo, delay: 1.2 }}
-        >
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute inset-0 h-full w-full hero-badge-spin"
-            aria-hidden
-          >
-            <defs>
-              {/* Path starts at top-center and goes clockwise so text reads naturally */}
-              <path
-                id="hero-badge-circle"
-                d="M 50,12 a 38,38 0 1,1 -0.01,0"
-                fill="none"
-              />
-            </defs>
-            <text
-              className="fill-background"
-              style={{
-                fontSize: "10px",
-                letterSpacing: "3px",
-                fontWeight: 600,
-                textTransform: "uppercase",
-              }}
-            >
-              <textPath href="#hero-badge-circle" startOffset="0">
-                Product Designer • Aman Mittal •
-              </textPath>
-            </text>
-          </svg>
-          <span className="font-display text-xl sm:text-2xl">A.</span>
-        </motion.div>
 
         {/* floating star sticker */}
         <motion.div

@@ -41,7 +41,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
-      { name: "description", content: "uxaman is the portfolio of Aman Mittal, a UI/UX & product designer in India. 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Available remotely worldwide." },
+      { name: "description", content: "uxaman: portfolio of Aman Mittal, UI/UX & product designer in Meerut, India. SaaS, fintech and logistics case studies, plus real estate and delivery. Remote worldwide." },
       { property: "og:title", content: "uxaman · Aman Mittal, UI/UX & Product Designer Portfolio" },
       { property: "og:description", content: "Aman Mittal (amanuxui) — UI/UX & product designer. 15 case studies across SaaS, fintech, real estate, delivery and healthcare. Based in India, working remotely." },
       { property: "og:url", content: "https://uxaman.space/" },

@@ -1,96 +1,49 @@
-import { motion } from "@/lib/motion";
-import { easeOutExpo } from "./tokens";
-import { DURATION } from "@/lib/motion-tokens";
+import { Link } from "@tanstack/react-router";
+import { trackResumeDownload } from "@/lib/track-resume";
+import { useResumeUrl } from "@/lib/use-resume-url";
 
-
-
-const STATS = [
-  { n: "2+", l: "Years of\nExperience", icon: "★" },
-  { n: "11+", l: "Case\nStudies", icon: "◆" },
-] as const;
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function HeroCopy() {
+  const { url, filename } = useResumeUrl();
   return (
     <div data-testid="hero-copy" className="text-center lg:text-left">
-      <h1
-        aria-label="Aman Mittal — UI/UX & Product Designer Portfolio, Meerut, India (remote worldwide)"
-        className="font-display font-light leading-[1.02] tracking-[-0.03em] text-[clamp(1.65rem,7.4vw,4.5rem)] sm:text-[clamp(1.85rem,8vw,4.5rem)]"
-      >
-        {/* Visually hidden but present in the H1 for SEO / screen readers. */}
-        <span className="sr-only">Aman Mittal designer — Aman Mittal UX portfolio (amanuxui). </span>
+      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium">
+        <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
+        Open to freelance projects
+      </span>
 
-
-        <span aria-hidden="true" className="block">
-          <span className="block italic font-semibold tracking-tight">
-            UI/UX Product Designer
-          </span>
-        </span>
-
-        {["Crafting Intuitive", "Experiences"].map((line) => (
-          <span key={line} aria-hidden="true" className="block">
-            <span className="block">{line}</span>
-          </span>
-        ))}
-      </h1>
-
-      <p
-        className="mx-auto lg:mx-0 mt-3 sm:mt-8 max-w-2xl text-[13px] leading-relaxed sm:text-base md:text-lg text-muted-foreground text-balance"
-      >
-        I'm <span className="text-foreground font-medium">Aman Mittal</span>, a product
-        designer out of Meerut, working with teams on real estate, logistics, fintech and
-        SaaS. I like the messy middle and the details nobody notices until they're wrong.
+      <p className="mt-5 text-xs sm:text-sm uppercase tracking-widest text-muted-foreground">
+        Aman Mittal · Product designer · Meerut, India
       </p>
 
+      <h1 className="mt-4 font-display font-semibold leading-[1.08] tracking-[-0.02em] text-[clamp(1.75rem,3.4vw,2.6rem)] text-balance lg:text-wrap lg:text-[min(2.6vw,2.5rem)]">
+        I design SaaS, fintech and logistics products people finish using.
+      </h1>
 
-      <motion.div
-        className="mx-auto mt-4 grid w-full max-w-[22rem] grid-cols-2 items-start gap-3 sm:mx-0 sm:mt-10 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-6 md:gap-10 lg:mt-14 lg:justify-start"
-        initial="hidden"
-        animate="show"
-        variants={{
-          hidden: {},
-          show: { transition: { staggerChildren: 0.1, delayChildren: 0.85 } },
-        }}
-      >
-        {STATS.map((s) => (
-          <motion.div
-            key={s.l}
-            className="flex min-w-0 items-center justify-center gap-2 text-left sm:gap-3"
-            variants={{
-              hidden: { opacity: 0, y: 20, scale: 0.9 },
-              show: { opacity: 1, y: 0, scale: 1, transition: { duration: DURATION.base, ease: easeOutExpo } },
-            }}
-          >
-            <div className="relative grid h-[3.25rem] w-[3.25rem] shrink-0 sm:h-16 sm:w-16 place-items-center rounded-full bg-[color:var(--accent-soft)]">
-              <motion.span
-                className="absolute -top-1 -right-1 grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-full bg-accent text-[10px] text-accent-foreground"
-                animate={{ rotate: [0, 12, -8, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                {s.icon}
-              </motion.span>
-              <span className="font-display text-base sm:text-xl font-semibold">{s.n}</span>
-            </div>
-            <span className="text-left text-[12px] sm:text-sm font-medium leading-tight whitespace-pre-line">
-              {s.l}
-            </span>
-          </motion.div>
-        ))}
+      <p className="mx-auto lg:mx-0 mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground text-balance">
+        Research, UI and Figma systems for teams that need a product shipped, not a pretty
+        mockup. Remote, worldwide.
+      </p>
 
-        <motion.a
-          href="#contact"
-          className="hero-cta col-span-2 mx-auto mt-0 hidden w-auto justify-center items-center rounded-full px-7 py-3.5 text-[13px] font-bold tracking-wide text-accent-foreground shadow-2xl shadow-accent/50 sm:mx-0 sm:mt-0 sm:inline-flex sm:px-10 sm:py-5 sm:text-sm"
+      <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+        <Link
+          to="/work"
+          className={`inline-flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-bold text-accent-foreground active:scale-[0.98] transition-transform ${focusRing}`}
           style={{ background: "var(--gradient-cta)" }}
-          variants={{
-            hidden: { opacity: 0, y: 20, scale: 0.9 },
-            show: { opacity: 1, y: 0, scale: 1, transition: { duration: DURATION.base, ease: easeOutExpo } },
-          }}
-          whileHover={{ y: -3, scale: 1.04 }}
-          whileTap={{ scale: 0.97 }}
         >
-          START A PROJECT
-        </motion.a>
-      </motion.div>
-
+          View case studies
+        </Link>
+        <a
+          href={url}
+          download={filename}
+          onClick={() => trackResumeDownload("hero")}
+          className={`inline-flex min-h-12 items-center justify-center rounded-full border border-foreground/30 px-7 text-sm font-bold text-foreground active:bg-secondary transition-colors ${focusRing}`}
+        >
+          Download CV
+        </a>
+      </div>
     </div>
   );
 }
