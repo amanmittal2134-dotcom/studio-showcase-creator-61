@@ -3,11 +3,13 @@
  * links to LinkedIn / Instagram / phone. The visual companion to
  * the inline `<ContactForm/>`.
  */
+import { useSocialLinks } from "@/lib/use-social-links";
 import { trackResumeDownload } from "@/lib/track-resume";
 import { useResumeUrl } from "@/lib/use-resume-url";
 
 
 export function Contact() {
+  const socialLinks = useSocialLinks();
   const { url: resumeUrl, filename: resumeFilename } = useResumeUrl();
   return (
     <section id="contact" className="px-6 py-28">
@@ -54,8 +56,7 @@ export function Contact() {
 
           <div className="relative mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-10 border-t border-background/10">
             {[
-              { l: "LinkedIn", v: "aman-mittal", h: "https://www.linkedin.com/in/aman-mittal-30867a360/" },
-              { l: "Instagram", v: "@amanuxui", h: "https://www.instagram.com/amanuxui" },
+              ...socialLinks.map((s) => ({ l: s.label, v: s.handle || s.label, h: s.url })),
               { l: "Phone", v: "+91 70606 84462", h: "tel:+917060684462" },
             ].map((c) => (
               <a key={c.l} href={c.h} target="_blank" rel="noreferrer" className="group block">
