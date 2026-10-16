@@ -6,7 +6,8 @@
  * so leaf routes only need to render their content.
  *
  * Variants:
- *   - "case-study", sticky TopBar with a "Case Study · {name}" label, no footer.
+ *   - "case-study", fixed portfolio Nav on top + sticky TopBar (case-study
+ *     `Case Study · {name}` label and realtime stats), no footer.
  *   - "blog"      , portfolio Nav across the top, SiteFooter at the bottom.
  */
 import type { ReactNode } from "react";
