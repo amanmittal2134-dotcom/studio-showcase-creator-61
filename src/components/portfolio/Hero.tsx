@@ -8,6 +8,13 @@
 import { HeroBackground } from "./hero/HeroBackground";
 import { HeroCopy } from "./hero/HeroCopy";
 import { HeroPortrait } from "./hero/HeroPortrait";
+import { Link } from "@tanstack/react-router";
+
+const PROOF = [
+  { to: "/work/propease", name: "Propease", note: "70-screen real estate MVP" },
+  { to: "/work/airshipsend", name: "Airship Send", note: "Customer, admin and rider apps" },
+  { to: "/work/orderuk", name: "Order.uk", note: "Food delivery redesign" },
+] as const;
 
 export function Hero() {
   return (
@@ -20,6 +27,19 @@ export function Hero() {
         <HeroCopy />
         <HeroPortrait />
       </div>
+      <ul aria-label="Selected work" className="relative z-10 mx-auto mt-12 lg:mt-16 max-w-[1300px] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {PROOF.map((p) => (
+          <li key={p.to}>
+            <Link
+              to={p.to}
+              className="block h-full rounded-2xl border border-border bg-background/70 p-4 active:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span className="block font-display font-semibold">{p.name}</span>
+              <span className="block text-sm text-muted-foreground">{p.note}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
