@@ -180,7 +180,7 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndexPage() {
   return (
-    <main id="content" tabIndex={-1} className="bg-background text-foreground overflow-x-clip focus:outline-none">
+    <main id="content" tabIndex={-1} className="tap-44 bg-background text-foreground overflow-x-clip focus:outline-none">
       <Nav />
 
       <section className="px-6 pt-28 pb-12 lg:pt-36">

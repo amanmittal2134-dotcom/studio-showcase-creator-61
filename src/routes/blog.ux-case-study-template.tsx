@@ -40,7 +40,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function TemplatePage() {
   return (
     <PageShell variant="blog">
-      <article className="px-6 pt-28 pb-20 lg:pt-36">
+      <article className="tap-44 px-6 pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-3xl">
           <Link
             to="/"
