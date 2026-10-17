@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 test("footer shows logo, the three groups, email and LinkedIn only", async ({ page }) => {
   const footer = page.locator("footer");
-  await expect(footer.getByText("amanuxui")).toBeVisible();
+  await expect(footer.getByRole("link", { name: "amanuxui" })).toBeVisible();
 
   const headings = await footer.locator("h2").allInnerTexts();
   expect(headings.map((h) => h.trim().toLowerCase())).toEqual(["work", "blog", "contact"]);
