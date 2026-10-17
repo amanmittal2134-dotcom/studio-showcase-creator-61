@@ -144,7 +144,7 @@ export function Nav() {
     );
   };
 
-  const ctaClass = `hero-cta inline-flex items-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold text-accent-foreground shadow-lg shadow-accent/30 sm:px-6 sm:py-3 sm:text-sm ${focusRing} focus-visible:rounded-full`;
+  const ctaClass = `hero-cta inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-xs leading-none font-semibold text-accent-foreground sm:px-6 sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:rounded-full`;
   const ctaInner = (
     <>
       <span className="sm:hidden">Start a project</span>
