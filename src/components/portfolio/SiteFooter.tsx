@@ -74,11 +74,6 @@ export function SiteFooter() {
                   <Link to="/blog" className={footerLink}>All posts</Link>
                 </li>
                 <li>
-                  <Link to="/blog/how-to-write-ui-ux-case-study" className={footerLink}>
-                    Writing a case study
-                  </Link>
-                </li>
-                <li>
                   <Link to="/blog/ux-case-study-examples" className={footerLink}>
                     Case study examples
                   </Link>
