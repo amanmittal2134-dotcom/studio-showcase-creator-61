@@ -12,6 +12,7 @@
  *    the document for that fragment without JS) and is enhanced with a
  *    smooth scroll that respects prefers-reduced-motion.
  */
+import type { MouseEvent } from "react";
 import { useSocialLinks, DEFAULT_SOCIAL_LINKS } from "@/lib/use-social-links";
 import { Link } from "@tanstack/react-router";
 
