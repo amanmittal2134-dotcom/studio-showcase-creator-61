@@ -147,7 +147,8 @@ export function Nav() {
   const ctaClass = `hero-cta inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-xs leading-none font-semibold text-accent-foreground sm:px-6 sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:rounded-full`;
   const ctaInner = (
     <>
-      <span className="sm:hidden">Start a project</span>
+      <span className="min-[360px]:hidden">Contact</span>
+      <span className="hidden min-[360px]:inline sm:hidden">Start a project</span>
       <span className="hidden sm:inline">START A PROJECT</span>
     </>
   );
@@ -221,7 +222,7 @@ export function Nav() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
             {isHome ? (
-              <a href="#contact" className={ctaClass} style={{ background: "var(--gradient-cta)" }}>
+              <a href="#contact" aria-label="Start a project" className={ctaClass} style={{ background: "var(--gradient-cta)" }}>
                 {ctaInner}
               </a>
             ) : (
@@ -229,6 +230,7 @@ export function Nav() {
                 to="/"
                 hash="contact"
                 hashScrollIntoView
+                aria-label="Start a project"
                 className={ctaClass}
                 style={{ background: "var(--gradient-cta)" }}
               >
