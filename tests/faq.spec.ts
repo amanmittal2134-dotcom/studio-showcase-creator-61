@@ -21,6 +21,8 @@ const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.locator("#faq").scrollIntoViewIfNeeded();
+  // Collapsed <details> content isn't rendered, so open every panel first.
+  await page.locator("#faq details").evaluateAll((els) => els.forEach((e) => ((e as HTMLDetailsElement).open = true)));
 });
 
 test("shows the six client questions in order", async ({ page }) => {
