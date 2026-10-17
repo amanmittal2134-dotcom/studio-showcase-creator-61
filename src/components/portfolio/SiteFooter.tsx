@@ -48,7 +48,7 @@ export function SiteFooter() {
           <div className="md:col-span-3">
             <Link
               to="/"
-              className={`inline-flex min-h-11 items-center font-display text-3xl md:text-4xl font-semibold tracking-tight ${focusRing}`}
+              className={`inline-block min-h-11 font-display text-3xl md:text-4xl font-semibold tracking-tight ${focusRing}`}
             >
               aman<span className="text-accent">uxui</span>
             </Link>
