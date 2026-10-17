@@ -42,9 +42,9 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="px-6 pb-10">
-      <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-foreground text-background px-8 md:px-14 py-14 md:py-20">
-        <div className="grid gap-12 md:grid-cols-12">
+    <footer className="px-6 pb-8">
+      <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-foreground text-background px-6 md:px-14 py-10 md:py-20">
+        <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-3">
             <Link
               to="/"
@@ -54,7 +54,7 @@ export function SiteFooter() {
             </Link>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-9 grid gap-10 sm:grid-cols-3">
+          <nav aria-label="Footer" className="md:col-span-9 grid gap-8 sm:grid-cols-3">
             <div>
               <h2 className={GROUP_HEADING}>Work</h2>
               <ul className="mt-4 space-y-1">
