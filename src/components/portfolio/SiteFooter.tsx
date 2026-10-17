@@ -109,7 +109,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-background/10 flex flex-wrap items-center justify-between gap-4 text-sm text-background/55">
+        <div className="mt-10 pt-6 border-t border-background/10 flex flex-wrap items-center justify-between gap-4 text-sm text-background/55">
           <div>© {year} amanuxui, Product Design Portfolio of Aman Mittal</div>
           <a href="#top" onClick={backToTop} className={`min-h-11 ${focusRing}`}>
             Back to top ↑
