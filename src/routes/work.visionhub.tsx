@@ -60,7 +60,7 @@ function Browser({ src, alt, label }: { src: string; alt: string; label?: string
         <span className="w-2.5 h-2.5 rounded-full bg-[oklch(0.78_0.15_85)]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[oklch(0.72_0.17_145)]" />
         {label && (
-          <span className="ml-3 text-[11px] font-medium text-muted-foreground tracking-wide">
+          <span className="ml-3 text-[11px] font-medium text-secondary-foreground tracking-wide">
             {label}
           </span>
         )}
