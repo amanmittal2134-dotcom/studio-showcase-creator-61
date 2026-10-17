@@ -1,14 +1,14 @@
 /**
  * FAQ section for the home page.
  *
- * Answers high-intent search queries ("how to build a UI/UX portfolio",
- * "UX case study template", "how long should a case study be", etc.) with
- * concise, keyword-rich answers that link into the relevant blog posts
- * and case studies. Uses native `<details>/<summary>` for accessibility
- * and zero-JS expand/collapse.
+ * Client-facing questions: cost, timeline, preparation, timezone, revisions
+ * and handoff. Every answer is plain text under 40 words so it can be read
+ * in one glance and reused verbatim in the structured data.
  *
- * The parent route (`/`) emits a matching `FAQPage` JSON-LD block so
- * these Q&As are eligible for rich results in Google.
+ * Uses native `<details>/<summary>` for accessibility and zero-JS
+ * expand/collapse. The parent route (`/`) emits a matching `FAQPage`
+ * JSON-LD block from `FAQ_ITEMS`, so these Q&As stay eligible for rich
+ * results in Google.
  */
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -23,109 +23,80 @@ export type FaqItem = {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    q: "How do I build a UI/UX portfolio from scratch?",
-    a: "Start with 3 to 5 case studies that each tell one story: the problem, your research, the design decisions, and the measurable outcome. Publish on your own domain, keep the writing tight, and lead with visuals. My guide walks through the exact structure I use for every /work page.",
+    q: "How much does a project cost?",
+    a: "Every project is quoted after a call, because price follows scope rather than a page count. Tell me what you're building and I'll send a fixed fee broken into milestones, so nothing grows mid-project.",
     render: () => (
       <>
-        Start with three to five case studies that each tell one story, problem, research,
-        design decisions, and measurable outcome. Publish on your own domain, keep the writing
-        tight, and lead with visuals. My step-by-step walkthrough is in{" "}
-        <Link to="/blog/how-to-write-ui-ux-case-study" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          How to write a UI/UX case study
-        </Link>
-        , with real examples pulled from{" "}
-        <Link to="/work/propease" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          Propease
+        Every project is quoted after a call, because price follows scope rather than a
+        page count.{" "}
+        <Link
+          to="/"
+          hash="contact"
+          className="underline decoration-accent underline-offset-4 hover:text-foreground"
+        >
+          Tell me what you're building
         </Link>{" "}
-        and{" "}
-        <Link to="/work/aurora" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          Aurora
-        </Link>
-        .
+        and I'll send a fixed fee broken into milestones, so nothing grows mid-project.
       </>
     ),
   },
   {
-    q: "Do you have a free UX case study template?",
-    a: "Yes, a free Figma UX case study template built around a 7-part framework (context, problem, research, ideation, design, hand-off, outcomes). Duplicate it, drop in your work, and you have a portfolio-ready page in a weekend.",
+    q: "How long does a typical project take?",
+    a: "Most projects run three to four weeks from kickoff to handoff. A single flow or landing page lands sooner; research-heavy work runs longer, and I'll say so before we start.",
     render: () => (
       <>
-        Yes. Grab the{" "}
-        <Link to="/blog/ux-case-study-template" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          free Figma UX case study template
-        </Link>{" "}
-       , it's the same 7-part framework (context, problem, research, ideation, design,
-        hand-off, outcomes) I use for every case study on this site. Duplicate it, drop in
-        your work, and you have a portfolio-ready page in a weekend.
+        Most projects run three to four weeks from kickoff to handoff. A single flow or
+        landing page lands sooner; research-heavy work runs longer, and I'll say so before
+        we start.
       </>
     ),
   },
   {
-    q: "How long should a UX case study be?",
-    a: "Long enough to explain your thinking, short enough that a hiring manager will finish it. Aim for 800, 1,500 words plus visuals, roughly a 6, 10 minute read. Cut anything that doesn't move the story from problem to outcome.",
+    q: "What do I need to prepare before we start?",
+    a: "Access to the product or any existing design, the goal in one sentence, and who signs off. A rough Figma file or a napkin sketch is fine, I'd rather see the mess than guess.",
     render: () => (
       <>
-        Long enough to explain your thinking, short enough that a hiring manager will finish
-        it. Aim for 800, 1,500 words plus visuals, roughly a 6, 10 minute read. If you're
-        cutting, start with the tools list and process diagrams; keep the decisions and the
-        outcomes. See{" "}
-        <Link to="/blog/ux-portfolio-mistakes" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          UX portfolio mistakes to avoid
-        </Link>{" "}
-        for the shortcuts that quietly cost you interviews.
+        Access to the product or any existing design, the goal in one sentence, and who
+        signs off. A rough Figma file or a napkin sketch is fine, I'd rather see the mess
+        than guess.
       </>
     ),
   },
   {
-    q: "How do I run UX research on a budget?",
-    a: "Talk to five real users, watch what they do, and write down the exact quotes. You don't need a research ops team, a Calendly link, a Loom recording, and a shared doc will get you 80% of the insight for zero budget.",
+    q: "Do you work with my timezone?",
+    a: "I'm based in Meerut, India (IST, UTC+5:30), and I work remotely with teams worldwide. We'll pick a call slot that suits you; the rest moves as written updates you can read any hour.",
     render: () => (
       <>
-        Talk to five real users, watch what they do, and write down the exact quotes. You
-        don't need a research ops team, a Calendly link, a Loom recording, and a shared
-        doc get you 80% of the insight for zero budget. Full playbook:{" "}
-        <Link to="/blog/ux-research-on-a-budget" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          UX research on a budget
-        </Link>
-        .
+        I'm based in Meerut, India (IST, UTC+5:30), and I work remotely with teams
+        worldwide. We'll pick a call slot that suits you; the rest moves as written updates
+        you can read any hour.
       </>
     ),
   },
   {
-    q: "How do I build a Figma design system that developers actually use?",
-    a: "Start with tokens (color, spacing, type), then components, then patterns. Keep the file small enough to load fast, mirror the token names 1:1 with your codebase, and pair every component with a hand-off checklist so engineering trust doesn't leak.",
+    q: "How many revisions are included?",
+    a: "Two rounds per milestone. You review, I adjust, we lock it and move on. If the brief changes later, that becomes a new milestone rather than an open-ended loop.",
     render: () => (
       <>
-        Start with tokens (color, spacing, type), then components, then patterns. Keep the
-        Figma file small enough to load fast, mirror token names 1:1 with your codebase, and
-        pair every component with a hand-off checklist. The full stack is in{" "}
-        <Link to="/blog/figma-design-system-guide" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          Build a Figma design system from scratch
-        </Link>{" "}
-        and the{" "}
-        <Link to="/blog/designer-developer-handoff" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          designer, developer handoff checklist
-        </Link>
-        .
+        Two rounds per milestone. You review, I adjust, we lock it and move on. If the
+        brief changes later, that becomes a new milestone rather than an open-ended loop.
       </>
     ),
   },
   {
-    q: "Are you available for freelance UI/UX projects?",
-    a: "Yes, I take on a small number of remote engagements at a time from Meerut, India, working with product teams worldwide. Real estate, delivery, fintech, SaaS, and healthcare are my strongest domains.",
+    q: "What do I receive at handoff?",
+    a: "The Figma source file, yours to keep and edit, with layers named and screens organized so your developer isn't guessing. Happy to walk your team through it if that helps.",
     render: () => (
       <>
-        Yes. I take on a small number of remote engagements at a time from Meerut, India,
-        working with product teams worldwide. Real estate, delivery, fintech, SaaS, and
-        healthcare are the domains I've shipped in most, see{" "}
-        <Link to="/work" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          the case study index
+        The Figma source file, yours to keep and edit, with layers named and screens
+        organized so your developer isn't guessing. Happy to{" "}
+        <Link
+          to="/blog/designer-developer-handoff"
+          className="underline decoration-accent underline-offset-4 hover:text-foreground"
+        >
+          walk your team through it
         </Link>{" "}
-        or{" "}
-        <Link to="/" hash="contact" className="underline decoration-accent underline-offset-4 hover:text-foreground">
-          get in touch
-        </Link>
-        .
+        if that helps.
       </>
     ),
   },
@@ -146,12 +117,11 @@ export function Faq() {
           id="faq-heading"
           className="mt-4 text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.05] text-balance"
         >
-          Portfolio, case study, and process questions, answered.
+          What working together actually looks like.
         </h2>
         <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-          Common questions I get from designers writing their first case study and from
-          product teams evaluating a design engagement. Each answer links to a longer guide
-          or a real case study on this site.
+          The six questions product teams ask me before we start. Short answers, no
+          surprises once the work is underway.
         </p>
 
         <ul className="mt-12 divide-y divide-border/60 border-y border-border/60">
