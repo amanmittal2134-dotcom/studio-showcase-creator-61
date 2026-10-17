@@ -36,14 +36,19 @@ test("back to top link returns the page to the top", async ({ page }) => {
     .toBeLessThan(5);
 });
 
-test("footer links are phone-sized and never widen the page", async ({ page, viewport }) => {
-  test.skip(!viewport || viewport.width > 500, "phone-width check");
-  const footer = page.locator("footer");
-  for (const link of await footer.locator("a").all()) {
-    const box = await link.boundingBox();
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-  }
-  expect(await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  )).toBe(0);
+test.describe("footer on a phone", () => {
+  test.use({ viewport: { width: 394, height: 674 } });
+
+  test("footer links are phone-sized and never widen the page", async ({ page }) => {
+    const footer = page.locator("footer");
+    for (const link of await footer.locator("a").all()) {
+      const box = await link.boundingBox();
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
+  });
 });
