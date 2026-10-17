@@ -115,7 +115,14 @@ async function main() {
     await waitForServer(BASE_URL, 60_000);
   }
 
-  const browser = await chromium.launch({ headless: true });
+  // Match playwright.config.ts: allow a system chromium when the bundled
+  // headless shell for this Playwright version isn't installed.
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+      : {}),
+  });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
