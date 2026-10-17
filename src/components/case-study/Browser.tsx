@@ -40,7 +40,7 @@ export function Browser({
       <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
       {label ? (
-        <span className="ml-3 text-[11px] font-medium text-muted-foreground tracking-wide">
+        <span className="ml-3 text-[11px] font-medium text-foreground/80 tracking-wide">
           {label}
         </span>
       ) : (
