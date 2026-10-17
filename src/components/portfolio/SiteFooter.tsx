@@ -33,7 +33,7 @@ export function SiteFooter() {
     socialLinks.find((s) => /linked\s*in/i.test(s.label)) ?? DEFAULT_SOCIAL_LINKS[0];
   const year = new Date().getFullYear();
 
-  const backToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const backToTop = (e: MouseEvent<HTMLAnchorElement>) => {
     // Keep the native `#top` jump when the smooth scroll can't run.
     if (typeof window === "undefined") return;
     e.preventDefault();
