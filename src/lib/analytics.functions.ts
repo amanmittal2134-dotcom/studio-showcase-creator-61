@@ -11,7 +11,7 @@ function sourceFromReferrer(ref: string, host: string): string {
   if (!ref) return "Direct";
   try {
     const h = new URL(ref).hostname.replace(/^www\./, "");
-    if (!h || h === host.replace(/^www\./, "")) return "Direct";
+    if (!h || h === host.replace(/^www\./, "") || /lovable(project)?\.(com|app|dev)$/.test(h)) return "Direct";
     if (/google\./.test(h)) return "Google";
     if (/bing\./.test(h)) return "Bing";
     if (/linkedin\./.test(h)) return "LinkedIn";
