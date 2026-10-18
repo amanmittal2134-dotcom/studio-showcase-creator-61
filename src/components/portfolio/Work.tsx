@@ -14,8 +14,8 @@ import { Reveal, staggerContainer, staggerItem } from "./Reveal";
 import { work } from "./work-data";
 import { WorkCard } from "./WorkCard";
 
-type Filter = "All" | "Web" | "Mobile" | "Case Study";
-const filters: Filter[] = ["All", "Web", "Mobile", "Case Study"];
+type Filter = "All" | "Web" | "Mobile";
+const filters: Filter[] = ["All", "Web", "Mobile"];
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>("All");
@@ -23,8 +23,7 @@ export function Work() {
   const filtered = useMemo(() => {
     if (filter === "All") return work;
     if (filter === "Web") return work.filter((p) => p.kind === "web");
-    if (filter === "Mobile") return work.filter((p) => p.kind === "mobile");
-    return work.filter((p) => p.tags.includes("Case Study"));
+    return work.filter((p) => p.kind === "mobile");
   }, [filter]);
 
   const visible = filtered.slice(0, 6);
@@ -63,9 +62,7 @@ export function Work() {
                 ? work.length
                 : f === "Web"
                 ? work.filter((p) => p.kind === "web").length
-                : f === "Mobile"
-                ? work.filter((p) => p.kind === "mobile").length
-                : work.filter((p) => p.tags.includes("Case Study")).length;
+                : work.filter((p) => p.kind === "mobile").length;
             return (
               <button
                 key={f}
