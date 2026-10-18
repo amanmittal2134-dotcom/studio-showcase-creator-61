@@ -385,7 +385,8 @@ function PageViewTracker() {
     }
     let first = true;
     const send = (path: string) => {
-      const referrer = first ? document.referrer : "";
+      const utm = first ? new URLSearchParams(window.location.search).get("utm_source") : null;
+      const referrer = first ? (utm ? `utm:${utm}` : document.referrer) : "";
       first = false;
       import("@/lib/analytics.functions")
         .then((m) => m.trackPageView({ data: { path, referrer, sessionId: sid! } }))

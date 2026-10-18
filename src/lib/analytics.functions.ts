@@ -9,6 +9,10 @@ import type { AdminReadResult } from "./admin-read-types";
 
 function sourceFromReferrer(ref: string, host: string): string {
   if (!ref) return "Direct";
+  if (ref.startsWith("utm:")) {
+    const v = ref.slice(4).trim().slice(0, 40);
+    return v ? v.charAt(0).toUpperCase() + v.slice(1) : "Direct";
+  }
   try {
     const h = new URL(ref).hostname.replace(/^www\./, "");
     if (!h || h === host.replace(/^www\./, "") || /lovable(project)?\.(com|app|dev)$/.test(h)) return "Direct";
