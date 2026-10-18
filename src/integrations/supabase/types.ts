@@ -92,6 +92,36 @@ export type Database = {
         }
         Relationships: []
       }
+      page_views: {
+        Row: {
+          country: string | null
+          created_at: string
+          device: string
+          id: string
+          path: string
+          session_id: string | null
+          source: string
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          device?: string
+          id?: string
+          path: string
+          session_id?: string | null
+          source?: string
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          device?: string
+          id?: string
+          path?: string
+          session_id?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
       resume_downloads: {
         Row: {
           created_at: string

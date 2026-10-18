@@ -375,14 +375,40 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function PageViewTracker() {
+  const router = useRouter();
+  useEffect(() => {
+    let sid = sessionStorage.getItem("pv_sid");
+    if (!sid) {
+      sid = crypto.randomUUID();
+      sessionStorage.setItem("pv_sid", sid);
+    }
+    let first = true;
+    const send = (path: string) => {
+      const referrer = first ? document.referrer : "";
+      first = false;
+      import("@/lib/analytics.functions")
+        .then((m) => m.trackPageView({ data: { path, referrer, sessionId: sid! } }))
+        .catch(() => {});
+    };
+    send(window.location.pathname);
+    return router.subscribe("onResolved", (e) => {
+      if (e.pathChanged) send(e.toLocation.pathname);
+    });
+  }, [router]);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
 
   return (
     <QueryClientProvider client={queryClient}>
       <LazyMotion features={loadDomAnimation} strict>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <PageViewTracker />
         <Suspense fallback={null}>
           <Toaster />
         </Suspense>
