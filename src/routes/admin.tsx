@@ -10,7 +10,8 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
-import { Inbox, Search, BarChart3, FileText, History, LogOut, Link2, type LucideIcon } from "lucide-react";
+import { Inbox, Search, BarChart3, FileText, History, LogOut, Link2, LineChart, type LucideIcon } from "lucide-react";
+import { SiteAnalyticsPanel } from "@/components/admin/SiteAnalyticsPanel";
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -67,10 +68,11 @@ function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").
   );
 }
 
-const TAB_IDS = ["messages", "search", "case-studies", "resume", "links", "activity"] as const;
+const TAB_IDS = ["messages", "analytics", "search", "case-studies", "resume", "links", "activity"] as const;
 type TabId = (typeof TAB_IDS)[number];
 const TABS: Array<{ id: TabId; label: string; icon: LucideIcon; blurb: string }> = [
   { id: "messages", label: "Messages", icon: Inbox, blurb: "Enquiries from your contact form." },
+  { id: "analytics", label: "Analytics", icon: LineChart, blurb: "Visits, sources, pages, countries and devices." },
   { id: "search", label: "Search Console", icon: Search, blurb: "Google search performance, indexing and sitemap." },
   { id: "case-studies", label: "Case studies", icon: BarChart3, blurb: "Views and likes per case study." },
   { id: "resume", label: "Resume", icon: FileText, blurb: "Upload your resume and see who downloaded it." },
@@ -214,6 +216,9 @@ function AdminPage() {
           {/* Panels stay mounted so their state and live counts survive tab switches. */}
           <div className={show("messages")}>
             <ContactMessagesPanel onSessionExpired={handleSessionExpired} onCountsChange={setMessageCounts} />
+          </div>
+          <div className={show("analytics")}>
+            <SiteAnalyticsPanel onSessionExpired={handleSessionExpired} />
           </div>
           <div className={show("search")}>
             <SearchConsolePanel />
