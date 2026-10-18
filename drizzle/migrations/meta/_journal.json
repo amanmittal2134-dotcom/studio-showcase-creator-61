@@ -29,6 +29,13 @@
       "when": 1792167097668,
       "tag": "0003_social_links",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792329591676,
+      "tag": "0004_create_page_views",
+      "breakpoints": true
     }
   ]
 }
