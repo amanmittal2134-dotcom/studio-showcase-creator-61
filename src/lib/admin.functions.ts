@@ -107,10 +107,16 @@ export const adminLogin = createServerFn({ method: "POST" })
 
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
-  const { buildClearSessionCookie } = await import("./admin.server");
-  const { recordAdminActivity } = await import("./admin-activity.server");
+  const { buildClearSessionCookie, getSessionCookieFromHeader, verifySessionToken, revokeSessionToken } =
+    await import("./admin.server");
   setResponseHeader("Set-Cookie", buildClearSessionCookie());
-  recordAdminActivity({ event: "logout", ip: getClientIp() });
+  const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
+  // Only a real, still-valid session can log out; anonymous calls write nothing.
+  if (token && (await verifySessionToken(token))) {
+    await revokeSessionToken(token);
+    const { recordAdminActivity } = await import("./admin-activity.server");
+    recordAdminActivity({ event: "logout", ip: getClientIp() });
+  }
   return { ok: true };
 });
 
@@ -123,7 +129,7 @@ export const generateAdminPasswordHash = createServerFn({ method: "POST" })
     const { getSessionCookieFromHeader, verifySessionToken, verifyAdminCredentials, hashPassword } =
       await import("./admin.server");
     const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
-    if (!verifySessionToken(token)) {
+    if (!(await verifySessionToken(token))) {
       const { recordAdminActivity } = await import("./admin-activity.server");
       recordAdminActivity({
         event: "forbidden",
@@ -146,7 +152,7 @@ async function requireSession(path?: string) {
     "./admin.server"
   );
   const token = getSessionCookieFromHeader(getRequestHeader("cookie"));
-  if (!verifySessionToken(token)) {
+  if (!(await verifySessionToken(token))) {
     const { recordAdminActivity } = await import("./admin-activity.server");
     recordAdminActivity({
       event: "forbidden",
@@ -162,7 +168,7 @@ async function hasValidSession(): Promise<boolean> {
   const { getSessionCookieFromHeader, verifySessionToken } = await import(
     "./admin.server"
   );
-  return verifySessionToken(
+  return await verifySessionToken(
     getSessionCookieFromHeader(getRequestHeader("cookie")),
   );
 }

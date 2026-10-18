@@ -36,6 +36,13 @@
       "when": 1792329591676,
       "tag": "0004_create_page_views",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792331729146,
+      "tag": "0005_admin_revoked_sessions",
+      "breakpoints": true
     }
   ]
 }

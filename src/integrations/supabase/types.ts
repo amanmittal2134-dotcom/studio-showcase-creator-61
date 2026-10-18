@@ -44,6 +44,24 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_revoked_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          token_hash: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
       case_study_stats: {
         Row: {
           likes: number

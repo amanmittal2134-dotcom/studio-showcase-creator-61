@@ -31,7 +31,7 @@ export async function withAdminRead<T>(
     recordAdminActivity({ event: "session_missing", ip: getClientIp(), path });
     return { authenticated: false, errorCode: "SESSION_MISSING", data: empty };
   }
-  if (!verifySessionToken(getSessionCookieFromHeader(cookie))) {
+  if (!(await verifySessionToken(getSessionCookieFromHeader(cookie)))) {
     recordAdminActivity({ event: "session_expired", ip: getClientIp(), path });
     return { authenticated: false, errorCode: "SESSION_EXPIRED", data: empty };
   }
