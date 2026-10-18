@@ -100,7 +100,7 @@ export function issueSessionToken(): string {
   return `${payload}.${sign(payload)}`;
 }
 
-export function verifySessionToken(token: string | undefined | null): boolean {
+function verifySessionSignature(token: string | undefined | null): boolean {
   if (!token) return false;
   const idx = token.indexOf(".");
   if (idx <= 0) return false;
@@ -113,6 +113,33 @@ export function verifySessionToken(token: string | undefined | null): boolean {
   const expiresAt = Number(payload);
   if (!Number.isFinite(expiresAt) || Date.now() >= expiresAt) return false;
   return true;
+}
+
+function hashToken(token: string): string {
+  return createHmac("sha256", getSecret()).update(`revoke:${token}`).digest("hex");
+}
+
+/** Valid signature, not expired, and not revoked by a logout. */
+export async function verifySessionToken(token: string | undefined | null): Promise<boolean> {
+  if (!token || !verifySessionSignature(token)) return false;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("admin_revoked_sessions")
+    .select("token_hash")
+    .eq("token_hash", hashToken(token))
+    .maybeSingle();
+  if (error) return false; // fail closed
+  return !data;
+}
+
+/** Revoke a session server-side so a replayed cookie stops working. */
+export async function revokeSessionToken(token: string): Promise<void> {
+  const expiresAt = Number(token.slice(0, token.indexOf(".")));
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  await supabaseAdmin.from("admin_revoked_sessions").upsert({
+    token_hash: hashToken(token),
+    expires_at: new Date(expiresAt).toISOString(),
+  });
 }
 
 export function getSessionCookieFromHeader(cookieHeader: string | null | undefined): string | null {

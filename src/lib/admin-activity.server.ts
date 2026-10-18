@@ -31,8 +31,20 @@ export interface AdminActivityEntry {
 const MAX_ENTRIES = 200;
 const fallbackLog: AdminActivityEntry[] = [];
 
+/** Mask an email so attacker-supplied addresses aren't stored in full. */
+function maskEmail(email: string): string {
+  const [user, domain] = email.split("@");
+  if (!domain) return "***";
+  return `${user.slice(0, 1)}***@${domain}`;
+}
+
 export function recordAdminActivity(entry: Omit<AdminActivityEntry, "timestamp">) {
-  const full: AdminActivityEntry = { timestamp: new Date().toISOString(), ...entry };
+  const full: AdminActivityEntry = {
+    timestamp: new Date().toISOString(),
+    ...entry,
+    // Only the verified admin's own address is kept in full.
+    email: entry.email && entry.event !== "login_success" ? maskEmail(entry.email) : entry.email,
+  };
   fallbackLog.push(full);
   if (fallbackLog.length > MAX_ENTRIES) fallbackLog.splice(0, fallbackLog.length - MAX_ENTRIES);
   // Also surface in server logs for external tracing.
@@ -40,7 +52,6 @@ export function recordAdminActivity(entry: Omit<AdminActivityEntry, "timestamp">
   console.log(
     `[admin-activity] ${full.timestamp} ${full.event} ip=${full.ip}` +
       (full.path ? ` path=${full.path}` : "") +
-      (full.email ? ` email=${full.email}` : "") +
       (full.detail ? ` detail=${full.detail}` : ""),
   );
   // Persist fire-and-forget; never let logging break the request path.
