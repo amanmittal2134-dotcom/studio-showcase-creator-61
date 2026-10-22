@@ -19,7 +19,11 @@ export const getIpProtection = createServerFn({ method: "POST" }).handler(async 
       supabaseAdmin.from("ai_bot_sightings").select("ip, bot, path, last_seen, requests, user_agent").gte("last_seen", new Date(Date.now() - 30 * 86400000).toISOString()).order("last_seen", { ascending: false }).limit(100),
     ]);
     if (blocked.error || sightings.error) throw new Error("Unable to load IP protection");
-    return { blocked: blocked.data ?? [], sightings: sightings.data ?? [], currentIp: visitorIp(getRequest().headers) };
+    return {
+      blocked: (blocked.data ?? []).map((row) => ({ ...row, ip: String(row.ip) })),
+      sightings: (sightings.data ?? []).map((row) => ({ ...row, ip: String(row.ip) })),
+      currentIp: visitorIp(getRequest().headers),
+    };
   });
 });
 
