@@ -31,6 +31,8 @@ export const setIpBlock = createServerFn({ method: "POST" })
   .inputValidator(z.object({ ip: ipInput, blocked: z.boolean(), reason: z.string().trim().max(200).default("") }))
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "no-store");
+    const origin = getRequestHeader("origin");
+    if (origin && origin !== new URL(getRequest().url).origin) throw new Error("Forbidden");
     const { getSessionCookieFromHeader, verifySessionToken } = await import("./admin.server");
     if (!(await verifySessionToken(getSessionCookieFromHeader(getRequestHeader("cookie"))))) throw new Error("Unauthorized");
     if (data.blocked && !canBlockIp(data.ip, visitorIp(getRequest().headers))) throw new Error("You cannot block your current IP address");
