@@ -17,7 +17,9 @@ export type AdminActivityEvent =
   | "forbidden"
   | "session_missing"
   | "session_expired"
-  | "resume_uploaded";
+  | "resume_uploaded"
+  | "ip_blocked"
+  | "ip_unblocked";
 
 export interface AdminActivityEntry {
   timestamp: string; // ISO
