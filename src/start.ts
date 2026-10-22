@@ -21,7 +21,14 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+const ipProtectionMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const { checkIpProtection } = await import("./lib/ip-protection.server");
+  const denied = await checkIpProtection(request);
+  if (denied) return denied;
+  return next();
+});
+
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware],
+  requestMiddleware: [errorMiddleware, ipProtectionMiddleware],
 }));

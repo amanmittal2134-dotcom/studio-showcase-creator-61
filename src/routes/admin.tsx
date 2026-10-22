@@ -10,7 +10,8 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
-import { Inbox, Search, BarChart3, FileText, History, LogOut, Link2, LineChart, type LucideIcon } from "lucide-react";
+import { Inbox, Search, BarChart3, FileText, History, LogOut, Link2, LineChart, Shield, type LucideIcon } from "lucide-react";
+import { IpProtectionPanel } from "@/components/admin/IpProtectionPanel";
 import { SiteAnalyticsPanel } from "@/components/admin/SiteAnalyticsPanel";
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -68,7 +69,7 @@ function AdminErrorComponent({ error, reset }: import("@tanstack/react-router").
   );
 }
 
-const TAB_IDS = ["messages", "analytics", "search", "case-studies", "resume", "links", "activity"] as const;
+const TAB_IDS = ["messages", "analytics", "search", "case-studies", "resume", "links", "activity", "ip-protection"] as const;
 type TabId = (typeof TAB_IDS)[number];
 const TABS: Array<{ id: TabId; label: string; icon: LucideIcon; blurb: string }> = [
   { id: "messages", label: "Messages", icon: Inbox, blurb: "Enquiries from your contact form." },
@@ -78,12 +79,18 @@ const TABS: Array<{ id: TabId; label: string; icon: LucideIcon; blurb: string }>
   { id: "resume", label: "Resume", icon: FileText, blurb: "Upload your resume and see who downloaded it." },
   { id: "links", label: "Social links", icon: Link2, blurb: "Add or edit the social links shown on your site." },
   { id: "activity", label: "Activity", icon: History, blurb: "Sign-ins and admin actions." },
+  { id: "ip-protection", label: "IP protection", icon: Shield, blurb: "AI crawler sightings and blocked IP addresses." },
 ];
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "Admin dashboard, Aman Mittal" },
+      { name: "description", content: "Private dashboard for Aman Mittal’s portfolio, analytics, messages and IP protection." },
+      { property: "og:title", content: "Admin dashboard, Aman Mittal" },
+      { property: "og:description", content: "Private portfolio management and visitor protection for Aman Mittal." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -237,6 +244,7 @@ function AdminPage() {
           <div className={show("activity")}>
             <ActivityLogPanel onSessionExpired={handleSessionExpired} />
           </div>
+          {tab === "ip-protection" && <IpProtectionPanel onSessionExpired={handleSessionExpired} />}
         </div>
       </div>
     </main>

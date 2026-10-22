@@ -62,6 +62,54 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_bot_sightings: {
+        Row: {
+          bot: string
+          first_seen: string
+          ip: unknown
+          last_seen: string
+          path: string
+          requests: number
+          user_agent: string
+        }
+        Insert: {
+          bot: string
+          first_seen?: string
+          ip: unknown
+          last_seen?: string
+          path: string
+          requests?: number
+          user_agent: string
+        }
+        Update: {
+          bot?: string
+          first_seen?: string
+          ip?: unknown
+          last_seen?: string
+          path?: string
+          requests?: number
+          user_agent?: string
+        }
+        Relationships: []
+      }
+      blocked_ips: {
+        Row: {
+          created_at: string
+          ip: unknown
+          reason: string
+        }
+        Insert: {
+          created_at?: string
+          ip: unknown
+          reason?: string
+        }
+        Update: {
+          created_at?: string
+          ip?: unknown
+          reason?: string
+        }
+        Relationships: []
+      }
       case_study_stats: {
         Row: {
           likes: number
@@ -200,6 +248,10 @@ export type Database = {
     }
     Functions: {
       increment_case_study_view: { Args: { _slug: string }; Returns: undefined }
+      record_ai_bot_sighting: {
+        Args: { _bot: string; _ip: unknown; _path: string; _user_agent: string }
+        Returns: undefined
+      }
       toggle_case_study_like: {
         Args: { _liked: boolean; _slug: string }
         Returns: undefined
