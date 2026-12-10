@@ -24,6 +24,7 @@ export type Database = {
           ip: string
           path: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -50,6 +51,7 @@ export type Database = {
           expires_at: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -72,6 +74,7 @@ export type Database = {
           requests: number
           user_agent: string
         }
+        ComputedFields: never
         Insert: {
           bot: string
           first_seen?: string
@@ -98,6 +101,7 @@ export type Database = {
           ip: unknown
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ip: unknown
@@ -117,6 +121,7 @@ export type Database = {
           updated_at: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           likes?: number
           slug: string
@@ -140,6 +145,7 @@ export type Database = {
           name: string
           read_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -168,6 +174,7 @@ export type Database = {
           session_id: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -197,6 +204,7 @@ export type Database = {
           referrer: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -224,6 +232,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handle?: string | null
